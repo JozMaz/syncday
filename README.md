@@ -26,6 +26,14 @@ edits silently never reach the device.
 
 ## Backend
 
+Deployed at `https://scheduler-api.joz-maz-work.workers.dev` on Cloudflare
+Workers. `wrangler deploy` from `apps/api` ships it.
+
+Secrets live on the Worker, never in the repo: `JWT_SECRET`, `APPLE_CLIENT_ID`
+and `GOOGLE_CLIENT_IDS` are set; `DATABASE_URL` is not, so every route behind
+sign-in fails until a Postgres is attached. `apps/api/.dev.vars.example` lists
+what a local run needs.
+
 ```bash
 pnpm api      # wrangler dev on :8787
 curl localhost:8787/v1/health
