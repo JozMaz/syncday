@@ -1,9 +1,14 @@
-import { initials, validateProfile, type ProfileInput } from '@scheduler/core';
+import {
+  initials,
+  profileColour,
+  validateProfile,
+  type ProfileInput,
+} from '@scheduler/core';
 import { useRef, useState } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, type TextInput } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { t } from '@/i18n';
-import { avatarSource, updateProfile, useSession } from '@/sync';
+import { accountProfile, avatarSource, updateProfile, useSession } from '@/sync';
 import { useTheme } from '@/theme';
 import { Field, FilledButton, Column, Row, Text } from '@/ui';
 import { AvatarPicker } from '@/features/account';
@@ -79,13 +84,11 @@ export function ProfileSetupScreen() {
         <AvatarPicker
           source={avatarSource(account?.avatarUrl)}
           initials={initials({
-            id: account?.id ?? '',
-            email: account?.email ?? null,
+            ...(account ? accountProfile(account) : null)!,
             firstName: values.firstName || null,
             lastName: values.lastName || null,
-            avatarUrl: null,
-            updatedAt: '',
           })}
+          colour={account ? profileColour(accountProfile(account)) : 'blue'}
           onChanged={() => setMessage(null)}
           hint={t('profile.photoHint')}
         />

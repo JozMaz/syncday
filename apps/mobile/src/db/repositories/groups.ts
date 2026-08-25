@@ -56,6 +56,7 @@ export function toProfile(row: ProfileRow): Profile {
     firstName: row.firstName,
     lastName: row.lastName,
     avatarUrl: row.avatarUrl,
+    color: row.color,
     updatedAt: row.updatedAt,
   };
 }

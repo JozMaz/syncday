@@ -1,4 +1,4 @@
-import type { EventPolicy, Group, GroupInvite, GroupRole } from '@scheduler/core';
+import type { ColorKey, EventPolicy, Group, GroupInvite, GroupRole } from '@scheduler/core';
 import { authedRequest } from './client';
 import { API_URL } from './config';
 import type { Account } from './session';
@@ -87,6 +87,7 @@ export function declineInvite(inviteId: string) {
 export function updateProfile(patch: {
   firstName?: string | null;
   lastName?: string | null;
+  color?: ColorKey;
   onboarded?: true;
 }) {
   return authedRequest<Account>('/v1/me', { method: 'PATCH', body: JSON.stringify(patch) });

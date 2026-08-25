@@ -1,3 +1,4 @@
+import type { ColorKey } from '@scheduler/core';
 import { sql } from 'drizzle-orm';
 import { boolean, index, pgTable, text, timestamp, uniqueIndex } from 'drizzle-orm/pg-core';
 
@@ -11,6 +12,8 @@ export const users = pgTable(
     firstName: text('first_name'),
     lastName: text('last_name'),
     avatarUrl: text('avatar_url'),
+    /** Null until they pick one; the app derives a stable default from the id. */
+    color: text('color').$type<ColorKey>(),
     /** Null for an account that only ever signs in through Apple or Google. */
     passwordHash: text('password_hash'),
     /**

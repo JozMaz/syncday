@@ -16,6 +16,6 @@ export {
 } from './auth';
 export { clearTokens, readTokens, type TokenPair } from './tokens';
 export * from './groups';
-export { readAccount, type Account } from './session';
+export { accountProfile, readAccount, type Account } from './session';
 export { SyncProvider, useSyncState, type SyncState } from './SyncProvider';
 export { SessionProvider, useSession, useViewerId, type SessionState } from './SessionProvider';

@@ -36,6 +36,13 @@
       "when": 1787639770006,
       "tag": "0004_groups",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1787657350292,
+      "tag": "0005_profile_colour",
+      "breakpoints": true
     }
   ]
 }

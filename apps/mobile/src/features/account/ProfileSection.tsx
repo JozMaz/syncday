@@ -1,7 +1,7 @@
-import { displayName, initials } from '@scheduler/core';
+import { displayName, initials, profileColour } from '@scheduler/core';
 import { useRouter } from 'expo-router';
 import { t } from '@/i18n';
-import { avatarSource, useSession } from '@/sync';
+import { accountProfile, avatarSource, useSession } from '@/sync';
 import { ROW_HEIGHT, useTheme } from '@/theme';
 import { Avatar, Column, Icon, Pressable, Row, Section, Text } from '@/ui';
 
@@ -12,14 +12,8 @@ export function ProfileSection() {
   const { account } = useSession();
   if (!account) return null;
 
-  const profile = {
-    id: account.id,
-    email: account.email,
-    firstName: account.firstName,
-    lastName: account.lastName,
-    avatarUrl: null,
-    updatedAt: '',
-  };
+  const profile = accountProfile(account);
+  const ramp = theme.ramp(profileColour(profile));
 
   return (
     <Section title={t('profile.title')}>
@@ -39,8 +33,8 @@ export function ProfileSection() {
             initials={initials(profile)}
             imageUrl={avatarSource(account.avatarUrl)}
             size={48}
-            tint={theme.ramp(theme.accentKey).soft}
-            textColor={theme.ramp(theme.accentKey).text}
+            tint={ramp.soft}
+            textColor={ramp.text}
           />
 
           <Column gap="xs" style={{ flex: 1 }}>

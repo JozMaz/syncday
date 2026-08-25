@@ -1,4 +1,4 @@
-import type { Id, SyncMeta } from '../domain/common';
+import { COLOR_KEYS, type ColorKey, type Id, type SyncMeta } from '../domain/common';
 
 /**
  * A member's standing in a group. `owner` is the person who created it and can
@@ -54,7 +54,29 @@ export interface Profile {
   firstName: string | null;
   lastName: string | null;
   avatarUrl: string | null;
+  /** Null until they pick one; `profileColour` fills in a stable default. */
+  color: ColorKey | null;
   updatedAt: string;
+}
+
+/**
+ * A colour for someone who has never chosen one, derived from their id so it is
+ * the same on every device and every account gets a different one without
+ * anything being stored. FNV-1a because it spreads short strings evenly, which
+ * sequential ids are.
+ */
+export function defaultProfileColour(id: Id): ColorKey {
+  let hash = 0x811c9dc5;
+  for (let index = 0; index < id.length; index += 1) {
+    hash ^= id.charCodeAt(index);
+    hash = Math.imul(hash, 0x01000193) >>> 0;
+  }
+  return COLOR_KEYS[hash % COLOR_KEYS.length]!;
+}
+
+/** What to actually paint: their choice, or the one they were given. */
+export function profileColour(profile: Pick<Profile, 'id' | 'color'>): ColorKey {
+  return profile.color ?? defaultProfileColour(profile.id);
 }
 
 export function fullName(profile: Pick<Profile, 'firstName' | 'lastName'>): string | null {

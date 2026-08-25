@@ -1,3 +1,4 @@
+import type { ColorKey } from '@scheduler/core';
 import * as ImagePicker from 'expo-image-picker';
 import { useState } from 'react';
 import { Alert, View } from 'react-native';
@@ -12,6 +13,8 @@ interface Props {
   /** Already resolved to something `Image` can load. */
   source: string | null;
   initials: string;
+  /** The disc behind the initials, which is the person's own colour. */
+  colour: ColorKey;
   onChanged: () => void;
   /** Shown under the picture; omitted where the surrounding screen says it. */
   hint?: string;
@@ -21,7 +24,7 @@ interface Props {
  * Uploads as soon as a picture is chosen rather than on Continue, so a failed
  * upload is reported next to the thing that failed instead of when leaving.
  */
-export function AvatarPicker({ source, initials, onChanged, hint }: Props) {
+export function AvatarPicker({ source, initials, colour, onChanged, hint }: Props) {
   const theme = useTheme();
   const { adopt } = useSession();
   const [busy, setBusy] = useState(false);
@@ -64,8 +67,8 @@ export function AvatarPicker({ source, initials, onChanged, hint }: Props) {
             initials={initials}
             imageUrl={source}
             size={SIZE}
-            tint={theme.ramp(theme.accentKey).soft}
-            textColor={theme.ramp(theme.accentKey).text}
+            tint={theme.ramp(colour).soft}
+            textColor={theme.ramp(colour).text}
           />
         </View>
 

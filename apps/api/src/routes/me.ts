@@ -1,5 +1,6 @@
 import { eq } from 'drizzle-orm';
 import { Hono } from 'hono';
+import { COLOR_KEYS } from '@scheduler/core';
 import { z } from 'zod';
 import { requireAuth } from '../auth/middleware';
 import { createDb } from '../db/client';
@@ -11,6 +12,7 @@ import { toAccount } from './auth';
 const profilePatch = z.object({
   firstName: z.string().trim().max(80).nullable().optional(),
   lastName: z.string().trim().max(80).nullable().optional(),
+  color: z.enum(COLOR_KEYS).optional(),
   /** Sent by the profile step to record that it has been through. */
   onboarded: z.literal(true).optional(),
 });

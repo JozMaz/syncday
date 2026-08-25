@@ -1,11 +1,30 @@
-import { displayName, initials, validateProfile, type ProfileInput } from '@scheduler/core';
+import {
+  displayName,
+  initials,
+  profileColour,
+  validateProfile,
+  type ColorKey,
+  type ProfileInput,
+} from '@scheduler/core';
 import { Stack } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import type { TextInput } from 'react-native';
 import { t } from '@/i18n';
-import { avatarSource, updateProfile, useSession } from '@/sync';
+import { accountProfile, avatarSource, updateProfile, useSession } from '@/sync';
 import { useTheme } from '@/theme';
-import { Column, Field, FilledButton, FormGroup, FormRow, FormScreen, Row, Section, Text } from '@/ui';
+import {
+  ColorSwatches,
+  Column,
+  Field,
+  FilledButton,
+  FormBlock,
+  FormGroup,
+  FormRow,
+  FormScreen,
+  Row,
+  Section,
+  Text,
+} from '@/ui';
 import { AvatarPicker } from './AvatarPicker';
 
 export function ProfileScreen() {
@@ -19,41 +38,33 @@ export function ProfileScreen() {
   });
   const [errors, setErrors] = useState<Partial<Record<keyof ProfileInput, string>>>({});
   const [message, setMessage] = useState<string | null>(null);
-  const [saved, setSaved] = useState(false);
   const [busy, setBusy] = useState(false);
 
-  // The picker writes straight to the account, so the fields follow it back.
+  // The picker and the colour write straight to the account, so the fields
+  // follow whatever comes back rather than holding a stale copy.
   useEffect(() => {
     setValues({ firstName: account?.firstName ?? '', lastName: account?.lastName ?? '' });
   }, [account?.firstName, account?.lastName]);
 
   if (!account) return null;
 
+  const profile = accountProfile(account);
+  const colour = profileColour(profile);
+
   const set = <K extends keyof ProfileInput>(field: K, value: string) => {
     setValues((current) => ({ ...current, [field]: value }));
     setErrors((current) => (current[field] ? { ...current, [field]: undefined } : current));
-    setSaved(false);
   };
 
   const changed =
     values.firstName.trim() !== (account.firstName ?? '') ||
     values.lastName.trim() !== (account.lastName ?? '');
 
-  const save = async () => {
-    const found = validateProfile(values);
-    setErrors(found);
-    setMessage(null);
-    if (Object.keys(found).length > 0) return;
-
+  const send = async (patch: Parameters<typeof updateProfile>[0]) => {
     setBusy(true);
+    setMessage(null);
     try {
-      adopt(
-        await updateProfile({
-          firstName: values.firstName.trim(),
-          lastName: values.lastName.trim(),
-        }),
-      );
-      setSaved(true);
+      adopt(await updateProfile(patch));
     } catch (cause) {
       setMessage(cause instanceof Error ? cause.message : String(cause));
     } finally {
@@ -61,18 +72,17 @@ export function ProfileScreen() {
     }
   };
 
-  const profile = {
-    id: account.id,
-    email: account.email,
-    firstName: account.firstName,
-    lastName: account.lastName,
-    avatarUrl: null,
-    updatedAt: '',
+  const saveName = async () => {
+    const found = validateProfile(values);
+    setErrors(found);
+    if (Object.keys(found).length > 0) return;
+
+    await send({ firstName: values.firstName.trim(), lastName: values.lastName.trim() });
   };
 
   return (
     <>
-      <Stack.Screen options={{ title: t('profile.title') }} />
+      <Stack.Screen options={{ title: t('profile.title'), headerLargeTitleEnabled: false }} />
 
       <FormScreen>
         <Column gap="xl">
@@ -80,38 +90,48 @@ export function ProfileScreen() {
             <AvatarPicker
               source={avatarSource(account.avatarUrl)}
               initials={initials(profile)}
+              colour={colour}
               onChanged={() => setMessage(null)}
               hint={t('profile.photoHint')}
             />
             <Text variant="headline">{displayName(profile)}</Text>
           </Column>
 
-          <Section title={t('profile.nameTitle')}>
-            <Row gap="md">
-              <Column style={{ flex: 1 }}>
-                <Field
-                  label={t('auth.firstName')}
-                  value={values.firstName}
-                  error={errors.firstName}
-                  onChangeText={(value) => set('firstName', value)}
-                  autoCapitalize="words"
-                  returnKeyType="next"
-                  onSubmitEditing={() => last.current?.focus()}
+          <Row gap="md">
+            <Column style={{ flex: 1 }}>
+              <Field
+                label={t('auth.firstName')}
+                value={values.firstName}
+                error={errors.firstName}
+                onChangeText={(value) => set('firstName', value)}
+                autoCapitalize="words"
+                returnKeyType="next"
+                onSubmitEditing={() => last.current?.focus()}
+              />
+            </Column>
+            <Column style={{ flex: 1 }}>
+              <Field
+                ref={last}
+                label={t('auth.lastName')}
+                value={values.lastName}
+                error={errors.lastName}
+                onChangeText={(value) => set('lastName', value)}
+                autoCapitalize="words"
+                returnKeyType="go"
+                onSubmitEditing={() => void saveName()}
+              />
+            </Column>
+          </Row>
+
+          <Section title={t('profile.colourTitle')} footer={t('profile.colourFooter')}>
+            <FormGroup>
+              <FormBlock>
+                <ColorSwatches
+                  value={colour}
+                  onChange={(next: ColorKey) => void send({ color: next })}
                 />
-              </Column>
-              <Column style={{ flex: 1 }}>
-                <Field
-                  ref={last}
-                  label={t('auth.lastName')}
-                  value={values.lastName}
-                  error={errors.lastName}
-                  onChangeText={(value) => set('lastName', value)}
-                  autoCapitalize="words"
-                  returnKeyType="go"
-                  onSubmitEditing={() => void save()}
-                />
-              </Column>
-            </Row>
+              </FormBlock>
+            </FormGroup>
           </Section>
 
           <Section
@@ -122,9 +142,7 @@ export function ProfileScreen() {
               <FormRow label={t('auth.email')} detail={account.email ?? '—'} />
               <FormRow
                 label={t('profile.emailStatus')}
-                detail={
-                  account.emailVerified ? t('profile.emailOk') : t('profile.emailPending')
-                }
+                detail={account.emailVerified ? t('profile.emailOk') : t('profile.emailPending')}
               />
               <FormRow label={t('profile.plan')} detail={account.plan} />
             </FormGroup>
@@ -136,17 +154,11 @@ export function ProfileScreen() {
             </Text>
           ) : null}
 
-          {saved && !changed ? (
-            <Text variant="caption" color="tertiary" align="center">
-              {t('profile.saved')}
-            </Text>
-          ) : null}
-
           <FilledButton
             label={t('common.save')}
             busy={busy}
             disabled={!changed}
-            onPress={() => void save()}
+            onPress={() => void saveName()}
           />
         </Column>
       </FormScreen>

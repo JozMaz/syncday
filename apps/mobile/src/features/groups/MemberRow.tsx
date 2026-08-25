@@ -35,7 +35,12 @@ function Body({ member, profiles, isSelf, manageable }: Props & { manageable: bo
         paddingVertical: theme.spacing.sm,
       }}
     >
-      <Avatar initials={profiles.initialsOf(member.userId)} imageUrl={profile?.avatarUrl} />
+      <Avatar
+        initials={profiles.initialsOf(member.userId)}
+        imageUrl={profile?.avatarUrl}
+        tint={theme.ramp(profiles.colourOf(member.userId)).soft}
+        textColor={theme.ramp(profiles.colourOf(member.userId)).text}
+      />
 
       <Text variant="body" numberOfLines={1} style={{ flex: 1 }}>
         {isSelf ? t('groups.you', { name }) : name}

@@ -1,6 +1,7 @@
 import {
   newId,
   normaliseEmail,
+  profileColour,
   validateCredentials,
   validateRegistration,
   hasErrors,
@@ -64,6 +65,7 @@ export function toAccount(user: UserRow) {
     firstName: user.firstName,
     lastName: user.lastName,
     avatarUrl: user.avatarUrl,
+    color: profileColour(user),
     emailVerified: user.emailVerified,
     onboarded: user.onboardedAt !== null,
     plan: user.plan,

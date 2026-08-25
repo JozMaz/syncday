@@ -1,4 +1,10 @@
-import { displayName, initials, type Profile } from '@scheduler/core';
+import {
+  displayName,
+  initials,
+  profileColour,
+  type ColorKey,
+  type Profile,
+} from '@scheduler/core';
 import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { useMemo } from 'react';
 import { profilesQuery, toProfile } from '@/db';
@@ -8,6 +14,8 @@ export interface ProfilesState {
   byId: Map<string, Profile>;
   nameOf: (userId: string | null | undefined) => string;
   initialsOf: (userId: string | null | undefined) => string;
+  /** Their disc colour, falling back to the one their id was given. */
+  colourOf: (userId: string | null | undefined) => ColorKey;
 }
 
 export function useProfiles(): ProfilesState {
@@ -25,6 +33,8 @@ export function useProfiles(): ProfilesState {
       byId,
       nameOf: (userId) => displayName(userId ? byId.get(userId) : undefined),
       initialsOf: (userId) => initials(userId ? byId.get(userId) : undefined),
+      colourOf: (userId) =>
+        profileColour({ id: userId ?? '', color: byId.get(userId ?? '')?.color ?? null }),
     };
   }, [data]);
 }

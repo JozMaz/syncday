@@ -1,5 +1,5 @@
 import { index, sqliteTable, text, uniqueIndex } from 'drizzle-orm/sqlite-core';
-import type { EventPolicy, GroupRole } from '@scheduler/core';
+import type { ColorKey, EventPolicy, GroupRole } from '@scheduler/core';
 import { mirrorColumns } from './columns';
 
 export const groups = sqliteTable('groups', {
@@ -32,6 +32,7 @@ export const profiles = sqliteTable('profiles', {
   firstName: text('first_name'),
   lastName: text('last_name'),
   avatarUrl: text('avatar_url'),
+  color: text('color').$type<ColorKey>(),
   updatedAt: text('updated_at').notNull(),
 });
 

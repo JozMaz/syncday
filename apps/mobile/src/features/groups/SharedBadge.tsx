@@ -39,6 +39,8 @@ export function SharedBadge({ groupId, authorId, size = 'compact' }: Props) {
           initials={profiles.initialsOf(authorId)}
           imageUrl={profiles.byId.get(authorId ?? '')?.avatarUrl}
           size={compact ? 16 : 22}
+          tint={theme.ramp(profiles.colourOf(authorId)).soft}
+          textColor={theme.ramp(profiles.colourOf(authorId)).text}
         />
       )}
 

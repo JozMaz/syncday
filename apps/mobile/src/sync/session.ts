@@ -1,3 +1,4 @@
+import type { ColorKey, Profile } from '@scheduler/core';
 import Storage from 'expo-sqlite/kv-store';
 
 export interface Account {
@@ -6,6 +7,8 @@ export interface Account {
   firstName: string | null;
   lastName: string | null;
   avatarUrl: string | null;
+  /** Their disc colour behind the initials, when there is no picture. */
+  color: ColorKey;
   /** False for an address typed into the form; Apple and Google vouch for theirs. */
   emailVerified: boolean;
   /** False until the profile step has been through; it gates the app, not sign-in. */
@@ -31,4 +34,17 @@ export async function writeAccount(account: Account) {
 
 export async function clearAccount() {
   await Storage.removeItem(ACCOUNT_KEY);
+}
+
+/** The signed-in account seen as a profile, so it draws like anybody else's. */
+export function accountProfile(account: Account): Profile {
+  return {
+    id: account.id,
+    email: account.email,
+    firstName: account.firstName,
+    lastName: account.lastName,
+    avatarUrl: account.avatarUrl,
+    color: account.color,
+    updatedAt: '',
+  };
 }

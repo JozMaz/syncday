@@ -1,4 +1,4 @@
-import { fullName } from '@scheduler/core';
+import { fullName, profileColour } from '@scheduler/core';
 import type { UserRow } from '../db/schema';
 
 export function fullNameOf(user: Pick<UserRow, 'firstName' | 'lastName'>): string | null {
@@ -13,6 +13,8 @@ export function toProfile(user: UserRow) {
     firstName: user.firstName,
     lastName: user.lastName,
     avatarUrl: user.avatarUrl,
+    // Resolved here so every client draws the same disc for the same person.
+    color: profileColour(user),
     updatedAt: user.updatedAt.toISOString(),
   };
 }

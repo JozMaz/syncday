@@ -66,7 +66,8 @@ export const en = {
   'profile.photoFailed': 'That picture could not be uploaded',
 
   'profile.title': 'Profile',
-  'profile.nameTitle': 'Name',
+  'profile.colourTitle': 'Colour',
+  'profile.colourFooter': 'Used behind your initials wherever you have no picture.',
   'profile.accountTitle': 'Account',
   'profile.emailStatus': 'Address',
   'profile.emailOk': 'Verified',

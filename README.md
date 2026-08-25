@@ -136,6 +136,10 @@ glyph — a real Material mapping is still to do.
   on the person's behalf. `users.onboarded_at` is what the gate reads, so an
   account that exists without a name never reaches the app — a shared event has
   to have someone's name next to it.
+- **Everyone has a colour from the moment they exist.** `defaultProfileColour`
+  derives it from the account id, so it is the same on every device and no
+  migration was needed to give it to accounts that already existed. The stored
+  column holds only a deliberate choice; `profileColour` is what to paint.
 - **`Text` rescales the line box when a caller overrides only `fontSize`.**
   A variant carries its own `lineHeight`, so setting a larger size alone clips
   the glyphs — inside a circular avatar that looks like the initials failed to
