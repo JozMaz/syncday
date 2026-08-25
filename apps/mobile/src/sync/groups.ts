@@ -94,17 +94,15 @@ export function updateProfile(patch: {
 }
 
 /**
- * Sends the picked image as raw bytes. The server keys it randomly and hands
- * back the account with the new path on it.
+ * Sends the picked image inside the body rather than as raw bytes: React Native
+ * rewrites `Content-Type` from the blob it is handed, and a blob read off a
+ * `file://` URI carries no type, so the server was told the format was
+ * something it did not support.
  */
-export async function uploadAvatar(uri: string): Promise<Account> {
-  const file = await fetch(uri);
-  const blob = await file.blob();
-
+export async function uploadAvatar(data: string, mimeType: string): Promise<Account> {
   return authedRequest<Account>('/v1/me/avatar', {
     method: 'PUT',
-    headers: { 'Content-Type': blob.type || 'image/jpeg' },
-    body: blob as unknown as BodyInit,
+    body: JSON.stringify({ data, mimeType }),
   });
 }
 

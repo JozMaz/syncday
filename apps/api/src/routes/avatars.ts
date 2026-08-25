@@ -5,10 +5,8 @@ import { createDb } from '../db/client';
 import { users } from '../db/schema';
 import type { AppBindings } from '../lib/env';
 import { badRequest, notFound } from '../lib/errors';
+import { parseImagePayload } from '../lib/imagePayload';
 import { toAccount } from './auth';
-
-const MAX_BYTES = 2 * 1024 * 1024;
-const ALLOWED = new Set(['image/jpeg', 'image/png', 'image/webp']);
 
 /**
  * Objects are keyed randomly rather than by user id, so knowing who somebody is
@@ -47,12 +45,9 @@ export const avatarRoutes = new Hono<AppBindings>()
   })
 
   .put('/me/avatar', requireAuth, async (c) => {
-    const contentType = c.req.header('Content-Type')?.split(';')[0]?.trim() ?? '';
-    if (!ALLOWED.has(contentType)) throw badRequest('That image format is not supported');
-
-    const body = await c.req.arrayBuffer();
-    if (body.byteLength === 0) throw badRequest('The image is empty');
-    if (body.byteLength > MAX_BYTES) throw badRequest('That image is too large');
+    const body = (await c.req.json().catch(() => null)) as Record<string, unknown> | null;
+    const image = parseImagePayload(body?.mimeType, body?.data);
+    if (!image.ok) throw badRequest(image.reason);
 
     const db = createDb(c.env.DATABASE_URL);
     const userId = c.get('user').id;
@@ -60,8 +55,8 @@ export const avatarRoutes = new Hono<AppBindings>()
     if (!existing) throw notFound('User not found');
 
     const key = newKey();
-    await c.env.AVATARS.put(`avatars/${key}`, body, {
-      httpMetadata: { contentType },
+    await c.env.AVATARS.put(`avatars/${key}`, image.bytes as unknown as ArrayBuffer, {
+      httpMetadata: { contentType: image.contentType },
     });
 
     const [updated] = await db

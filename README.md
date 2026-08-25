@@ -165,6 +165,11 @@ glyph — a real Material mapping is still to do.
   A variant carries its own `lineHeight`, so setting a larger size alone clips
   the glyphs — inside a circular avatar that looks like the initials failed to
   draw rather than like a typography bug.
+- **An image travels as base64 inside the body, not as raw bytes.** React
+  Native rewrites `Content-Type` from the blob it is handed, and a blob read off
+  a `file://` URI carries no type — so the server was told the format was
+  something it did not support. The picker knows the real type; it is sent
+  where nothing can overwrite it.
 - **Avatars are keyed randomly in R2, never by user id**, and served without
   authentication: the key is the capability, the way a provider's own photo URL
   is. Anything else breaks `<Image>` as soon as the access token rotates.

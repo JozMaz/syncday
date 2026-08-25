@@ -42,12 +42,15 @@ export function AvatarPicker({ source, initials, colour, onChanged, hint }: Prop
       aspect: [1, 1],
       // Cropped and compressed by the picker, so nothing large is ever uploaded.
       quality: 0.7,
+      // Read here rather than off the uri: the picker knows the real format.
+      base64: true,
     });
-    if (picked.canceled || !picked.assets[0]) return;
+    const asset = picked.assets?.[0];
+    if (picked.canceled || !asset?.base64) return;
 
     setBusy(true);
     try {
-      adopt(await uploadAvatar(picked.assets[0].uri));
+      adopt(await uploadAvatar(asset.base64, asset.mimeType ?? 'image/jpeg'));
       onChanged();
     } catch (cause) {
       Alert.alert(
