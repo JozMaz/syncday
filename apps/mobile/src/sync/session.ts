@@ -6,6 +6,8 @@ export interface Account {
   firstName: string | null;
   lastName: string | null;
   avatarUrl: string | null;
+  /** False for an address typed into the form; Apple and Google vouch for theirs. */
+  emailVerified: boolean;
   plan: 'free' | 'pro';
 }
 

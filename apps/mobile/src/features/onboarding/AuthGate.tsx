@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { useSession } from '@/sync';
 import { BootScreen } from '@/providers/BootScreen';
-import { SignInScreen } from './SignInScreen';
+import { AuthScreen } from './AuthScreen';
 
 /**
  * An account is required: groups, invitations and the name on a shared event
@@ -12,6 +12,6 @@ export function AuthGate({ children }: { children: ReactNode }) {
   const { account, loading } = useSession();
 
   if (loading) return <BootScreen />;
-  if (!account) return <SignInScreen />;
+  if (!account) return <AuthScreen />;
   return <>{children}</>;
 }

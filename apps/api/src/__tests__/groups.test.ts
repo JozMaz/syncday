@@ -1,4 +1,5 @@
 import { newId } from '@scheduler/core';
+import { eq } from 'drizzle-orm';
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { signAccessToken } from '../auth/tokens';
 import { createDb } from '../db/client';
@@ -33,7 +34,8 @@ interface Actor {
 async function makeActor(firstName: string): Promise<Actor> {
   const id = newId();
   const email = `${id}@example.com`;
-  await db.insert(users).values({ id, email, firstName });
+  // Signed in through a provider, which is what vouches for the address.
+  await db.insert(users).values({ id, email, firstName, emailVerified: true });
   return { id, email, token: await signAccessToken(env.JWT_SECRET, { sub: id, plan: 'free' }) };
 }
 
@@ -213,6 +215,35 @@ describe('invitations', () => {
 
     expect((await post(`/v1/invites/${created.id}/accept`, member)).status).toBe(200);
     expect((await pull(member)).groupIds).toEqual([group.id]);
+  });
+
+  it('refuses an invitation to an address nobody has proved they own', async () => {
+    const group = await createGroup(owner);
+    const unverified = await makeActor('Unverified');
+    await db
+      .update(users)
+      .set({ emailVerified: false })
+      .where(eq(users.id, unverified.id));
+
+    const { invite: created } = await invite(owner, group.id, unverified.email);
+
+    // Otherwise registering with somebody else's address would hand over their
+    // invitations. The share link still works: there the token is the proof.
+    expect((await post(`/v1/invites/${created.id}/accept`, unverified)).status).toBe(403);
+  });
+
+  it('still honours a share link for an unverified address', async () => {
+    const group = await createGroup(owner);
+    const unverified = await makeActor('LinkOnly');
+    await db
+      .update(users)
+      .set({ emailVerified: false })
+      .where(eq(users.id, unverified.id));
+
+    const { link } = await invite(owner, group.id, unverified.email);
+    expect((await post('/v1/invites/accept', unverified, { token: tokenFrom(link) })).status).toBe(
+      200,
+    );
   });
 
   it('refuses an invitation addressed to somebody else', async () => {

@@ -1,4 +1,5 @@
-import { index, pgTable, text, timestamp, uniqueIndex } from 'drizzle-orm/pg-core';
+import { sql } from 'drizzle-orm';
+import { boolean, index, pgTable, text, timestamp, uniqueIndex } from 'drizzle-orm/pg-core';
 
 export const users = pgTable(
   'users',
@@ -10,6 +11,13 @@ export const users = pgTable(
     firstName: text('first_name'),
     lastName: text('last_name'),
     avatarUrl: text('avatar_url'),
+    /** Null for an account that only ever signs in through Apple or Google. */
+    passwordHash: text('password_hash'),
+    /**
+     * Apple and Google vouch for the address; one typed into a form is only a
+     * claim. Invitations are matched by address, so this gates accepting one.
+     */
+    emailVerified: boolean('email_verified').notNull().default(false),
     plan: text('plan').$type<'free' | 'pro'>().notNull().default('free'),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
@@ -17,6 +25,7 @@ export const users = pgTable(
   (table) => [
     uniqueIndex('users_apple_sub_idx').on(table.appleSub),
     uniqueIndex('users_google_sub_idx').on(table.googleSub),
+    uniqueIndex('users_email_lower_idx').on(sql`lower(${table.email})`),
     index('users_email_idx').on(table.email),
   ],
 );

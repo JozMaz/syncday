@@ -12,9 +12,16 @@ import { fullNameOf } from '../lib/profile';
 
 const acceptBody = z.object({ token: z.string().min(8) });
 
+/**
+ * Only a verified address can claim an invitation. Invitations are addressed by
+ * email, so honouring an unverified one would let anyone who signed up with
+ * somebody else's address walk into their groups. A share link still works
+ * either way — there the token itself is the proof.
+ */
 async function currentEmail(db: Database, userId: string): Promise<string | null> {
   const [user] = await db.select().from(users).where(eq(users.id, userId)).limit(1);
-  return user?.email ? normaliseEmail(user.email) : null;
+  if (!user?.email || !user.emailVerified) return null;
+  return normaliseEmail(user.email);
 }
 
 /**

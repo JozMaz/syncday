@@ -7,7 +7,9 @@ export { pushChanges } from './push';
 export {
   isAppleSignInAvailable,
   isSignedIn,
+  registerWithEmail,
   signInWithApple,
+  signInWithEmail,
   signInWithGoogleToken,
   signOut,
   type AccountUser,

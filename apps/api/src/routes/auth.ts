@@ -1,8 +1,15 @@
-import { newId } from '@scheduler/core';
-import { and, eq, isNull } from 'drizzle-orm';
+import {
+  newId,
+  normaliseEmail,
+  validateCredentials,
+  validateRegistration,
+  hasErrors,
+} from '@scheduler/core';
+import { and, eq, isNull, sql } from 'drizzle-orm';
 import { Hono } from 'hono';
 import { z } from 'zod';
 import { verifyAppleToken, verifyGoogleToken, type ProviderIdentity } from '../auth/providers';
+import { hashPassword, verifyPassword } from '../auth/password';
 import {
   createRefreshToken,
   hashRefreshToken,
@@ -12,7 +19,7 @@ import {
 import { createDb, type Database } from '../db/client';
 import { sessions, users, type UserRow } from '../db/schema';
 import type { AppBindings } from '../lib/env';
-import { badRequest, unauthorized } from '../lib/errors';
+import { badRequest, conflict, unauthorized } from '../lib/errors';
 
 /**
  * Apple hands the name to the client once, on the very first authorization, and
@@ -32,6 +39,23 @@ const appleBody = z.object({
 const googleBody = z.object({ idToken: z.string().min(1), deviceId: z.string().optional() });
 const refreshBody = z.object({ refreshToken: z.string().min(1) });
 
+const registerBody = z.object({
+  firstName: z.string(),
+  lastName: z.string(),
+  email: z.string(),
+  password: z.string(),
+  deviceId: z.string().optional(),
+});
+
+const loginBody = z.object({
+  email: z.string(),
+  password: z.string(),
+  deviceId: z.string().optional(),
+});
+
+/** Case-insensitive, because an address typed into a form is not a password. */
+const byEmail = (email: string) => sql`lower(${users.email}) = ${normaliseEmail(email)}`;
+
 type Provider = 'apple' | 'google';
 
 /** The shape the app stores as the signed-in account. */
@@ -42,6 +66,7 @@ export function toAccount(user: UserRow) {
     firstName: user.firstName,
     lastName: user.lastName,
     avatarUrl: user.avatarUrl,
+    emailVerified: user.emailVerified,
     plan: user.plan,
   };
 }
@@ -53,6 +78,8 @@ function missingProfileFields(existing: UserRow, identity: ProviderIdentity) {
   if (!existing.lastName && identity.lastName) patch.lastName = identity.lastName;
   if (!existing.avatarUrl && identity.avatarUrl) patch.avatarUrl = identity.avatarUrl;
   if (!existing.email && identity.email) patch.email = identity.email;
+  // The provider has already checked the address, which a typed-in one has not.
+  if (!existing.emailVerified && identity.email) patch.emailVerified = true;
   return patch;
 }
 
@@ -80,6 +107,7 @@ async function upsertUser(db: Database, provider: Provider, identity: ProviderId
       firstName: identity.firstName,
       lastName: identity.lastName,
       avatarUrl: identity.avatarUrl,
+      emailVerified: Boolean(identity.email),
       appleSub: provider === 'apple' ? identity.subject : null,
       googleSub: provider === 'google' ? identity.subject : null,
     })
@@ -140,6 +168,63 @@ export const authRoutes = new Hono<AppBindings>()
 
     const db = createDb(c.env.DATABASE_URL);
     const user = await upsertUser(db, 'google', identity);
+    const tokens = await issueSession(db, c.env.JWT_SECRET, user, body.data.deviceId);
+    return c.json({ ...tokens, user: toAccount(user) });
+  })
+
+  .post('/register', async (c) => {
+    const body = registerBody.safeParse(await c.req.json().catch(() => null));
+    if (!body.success) throw badRequest('Registration payload is malformed');
+
+    // The same rules the form ran, so the server cannot be talked past it.
+    const errors = validateRegistration({ ...body.data, confirmPassword: body.data.password });
+    delete errors.confirmPassword;
+    if (hasErrors(errors)) {
+      return c.json({ error: 'Some details need fixing', fields: errors }, 400);
+    }
+
+    const db = createDb(c.env.DATABASE_URL);
+    const email = normaliseEmail(body.data.email);
+
+    const [taken] = await db.select({ id: users.id }).from(users).where(byEmail(email)).limit(1);
+    if (taken) {
+      throw conflict('That address already has an account. Sign in instead.');
+    }
+
+    const [user] = await db
+      .insert(users)
+      .values({
+        id: newId(),
+        email,
+        firstName: body.data.firstName.trim(),
+        lastName: body.data.lastName.trim(),
+        passwordHash: await hashPassword(body.data.password),
+        // Nobody has proved this address belongs to them yet.
+        emailVerified: false,
+      })
+      .returning();
+
+    const tokens = await issueSession(db, c.env.JWT_SECRET, user!, body.data.deviceId);
+    return c.json({ ...tokens, user: toAccount(user!) }, 201);
+  })
+
+  .post('/login', async (c) => {
+    const body = loginBody.safeParse(await c.req.json().catch(() => null));
+    if (!body.success) throw badRequest('Credentials payload is malformed');
+
+    const errors = validateCredentials(body.data);
+    if (hasErrors(errors)) {
+      return c.json({ error: 'Some details need fixing', fields: errors }, 400);
+    }
+
+    const db = createDb(c.env.DATABASE_URL);
+    const [user] = await db.select().from(users).where(byEmail(body.data.email)).limit(1);
+
+    // One message for both a missing account and a wrong password, so this
+    // cannot be used to find out who has an account here.
+    const ok = await verifyPassword(body.data.password, user?.passwordHash ?? null);
+    if (!user || !ok) throw unauthorized('Incorrect email or password');
+
     const tokens = await issueSession(db, c.env.JWT_SECRET, user, body.data.deviceId);
     return c.json({ ...tokens, user: toAccount(user) });
   })

@@ -5,6 +5,8 @@ export class ApiError extends Error {
   constructor(
     readonly status: number,
     message: string,
+    /** Per-field complaints from a form endpoint, keyed by field name. */
+    readonly fields?: Record<string, string>,
   ) {
     super(message);
     this.name = 'ApiError';
@@ -18,8 +20,10 @@ async function parse(response: Response): Promise<unknown> {
 }
 
 async function raise(response: Response): Promise<never> {
-  const body = (await parse(response).catch(() => null)) as { error?: string } | null;
-  throw new ApiError(response.status, body?.error ?? response.statusText);
+  const body = (await parse(response).catch(() => null)) as
+    | { error?: string; fields?: Record<string, string> }
+    | null;
+  throw new ApiError(response.status, body?.error ?? response.statusText, body?.fields);
 }
 
 export async function request<T>(

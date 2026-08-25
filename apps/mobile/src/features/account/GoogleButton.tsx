@@ -8,15 +8,17 @@ import { Pressable, Row, Text } from '@/ui';
 const LOGO = require('../../../assets/google-logo.png');
 
 const BUTTON_HEIGHT = 50;
-const LOGO_SIZE = 20;
+/** Matched to the height of the Apple mark next to it, which measures 14pt. */
+const LOGO_SIZE = 15;
 
 /**
- * Google's own button colours, picked per scheme to mirror the Apple button
- * sitting above it: dark on a light background, light on a dark one.
+ * Google's own button colours, inverted against the Apple button above so the
+ * two read as a pair rather than a repeat: white here when Apple is black.
+ * The stroke is what Google's guidelines require of the white variant.
  */
 const SURFACE = {
-  light: { background: '#131314', label: '#E3E3E3' },
-  dark: { background: '#FFFFFF', label: '#1F1F1F' },
+  light: { background: '#FFFFFF', label: '#1F1F1F', border: '#747775' },
+  dark: { background: '#131314', label: '#E3E3E3', border: '#8E918F' },
 } as const;
 
 const CLIENT_ID = process.env.EXPO_PUBLIC_GOOGLE_CLIENT_ID;
@@ -86,6 +88,8 @@ function ConfiguredGoogleButton({
         height: BUTTON_HEIGHT,
         borderRadius: theme.radius.md,
         backgroundColor: surface.background,
+        borderWidth: 1,
+        borderColor: surface.border,
         opacity: disabled ? 0.5 : 1,
         overflow: 'hidden',
       }}

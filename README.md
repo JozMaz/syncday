@@ -126,6 +126,17 @@ glyph — a real Material mapping is still to do.
   transport (MailChannels' free tier ended in 2024). Set `RESEND_API_KEY` and
   `INVITE_FROM_EMAIL` on the Worker and email starts working with no code change;
   until then the app hands the link to the system share sheet.
+- **Apple and Google have no registration step.** The first sign-in creates the
+  account, which is why there is one button rather than two. Only the
+  address-and-password path needs a form, and `validateRegistration` in `core`
+  runs in that form and again in the route, so the field the interface
+  highlights is the field the server rejected.
+- **An address typed into a form is only a claim.** Invitations are matched by
+  address, so honouring an unverified one would let anyone who signed up with
+  somebody else's address walk into their groups. `users.email_verified` is true
+  only for Apple and Google, and accepting an invitation by address requires it.
+  A share link still works either way — there the token is the proof. Sending a
+  verification email is the missing piece, and needs `RESEND_API_KEY`.
 - **Never hold a postgres-js client between requests on Workers.** It owns a
   socket, and a Worker may not touch an I/O object another request created, so
   every second request fails with "Cannot perform I/O on behalf of a different

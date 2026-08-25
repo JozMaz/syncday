@@ -1,4 +1,9 @@
-import { newId } from '@scheduler/core';
+import {
+  newId,
+  normaliseEmail,
+  toRegistrationPayload,
+  type RegistrationInput,
+} from '@scheduler/core';
 import * as AppleAuthentication from 'expo-apple-authentication';
 import Storage from 'expo-sqlite/kv-store';
 import { wipeLocalData } from '@/db';
@@ -74,6 +79,15 @@ export async function signInWithApple(): Promise<AccountUser | null> {
 
 export async function signInWithGoogleToken(idToken: string): Promise<AccountUser> {
   return establish('/v1/auth/google', { idToken });
+}
+
+/** Creating an account with an address; Apple and Google have no separate step. */
+export async function registerWithEmail(input: RegistrationInput): Promise<AccountUser> {
+  return establish('/v1/auth/register', toRegistrationPayload(input));
+}
+
+export async function signInWithEmail(email: string, password: string): Promise<AccountUser> {
+  return establish('/v1/auth/login', { email: normaliseEmail(email), password });
 }
 
 export async function signOut() {

@@ -1,0 +1,54 @@
+import { forwardRef } from 'react';
+import { TextInput, type TextInputProps, View } from 'react-native';
+import { useTheme } from '@/theme';
+import { Column, Text } from '@/ui';
+
+interface Props extends TextInputProps {
+  label: string;
+  error?: string;
+}
+
+/**
+ * One labelled field. The error sits under it rather than in a banner, so a
+ * form with several problems points at each one.
+ */
+export const AuthField = forwardRef<TextInput, Props>(function AuthField(
+  { label, error, style, ...input },
+  ref,
+) {
+  const theme = useTheme();
+
+  return (
+    <Column gap="xs">
+      <Text variant="caption" color="tertiary">
+        {label.toUpperCase()}
+      </Text>
+
+      <View
+        style={{
+          backgroundColor: theme.color.surface,
+          borderRadius: theme.radius.md,
+          borderWidth: 1,
+          borderColor: error ? theme.color.danger : theme.color.separator,
+          paddingHorizontal: theme.spacing.md,
+        }}
+      >
+        <TextInput
+          ref={ref}
+          placeholderTextColor={theme.color.textTertiary}
+          style={[
+            { ...theme.type.body, color: theme.color.text, height: 46 },
+            style,
+          ]}
+          {...input}
+        />
+      </View>
+
+      {error ? (
+        <Text variant="caption" tint={theme.color.danger}>
+          {error}
+        </Text>
+      ) : null}
+    </Column>
+  );
+});
