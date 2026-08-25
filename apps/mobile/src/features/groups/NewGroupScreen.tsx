@@ -33,9 +33,6 @@ export function NewGroupScreen() {
       <Stack.Screen
         options={{
           title: t('groups.create'),
-          unstable_headerLeftItems: () => [
-            headerButton({ label: t('common.cancel'), sf: 'xmark', onPress: () => router.back() }),
-          ],
           unstable_headerRightItems: () => [
             headerButton({
               label: t('common.save'),

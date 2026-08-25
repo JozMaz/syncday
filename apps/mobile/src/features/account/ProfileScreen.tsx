@@ -82,7 +82,7 @@ export function ProfileScreen() {
 
   return (
     <>
-      <Stack.Screen options={{ title: t('profile.title'), headerLargeTitleEnabled: false }} />
+      <Stack.Screen options={{ title: t('profile.title') }} />
 
       <FormScreen>
         <Column gap="xl">

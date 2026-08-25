@@ -136,6 +136,11 @@ glyph — a real Material mapping is still to do.
   on the person's behalf. `users.onboarded_at` is what the gate reads, so an
   account that exists without a name never reaches the app — a shared event has
   to have someone's name next to it.
+- **Everything reached from Settings is pushed, not presented.** A settings
+  tree is walked into and back out of, so profile, groups and creating a group
+  all live in `app/(tabs)/(settings)/` rather than as root modals. The large
+  title belongs to the tab's root screen alone; anything pushed onto it carries
+  an inline one and gets the back button as its only way out.
 - **Everyone has a colour from the moment they exist.** `defaultProfileColour`
   derives it from the account id, so it is the same on every device and no
   migration was needed to give it to accounts that already existed. The stored
