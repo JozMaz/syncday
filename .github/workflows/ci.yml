@@ -95,7 +95,29 @@ jobs:
             echo "::warning::DATABASE_URL is not set, so migrations were skipped."
             exit 0
           fi
-          npx drizzle-kit migrate
+
+          # Checks the shape of the secret without ever printing it, so a bad
+          # paste says what is wrong instead of throwing "Invalid URL".
+          trimmed=$(printf '%s' "$DATABASE_URL" | sed 's/^[[:space:]]*//; s/[[:space:]]*$//')
+
+          case "$trimmed" in
+            postgres://*|postgresql://*) ;;
+            *)
+              echo "::error::DATABASE_URL is ${#trimmed} characters and does not begin with postgres:// or postgresql://. Neon also offers a psql command and a parameters-only view; the secret needs the plain connection string."
+              exit 1 ;;
+          esac
+
+          if printf '%s' "$trimmed" | grep -q '[[:space:]]'; then
+            echo "::error::DATABASE_URL contains a space or a line break inside it, so it was probably pasted wrapped."
+            exit 1
+          fi
+
+          case "$trimmed" in
+            *sslmode=*) ;;
+            *) echo "::warning::DATABASE_URL has no sslmode parameter; Neon normally requires sslmode=require." ;;
+          esac
+
+          DATABASE_URL="$trimmed" npx drizzle-kit migrate
 
       - name: wrangler deploy
         working-directory: apps/api
