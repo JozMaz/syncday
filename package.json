@@ -1,0 +1,22 @@
+{
+  "name": "scheduler",
+  "private": true,
+  "version": "0.0.0",
+  "engines": {
+    "node": ">=20.19.4"
+  },
+  "packageManager": "pnpm@10.13.1",
+  "scripts": {
+    "start": "pnpm --filter @scheduler/mobile start",
+    "ios": "pnpm --filter @scheduler/mobile ios",
+    "prebuild": "pnpm --filter @scheduler/mobile prebuild",
+    "api": "pnpm --filter @scheduler/api dev",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint",
+    "build": "pnpm -r build"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.2"
+  }
+}

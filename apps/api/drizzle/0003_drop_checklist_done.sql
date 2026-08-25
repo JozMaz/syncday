@@ -1,0 +1,3 @@
+UPDATE "checklist_items" SET "done_on" = "occurrence_date" WHERE "done" AND "occurrence_date" IS NOT NULL;--> statement-breakpoint
+UPDATE "checklist_items" SET "done_on" = "schedule_rules"."start_date" FROM "schedule_rules" WHERE "schedule_rules"."id" = "checklist_items"."rule_id" AND "checklist_items"."done" AND "checklist_items"."occurrence_date" IS NULL;--> statement-breakpoint
+ALTER TABLE "checklist_items" DROP COLUMN "done";

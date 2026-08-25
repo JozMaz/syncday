@@ -1,0 +1,23 @@
+export interface Env {
+  DATABASE_URL: string;
+  JWT_SECRET: string;
+  APPLE_CLIENT_ID: string;
+  GOOGLE_CLIENT_IDS: string;
+  /** Optional: without it invitations are delivered by share link alone. */
+  RESEND_API_KEY?: string;
+  INVITE_FROM_EMAIL?: string;
+  /** Deep-link scheme the invite links are built with. */
+  INVITE_LINK_SCHEME?: string;
+}
+
+export interface AuthedUser {
+  id: string;
+  plan: 'free' | 'pro';
+}
+
+export interface AppBindings {
+  Bindings: Env;
+  Variables: {
+    user: AuthedUser;
+  };
+}

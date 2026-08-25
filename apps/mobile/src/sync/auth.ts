@@ -1,0 +1,100 @@
+import { newId } from '@scheduler/core';
+import * as AppleAuthentication from 'expo-apple-authentication';
+import Storage from 'expo-sqlite/kv-store';
+import { wipeLocalData } from '@/db';
+import { request } from './client';
+import { resetCursor } from './cursor';
+import { clearAccount, readAccount, writeAccount, type Account } from './session';
+import { clearTokens, readTokens, writeTokens } from './tokens';
+
+export type AccountUser = Account;
+
+interface SessionResponse {
+  accessToken: string;
+  refreshToken: string;
+  user: AccountUser;
+}
+
+const DEVICE_KEY = 'auth.device';
+
+/** Stable per install: the server ties refresh-token families to it. */
+async function deviceId(): Promise<string> {
+  const existing = await Storage.getItem(DEVICE_KEY);
+  if (existing) return existing;
+
+  const created = newId();
+  await Storage.setItem(DEVICE_KEY, created);
+  return created;
+}
+
+async function establish(path: string, body: Record<string, unknown>): Promise<AccountUser> {
+  const previous = await readAccount();
+  const session = await request<SessionResponse>(path, {
+    method: 'POST',
+    body: JSON.stringify({ ...body, deviceId: await deviceId() }),
+  });
+
+  // A second account on the same device must not inherit the first one's
+  // schedule, so everything local goes before the new session is stored.
+  if (previous && previous.id !== session.user.id) await wipeLocalData();
+
+  await writeTokens(session);
+  await writeAccount(session.user);
+  // A fresh account starts from an empty cursor so the first pull is complete.
+  await resetCursor();
+  return session.user;
+}
+
+export async function isAppleSignInAvailable(): Promise<boolean> {
+  return AppleAuthentication.isAvailableAsync();
+}
+
+export async function signInWithApple(): Promise<AccountUser | null> {
+  try {
+    const credential = await AppleAuthentication.signInAsync({
+      requestedScopes: [
+        AppleAuthentication.AppleAuthenticationScope.FULL_NAME,
+        AppleAuthentication.AppleAuthenticationScope.EMAIL,
+      ],
+    });
+    if (!credential.identityToken) return null;
+
+    // Apple hands the name over on the first authorization only, so it has to be
+    // forwarded now or it is lost for good.
+    return await establish('/v1/auth/apple', {
+      identityToken: credential.identityToken,
+      firstName: credential.fullName?.givenName ?? undefined,
+      lastName: credential.fullName?.familyName ?? undefined,
+    });
+  } catch (error) {
+    if ((error as { code?: string }).code === 'ERR_REQUEST_CANCELED') return null;
+    throw error;
+  }
+}
+
+export async function signInWithGoogleToken(idToken: string): Promise<AccountUser> {
+  return establish('/v1/auth/google', { idToken });
+}
+
+export async function signOut() {
+  const tokens = await readTokens();
+  if (tokens) {
+    await request('/v1/auth/logout', {
+      method: 'POST',
+      body: JSON.stringify({ refreshToken: tokens.refreshToken }),
+    }).catch(() => undefined);
+  }
+  await clearTokens();
+  await clearAccount();
+  await resetCursor();
+}
+
+export async function isSignedIn(): Promise<boolean> {
+  try {
+    return (await readTokens()) !== null;
+  } catch {
+    return false;
+  }
+}
+
+export { readAccount } from './session';

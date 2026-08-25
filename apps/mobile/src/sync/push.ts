@@ -1,0 +1,65 @@
+import { and, eq } from 'drizzle-orm';
+import { db } from '@/db';
+import { authedRequest } from './client';
+import { SYNC_TABLE_NAMES, SYNC_TABLES, stripServerColumns, type SyncTableName } from './tables';
+
+type Row = Record<string, unknown> & { id: string; updatedAt: string };
+
+interface SentRow {
+  id: string;
+  updatedAt: string;
+}
+
+async function pendingFor(name: SyncTableName): Promise<Row[]> {
+  const table = SYNC_TABLES[name];
+  const rows = await db.select().from(table).where(eq(table.syncStatus, 'pending'));
+  return rows as Row[];
+}
+
+/**
+ * Matching on `updatedAt` as well as `id` is what keeps a row edited while the
+ * push was in flight pending: its timestamp moved, so it is left alone and goes
+ * out in the next round.
+ */
+async function markSynced(name: SyncTableName, sent: SentRow[]) {
+  const table = SYNC_TABLES[name];
+  for (const row of sent) {
+    await db
+      .update(table)
+      .set({ syncStatus: 'synced' })
+      .where(and(eq(table.id, row.id), eq(table.updatedAt, row.updatedAt)));
+  }
+}
+
+export interface PushResult {
+  sent: number;
+  cursor: string | null;
+}
+
+export async function pushChanges(): Promise<PushResult> {
+  const changes: Record<string, unknown[]> = {};
+  const sentRows: Partial<Record<SyncTableName, SentRow[]>> = {};
+  let sent = 0;
+
+  for (const name of SYNC_TABLE_NAMES) {
+    const rows = await pendingFor(name);
+    if (rows.length === 0) continue;
+
+    changes[name] = rows.map(stripServerColumns);
+    sentRows[name] = rows.map(({ id, updatedAt }) => ({ id, updatedAt }));
+    sent += rows.length;
+  }
+
+  if (sent === 0) return { sent: 0, cursor: null };
+
+  const response = await authedRequest<{ cursor: string }>('/v1/sync/push', {
+    method: 'POST',
+    body: JSON.stringify({ changes }),
+  });
+
+  for (const name of SYNC_TABLE_NAMES) {
+    await markSynced(name, sentRows[name] ?? []);
+  }
+
+  return { sent, cursor: response.cursor };
+}

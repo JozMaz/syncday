@@ -1,0 +1,59 @@
+import { newId } from '@scheduler/core';
+import { SignJWT, jwtVerify } from 'jose';
+
+const ACCESS_TTL_SECONDS = 15 * 60;
+export const REFRESH_TTL_DAYS = 60;
+
+const encoder = new TextEncoder();
+
+export interface AccessClaims {
+  sub: string;
+  plan: 'free' | 'pro';
+}
+
+export async function signAccessToken(secret: string, claims: AccessClaims): Promise<string> {
+  return new SignJWT({ plan: claims.plan })
+    .setProtectedHeader({ alg: 'HS256' })
+    .setSubject(claims.sub)
+    .setIssuedAt()
+    .setExpirationTime(`${ACCESS_TTL_SECONDS}s`)
+    .sign(encoder.encode(secret));
+}
+
+export async function verifyAccessToken(
+  secret: string,
+  token: string,
+): Promise<AccessClaims | null> {
+  try {
+    const { payload } = await jwtVerify(token, encoder.encode(secret));
+    if (!payload.sub) return null;
+    return { sub: payload.sub, plan: payload.plan === 'pro' ? 'pro' : 'free' };
+  } catch {
+    return null;
+  }
+}
+
+export function createRefreshToken(): string {
+  return `${newId()}.${crypto.randomUUID()}`;
+}
+
+export async function sha256Hex(value: string): Promise<string> {
+  const digest = await crypto.subtle.digest('SHA-256', encoder.encode(value));
+  return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+
+/** Refresh tokens are only ever stored hashed, so a DB leak cannot mint sessions. */
+export const hashRefreshToken = sha256Hex;
+
+/** URL-safe and long enough that guessing one is not a threat model. */
+export function createOpaqueToken(): string {
+  const bytes = crypto.getRandomValues(new Uint8Array(32));
+  return btoa(String.fromCharCode(...bytes))
+    .replace(/\+/g, '-')
+    .replace(/\//g, '_')
+    .replace(/=+$/, '');
+}
+
+export function refreshExpiry(now: Date = new Date()): Date {
+  return new Date(now.getTime() + REFRESH_TTL_DAYS * 86_400_000);
+}

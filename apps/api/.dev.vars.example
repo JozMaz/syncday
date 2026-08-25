@@ -1,0 +1,9 @@
+# Copy to .dev.vars and fill in. Never committed.
+DATABASE_URL=postgres://postgres@localhost:55432/scheduler_dev
+JWT_SECRET=change-me
+APPLE_CLIENT_ID=com.josh.scheduler
+GOOGLE_CLIENT_IDS=
+
+# Optional: without a key, invitations are delivered by share link alone.
+RESEND_API_KEY=
+INVITE_FROM_EMAIL=

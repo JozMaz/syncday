@@ -1,0 +1,38 @@
+import { Hono } from 'hono';
+import { cors } from 'hono/cors';
+import { logger } from 'hono/logger';
+import { HTTPException } from 'hono/http-exception';
+import type { AppBindings } from './lib/env';
+import { authRoutes } from './routes/auth';
+import { groupRoutes } from './routes/groups';
+import { inviteRoutes } from './routes/invites';
+import { meRoutes } from './routes/me';
+import { scheduleRoutes } from './routes/schedule';
+import { syncRoutes } from './routes/sync';
+
+const app = new Hono<AppBindings>();
+
+app.use('*', logger());
+app.use('/v1/*', cors());
+
+app.onError((error, c) => {
+  if (error instanceof HTTPException) {
+    return c.json({ error: error.message }, error.status);
+  }
+  console.error(error);
+  return c.json({ error: 'Internal error' }, 500);
+});
+
+app.get('/v1/health', (c) => c.json({ ok: true, time: new Date().toISOString() }));
+
+app.route('/v1/auth', authRoutes);
+app.route('/v1/sync', syncRoutes);
+app.route('/v1/me', meRoutes);
+app.route('/v1/groups', groupRoutes);
+app.route('/v1/invites', inviteRoutes);
+app.route('/v1', scheduleRoutes);
+
+app.notFound((c) => c.json({ error: 'Not found' }, 404));
+
+export default app;
+export type AppType = typeof app;

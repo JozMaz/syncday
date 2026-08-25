@@ -1,0 +1,34 @@
+{
+  "name": "@scheduler/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:start": "pg_ctl -D .pgdata -o '-p 55432 -k /tmp' -l .pgdata/server.log start",
+    "db:stop": "pg_ctl -D .pgdata stop",
+    "db:setup": "initdb -D .pgdata -U postgres --auth=trust && pnpm db:start && sleep 2 && createdb -h /tmp -p 55432 -U postgres scheduler_dev && createdb -h /tmp -p 55432 -U postgres scheduler_test"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.1.0",
+    "@scheduler/core": "workspace:*",
+    "drizzle-orm": "^0.45.2",
+    "hono": "^4.13.4",
+    "jose": "^6.2.10",
+    "postgres": "^3.4.9",
+    "zod": "^4.1.5"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20260823.1",
+    "@scheduler/tsconfig": "workspace:*",
+    "drizzle-kit": "^0.31.10",
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4",
+    "wrangler": "^4.125.0"
+  }
+}

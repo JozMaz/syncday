@@ -1,0 +1,65 @@
+import { eq } from 'drizzle-orm';
+import { Hono } from 'hono';
+import { z } from 'zod';
+import { requireAuth } from '../auth/middleware';
+import { createDb } from '../db/client';
+import { userSettings, users } from '../db/schema';
+import type { AppBindings } from '../lib/env';
+import { badRequest, notFound } from '../lib/errors';
+import { toAccount } from './auth';
+
+const profilePatch = z.object({
+  firstName: z.string().trim().max(80).nullable().optional(),
+  lastName: z.string().trim().max(80).nullable().optional(),
+});
+
+const settingsPatch = z.object({
+  themeMode: z.enum(['system', 'light', 'dark']).optional(),
+  accentLight: z.string().optional(),
+  accentDark: z.string().optional(),
+  weekStart: z.number().int().min(0).max(6).optional(),
+  quietHoursEnabled: z.boolean().optional(),
+  quietHoursFrom: z.number().int().min(0).max(1439).optional(),
+  quietHoursTo: z.number().int().min(0).max(1439).optional(),
+});
+
+export const meRoutes = new Hono<AppBindings>()
+  .use('*', requireAuth)
+
+  .get('/', async (c) => {
+    const db = createDb(c.env.DATABASE_URL);
+    const [user] = await db.select().from(users).where(eq(users.id, c.get('user').id)).limit(1);
+    if (!user) throw notFound('User not found');
+
+    return c.json(toAccount(user));
+  })
+
+  .patch('/', async (c) => {
+    const body = profilePatch.safeParse(await c.req.json().catch(() => null));
+    if (!body.success) throw badRequest('Invalid profile payload');
+
+    const db = createDb(c.env.DATABASE_URL);
+    const [updated] = await db
+      .update(users)
+      .set({ ...body.data, updatedAt: new Date() })
+      .where(eq(users.id, c.get('user').id))
+      .returning();
+
+    if (!updated) throw notFound('User not found');
+    return c.json(toAccount(updated));
+  })
+
+  .patch('/settings', async (c) => {
+    const body = settingsPatch.safeParse(await c.req.json().catch(() => null));
+    if (!body.success) throw badRequest('Invalid settings payload');
+
+    const db = createDb(c.env.DATABASE_URL);
+    const [updated] = await db
+      .update(userSettings)
+      .set({ ...body.data, updatedAt: new Date() } as never)
+      .where(eq(userSettings.userId, c.get('user').id))
+      .returning();
+
+    if (!updated) throw notFound('Settings not found');
+    return c.json(updated);
+  });

@@ -1,0 +1,84 @@
+import type { ExpoConfig } from 'expo/config';
+
+const BUNDLE_ID = 'com.josh.scheduler';
+
+const config: ExpoConfig = {
+  name: 'Scheduler',
+  slug: 'scheduler',
+  version: '0.1.0',
+  scheme: 'scheduler',
+  orientation: 'portrait',
+  userInterfaceStyle: 'automatic',
+  icon: './assets/icon.png',
+  ios: {
+    bundleIdentifier: BUNDLE_ID,
+    supportsTablet: true,
+    infoPlist: {
+      ITSAppUsesNonExemptEncryption: false,
+    },
+  },
+  android: {
+    package: BUNDLE_ID,
+    adaptiveIcon: {
+      backgroundColor: '#E6F4FE',
+      foregroundImage: './assets/android-icon-foreground.png',
+      backgroundImage: './assets/android-icon-background.png',
+      monochromeImage: './assets/android-icon-monochrome.png',
+    },
+    predictiveBackGestureEnabled: false,
+  },
+  plugins: [
+    'expo-router',
+    'expo-web-browser',
+    'expo-apple-authentication',
+    'expo-sqlite',
+    'expo-localization',
+    'expo-secure-store',
+    'expo-background-task',
+    [
+      'expo-notifications',
+      {
+        color: '#0A84FF',
+      },
+    ],
+    [
+      'expo-calendar',
+      {
+        calendarPermission: 'Scheduler reads your calendar so you can import existing events into your day.',
+      },
+    ],
+    [
+      'expo-widgets',
+      {
+        widgets: [
+          {
+            name: 'CurrentActivity',
+            displayName: 'Current activity',
+            description: 'Shows what you are doing now and what comes next.',
+            supportedFamilies: [
+              'systemSmall',
+              'systemMedium',
+              'systemLarge',
+              'accessoryRectangular',
+              'accessoryInline',
+            ],
+            contentMarginsDisabled: false,
+          },
+        ],
+      },
+    ],
+    [
+      'expo-splash-screen',
+      {
+        backgroundColor: '#FFFFFF',
+        dark: { backgroundColor: '#000000' },
+        imageWidth: 200,
+      },
+    ],
+  ],
+  experiments: {
+    typedRoutes: true,
+  },
+};
+
+export default config;
