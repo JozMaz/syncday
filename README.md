@@ -29,10 +29,24 @@ edits silently never reach the device.
 Deployed at `https://scheduler-api.joz-maz-work.workers.dev` on Cloudflare
 Workers. `wrangler deploy` from `apps/api` ships it.
 
-Secrets live on the Worker, never in the repo: `JWT_SECRET`, `APPLE_CLIENT_ID`
-and `GOOGLE_CLIENT_IDS` are set; `DATABASE_URL` is not, so every route behind
-sign-in fails until a Postgres is attached. `apps/api/.dev.vars.example` lists
-what a local run needs.
+Secrets live on the Worker, never in the repo. `apps/api/.dev.vars.example`
+lists what a local run needs.
+
+`GET /v1/health` reports whether the database answers — `ok`, `unreachable` or
+`unconfigured` — so a deploy can be checked without credentials. It deliberately
+says nothing about why, since the endpoint is public.
+
+Attaching a database takes two commands, neither of which puts the connection
+string in a file or in shell history:
+
+```bash
+cd apps/api && npx wrangler secret put DATABASE_URL   # the Worker reads it
+gh secret set DATABASE_URL --repo JozMaz/scheduler    # CI migrates with it
+```
+
+CI then runs `drizzle-kit migrate` before every deploy. That is safe to repeat:
+the `drizzle.__drizzle_migrations` journal means an applied migration is never
+applied twice.
 
 ```bash
 pnpm api      # wrangler dev on :8787

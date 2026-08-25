@@ -81,6 +81,19 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
+      # Runs before the deploy: new code against an old schema is the one
+      # ordering that breaks. Skipped, loudly, until the secret exists.
+      - name: Apply migrations
+        working-directory: apps/api
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          if [ -z "$DATABASE_URL" ]; then
+            echo "::warning::DATABASE_URL is not set, so migrations were skipped."
+            exit 0
+          fi
+          npx drizzle-kit migrate
+
       - name: wrangler deploy
         working-directory: apps/api
         env:
@@ -90,11 +103,24 @@ jobs:
 
       - name: Check it answers
         run: |
+          url=https://scheduler-api.joz-maz-work.workers.dev/v1/health
           for attempt in 1 2 3 4 5; do
-            code=$(curl -s -o /dev/null -w '%{http_code}' \
-              https://scheduler-api.joz-maz-work.workers.dev/v1/health)
-            [ "$code" = "200" ] && echo "healthy" && exit 0
-            echo "attempt $attempt: HTTP $code"
+            body=$(curl -s "$url")
+            if [ "$(echo "$body" | jq -r '.ok // empty')" = "true" ]; then
+              database=$(echo "$body" | jq -r '.database')
+              echo "worker is up, database: $database"
+              case "$database" in
+                ok) exit 0 ;;
+                unconfigured)
+                  echo "::warning::No database is attached, so every route behind sign-in will fail."
+                  exit 0 ;;
+                *)
+                  echo "::error::A database is configured but not answering."
+                  exit 1 ;;
+              esac
+            fi
+            echo "attempt $attempt: no answer yet"
             sleep 5
           done
+          echo "::error::The worker never answered."
           exit 1
