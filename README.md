@@ -126,6 +126,12 @@ glyph — a real Material mapping is still to do.
   transport (MailChannels' free tier ended in 2024). Set `RESEND_API_KEY` and
   `INVITE_FROM_EMAIL` on the Worker and email starts working with no code change;
   until then the app hands the link to the system share sheet.
+- **Never hold a postgres-js client between requests on Workers.** It owns a
+  socket, and a Worker may not touch an I/O object another request created, so
+  every second request fails with "Cannot perform I/O on behalf of a different
+  request". `createDb` therefore reuses a client only outside a Worker, or when
+  the URL is Neon's — that driver is stateless `fetch`. Local `wrangler dev`
+  runs on workerd too, so this bites there long before production.
 - **Never exchange the Google authorization code yourself.**
   `Google.useAuthRequest` redeems it internally and fills the result's
   `id_token` and `authentication`. Exchanging it again spends a code Google has
