@@ -1,7 +1,8 @@
 import { forwardRef } from 'react';
 import { TextInput, type TextInputProps, View } from 'react-native';
 import { useTheme } from '@/theme';
-import { Column, Text } from '@/ui';
+import { Column } from './Stack';
+import { Text } from './Text';
 
 interface Props extends TextInputProps {
   label: string;
@@ -12,7 +13,7 @@ interface Props extends TextInputProps {
  * One labelled field. The error sits under it rather than in a banner, so a
  * form with several problems points at each one.
  */
-export const AuthField = forwardRef<TextInput, Props>(function AuthField(
+export const Field = forwardRef<TextInput, Props>(function Field(
   { label, error, style, ...input },
   ref,
 ) {

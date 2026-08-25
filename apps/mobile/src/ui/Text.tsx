@@ -1,5 +1,5 @@
-import { Text as RNText, type TextProps as RNTextProps } from 'react-native';
-import { useTheme, type TypeVariant } from '@/theme';
+import { StyleSheet, Text as RNText, type TextProps as RNTextProps } from 'react-native';
+import { overriddenFontSize, scaledLineHeight, useTheme, type TypeVariant } from '@/theme';
 
 export interface TextProps extends RNTextProps {
   variant?: TypeVariant;
@@ -27,9 +27,22 @@ export function Text({
     inherit: undefined,
   } as const;
 
+  // A caller that changes only the size would otherwise keep the variant's own
+  // line box, and the glyphs get clipped inside it.
+  const flattened = StyleSheet.flatten(style);
+  const lineHeight =
+    flattened?.lineHeight === undefined
+      ? scaledLineHeight(theme.type[variant], overriddenFontSize(flattened))
+      : undefined;
+
   return (
     <RNText
-      style={[theme.type[variant], { color: tint ?? palette[color], textAlign: align }, style]}
+      style={[
+        theme.type[variant],
+        { color: tint ?? palette[color], textAlign: align },
+        style,
+        lineHeight === undefined ? null : { lineHeight },
+      ]}
       {...rest}
     />
   );

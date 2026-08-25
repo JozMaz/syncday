@@ -1,81 +1,60 @@
-import { fullName } from '@scheduler/core';
-import { useEffect, useState } from 'react';
-import { TextInput } from 'react-native';
+import { displayName, initials } from '@scheduler/core';
+import { useRouter } from 'expo-router';
 import { t } from '@/i18n';
-import { updateProfile, useSession } from '@/sync';
-import { useTheme } from '@/theme';
-import { FormGroup, FormRow, Row, Section, Text } from '@/ui';
+import { avatarSource, useSession } from '@/sync';
+import { ROW_HEIGHT, useTheme } from '@/theme';
+import { Avatar, Column, Icon, Pressable, Row, Section, Text } from '@/ui';
 
-interface FieldProps {
-  label: string;
-  value: string;
-  placeholder: string;
-  onCommit: (value: string) => void;
-}
-
-function NameField({ label, value, placeholder, onCommit }: FieldProps) {
-  const theme = useTheme();
-  const [draft, setDraft] = useState(value);
-
-  useEffect(() => setDraft(value), [value]);
-
-  return (
-    <Row
-      align="center"
-      gap="md"
-      style={{
-        minHeight: 44,
-        paddingHorizontal: theme.spacing.lg,
-        paddingVertical: theme.spacing.sm,
-      }}
-    >
-      <Text variant="body" style={{ minWidth: 96 }}>
-        {label}
-      </Text>
-      <TextInput
-        value={draft}
-        onChangeText={setDraft}
-        onBlur={() => {
-          if (draft.trim() !== value) onCommit(draft.trim());
-        }}
-        placeholder={placeholder}
-        placeholderTextColor={theme.color.textTertiary}
-        autoCapitalize="words"
-        style={{ ...theme.type.body, flex: 1, color: theme.color.text, textAlign: 'right' }}
-      />
-    </Row>
-  );
-}
-
-/**
- * The name other members of a group see next to an event, which is the only
- * reason the app asks for one at all.
- */
+/** The way into the profile page, showing enough of it to be worth tapping. */
 export function ProfileSection() {
-  const { account, refresh } = useSession();
+  const theme = useTheme();
+  const router = useRouter();
+  const { account } = useSession();
   if (!account) return null;
 
-  const save = (patch: { firstName?: string; lastName?: string }) => {
-    void updateProfile(patch).then(refresh).catch(() => undefined);
+  const profile = {
+    id: account.id,
+    email: account.email,
+    firstName: account.firstName,
+    lastName: account.lastName,
+    avatarUrl: null,
+    updatedAt: '',
   };
 
   return (
-    <Section title={t('profile.title')} footer={t('profile.footer')}>
-      <FormGroup>
-        <NameField
-          label={t('profile.firstName')}
-          value={account.firstName ?? ''}
-          placeholder={t('profile.firstNamePlaceholder')}
-          onCommit={(firstName) => save({ firstName })}
-        />
-        <NameField
-          label={t('profile.lastName')}
-          value={account.lastName ?? ''}
-          placeholder={t('profile.lastNamePlaceholder')}
-          onCommit={(lastName) => save({ lastName })}
-        />
-        <FormRow label={t('account.signedInAs')} detail={account.email ?? '—'} />
-      </FormGroup>
+    <Section title={t('profile.title')}>
+      <Pressable haptic="selection" onPress={() => router.push('/profile')}>
+        <Row
+          gap="md"
+          align="center"
+          style={{
+            minHeight: ROW_HEIGHT + 16,
+            paddingHorizontal: theme.spacing.lg,
+            paddingVertical: theme.spacing.md,
+            backgroundColor: theme.color.surface,
+            borderRadius: theme.radius.lg,
+          }}
+        >
+          <Avatar
+            initials={initials(profile)}
+            imageUrl={avatarSource(account.avatarUrl)}
+            size={48}
+            tint={theme.ramp(theme.accentKey).soft}
+            textColor={theme.ramp(theme.accentKey).text}
+          />
+
+          <Column gap="xs" style={{ flex: 1 }}>
+            <Text variant="headline" numberOfLines={1}>
+              {displayName(profile)}
+            </Text>
+            <Text variant="caption" color="secondary" numberOfLines={1}>
+              {account.email ?? '—'}
+            </Text>
+          </Column>
+
+          <Icon name="chevron.right" size={13} tint={theme.color.textTertiary} />
+        </Row>
+      </Pressable>
     </Section>
   );
 }

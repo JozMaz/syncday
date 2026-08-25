@@ -5,10 +5,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { t } from '@/i18n';
 import { avatarSource, updateProfile, useSession } from '@/sync';
 import { useTheme } from '@/theme';
-import { Column, Row, Text } from '@/ui';
-import { AuthField } from './AuthField';
-import { AuthSubmit } from './AuthSubmit';
-import { AvatarPicker } from './AvatarPicker';
+import { Field, FilledButton, Column, Row, Text } from '@/ui';
+import { AvatarPicker } from '@/features/account';
 
 /**
  * The step after an account exists. Apple and Google hand over a name, so this
@@ -89,11 +87,12 @@ export function ProfileSetupScreen() {
             updatedAt: '',
           })}
           onChanged={() => setMessage(null)}
+          hint={t('profile.photoHint')}
         />
 
         <Row gap="md">
           <Column style={{ flex: 1 }}>
-            <AuthField
+            <Field
               label={t('auth.firstName')}
               value={values.firstName}
               error={errors.firstName}
@@ -105,7 +104,7 @@ export function ProfileSetupScreen() {
             />
           </Column>
           <Column style={{ flex: 1 }}>
-            <AuthField
+            <Field
               ref={last}
               label={t('auth.lastName')}
               value={values.lastName}
@@ -125,7 +124,7 @@ export function ProfileSetupScreen() {
           </Text>
         ) : null}
 
-        <AuthSubmit label={t('profile.setupContinue')} busy={busy} onPress={() => void finish()} />
+        <FilledButton label={t('profile.setupContinue')} busy={busy} onPress={() => void finish()} />
       </ScrollView>
     </KeyboardAvoidingView>
   );

@@ -18,6 +18,7 @@ function AppStack() {
       <Stack.Screen name="event/[id]/edit" options={modal} />
       <Stack.Screen name="activity/[id]" options={modal} />
       <Stack.Screen name="activity/new" options={modal} />
+      <Stack.Screen name="profile" options={modal} />
       <Stack.Screen name="group/new" options={modal} />
       <Stack.Screen name="group/[id]" options={modal} />
       <Stack.Screen name="invite/[token]" options={modal} />

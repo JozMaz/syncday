@@ -136,6 +136,10 @@ glyph — a real Material mapping is still to do.
   on the person's behalf. `users.onboarded_at` is what the gate reads, so an
   account that exists without a name never reaches the app — a shared event has
   to have someone's name next to it.
+- **`Text` rescales the line box when a caller overrides only `fontSize`.**
+  A variant carries its own `lineHeight`, so setting a larger size alone clips
+  the glyphs — inside a circular avatar that looks like the initials failed to
+  draw rather than like a typography bug.
 - **Avatars are keyed randomly in R2, never by user id**, and served without
   authentication: the key is the capability, the way a provider's own photo URL
   is. Anything else breaks `<Image>` as soon as the access token rotates.

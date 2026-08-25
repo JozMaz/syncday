@@ -1,10 +1,10 @@
 import * as ImagePicker from 'expo-image-picker';
 import { useState } from 'react';
-import { Alert, Image, View } from 'react-native';
+import { Alert, View } from 'react-native';
 import { t } from '@/i18n';
 import { uploadAvatar, useSession } from '@/sync';
 import { useTheme } from '@/theme';
-import { Column, Icon, Pressable, Text } from '@/ui';
+import { Avatar, Column, Icon, Pressable, Text } from '@/ui';
 
 const SIZE = 96;
 
@@ -13,13 +13,15 @@ interface Props {
   source: string | null;
   initials: string;
   onChanged: () => void;
+  /** Shown under the picture; omitted where the surrounding screen says it. */
+  hint?: string;
 }
 
 /**
  * Uploads as soon as a picture is chosen rather than on Continue, so a failed
  * upload is reported next to the thing that failed instead of when leaving.
  */
-export function AvatarPicker({ source, initials, onChanged }: Props) {
+export function AvatarPicker({ source, initials, onChanged, hint }: Props) {
   const theme = useTheme();
   const { adopt } = useSession();
   const [busy, setBusy] = useState(false);
@@ -57,29 +59,14 @@ export function AvatarPicker({ source, initials, onChanged }: Props) {
   return (
     <Column gap="sm" align="center">
       <Pressable haptic="light" disabled={busy} onPress={() => void pick()}>
-        <View
-          style={{
-            width: SIZE,
-            height: SIZE,
-            borderRadius: SIZE / 2,
-            backgroundColor: theme.ramp(theme.accentKey).soft,
-            alignItems: 'center',
-            justifyContent: 'center',
-            opacity: busy ? 0.5 : 1,
-            overflow: 'hidden',
-          }}
-        >
-          {source ? (
-            <Image source={{ uri: source }} style={{ width: SIZE, height: SIZE }} />
-          ) : (
-            <Text
-              variant="title"
-              tint={theme.ramp(theme.accentKey).text}
-              style={{ fontSize: 34 }}
-            >
-              {initials}
-            </Text>
-          )}
+        <View style={{ opacity: busy ? 0.5 : 1 }}>
+          <Avatar
+            initials={initials}
+            imageUrl={source}
+            size={SIZE}
+            tint={theme.ramp(theme.accentKey).soft}
+            textColor={theme.ramp(theme.accentKey).text}
+          />
         </View>
 
         <View
@@ -101,9 +88,11 @@ export function AvatarPicker({ source, initials, onChanged }: Props) {
         </View>
       </Pressable>
 
-      <Text variant="caption" color="tertiary">
-        {t('profile.photoHint')}
-      </Text>
+      {hint ? (
+        <Text variant="caption" color="tertiary">
+          {hint}
+        </Text>
+      ) : null}
     </Column>
   );
 }

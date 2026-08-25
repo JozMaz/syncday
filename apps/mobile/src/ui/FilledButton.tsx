@@ -1,6 +1,8 @@
 import { ActivityIndicator } from 'react-native';
 import { useTheme } from '@/theme';
-import { Pressable, Row, Text } from '@/ui';
+import { Pressable } from './Pressable';
+import { Row } from './Stack';
+import { Text } from './Text';
 
 interface Props {
   label: string;
@@ -9,8 +11,8 @@ interface Props {
   onPress: () => void;
 }
 
-/** The accent-filled action, sized to match the provider buttons above it. */
-export function AuthSubmit({ label, busy, disabled, onPress }: Props) {
+/** The accent-filled action, sized to match the provider sign-in buttons. */
+export function FilledButton({ label, busy, disabled, onPress }: Props) {
   const theme = useTheme();
   const inactive = busy || disabled;
 

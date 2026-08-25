@@ -4,9 +4,7 @@ import type { TextInput } from 'react-native';
 import { t } from '@/i18n';
 import { registerWithEmail } from '@/sync';
 import { useTheme } from '@/theme';
-import { Column, Text } from '@/ui';
-import { AuthField } from './AuthField';
-import { AuthSubmit } from './AuthSubmit';
+import { Field, FilledButton, Column, Text } from '@/ui';
 import { useAuthForm } from './useAuthForm';
 
 const EMPTY: RegistrationInput = { email: '', password: '', confirmPassword: '' };
@@ -20,7 +18,7 @@ export function RegisterForm() {
 
   return (
     <Column gap="md">
-      <AuthField
+      <Field
         label={t('auth.email')}
         value={form.values.email}
         error={form.errors.email}
@@ -34,7 +32,7 @@ export function RegisterForm() {
         onSubmitEditing={() => password.current?.focus()}
       />
 
-      <AuthField
+      <Field
         ref={password}
         label={t('auth.password')}
         value={form.values.password}
@@ -46,7 +44,7 @@ export function RegisterForm() {
         onSubmitEditing={() => confirm.current?.focus()}
       />
 
-      <AuthField
+      <Field
         ref={confirm}
         label={t('auth.confirmPassword')}
         value={form.values.confirmPassword}
@@ -64,7 +62,7 @@ export function RegisterForm() {
         </Text>
       ) : null}
 
-      <AuthSubmit label={t('auth.createAccount')} busy={form.busy} onPress={() => void form.run()} />
+      <FilledButton label={t('auth.createAccount')} busy={form.busy} onPress={() => void form.run()} />
     </Column>
   );
 }

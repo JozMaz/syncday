@@ -4,9 +4,7 @@ import type { TextInput } from 'react-native';
 import { t } from '@/i18n';
 import { signInWithEmail } from '@/sync';
 import { useTheme } from '@/theme';
-import { Column, Text } from '@/ui';
-import { AuthField } from './AuthField';
-import { AuthSubmit } from './AuthSubmit';
+import { Field, FilledButton, Column, Text } from '@/ui';
 import { useAuthForm } from './useAuthForm';
 
 const EMPTY = { email: '', password: '' };
@@ -20,7 +18,7 @@ export function SignInForm() {
 
   return (
     <Column gap="md">
-      <AuthField
+      <Field
         label={t('auth.email')}
         value={form.values.email}
         error={form.errors.email}
@@ -34,7 +32,7 @@ export function SignInForm() {
         onSubmitEditing={() => password.current?.focus()}
       />
 
-      <AuthField
+      <Field
         ref={password}
         label={t('auth.password')}
         value={form.values.password}
@@ -52,7 +50,7 @@ export function SignInForm() {
         </Text>
       ) : null}
 
-      <AuthSubmit label={t('auth.signIn')} busy={form.busy} onPress={() => void form.run()} />
+      <FilledButton label={t('auth.signIn')} busy={form.busy} onPress={() => void form.run()} />
     </Column>
   );
 }

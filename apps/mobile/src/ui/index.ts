@@ -14,6 +14,8 @@ export { ColorSwatches } from './ColorSwatches';
 export { Section } from './Section';
 export { Segmented, type SegmentedOption, type SegmentedProps } from './Segmented';
 export { DateField } from './DateField';
+export { Field } from './Field';
+export { FilledButton } from './FilledButton';
 export { RISE, SPRING, TIMING } from './motion';
 export { Column, Row, type StackProps } from './Stack';
 export { Surface, type SurfaceProps } from './Surface';

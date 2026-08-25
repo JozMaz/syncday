@@ -1,6 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { AppState } from 'react-native';
-import { useScheduleSource } from '@/hooks';
+// Reached directly rather than through the barrel: the hooks barrel pulls in
+// hooks that read the session from this module, which is a require cycle.
+import { useScheduleSource } from '@/hooks/useSchedule';
 import { sync, type SyncOutcome } from './engine';
 
 const DEBOUNCE_MS = 1500;
