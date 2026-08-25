@@ -1,6 +1,5 @@
-import { exchangeCodeAsync } from 'expo-auth-session';
 import * as Google from 'expo-auth-session/providers/google';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { t } from '@/i18n';
 import { FormRow } from '@/ui';
 
@@ -12,10 +11,10 @@ interface Props {
 }
 
 /**
- * Google hands an installed app an authorization code, never an identity token
- * directly — `useIdTokenAuthRequest` only skips the exchange on web. The code is
- * swapped for tokens here, using the PKCE verifier the request generated, and it
- * is the `id_token` out of that exchange the server verifies.
+ * `useAuthRequest` performs the code exchange itself and fills the identity
+ * token into the result, so there is nothing to exchange here — doing it again
+ * spends an authorization code Google has already redeemed, which comes back as
+ * `invalid_grant` after an otherwise successful sign-in.
  */
 function ConfiguredGoogleButton({
   clientId,
@@ -26,48 +25,43 @@ function ConfiguredGoogleButton({
     clientId,
     iosClientId: clientId,
   });
-  const [busy, setBusy] = useState(false);
+
+  const [pending, setPending] = useState(false);
+  // The parent re-renders as sign-in progresses, which would otherwise run this
+  // effect again for a result that has already been handled.
+  const handled = useRef<unknown>(null);
 
   useEffect(() => {
-    if (!response || !request) return;
+    if (!response || handled.current === response) return;
 
     if (response.type === 'error') {
+      handled.current = response;
       onError?.(response.error?.message ?? t('account.googleFailed'));
       return;
     }
+
     if (response.type !== 'success') return;
 
-    const code = response.params.code;
-    if (!code) {
-      onError?.(t('account.googleFailed'));
-      return;
-    }
+    // Populated once the provider's own exchange resolves; until then the
+    // result is the raw redirect and there is nothing to hand over yet.
+    const idToken = response.authentication?.idToken ?? response.params.id_token;
+    if (!idToken) return;
 
-    setBusy(true);
-    void exchangeCodeAsync(
-      {
-        clientId,
-        code,
-        redirectUri: request.redirectUri,
-        extraParams: request.codeVerifier ? { code_verifier: request.codeVerifier } : {},
-      },
-      Google.discovery,
-    )
-      .then((tokens) => {
-        if (tokens.idToken) onToken(tokens.idToken);
-        else onError?.(t('account.googleNoToken'));
-      })
-      .catch((cause: unknown) => {
-        onError?.(cause instanceof Error ? cause.message : String(cause));
-      })
-      .finally(() => setBusy(false));
-  }, [response, request, clientId, onToken, onError]);
+    handled.current = response;
+    onToken(idToken);
+  }, [response, onToken, onError]);
 
   return (
     <FormRow
       label={t('account.continueWithGoogle')}
-      disabled={!request || busy}
-      onPress={() => void promptAsync()}
+      disabled={!request || pending}
+      onPress={() => {
+        setPending(true);
+        // Released when the browser closes rather than when a token arrives, so
+        // an exchange that fails inside the provider cannot leave the button
+        // disabled with nothing to show for it.
+        void promptAsync().finally(() => setPending(false));
+      }}
       showChevron
     />
   );
