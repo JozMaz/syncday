@@ -138,16 +138,24 @@ jobs:
             body=$(curl -s "$url")
             if [ "$(echo "$body" | jq -r '.ok // empty')" = "true" ]; then
               database=$(echo "$body" | jq -r '.database')
-              echo "worker is up, database: $database"
+              schema=$(echo "$body" | jq -r '.schema')
+              echo "worker is up, database: $database, schema: $schema"
               case "$database" in
-                ok) exit 0 ;;
                 unconfigured)
                   echo "::warning::No database is attached, so every route behind sign-in will fail."
                   exit 0 ;;
+                ok) ;;
                 *)
                   echo "::error::A database is configured but not answering."
                   exit 1 ;;
               esac
+              # Migrations ran a moment ago, so anything but 'ready' means they
+              # did not land where the worker is actually looking.
+              if [ "$schema" != "ready" ]; then
+                echo "::error::The database answers but the schema is $schema."
+                exit 1
+              fi
+              exit 0
             fi
             echo "attempt $attempt: no answer yet"
             sleep 5
