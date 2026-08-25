@@ -116,6 +116,11 @@ glyph — a real Material mapping is still to do.
   wrong on most iPhones.
 - **Sync is push-then-pull, last-write-wins per row.** Deletes are tombstones,
   and a row edited while its push was in flight stays pending on purpose.
+- **A screen that opens right after a write reads the mirror, not the server.**
+  Creating a group writes it and its membership locally from the response, since
+  the sync round that would otherwise bring it may already be in flight and will
+  not include it. `syncNow` waits for a running round before starting its own,
+  so "sync now" means now.
 - **Groups are server-owned.** `groups`, `group_members` and `group_invites` come
   down through pull and are never pushed back; every change goes through
   `/v1/groups/*`. A device that could push them could write itself into a group.

@@ -75,3 +75,14 @@ export async function sync(): Promise<SyncOutcome> {
   });
   return inFlight;
 }
+
+/**
+ * Waits for a round already in flight before starting one of its own, so a
+ * change made a moment ago is definitely included. `sync` on its own steps
+ * aside for a running round, which would silently skip that change.
+ */
+export async function syncNow(): Promise<SyncOutcome> {
+  const running = inFlight;
+  if (running) await running.catch(() => undefined);
+  return sync();
+}

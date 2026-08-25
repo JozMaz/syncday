@@ -63,7 +63,11 @@ const del = (path: string, actor: Actor) => call(path, actor, { method: 'DELETE'
 
 async function createGroup(actor: Actor, name = 'Family') {
   const response = await post('/v1/groups', actor, { name });
-  return (await response.json()) as { id: string; name: string; eventPolicy: string };
+  const body = (await response.json()) as {
+    group: { id: string; name: string; eventPolicy: string };
+    member: { userId: string; role: string };
+  };
+  return { ...body.group, member: body.member };
 }
 
 async function invite(owner: Actor, groupId: string, email: string, role?: string) {
@@ -141,6 +145,8 @@ describe('creating a group', () => {
     const group = await createGroup(owner);
     expect(group.name).toBe('Family');
     expect(group.eventPolicy).toBe('everyone');
+    // Handed back so the app can draw the group without waiting for a sync.
+    expect(group.member).toMatchObject({ userId: owner.id, role: 'owner' });
 
     const { groupIds, changes } = await pull(owner);
     expect(groupIds).toEqual([group.id]);

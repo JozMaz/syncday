@@ -142,3 +142,20 @@ export async function wipeLocalData() {
     await tx.delete(localState);
   });
 }
+
+/**
+ * Puts a group and the caller's membership into the mirror straight away.
+ *
+ * The mirror is normally filled by a pull, but a round already in flight would
+ * not include a group created a moment ago — and the screen that opens next
+ * reads the mirror, so it would find nothing there.
+ */
+export async function mirrorGroup(group: Group, member: GroupMember) {
+  await db.transaction(async (tx) => {
+    await tx.insert(groups).values(group).onConflictDoUpdate({ target: groups.id, set: group });
+    await tx
+      .insert(groupMembers)
+      .values(member)
+      .onConflictDoUpdate({ target: groupMembers.id, set: member });
+  });
+}

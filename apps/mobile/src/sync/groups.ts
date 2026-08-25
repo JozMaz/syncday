@@ -1,4 +1,12 @@
-import type { ColorKey, EventPolicy, Group, GroupInvite, GroupRole } from '@scheduler/core';
+import type {
+  ColorKey,
+  EventPolicy,
+  Group,
+  GroupInvite,
+  GroupMember,
+  GroupRole,
+} from '@scheduler/core';
+import { mirrorGroup } from '@/db';
 import { authedRequest } from './client';
 import { API_URL } from './config';
 import type { Account } from './session';
@@ -16,11 +24,15 @@ export interface PendingInviteList {
   invites: GroupInvite[];
 }
 
-export function createGroup(name: string) {
-  return authedRequest<Group>('/v1/groups', {
-    method: 'POST',
-    body: JSON.stringify({ name }),
-  });
+export async function createGroup(name: string): Promise<Group> {
+  const { group, member } = await authedRequest<{ group: Group; member: GroupMember }>(
+    '/v1/groups',
+    { method: 'POST', body: JSON.stringify({ name }) },
+  );
+
+  // Written locally at once: the screen that opens next reads the mirror.
+  await mirrorGroup(group, member);
+  return group;
 }
 
 export function updateGroup(id: string, patch: { name?: string; eventPolicy?: EventPolicy }) {

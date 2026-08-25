@@ -48,11 +48,15 @@ export function GroupScreen() {
 
   if (!detail.summary) {
     return (
-      <FormScreen>
-        <Text variant="body" color="secondary">
-          {t('groups.gone')}
-        </Text>
-      </FormScreen>
+      <>
+        {/* Without a title the header falls back to the route name. */}
+        <Stack.Screen options={{ title: t('groups.title') }} />
+        <FormScreen>
+          <Text variant="body" color="secondary">
+            {t('groups.gone')}
+          </Text>
+        </FormScreen>
+      </>
     );
   }
 

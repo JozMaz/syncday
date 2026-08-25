@@ -42,11 +42,14 @@ export const groupRoutes = new Hono<AppBindings>()
       .values({ id, name: body.data.name, ownerId: userId })
       .returning();
 
-    await db
+    const [member] = await db
       .insert(groupMembers)
-      .values({ id: newId(), groupId: id, userId, role: 'owner' });
+      .values({ id: newId(), groupId: id, userId, role: 'owner' })
+      .returning();
 
-    return c.json(group, 201);
+    // Both rows go back so the app can show the group at once, rather than
+    // waiting on a sync round that may already be in flight.
+    return c.json({ group, member }, 201);
   })
 
   .patch('/:id', async (c) => {

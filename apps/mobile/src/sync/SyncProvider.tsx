@@ -3,7 +3,7 @@ import { AppState } from 'react-native';
 // Reached directly rather than through the barrel: the hooks barrel pulls in
 // hooks that read the session from this module, which is a require cycle.
 import { useScheduleSource } from '@/hooks/useSchedule';
-import { sync, type SyncOutcome } from './engine';
+import { sync, syncNow, type SyncOutcome } from './engine';
 
 const DEBOUNCE_MS = 1500;
 
@@ -26,12 +26,12 @@ export function SyncProvider({ children }: { children: ReactNode }) {
 
   const runNow = useCallback(async () => {
     setRunning(true);
-    setOutcome(await sync());
+    setOutcome(await syncNow());
     setRunning(false);
   }, []);
 
   useEffect(() => {
-    const timer = setTimeout(() => void runNow(), DEBOUNCE_MS);
+    const timer = setTimeout(() => void sync().then(setOutcome), DEBOUNCE_MS);
     return () => clearTimeout(timer);
   }, [rules, overrides, runNow]);
 
