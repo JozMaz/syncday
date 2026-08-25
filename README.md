@@ -36,15 +36,16 @@ lists what a local run needs.
 `unconfigured` — so a deploy can be checked without credentials. It deliberately
 says nothing about why, since the endpoint is public.
 
-Attaching a database takes two commands, neither of which puts the connection
-string in a file or in shell history:
+Attaching a database is one command. It asks for the connection string after
+it starts, so copying the command itself cannot clobber the clipboard:
 
 ```bash
-cd apps/api && npx wrangler secret put DATABASE_URL   # the Worker reads it
-gh secret set DATABASE_URL --repo JozMaz/scheduler    # CI migrates with it
+cd apps/api && pnpm db:connect
 ```
 
-CI then runs `drizzle-kit migrate` before every deploy. That is safe to repeat:
+It checks the shape of the string, runs the migrations, and only then stores it
+on the Worker and in GitHub Actions — so a bad paste never gets saved anywhere.
+CI re-runs `drizzle-kit migrate` before every deploy, which is safe to repeat:
 the `drizzle.__drizzle_migrations` journal means an applied migration is never
 applied twice.
 
