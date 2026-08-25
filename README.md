@@ -1,0 +1,113 @@
+# Scheduler
+
+iOS-first day planner. Local-first SQLite, Hono API on Cloudflare Workers, Neon Postgres.
+
+## Running the app
+
+From the repo root:
+
+```bash
+pnpm install
+pnpm ios      # native build + install on a simulator (first run, ~5-10 min)
+pnpm start    # dev server for subsequent runs
+```
+
+`pnpm ios` is only needed after a fresh clone or when native dependencies change.
+Day to day, `pnpm start` and pressing `i` is enough.
+
+**Port 8081 must be free.** If a stale Metro is holding it:
+
+```bash
+pkill -f "expo start"
+```
+
+**Do not set `CI=1`** when starting the dev server — it disables watch mode, so
+edits silently never reach the device.
+
+## Backend
+
+```bash
+pnpm api      # wrangler dev on :8787
+curl localhost:8787/v1/health
+```
+
+Local secrets live in `apps/api/.dev.vars` (git-ignored).
+
+### Local database
+
+The API picks its driver from the URL: Neon's HTTP driver for `*.neon.tech`
+(the only one that works on Workers), a normal connection for anything else. So
+local development and tests run against plain Postgres:
+
+```bash
+cd apps/api
+pnpm db:setup      # once: initdb + create scheduler_dev and scheduler_test
+pnpm db:start      # afterwards
+pnpm db:generate   # after changing the schema
+psql -h /tmp -p 55432 -U postgres -d scheduler_dev -f drizzle/0000_*.sql
+```
+
+Point the app at it with `EXPO_PUBLIC_API_URL=http://localhost:8787`.
+
+## Checks
+
+```bash
+pnpm test        # core domain, API sync protocol, symbol catalogue
+pnpm typecheck   # all three packages
+```
+
+The API tests hit a real Postgres (`scheduler_test`) through Hono's
+`app.request`, so they exercise the sync protocol end to end without a server.
+Start the database first with `pnpm --filter @scheduler/api db:start`.
+
+## Layout
+
+| Path | What |
+|---|---|
+| `packages/core` | Domain: recurrence engine, timeline, notification planning. No Expo imports. |
+| `apps/mobile` | Expo SDK 57 app, SQLite source of truth, widgets |
+| `apps/api` | Hono on Workers, Neon Postgres, sync + auth |
+
+## Icons
+
+Icons are **SF Symbols**, rendered natively by `expo-symbols`. Nothing is
+bundled — the glyphs ship with iOS, so they inherit weight, colour and Dynamic
+Type automatically. `apps/mobile/src/features/activity-editor/symbols.ts` holds
+the curated picker catalogue, typed as `SFSymbol` so a mistyped name fails the
+build.
+
+`Icon` itself accepts a plain string, because a symbol read back from the
+database is arbitrary user data. On Android it falls back to a placeholder
+glyph — a real Material mapping is still to do.
+
+## Things that will bite you
+
+- **Native builds are required** for widgets, glass effects and calendar access.
+  Expo Go cannot run this app.
+- **iOS allows 64 pending local notifications.** The scheduler keeps a rolling
+  window of the nearest ~50 and reschedules; never schedule per occurrence.
+- **Apple's Sleep Schedule is not readable** by any public API, so sleep is set
+  up manually in onboarding rather than detected.
+- **There is no public API for the display corner radius** either. Leave
+  `sheetCornerRadius` unset so UIKit matches the device; any hardcoded value is
+  wrong on most iPhones.
+- **Sync is push-then-pull, last-write-wins per row.** Deletes are tombstones,
+  and a row edited while its push was in flight stays pending on purpose.
+- **Groups are server-owned.** `groups`, `group_members` and `group_invites` come
+  down through pull and are never pushed back; every change goes through
+  `/v1/groups/*`. A device that could push them could write itself into a group.
+- **`canEditShared()` is the only permission rule**, and both the app and the
+  server call it. If the interface offers a control the server would refuse, the
+  two have drifted — fix the shared function, not one side.
+- **Invitations are delivered by share link.** Cloudflare Workers have no mail
+  transport (MailChannels' free tier ended in 2024). Set `RESEND_API_KEY` and
+  `INVITE_FROM_EMAIL` on the Worker and email starts working with no code change;
+  until then the app hands the link to the system share sheet.
+- **Apple gives a name exactly once**, on the first authorization, and only to
+  the client. `signInWithApple` forwards it to `/v1/auth/apple`; drop that and
+  the account has no name for good.
+- **A checklist line stores `doneOn`, not a `done` flag.** A line shared by a
+  repeating event has to share its text without sharing its ticks, so it counts
+  as done only on the day it was ticked. `ScheduleRule.detailScope` decides
+  whether the note and the list are shared by the series or kept per day, and
+  `detailsScopeOf()` is the only place that decision is read.
