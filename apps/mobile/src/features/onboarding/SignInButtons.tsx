@@ -1,6 +1,6 @@
 import * as AppleAuthentication from 'expo-apple-authentication';
 import { useTheme } from '@/theme';
-import { Column, FormGroup, Text } from '@/ui';
+import { Column, Text } from '@/ui';
 import { GoogleButton } from '@/features/account';
 import type { AccountState } from '@/features/account';
 
@@ -27,12 +27,10 @@ export function SignInButtons({ account }: { account: AccountState }) {
         />
       ) : null}
 
-      <FormGroup>
-        <GoogleButton
-          onToken={(token) => void account.withGoogle(token)}
-          onError={account.fail}
-        />
-      </FormGroup>
+      <GoogleButton
+        onToken={(token) => void account.withGoogle(token)}
+        onError={account.fail}
+      />
 
       {account.error ? (
         <Text variant="caption" tint={theme.color.danger} align="center">

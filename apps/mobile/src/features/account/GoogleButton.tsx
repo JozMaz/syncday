@@ -1,7 +1,23 @@
 import * as Google from 'expo-auth-session/providers/google';
 import { useEffect, useRef, useState } from 'react';
+import { Image } from 'react-native';
 import { t } from '@/i18n';
-import { FormRow } from '@/ui';
+import { useTheme } from '@/theme';
+import { Pressable, Row, Text } from '@/ui';
+
+const LOGO = require('../../../assets/google-logo.png');
+
+const BUTTON_HEIGHT = 50;
+const LOGO_SIZE = 20;
+
+/**
+ * Google's own button colours, picked per scheme to mirror the Apple button
+ * sitting above it: dark on a light background, light on a dark one.
+ */
+const SURFACE = {
+  light: { background: '#131314', label: '#E3E3E3' },
+  dark: { background: '#FFFFFF', label: '#1F1F1F' },
+} as const;
 
 const CLIENT_ID = process.env.EXPO_PUBLIC_GOOGLE_CLIENT_ID;
 
@@ -51,10 +67,14 @@ function ConfiguredGoogleButton({
     onToken(idToken);
   }, [response, onToken, onError]);
 
+  const theme = useTheme();
+  const surface = SURFACE[theme.scheme];
+  const disabled = !request || pending;
+
   return (
-    <FormRow
-      label={t('account.continueWithGoogle')}
-      disabled={!request || pending}
+    <Pressable
+      disabled={disabled}
+      haptic="light"
       onPress={() => {
         setPending(true);
         // Released when the browser closes rather than when a token arrives, so
@@ -62,8 +82,25 @@ function ConfiguredGoogleButton({
         // disabled with nothing to show for it.
         void promptAsync().finally(() => setPending(false));
       }}
-      showChevron
-    />
+      style={{
+        height: BUTTON_HEIGHT,
+        borderRadius: theme.radius.md,
+        backgroundColor: surface.background,
+        opacity: disabled ? 0.5 : 1,
+        overflow: 'hidden',
+      }}
+    >
+      <Row gap="sm" align="center" justify="center" style={{ flex: 1 }}>
+        <Image
+          source={LOGO}
+          style={{ width: LOGO_SIZE, height: LOGO_SIZE }}
+          resizeMode="contain"
+        />
+        <Text variant="headline" tint={surface.label} style={{ fontSize: 19 }}>
+          {t('account.continueWithGoogle')}
+        </Text>
+      </Row>
+    </Pressable>
   );
 }
 
