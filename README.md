@@ -136,6 +136,10 @@ glyph — a real Material mapping is still to do.
   on the person's behalf. `users.onboarded_at` is what the gate reads, so an
   account that exists without a name never reaches the app — a shared event has
   to have someone's name next to it.
+- **Being offline is not a reason to sign somebody out.** The access token
+  lasts fifteen minutes, so a refresh that fails is usually a refresh that never
+  arrived. Only a 401 ends the session; anything else leaves it alone and the
+  next attempt tries again. `sessionIsGone` is the whole rule.
 - **The device belongs to one account, and the database says which.** The owner
   is recorded in `local_state`, not in app storage: the two can be cleared
   separately, and a schedule whose owner is unknown must not be handed to

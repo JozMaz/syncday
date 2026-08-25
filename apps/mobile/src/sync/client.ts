@@ -1,17 +1,7 @@
 import { API_URL } from './config';
+import { ApiError, sessionIsGone } from './errors';
+import { clearAccount } from './session';
 import { clearTokens, readTokens, writeTokens } from './tokens';
-
-export class ApiError extends Error {
-  constructor(
-    readonly status: number,
-    message: string,
-    /** Per-field complaints from a form endpoint, keyed by field name. */
-    readonly fields?: Record<string, string>,
-  ) {
-    super(message);
-    this.name = 'ApiError';
-  }
-}
 
 async function parse(response: Response): Promise<unknown> {
   if (response.status === 204) return null;
@@ -59,8 +49,12 @@ async function refreshAccessToken(): Promise<string | null> {
       );
       await writeTokens(next);
       return next.accessToken;
-    } catch {
-      await clearTokens();
+    } catch (error) {
+      // Only a refusal ends it. Anything else and we simply could not ask.
+      if (sessionIsGone(error)) {
+        await clearTokens();
+        await clearAccount();
+      }
       return null;
     } finally {
       refreshing = null;
@@ -85,3 +79,5 @@ export async function authedRequest<T>(path: string, init: RequestInit = {}): Pr
     return request<T>(path, init, accessToken);
   }
 }
+
+export { ApiError } from './errors';
