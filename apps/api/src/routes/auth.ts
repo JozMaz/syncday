@@ -40,8 +40,6 @@ const googleBody = z.object({ idToken: z.string().min(1), deviceId: z.string().o
 const refreshBody = z.object({ refreshToken: z.string().min(1) });
 
 const registerBody = z.object({
-  firstName: z.string(),
-  lastName: z.string(),
   email: z.string(),
   password: z.string(),
   deviceId: z.string().optional(),
@@ -67,6 +65,7 @@ export function toAccount(user: UserRow) {
     lastName: user.lastName,
     avatarUrl: user.avatarUrl,
     emailVerified: user.emailVerified,
+    onboarded: user.onboardedAt !== null,
     plan: user.plan,
   };
 }
@@ -196,8 +195,7 @@ export const authRoutes = new Hono<AppBindings>()
       .values({
         id: newId(),
         email,
-        firstName: body.data.firstName.trim(),
-        lastName: body.data.lastName.trim(),
+        // The name comes in the profile step that follows.
         passwordHash: await hashPassword(body.data.password),
         // Nobody has proved this address belongs to them yet.
         emailVerified: false,

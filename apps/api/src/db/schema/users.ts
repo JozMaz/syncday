@@ -18,6 +18,11 @@ export const users = pgTable(
      * claim. Invitations are matched by address, so this gates accepting one.
      */
     emailVerified: boolean('email_verified').notNull().default(false),
+    /**
+     * Set once the person has been through the profile step. Null means they
+     * have an account but have not chosen a name or a photo yet.
+     */
+    onboardedAt: timestamp('onboarded_at', { withTimezone: true }),
     plan: text('plan').$type<'free' | 'pro'>().notNull().default('free'),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),

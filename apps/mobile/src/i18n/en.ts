@@ -57,6 +57,14 @@ export const en = {
   'onboarding.body': 'Plan your day in blocks, get reminded, and share a schedule with the people it involves.',
   'onboarding.footer': 'Your schedule syncs to your account so it follows you between devices.',
 
+  'profile.setupTitle': 'Nearly there',
+  'profile.setupBody': 'This is the name and picture people in your groups see next to what you add.',
+  'profile.setupContinue': 'Continue',
+  'profile.photoHint': 'Tap to choose a picture',
+  'profile.photoDenied': 'Photos are not available',
+  'profile.photoDeniedBody': 'Allow photo access in Settings to choose a picture.',
+  'profile.photoFailed': 'That picture could not be uploaded',
+
   'profile.title': 'Profile',
   'profile.footer': 'This is the name people in your groups see next to events you add.',
   'profile.firstName': 'First name',

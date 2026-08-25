@@ -8,6 +8,8 @@ export interface Account {
   avatarUrl: string | null;
   /** False for an address typed into the form; Apple and Google vouch for theirs. */
   emailVerified: boolean;
+  /** False until the profile step has been through; it gates the app, not sign-in. */
+  onboarded: boolean;
   plan: 'free' | 'pro';
 }
 

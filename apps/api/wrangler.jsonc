@@ -4,6 +4,9 @@
   "main": "src/index.ts",
   "compatibility_date": "2026-08-01",
   "compatibility_flags": ["nodejs_compat"],
+  "r2_buckets": [
+    { "binding": "AVATARS", "bucket_name": "scheduler-avatars" }
+  ],
   "observability": {
     "enabled": true
   }

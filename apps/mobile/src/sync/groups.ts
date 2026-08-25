@@ -1,5 +1,7 @@
 import type { EventPolicy, Group, GroupInvite, GroupRole } from '@scheduler/core';
 import { authedRequest } from './client';
+import { API_URL } from './config';
+import type { Account } from './session';
 
 export interface CreatedInvite {
   invite: { id: string; email: string; role: GroupRole; expiresAt: string };
@@ -82,9 +84,31 @@ export function declineInvite(inviteId: string) {
   return authedRequest<null>(`/v1/invites/${inviteId}/decline`, { method: 'POST' });
 }
 
-export function updateProfile(patch: { firstName?: string | null; lastName?: string | null }) {
-  return authedRequest<unknown>('/v1/me', {
-    method: 'PATCH',
-    body: JSON.stringify(patch),
+export function updateProfile(patch: {
+  firstName?: string | null;
+  lastName?: string | null;
+  onboarded?: true;
+}) {
+  return authedRequest<Account>('/v1/me', { method: 'PATCH', body: JSON.stringify(patch) });
+}
+
+/**
+ * Sends the picked image as raw bytes. The server keys it randomly and hands
+ * back the account with the new path on it.
+ */
+export async function uploadAvatar(uri: string): Promise<Account> {
+  const file = await fetch(uri);
+  const blob = await file.blob();
+
+  return authedRequest<Account>('/v1/me/avatar', {
+    method: 'PUT',
+    headers: { 'Content-Type': blob.type || 'image/jpeg' },
+    body: blob as unknown as BodyInit,
   });
+}
+
+/** Avatars we host arrive as a path; a provider's own photo is already absolute. */
+export function avatarSource(url: string | null | undefined): string | null {
+  if (!url) return null;
+  return url.startsWith('/') ? `${API_URL}${url}` : url;
 }

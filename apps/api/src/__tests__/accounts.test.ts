@@ -25,8 +25,6 @@ const post = (path: string, body: unknown) =>
   );
 
 const form = (over: Record<string, unknown> = {}) => ({
-  firstName: 'Josh',
-  lastName: 'Mazur',
   email: `${newId()}@example.com`,
   password: 'correct horse battery',
   ...over,
@@ -71,7 +69,8 @@ describe('registration', () => {
 
     const body = (await response.json()) as { accessToken: string; user: Record<string, unknown> };
     expect(body.accessToken).toBeTruthy();
-    expect(body.user).toMatchObject({ firstName: 'Josh', lastName: 'Mazur' });
+    // The name is asked for in the step that follows, not here.
+    expect(body.user).toMatchObject({ firstName: null, onboarded: false });
   });
 
   it('does not treat a typed-in address as verified', async () => {
@@ -81,16 +80,11 @@ describe('registration', () => {
   });
 
   it('reports every bad field at once', async () => {
-    const response = await post('/v1/auth/register', {
-      firstName: '',
-      lastName: '',
-      email: 'nope',
-      password: 'x',
-    });
+    const response = await post('/v1/auth/register', { email: 'nope', password: 'x' });
     expect(response.status).toBe(400);
 
     const body = (await response.json()) as { fields: Record<string, string> };
-    expect(Object.keys(body.fields).sort()).toEqual(['email', 'firstName', 'lastName', 'password']);
+    expect(Object.keys(body.fields).sort()).toEqual(['email', 'password']);
   });
 
   it('refuses an address that already has an account', async () => {

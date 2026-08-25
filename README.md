@@ -131,6 +131,14 @@ glyph — a real Material mapping is still to do.
   address-and-password path needs a form, and `validateRegistration` in `core`
   runs in that form and again in the route, so the field the interface
   highlights is the field the server rejected.
+- **Signing up is two steps.** Creating the account asks only for an address and
+  a password; the name and picture come next, in a step Apple and Google fill in
+  on the person's behalf. `users.onboarded_at` is what the gate reads, so an
+  account that exists without a name never reaches the app — a shared event has
+  to have someone's name next to it.
+- **Avatars are keyed randomly in R2, never by user id**, and served without
+  authentication: the key is the capability, the way a provider's own photo URL
+  is. Anything else breaks `<Image>` as soon as the access token rotates.
 - **An address typed into a form is only a claim.** Invitations are matched by
   address, so honouring an unverified one would let anyone who signed up with
   somebody else's address walk into their groups. `users.email_verified` is true

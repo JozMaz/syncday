@@ -1,15 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import {
   hasErrors,
+  toProfilePayload,
   toRegistrationPayload,
   validateCredentials,
+  validateProfile,
   validateRegistration,
   type RegistrationInput,
 } from './credentials';
 
 const form = (over: Partial<RegistrationInput> = {}): RegistrationInput => ({
-  firstName: 'Josh',
-  lastName: 'Mazur',
   email: 'josh@example.com',
   password: 'correct horse',
   confirmPassword: 'correct horse',
@@ -21,17 +21,8 @@ describe('validateRegistration', () => {
     expect(validateRegistration(form())).toEqual({});
   });
 
-  it('wants both names', () => {
-    expect(validateRegistration(form({ firstName: '' })).firstName).toBeDefined();
-    expect(validateRegistration(form({ lastName: '  ' })).lastName).toBeDefined();
-  });
-
-  it('rejects a name that is only spaces', () => {
-    expect(validateRegistration(form({ firstName: '   ' })).firstName).toBeDefined();
-  });
-
-  it('rejects an absurdly long name', () => {
-    expect(validateRegistration(form({ lastName: 'x'.repeat(81) })).lastName).toBeDefined();
+  it('does not ask for a name, which the profile step collects', () => {
+    expect(Object.keys(validateRegistration(form()))).toEqual([]);
   });
 
   it('checks the address looks like one', () => {
@@ -60,20 +51,8 @@ describe('validateRegistration', () => {
   });
 
   it('reports every bad field at once rather than one at a time', () => {
-    const errors = validateRegistration({
-      firstName: '',
-      lastName: '',
-      email: 'nope',
-      password: 'x',
-      confirmPassword: 'y',
-    });
-    expect(Object.keys(errors).sort()).toEqual([
-      'confirmPassword',
-      'email',
-      'firstName',
-      'lastName',
-      'password',
-    ]);
+    const errors = validateRegistration({ email: 'nope', password: 'x', confirmPassword: 'y' });
+    expect(Object.keys(errors).sort()).toEqual(['confirmPassword', 'email', 'password']);
   });
 
   it('keeps a password with spaces inside it', () => {
@@ -101,11 +80,36 @@ describe('validateCredentials', () => {
   });
 });
 
+describe('validateProfile', () => {
+  it('accepts a filled-in name', () => {
+    expect(validateProfile({ firstName: 'Josh', lastName: 'Mazur' })).toEqual({});
+  });
+
+  it('wants both halves', () => {
+    expect(validateProfile({ firstName: '', lastName: 'Mazur' }).firstName).toBeDefined();
+    expect(validateProfile({ firstName: 'Josh', lastName: '  ' }).lastName).toBeDefined();
+  });
+
+  it('rejects an absurdly long name', () => {
+    expect(validateProfile({ firstName: 'x'.repeat(81), lastName: 'Mazur' }).firstName)
+      .toBeDefined();
+  });
+});
+
+describe('toProfilePayload', () => {
+  it('trims what the provider or the person typed', () => {
+    expect(toProfilePayload({ firstName: ' Josh ', lastName: ' Mazur ' })).toEqual({
+      firstName: 'Josh',
+      lastName: 'Mazur',
+    });
+  });
+});
+
 describe('toRegistrationPayload', () => {
-  it('trims the names and normalises the address', () => {
-    expect(
-      toRegistrationPayload(form({ firstName: ' Josh ', email: '  JOSH@Example.COM ' })),
-    ).toMatchObject({ firstName: 'Josh', email: 'josh@example.com' });
+  it('normalises the address', () => {
+    expect(toRegistrationPayload(form({ email: '  JOSH@Example.COM ' }))).toMatchObject({
+      email: 'josh@example.com',
+    });
   });
 
   it('leaves the password exactly as typed', () => {

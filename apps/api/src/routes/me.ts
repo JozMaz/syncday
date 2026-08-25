@@ -11,6 +11,8 @@ import { toAccount } from './auth';
 const profilePatch = z.object({
   firstName: z.string().trim().max(80).nullable().optional(),
   lastName: z.string().trim().max(80).nullable().optional(),
+  /** Sent by the profile step to record that it has been through. */
+  onboarded: z.literal(true).optional(),
 });
 
 const settingsPatch = z.object({
@@ -38,10 +40,15 @@ export const meRoutes = new Hono<AppBindings>()
     const body = profilePatch.safeParse(await c.req.json().catch(() => null));
     if (!body.success) throw badRequest('Invalid profile payload');
 
+    const { onboarded, ...profile } = body.data;
     const db = createDb(c.env.DATABASE_URL);
     const [updated] = await db
       .update(users)
-      .set({ ...body.data, updatedAt: new Date() })
+      .set({
+        ...profile,
+        ...(onboarded ? { onboardedAt: new Date() } : {}),
+        updatedAt: new Date(),
+      })
       .where(eq(users.id, c.get('user').id))
       .returning();
 

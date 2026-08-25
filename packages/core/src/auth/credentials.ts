@@ -4,13 +4,22 @@ export const PASSWORD_MIN_LENGTH = 8;
 export const PASSWORD_MAX_LENGTH = 200;
 export const NAME_MAX_LENGTH = 80;
 
+/**
+ * Creating the account asks for as little as possible; the name and photo come
+ * afterwards, in a step Apple and Google can fill in on the person's behalf.
+ */
 export interface RegistrationInput {
-  firstName: string;
-  lastName: string;
   email: string;
   password: string;
   confirmPassword: string;
 }
+
+export interface ProfileInput {
+  firstName: string;
+  lastName: string;
+}
+
+export type ProfileErrors = Partial<Record<keyof ProfileInput, string>>;
 
 export type RegistrationErrors = Partial<Record<keyof RegistrationInput, string>>;
 
@@ -48,12 +57,6 @@ function passwordError(password: string): string | undefined {
 export function validateRegistration(input: RegistrationInput): RegistrationErrors {
   const errors: RegistrationErrors = {};
 
-  const first = nameError(input.firstName, 'First name');
-  if (first) errors.firstName = first;
-
-  const last = nameError(input.lastName, 'Last name');
-  if (last) errors.lastName = last;
-
   if (!required(input.email)) errors.email = 'Email is required';
   else if (!isEmail(input.email)) errors.email = 'That does not look like an email address';
 
@@ -64,6 +67,19 @@ export function validateRegistration(input: RegistrationInput): RegistrationErro
   else if (input.confirmPassword !== input.password) {
     errors.confirmPassword = 'The passwords do not match';
   }
+
+  return errors;
+}
+
+/** The second step: who the person is, once the account exists. */
+export function validateProfile(input: ProfileInput): ProfileErrors {
+  const errors: ProfileErrors = {};
+
+  const first = nameError(input.firstName, 'First name');
+  if (first) errors.firstName = first;
+
+  const last = nameError(input.lastName, 'Last name');
+  if (last) errors.lastName = last;
 
   return errors;
 }
@@ -84,9 +100,11 @@ export const hasErrors = (errors: object): boolean => Object.keys(errors).length
 /** What the server is handed once the form is happy. */
 export function toRegistrationPayload(input: RegistrationInput) {
   return {
-    firstName: input.firstName.trim(),
-    lastName: input.lastName.trim(),
     email: normaliseEmail(input.email),
     password: input.password,
   };
+}
+
+export function toProfilePayload(input: ProfileInput) {
+  return { firstName: input.firstName.trim(), lastName: input.lastName.trim() };
 }

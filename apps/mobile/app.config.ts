@@ -31,6 +31,13 @@ const config: ExpoConfig = {
     'expo-router',
     'expo-web-browser',
     'expo-apple-authentication',
+    [
+      'expo-image-picker',
+      {
+        photosPermission: 'Scheduler uses your photos so you can pick a profile picture.',
+        cameraPermission: 'Scheduler uses your camera so you can take a profile picture.',
+      },
+    ],
     'expo-sqlite',
     'expo-localization',
     'expo-secure-store',

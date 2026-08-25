@@ -5,6 +5,7 @@ import { HTTPException } from 'hono/http-exception';
 import type { AppBindings } from './lib/env';
 import { checkHealth } from './lib/health';
 import { authRoutes } from './routes/auth';
+import { avatarRoutes } from './routes/avatars';
 import { groupRoutes } from './routes/groups';
 import { inviteRoutes } from './routes/invites';
 import { meRoutes } from './routes/me';
@@ -33,6 +34,7 @@ app.route('/v1/sync', syncRoutes);
 app.route('/v1/me', meRoutes);
 app.route('/v1/groups', groupRoutes);
 app.route('/v1/invites', inviteRoutes);
+app.route('/v1', avatarRoutes);
 app.route('/v1', scheduleRoutes);
 
 app.notFound((c) => c.json({ error: 'Not found' }, 404));

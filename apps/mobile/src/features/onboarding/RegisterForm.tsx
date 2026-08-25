@@ -4,23 +4,15 @@ import type { TextInput } from 'react-native';
 import { t } from '@/i18n';
 import { registerWithEmail } from '@/sync';
 import { useTheme } from '@/theme';
-import { Column, Row, Text } from '@/ui';
+import { Column, Text } from '@/ui';
 import { AuthField } from './AuthField';
 import { AuthSubmit } from './AuthSubmit';
 import { useAuthForm } from './useAuthForm';
 
-const EMPTY: RegistrationInput = {
-  firstName: '',
-  lastName: '',
-  email: '',
-  password: '',
-  confirmPassword: '',
-};
+const EMPTY: RegistrationInput = { email: '', password: '', confirmPassword: '' };
 
 export function RegisterForm() {
   const theme = useTheme();
-  const last = useRef<TextInput>(null);
-  const email = useRef<TextInput>(null);
   const password = useRef<TextInput>(null);
   const confirm = useRef<TextInput>(null);
 
@@ -28,36 +20,7 @@ export function RegisterForm() {
 
   return (
     <Column gap="md">
-      <Row gap="md">
-        <Column style={{ flex: 1 }}>
-          <AuthField
-            label={t('auth.firstName')}
-            value={form.values.firstName}
-            error={form.errors.firstName}
-            onChangeText={(value) => form.set('firstName', value)}
-            autoCapitalize="words"
-            textContentType="givenName"
-            returnKeyType="next"
-            onSubmitEditing={() => last.current?.focus()}
-          />
-        </Column>
-        <Column style={{ flex: 1 }}>
-          <AuthField
-            ref={last}
-            label={t('auth.lastName')}
-            value={form.values.lastName}
-            error={form.errors.lastName}
-            onChangeText={(value) => form.set('lastName', value)}
-            autoCapitalize="words"
-            textContentType="familyName"
-            returnKeyType="next"
-            onSubmitEditing={() => email.current?.focus()}
-          />
-        </Column>
-      </Row>
-
       <AuthField
-        ref={email}
         label={t('auth.email')}
         value={form.values.email}
         error={form.errors.email}

@@ -8,6 +8,8 @@ export interface Env {
   INVITE_FROM_EMAIL?: string;
   /** Deep-link scheme the invite links are built with. */
   INVITE_LINK_SCHEME?: string;
+  /** Profile photos. Objects are keyed randomly, never by user id. */
+  AVATARS: R2Bucket;
 }
 
 export interface AuthedUser {
