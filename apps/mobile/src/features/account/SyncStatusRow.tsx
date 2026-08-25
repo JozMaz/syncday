@@ -14,7 +14,11 @@ function describe(outcome: SyncOutcome | null, running: boolean): string {
 
   switch (outcome.status) {
     case 'ok':
-      return t('account.syncOk', { pushed: outcome.pushed, pulled: outcome.pulled });
+      // A refused change reverts on the next pull, so saying nothing would look
+      // like the edit simply did not take.
+      return outcome.rejected > 0
+        ? t('account.syncRejected', { rejected: outcome.rejected })
+        : t('account.syncOk', { pushed: outcome.pushed, pulled: outcome.pulled });
     case 'skipped':
       return t('account.syncIdle');
     case 'failed':

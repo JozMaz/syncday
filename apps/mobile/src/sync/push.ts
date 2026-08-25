@@ -33,6 +33,8 @@ async function markSynced(name: SyncTableName, sent: SentRow[]) {
 
 export interface PushResult {
   sent: number;
+  /** Rows the server refused, which a later pull will replace with its own. */
+  rejected: number;
   cursor: string | null;
 }
 
@@ -50,16 +52,20 @@ export async function pushChanges(): Promise<PushResult> {
     sent += rows.length;
   }
 
-  if (sent === 0) return { sent: 0, cursor: null };
+  if (sent === 0) return { sent: 0, rejected: 0, cursor: null };
 
-  const response = await authedRequest<{ cursor: string }>('/v1/sync/push', {
-    method: 'POST',
-    body: JSON.stringify({ changes }),
-  });
+  const response = await authedRequest<{
+    cursor: string;
+    rejected?: Partial<Record<SyncTableName, string[]>>;
+  }>('/v1/sync/push', { method: 'POST', body: JSON.stringify({ changes }) });
 
+  let rejected = 0;
   for (const name of SYNC_TABLE_NAMES) {
+    // A refused row is still marked synced. Resending it would be refused every
+    // round for ever; the next pull brings back the version the server kept.
     await markSynced(name, sentRows[name] ?? []);
+    rejected += response.rejected?.[name]?.length ?? 0;
   }
 
-  return { sent, cursor: response.cursor };
+  return { sent, rejected, cursor: response.cursor };
 }

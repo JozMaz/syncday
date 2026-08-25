@@ -5,11 +5,28 @@ import { pushChanges } from './push';
 import { readTokens } from './tokens';
 
 export type SyncOutcome =
-  | { status: 'ok'; pushed: number; pulled: number }
-  | { status: 'skipped'; reason: 'disabled' | 'signed-out' | 'in-flight' }
+  | { status: 'ok'; pushed: number; pulled: number; rejected: number }
+  | { status: 'skipped'; reason: 'disabled' | 'signed-out' | 'in-flight' | 'switching' }
   | { status: 'failed'; reason: 'unauthorized' | 'offline' | 'error'; message: string };
 
 let inFlight: Promise<SyncOutcome> | null = null;
+let switching = false;
+
+/**
+ * Holds the sync loop still while the device changes hands.
+ *
+ * Clearing the database is itself a change the loop reacts to, and until the
+ * new tokens are stored that round would run as the outgoing account — pulling
+ * their schedule straight back onto the device that just erased it.
+ */
+export async function duringAccountSwitch<T>(action: () => Promise<T>): Promise<T> {
+  switching = true;
+  try {
+    return await action();
+  } finally {
+    switching = false;
+  }
+}
 
 function classify(error: unknown): SyncOutcome {
   if (error instanceof ApiError) {
@@ -27,7 +44,12 @@ async function runSync(): Promise<SyncOutcome> {
   try {
     const pushed = await pushChanges();
     const pulled = await pullChanges();
-    return { status: 'ok', pushed: pushed.sent, pulled: pulled.applied };
+    return {
+      status: 'ok',
+      pushed: pushed.sent,
+      pulled: pulled.applied,
+      rejected: pushed.rejected,
+    };
   } catch (error) {
     return classify(error);
   }
@@ -44,6 +66,7 @@ async function hasSession(): Promise<boolean> {
 
 export async function sync(): Promise<SyncOutcome> {
   if (!SYNC_ENABLED) return { status: 'skipped', reason: 'disabled' };
+  if (switching) return { status: 'skipped', reason: 'switching' };
   if (!(await hasSession())) return { status: 'skipped', reason: 'signed-out' };
   if (inFlight) return { status: 'skipped', reason: 'in-flight' };
 

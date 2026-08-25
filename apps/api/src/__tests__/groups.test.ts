@@ -340,11 +340,24 @@ describe('sharing events', () => {
 describe('write permission', () => {
   it('refuses a member under the owner-only policy', async () => {
     const group = await groupWith('owner');
-    const response = await pushRules(member, [ruleRow({ groupId: group.id })]);
+    const row = ruleRow({ groupId: group.id });
+    const response = await pushRules(member, [row]);
 
-    expect(((await response.json()) as { rejected: Record<string, number> }).rejected)
-      .toMatchObject({ scheduleRules: 1 });
+    // Named, so the app can stop resending what will never be accepted.
+    expect(((await response.json()) as { rejected: Record<string, string[]> }).rejected)
+      .toMatchObject({ scheduleRules: [row.id] });
     expect((await pull(owner)).changes.scheduleRules ?? []).toEqual([]);
+  });
+
+  it('names a personal row refused to somebody else', async () => {
+    const row = ruleRow({ title: 'Theirs' });
+    await pushRules(owner, [row]);
+
+    const response = await pushRules(stranger, [
+      { ...row, title: 'Stolen', updatedAt: new Date(Date.now() + 60_000).toISOString() },
+    ]);
+    expect(((await response.json()) as { rejected: Record<string, string[]> }).rejected)
+      .toMatchObject({ scheduleRules: [row.id] });
   });
 
   it('admits a chosen editor under the editors policy', async () => {

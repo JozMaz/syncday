@@ -6,6 +6,7 @@ import {
   checklistItems,
   groupMembers,
   groups,
+  localState,
   occurrenceOverrides,
   profiles,
   reminders,
@@ -124,7 +125,8 @@ export async function getGroup(id: string): Promise<Group | null> {
 
 /**
  * Empties every local table. Used when a different account signs in on the same
- * device: the schedule that is already here belongs to somebody else.
+ * device: the schedule that is already here belongs to somebody else, and
+ * pushing edits to it would only be refused by the server anyway.
  */
 export async function wipeLocalData() {
   await db.transaction(async (tx) => {
@@ -137,5 +139,6 @@ export async function wipeLocalData() {
     await tx.delete(profiles);
     await tx.delete(groupMembers);
     await tx.delete(groups);
+    await tx.delete(localState);
   });
 }

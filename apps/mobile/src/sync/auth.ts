@@ -6,10 +6,11 @@ import {
 } from '@scheduler/core';
 import * as AppleAuthentication from 'expo-apple-authentication';
 import Storage from 'expo-sqlite/kv-store';
-import { wipeLocalData } from '@/db';
+import { adoptLocalData } from '@/db';
 import { request } from './client';
+import { duringAccountSwitch } from './engine';
 import { resetCursor } from './cursor';
-import { clearAccount, readAccount, writeAccount, type Account } from './session';
+import { clearAccount, writeAccount, type Account } from './session';
 import { clearTokens, readTokens, writeTokens } from './tokens';
 
 export type AccountUser = Account;
@@ -33,21 +34,26 @@ async function deviceId(): Promise<string> {
 }
 
 async function establish(path: string, body: Record<string, unknown>): Promise<AccountUser> {
-  const previous = await readAccount();
   const session = await request<SessionResponse>(path, {
     method: 'POST',
     body: JSON.stringify({ ...body, deviceId: await deviceId() }),
   });
 
-  // A second account on the same device must not inherit the first one's
-  // schedule, so everything local goes before the new session is stored.
-  if (previous && previous.id !== session.user.id) await wipeLocalData();
+  return duringAccountSwitch(async () => {
+    // The identity moves first. A sync that slips through afterwards is at
+    // worst redundant; one that ran before would carry the outgoing account's
+    // tokens.
+    await writeTokens(session);
+    await writeAccount(session.user);
+    // A fresh account starts from an empty cursor so the first pull is complete.
+    await resetCursor();
 
-  await writeTokens(session);
-  await writeAccount(session.user);
-  // A fresh account starts from an empty cursor so the first pull is complete.
-  await resetCursor();
-  return session.user;
+    // Asked of the database rather than of app storage: the two can be cleared
+    // separately, and a schedule with no record of whose it is must not be
+    // handed to whoever signs in next.
+    await adoptLocalData(session.user.id);
+    return session.user;
+  });
 }
 
 export async function isAppleSignInAvailable(): Promise<boolean> {

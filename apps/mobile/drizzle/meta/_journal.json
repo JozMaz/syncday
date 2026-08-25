@@ -43,6 +43,13 @@
       "when": 1787657350292,
       "tag": "0005_profile_colour",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1787662931709,
+      "tag": "0006_local_state",
+      "breakpoints": true
     }
   ]
 }

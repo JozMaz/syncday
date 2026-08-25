@@ -159,7 +159,8 @@ function authorize(
 
 interface PushOutcome {
   applied: number;
-  rejected: number;
+  /** Ids the caller was not allowed to write, so it can stop resending them. */
+  rejected: string[];
 }
 
 /**
@@ -178,7 +179,7 @@ async function pushTable(
   const existing = await loadExisting(db, name, ids);
 
   let applied = 0;
-  let rejected = 0;
+  const rejected: string[] = [];
 
   for (const row of rows) {
     const id = row.id;
@@ -186,7 +187,7 @@ async function pushTable(
 
     const authorized = authorize(name, row, existing.get(id), userId, membership);
     if (!authorized) {
-      rejected += 1;
+      rejected.push(id);
       continue;
     }
 
@@ -291,7 +292,7 @@ export const syncRoutes = new Hono<AppBindings>()
     const membership = await loadMembership(db, userId);
 
     const applied: Record<string, number> = {};
-    const rejected: Record<string, number> = {};
+    const rejected: Record<string, string[]> = {};
 
     for (const name of TABLE_NAMES) {
       const rows = body.data.changes[name];
@@ -299,7 +300,7 @@ export const syncRoutes = new Hono<AppBindings>()
 
       const outcome = await pushTable(db, name, userId, membership, rows);
       applied[name] = outcome.applied;
-      if (outcome.rejected > 0) rejected[name] = outcome.rejected;
+      if (outcome.rejected.length > 0) rejected[name] = outcome.rejected;
     }
 
     return c.json({ cursor: new Date().toISOString(), applied, rejected });

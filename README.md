@@ -136,6 +136,18 @@ glyph — a real Material mapping is still to do.
   on the person's behalf. `users.onboarded_at` is what the gate reads, so an
   account that exists without a name never reaches the app — a shared event has
   to have someone's name next to it.
+- **The device belongs to one account, and the database says which.** The owner
+  is recorded in `local_state`, not in app storage: the two can be cleared
+  separately, and a schedule whose owner is unknown must not be handed to
+  whoever signs in next. Signing in as somebody else wipes and reseeds.
+- **Signing in holds the sync loop still.** Clearing the database is itself a
+  change the loop reacts to, and until the new tokens are stored that round runs
+  as the outgoing account — pulling their schedule straight back onto the device
+  that just erased it. `duringAccountSwitch` is what stops it.
+- **A refused push is reported, not swallowed.** The server names the rows it
+  would not accept; the client stops resending them and says how many there
+  were, since the next pull silently replaces them and the edit would otherwise
+  look like it simply never took.
 - **Everything reached from Settings is pushed, not presented.** A settings
   tree is walked into and back out of, so profile, groups and creating a group
   all live in `app/(tabs)/(settings)/` rather than as root modals. The large

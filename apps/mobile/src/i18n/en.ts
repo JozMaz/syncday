@@ -89,6 +89,7 @@ export const en = {
   'account.syncRunning': 'Syncing…',
   'account.syncOk': 'Sent {pushed}, received {pulled}',
   'account.syncOffline': 'Offline — will retry',
+  'account.syncRejected': '{rejected} changes were not yours to make',
 
   'groups.title': 'Groups',
   'groups.emptyBody': 'A group shares one schedule with the people it involves.',
