@@ -4,6 +4,7 @@ import {
   toProfilePayload,
   toRegistrationPayload,
   validateCredentials,
+  validateNewPassword,
   validateProfile,
   validateRegistration,
   type RegistrationInput,
@@ -129,5 +130,27 @@ describe('hasErrors', () => {
 
   it('is true once anything is wrong', () => {
     expect(hasErrors({ email: 'bad' })).toBe(true);
+  });
+});
+
+describe('validateNewPassword', () => {
+  it('accepts a matching pair', () => {
+    expect(validateNewPassword({ password: 'correct horse', confirmPassword: 'correct horse' }))
+      .toEqual({});
+  });
+
+  it('holds it to the same length as registration', () => {
+    expect(validateNewPassword({ password: 'short', confirmPassword: 'short' }).password)
+      .toBeDefined();
+  });
+
+  it('catches a mistyped confirmation', () => {
+    expect(validateNewPassword({ password: 'correct horse', confirmPassword: 'other' })
+      .confirmPassword).toBeDefined();
+  });
+
+  it('asks for the confirmation when it is missing', () => {
+    expect(validateNewPassword({ password: 'correct horse', confirmPassword: '' })
+      .confirmPassword).toBeDefined();
   });
 });

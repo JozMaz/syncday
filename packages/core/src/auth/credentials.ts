@@ -23,6 +23,13 @@ export type ProfileErrors = Partial<Record<keyof ProfileInput, string>>;
 
 export type RegistrationErrors = Partial<Record<keyof RegistrationInput, string>>;
 
+export interface NewPasswordInput {
+  password: string;
+  confirmPassword: string;
+}
+
+export type NewPasswordErrors = Partial<Record<keyof NewPasswordInput, string>>;
+
 export interface CredentialsInput {
   email: string;
   password: string;
@@ -59,6 +66,25 @@ export function validateRegistration(input: RegistrationInput): RegistrationErro
 
   if (!required(input.email)) errors.email = 'Email is required';
   else if (!isEmail(input.email)) errors.email = 'That does not look like an email address';
+
+  const password = passwordError(input.password);
+  if (password) errors.password = password;
+
+  if (!input.confirmPassword) errors.confirmPassword = 'Repeat the password';
+  else if (input.confirmPassword !== input.password) {
+    errors.confirmPassword = 'The passwords do not match';
+  }
+
+  return errors;
+}
+
+/**
+ * Choosing a password on its own — setting a new one after a reset. The same
+ * rules registration applies, so a password that was allowed at sign-up is
+ * allowed again here.
+ */
+export function validateNewPassword(input: NewPasswordInput): NewPasswordErrors {
+  const errors: NewPasswordErrors = {};
 
   const password = passwordError(input.password);
   if (password) errors.password = password;

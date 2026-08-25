@@ -64,6 +64,13 @@
       "when": 1787657317206,
       "tag": "0008_profile_colour",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1787685052487,
+      "tag": "0009_email_tokens",
+      "breakpoints": true
     }
   ]
 }

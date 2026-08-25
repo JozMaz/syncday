@@ -6,6 +6,7 @@ import type { AppBindings } from './lib/env';
 import { checkHealth } from './lib/health';
 import { authRoutes } from './routes/auth';
 import { avatarRoutes } from './routes/avatars';
+import { emailRoutes } from './routes/emails';
 import { groupRoutes } from './routes/groups';
 import { inviteRoutes } from './routes/invites';
 import { meRoutes } from './routes/me';
@@ -30,6 +31,7 @@ app.get('/v1/health', async (c) =>
 );
 
 app.route('/v1/auth', authRoutes);
+app.route('/v1/auth', emailRoutes);
 app.route('/v1/sync', syncRoutes);
 app.route('/v1/me', meRoutes);
 app.route('/v1/groups', groupRoutes);

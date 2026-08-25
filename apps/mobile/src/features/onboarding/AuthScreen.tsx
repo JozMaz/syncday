@@ -6,11 +6,12 @@ import { t } from '@/i18n';
 import { useTheme } from '@/theme';
 import { Column, Icon, Pressable, Text } from '@/ui';
 import { AuthDivider } from './AuthDivider';
+import { ForgotPasswordForm } from './ForgotPasswordForm';
 import { RegisterForm } from './RegisterForm';
 import { SignInButtons } from './SignInButtons';
 import { SignInForm } from './SignInForm';
 
-type Mode = 'signIn' | 'register';
+type Mode = 'signIn' | 'register' | 'forgot';
 
 const MARK = 64;
 
@@ -26,6 +27,7 @@ export function AuthScreen() {
   const [mode, setMode] = useState<Mode>('register');
 
   const registering = mode === 'register';
+  const forgotten = mode === 'forgot';
 
   return (
     <KeyboardAvoidingView
@@ -62,28 +64,42 @@ export function AuthScreen() {
 
           <Column gap="sm" align="center">
             <Text variant="title" align="center">
-              {registering ? t('auth.registerTitle') : t('auth.signInTitle')}
+              {forgotten
+                ? t('auth.forgotTitle')
+                : registering
+                  ? t('auth.registerTitle')
+                  : t('auth.signInTitle')}
             </Text>
-            <Text variant="body" color="secondary" align="center">
-              {registering ? t('auth.registerBody') : t('onboarding.footer')}
-            </Text>
+            {forgotten ? null : (
+              <Text variant="body" color="secondary" align="center">
+                {registering ? t('auth.registerBody') : t('onboarding.footer')}
+              </Text>
+            )}
           </Column>
         </Column>
 
-        <SignInButtons account={account} />
+        {forgotten ? (
+          <ForgotPasswordForm onDone={() => setMode('signIn')} />
+        ) : (
+          <>
+            <SignInButtons account={account} />
 
-        <AuthDivider />
+            <AuthDivider />
 
-        {registering ? <RegisterForm /> : <SignInForm />}
+            {registering ? <RegisterForm onForgot={undefined} /> : (
+              <SignInForm onForgot={() => setMode('forgot')} />
+            )}
 
-        <Pressable
-          haptic="selection"
-          onPress={() => setMode(registering ? 'signIn' : 'register')}
-        >
-          <Text variant="callout" tint={theme.color.accent} align="center">
-            {registering ? t('auth.haveAccount') : t('auth.needAccount')}
-          </Text>
-        </Pressable>
+            <Pressable
+              haptic="selection"
+              onPress={() => setMode(registering ? 'signIn' : 'register')}
+            >
+              <Text variant="callout" tint={theme.color.accent} align="center">
+                {registering ? t('auth.haveAccount') : t('auth.needAccount')}
+              </Text>
+            </Pressable>
+          </>
+        )}
       </ScrollView>
     </KeyboardAvoidingView>
   );

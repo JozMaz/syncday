@@ -5,6 +5,7 @@ export interface Env {
   GOOGLE_CLIENT_IDS: string;
   /** Optional: without it invitations are delivered by share link alone. */
   RESEND_API_KEY?: string;
+  /** Sender address; must be on a domain verified in Resend. */
   INVITE_FROM_EMAIL?: string;
   /** Deep-link scheme the invite links are built with. */
   INVITE_LINK_SCHEME?: string;

@@ -9,7 +9,7 @@ import { useAuthForm } from './useAuthForm';
 
 const EMPTY = { email: '', password: '' };
 
-export function SignInForm() {
+export function SignInForm({ onForgot }: { onForgot: () => void }) {
   const theme = useTheme();
   const password = useRef<TextInput>(null);
   const form = useAuthForm(EMPTY, validateCredentials, (input) =>
@@ -51,6 +51,10 @@ export function SignInForm() {
       ) : null}
 
       <FilledButton label={t('auth.signIn')} busy={form.busy} onPress={() => void form.run()} />
+
+      <Text variant="callout" tint={theme.color.accent} align="center" onPress={onForgot}>
+        {t('auth.forgotLink')}
+      </Text>
     </Column>
   );
 }

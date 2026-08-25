@@ -21,6 +21,7 @@ import { createDb, type Database } from '../db/client';
 import { sessions, users, type UserRow } from '../db/schema';
 import type { AppBindings } from '../lib/env';
 import { badRequest, conflict, unauthorized } from '../lib/errors';
+import { sendVerification } from './emails';
 
 /**
  * Apple hands the name to the client once, on the very first authorization, and
@@ -203,6 +204,10 @@ export const authRoutes = new Hono<AppBindings>()
         emailVerified: false,
       })
       .returning();
+
+    // Best effort: an address that cannot be confirmed yet still gets an
+    // account, it simply cannot accept invitations sent to it.
+    await sendVerification(db, c.env, user!.id, email);
 
     const tokens = await issueSession(db, c.env.JWT_SECRET, user!, body.data.deviceId);
     return c.json({ ...tokens, user: toAccount(user!) }, 201);

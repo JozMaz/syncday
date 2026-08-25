@@ -19,6 +19,8 @@ function AppStack() {
       <Stack.Screen name="activity/[id]" options={modal} />
       <Stack.Screen name="activity/new" options={modal} />
       <Stack.Screen name="invite/[token]" options={modal} />
+      <Stack.Screen name="reset/[token]" options={modal} />
+      <Stack.Screen name="verify/[token]" options={modal} />
     </Stack>
   );
 }

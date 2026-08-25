@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { usePathname } from 'expo-router';
 import { useSession } from '@/sync';
 import { BootScreen } from '@/providers/BootScreen';
 import { AuthScreen } from './AuthScreen';
@@ -11,6 +12,11 @@ import { ProfileSetupScreen } from './ProfileSetupScreen';
  */
 export function AuthGate({ children }: { children: ReactNode }) {
   const { account, loading } = useSession();
+  const pathname = usePathname();
+
+  // A link from an email lands on a device that may have nobody signed in, and
+  // both of these exist precisely to get an account back.
+  if (pathname.startsWith('/reset/') || pathname.startsWith('/verify/')) return <>{children}</>;
 
   if (loading) return <BootScreen />;
   if (!account) return <AuthScreen />;

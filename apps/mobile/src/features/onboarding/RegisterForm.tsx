@@ -9,7 +9,7 @@ import { useAuthForm } from './useAuthForm';
 
 const EMPTY: RegistrationInput = { email: '', password: '', confirmPassword: '' };
 
-export function RegisterForm() {
+export function RegisterForm(_: { onForgot?: undefined }) {
   const theme = useTheme();
   const password = useRef<TextInput>(null);
   const confirm = useRef<TextInput>(null);

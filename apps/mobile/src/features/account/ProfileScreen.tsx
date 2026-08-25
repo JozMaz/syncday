@@ -10,7 +10,7 @@ import { Stack } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import type { TextInput } from 'react-native';
 import { t } from '@/i18n';
-import { accountProfile, avatarSource, updateProfile, useSession } from '@/sync';
+import { accountProfile, avatarSource, resendVerification, updateProfile, useSession } from '@/sync';
 import { useTheme } from '@/theme';
 import {
   ColorSwatches,
@@ -65,6 +65,21 @@ export function ProfileScreen() {
     setMessage(null);
     try {
       adopt(await updateProfile(patch));
+    } catch (cause) {
+      setMessage(cause instanceof Error ? cause.message : String(cause));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const confirmAddress = async () => {
+    setBusy(true);
+    setMessage(null);
+    try {
+      const { sent } = await resendVerification();
+      // Without a mail provider the request succeeds and nothing arrives, which
+      // would otherwise look like the link simply never came.
+      setMessage(sent ? t('profile.emailSent') : t('profile.emailNotConfigured'));
     } catch (cause) {
       setMessage(cause instanceof Error ? cause.message : String(cause));
     } finally {
@@ -143,6 +158,9 @@ export function ProfileScreen() {
               <FormRow
                 label={t('profile.emailStatus')}
                 detail={account.emailVerified ? t('profile.emailOk') : t('profile.emailPending')}
+                showChevron={!account.emailVerified}
+                disabled={busy}
+                onPress={account.emailVerified ? undefined : () => void confirmAddress()}
               />
               <FormRow label={t('profile.plan')} detail={account.plan} />
             </FormGroup>

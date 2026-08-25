@@ -181,9 +181,19 @@ glyph — a real Material mapping is still to do.
 - **An address typed into a form is only a claim.** Invitations are matched by
   address, so honouring an unverified one would let anyone who signed up with
   somebody else's address walk into their groups. `users.email_verified` is true
-  only for Apple and Google, and accepting an invitation by address requires it.
-  A share link still works either way — there the token is the proof. Sending a
-  verification email is the missing piece, and needs `RESEND_API_KEY`.
+  for Apple and Google without asking, and for an address confirmed by email.
+  A share link works either way — there the token is the proof.
+- **Emailed links are one-shot and stored hashed**, like refresh tokens: a leak
+  of the database must not let anyone confirm an address or take an account
+  over. A confirmation link cannot reset a password and a reset link cannot
+  confirm an address; resetting also ends every session the account had.
+- **Forgetting a password answers the same way for any address.** Saying whether
+  one has an account would turn the endpoint into a way of finding out who is
+  registered. Nothing is sent for an account that only signs in through Apple or
+  Google, since there is no password to change.
+- **Without `RESEND_API_KEY` nothing is delivered** and the calls still succeed,
+  so the app says so rather than leaving someone waiting for a link that was
+  never sent.
 - **Never hold a postgres-js client between requests on Workers.** It owns a
   socket, and a Worker may not touch an I/O object another request created, so
   every second request fails with "Cannot perform I/O on behalf of a different
