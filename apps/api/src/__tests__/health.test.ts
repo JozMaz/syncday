@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import app from '../index';
+import { rowsOf } from '../lib/health';
 
 const DATABASE_URL =
   process.env.TEST_DATABASE_URL ?? 'postgres://postgres@localhost:55432/scheduler_test';
@@ -50,5 +51,24 @@ describe('health', () => {
     });
     expect(JSON.stringify(body)).not.toContain('hunter2');
     expect(JSON.stringify(body)).not.toContain('db.internal');
+  });
+});
+
+describe('rowsOf', () => {
+  it('reads the array postgres-js returns', () => {
+    expect(rowsOf<{ ready: boolean }>([{ ready: true }])).toEqual([{ ready: true }]);
+  });
+
+  it('reads the object the Neon HTTP driver returns', () => {
+    expect(rowsOf<{ ready: boolean }>({ rows: [{ ready: true }], rowCount: 1 })).toEqual([
+      { ready: true },
+    ]);
+  });
+
+  it('treats anything else as no rows rather than throwing', () => {
+    expect(rowsOf(null)).toEqual([]);
+    expect(rowsOf(undefined)).toEqual([]);
+    expect(rowsOf({})).toEqual([]);
+    expect(rowsOf({ rows: 'nonsense' })).toEqual([]);
   });
 });

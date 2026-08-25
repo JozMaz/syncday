@@ -4,6 +4,19 @@ import { createDb } from '../db/client';
 export type DatabaseHealth = 'ok' | 'unreachable' | 'unconfigured';
 export type SchemaHealth = 'ready' | 'missing' | 'unknown';
 
+/**
+ * postgres-js hands back a plain array of rows; the Neon HTTP driver hands back
+ * the whole result with them under `rows`. Local runs only ever see the first
+ * shape, so this is the seam where the two have to be reconciled — assuming
+ * either one reports a healthy database as broken.
+ */
+export function rowsOf<T>(result: unknown): T[] {
+  if (Array.isArray(result)) return result as T[];
+
+  const rows = (result as { rows?: unknown } | null)?.rows;
+  return Array.isArray(rows) ? (rows as T[]) : [];
+}
+
 export interface Health {
   database: DatabaseHealth;
   schema: SchemaHealth;
@@ -31,8 +44,8 @@ export async function checkHealth(databaseUrl: string | undefined): Promise<Heal
     const result = await db.execute(
       sql`select to_regclass('public.schedule_rules') is not null as ready`,
     );
-    const rows = result as unknown as { ready: boolean }[];
-    return { database: 'ok', schema: rows[0]?.ready ? 'ready' : 'missing' };
+    const [row] = rowsOf<{ ready: boolean }>(result);
+    return { database: 'ok', schema: row?.ready ? 'ready' : 'missing' };
   } catch {
     return { database: 'ok', schema: 'unknown' };
   }
