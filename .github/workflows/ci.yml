@@ -35,6 +35,7 @@ jobs:
 
     env:
       TEST_DATABASE_URL: postgres://postgres@localhost:5432/scheduler_test
+      TEST_EMPTY_DATABASE_URL: postgres://postgres@localhost:5432/emptydb
 
     steps:
       - uses: actions/checkout@v7
@@ -53,6 +54,10 @@ jobs:
       - name: Apply migrations
         working-directory: apps/api
         run: |
+          # An untouched database, so the health check can be tested against one
+          # that is reachable but has never been migrated.
+          psql "$TEST_DATABASE_URL" -c 'CREATE DATABASE emptydb' -q
+
           for file in $(ls drizzle/*.sql | sort); do
             echo "→ $file"
             sed 's/-->[[:space:]]*statement-breakpoint//' "$file" \

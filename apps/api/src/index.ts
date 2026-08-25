@@ -3,7 +3,7 @@ import { cors } from 'hono/cors';
 import { logger } from 'hono/logger';
 import { HTTPException } from 'hono/http-exception';
 import type { AppBindings } from './lib/env';
-import { databaseHealth } from './lib/health';
+import { checkHealth } from './lib/health';
 import { authRoutes } from './routes/auth';
 import { groupRoutes } from './routes/groups';
 import { inviteRoutes } from './routes/invites';
@@ -25,11 +25,7 @@ app.onError((error, c) => {
 });
 
 app.get('/v1/health', async (c) =>
-  c.json({
-    ok: true,
-    database: await databaseHealth(c.env.DATABASE_URL),
-    time: new Date().toISOString(),
-  }),
+  c.json({ ok: true, ...(await checkHealth(c.env.DATABASE_URL)), time: new Date().toISOString() }),
 );
 
 app.route('/v1/auth', authRoutes);

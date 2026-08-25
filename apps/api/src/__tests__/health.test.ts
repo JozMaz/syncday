@@ -19,12 +19,12 @@ describe('health', () => {
   it('reports the database as reachable when it is', async () => {
     const { status, body } = await health({ ...base, DATABASE_URL });
     expect(status).toBe(200);
-    expect(body).toMatchObject({ ok: true, database: 'ok' });
+    expect(body).toMatchObject({ ok: true, database: 'ok', schema: 'ready' });
   });
 
   it('says so plainly when no database is configured', async () => {
     const { body } = await health({ ...base, DATABASE_URL: undefined });
-    expect(body).toMatchObject({ ok: true, database: 'unconfigured' });
+    expect(body).toMatchObject({ ok: true, database: 'unconfigured', schema: 'unknown' });
   });
 
   it('stays up and reports unreachable rather than failing', async () => {
@@ -34,6 +34,13 @@ describe('health', () => {
     });
     expect(status).toBe(200);
     expect(body).toMatchObject({ database: 'unreachable' });
+  });
+
+  it('spots a reachable database that has never been migrated', async () => {
+    const empty =
+      process.env.TEST_EMPTY_DATABASE_URL ?? 'postgres://postgres@localhost:55432/emptydb';
+    const { body } = await health({ ...base, DATABASE_URL: empty });
+    expect(body).toMatchObject({ database: 'ok', schema: 'missing' });
   });
 
   it('leaks nothing about why it is unreachable', async () => {
