@@ -126,6 +126,13 @@ glyph — a real Material mapping is still to do.
   transport (MailChannels' free tier ended in 2024). Set `RESEND_API_KEY` and
   `INVITE_FROM_EMAIL` on the Worker and email starts working with no code change;
   until then the app hands the link to the system share sheet.
+- **Google hands an installed app a code, not an identity token.**
+  `useIdTokenAuthRequest` only skips the exchange on web; on iOS it quietly
+  returns `response_type=code`, so reading `params.id_token` there silently
+  yields nothing. `GoogleButton` exchanges the code with the PKCE verifier and
+  takes the `id_token` out of that. The iOS OAuth client's redirect is the
+  bundle id — `com.josh.scheduler:/oauthredirect` — which Expo already registers
+  as a URL scheme at prebuild, so no native config is needed.
 - **Apple gives a name exactly once**, on the first authorization, and only to
   the client. `signInWithApple` forwards it to `/v1/auth/apple`; drop that and
   the account has no name for good.

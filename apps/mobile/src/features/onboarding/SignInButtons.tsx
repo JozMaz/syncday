@@ -28,7 +28,10 @@ export function SignInButtons({ account }: { account: AccountState }) {
       ) : null}
 
       <FormGroup>
-        <GoogleButton onToken={(token) => void account.withGoogle(token)} />
+        <GoogleButton
+          onToken={(token) => void account.withGoogle(token)}
+          onError={account.fail}
+        />
       </FormGroup>
 
       {account.error ? (

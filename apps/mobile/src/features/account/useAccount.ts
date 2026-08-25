@@ -13,6 +13,8 @@ export interface AccountState {
   user: Account | null;
   busy: boolean;
   error: string | null;
+  /** Lets a provider button surface its own failure through the shared banner. */
+  fail: (message: string) => void;
   withApple: () => Promise<void>;
   withGoogle: (idToken: string) => Promise<void>;
   leave: () => Promise<void>;
@@ -56,6 +58,7 @@ export function useAccount(): AccountState {
     user: session.account,
     busy,
     error,
+    fail: setError,
     withApple: () => run(signInWithApple),
     withGoogle: (idToken: string) => run(() => signInWithGoogleToken(idToken)),
     leave: async () => {
