@@ -24,6 +24,7 @@ export const SAMPLE_GROUP_EVENTS: readonly SampleEvent[] = [
   { group: 'team', activity: 'Meeting', title: 'Sprint planning', start: '10:00', minutes: 60, freq: 'weekly', weekdays: [1] },
   { group: 'team', activity: 'Meeting', title: '1:1 with Petra', start: '11:00', minutes: 30, freq: 'weekly', weekdays: [3] },
   { group: 'team', activity: 'Meeting', title: 'Design review', start: '13:30', minutes: 45, freq: 'weekly', weekdays: [2, 4] },
+  { group: 'team', activity: 'Meeting', title: 'Release sync', start: '14:00', minutes: 30, freq: 'weekly', weekdays: [4] },
   { group: 'team', activity: 'Meeting', title: 'Client call', start: '16:00', minutes: 45, freq: 'weekly', weekdays: [4], priority: 'high' },
   { group: 'team', activity: 'Lunch', title: 'Team lunch', start: '12:30', minutes: 60, freq: 'weekly', weekdays: [5] },
   { group: 'club', activity: 'Run', title: 'Interval session', start: '18:30', minutes: 60, freq: 'weekly', weekdays: [2, 4] },
