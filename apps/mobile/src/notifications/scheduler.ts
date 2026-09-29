@@ -1,64 +1,27 @@
-import {
-  SCHEDULE_BUDGET,
-  addDays,
-  expandRules,
-  planFingerprint,
-  planNotifications,
-  todayIn,
-  type Activity,
-  type Id,
-  type PlannedNotification,
-} from '@scheduler/core';
+import { mergePlans, planFingerprint } from '@scheduler/core';
 import * as Notifications from 'expo-notifications';
 import Storage from 'expo-sqlite/kv-store';
-import {
-  activeActivitiesQuery,
-  activeOverridesQuery,
-  activeRemindersQuery,
-  activeRulesQuery,
-  settingsQuery,
-  toActivity,
-  toOverride,
-  toRule,
-  toSettings,
-  FALLBACK_SETTINGS,
-} from '@/db';
+import { ensureDigestCategories, ensureHabitCategories } from './categories';
+import { loadDigestPlan } from './loadDigestPlan';
+import { loadEventPlan } from './loadEventPlan';
+import { loadFocusPlan } from './loadFocusPlan';
+import { loadHabitPlan, loadHabits } from './loadHabitPlan';
+import { loadSettings } from './loadSettings';
 import { hasNotificationPermission, requestNotificationPermission } from './permissions';
 
 const FINGERPRINT_KEY = 'notifications.fingerprint';
-const HORIZON_DAYS = 7;
 
-async function loadPlan(now: Date): Promise<PlannedNotification[]> {
-  const [rules, overrides, reminders, activities, settingsRows] = await Promise.all([
-    activeRulesQuery,
-    activeOverridesQuery,
-    activeRemindersQuery,
-    activeActivitiesQuery,
-    settingsQuery.limit(1),
+async function loadPlan(now: Date) {
+  const settings = await loadSettings();
+  const habits = await loadHabits();
+  const [event, habit, digest] = await Promise.all([
+    loadEventPlan(now, settings),
+    loadHabitPlan(now, settings, habits),
+    loadDigestPlan(now, settings),
   ]);
-
-  const settings = settingsRows[0] ? toSettings(settingsRows[0]) : FALLBACK_SETTINGS;
-  const from = todayIn(settings.timeZone, now);
-  const activityIndex = new Map<Id, Activity>(
-    activities.map((row) => {
-      const activity = toActivity(row);
-      return [activity.id, activity];
-    }),
-  );
-
-  return planNotifications({
-    occurrences: expandRules(rules.map(toRule), overrides.map(toOverride), {
-      from,
-      to: addDays(from, HORIZON_DAYS),
-    }),
-    reminders,
-    activities: activityIndex,
-    defaultReminders: settings.defaultReminders,
-    quietHours: settings.quietHours,
-    timeZone: settings.timeZone,
-    now,
-    budget: SCHEDULE_BUDGET,
-  });
+  await ensureHabitCategories(habits);
+  await ensureDigestCategories();
+  return mergePlans({ event, habit, digest, focus: loadFocusPlan(now) });
 }
 
 export interface SyncResult {
@@ -97,7 +60,8 @@ export async function syncNotifications(options: SyncOptions = {}): Promise<Sync
       content: {
         title: item.title,
         body: item.body,
-        data: { ruleId: item.ruleId, occurrenceKey: item.occurrenceKey },
+        categoryIdentifier: item.categoryId,
+        data: { ...item.data, kind: item.kind },
       },
       trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: item.fireAt },
     });

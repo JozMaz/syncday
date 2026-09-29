@@ -1,19 +1,24 @@
 import type { Activity, DefaultReminder, Id, Occurrence, QuietHours, Reminder } from '../domain';
-import { formatMinutes, normalizeMinute, toInstant, type Minutes } from '../time';
+import { formatMinutes, toInstant } from '../time';
+import { inQuietHours } from './quiet';
 
 export const IOS_PENDING_LIMIT = 64;
 
 /** Headroom under the OS cap, which the system also draws from. */
 export const SCHEDULE_BUDGET = 50;
 
+export type NotificationKind = 'event' | 'habit' | 'digest' | 'focus';
+
 export interface PlannedNotification {
   id: string;
-  ruleId: Id;
-  occurrenceKey: string;
-  activityId: Id;
+  kind: NotificationKind;
   fireAt: Date;
   title: string;
   body: string;
+  /** Picks the action buttons iOS shows under the notification. */
+  categoryId?: string;
+  /** Handed back when the notification is tapped or one of its actions is chosen. */
+  data: Record<string, string>;
 }
 
 export interface PlanInput {
@@ -25,15 +30,6 @@ export interface PlanInput {
   timeZone: string;
   now: Date;
   budget?: number;
-}
-
-function inQuietHours(minute: Minutes, quietHours: QuietHours): boolean {
-  if (!quietHours.enabled) return false;
-  const { fromMinute, toMinute } = quietHours;
-  const m = normalizeMinute(minute);
-  return fromMinute <= toMinute
-    ? m >= fromMinute && m < toMinute
-    : m >= fromMinute || m < toMinute;
 }
 
 function groupReminders(reminders: Reminder[]): Map<Id, Reminder[]> {
@@ -83,9 +79,12 @@ export function planNotifications(input: PlanInput): PlannedNotification[] {
 
       planned.push({
         id: `${occurrence.key}:${spec.anchor}:${spec.offsetMin}`,
-        ruleId: occurrence.ruleId,
-        occurrenceKey: occurrence.key,
-        activityId: occurrence.activityId,
+        kind: 'event',
+        data: {
+          ruleId: occurrence.ruleId,
+          occurrenceKey: occurrence.key,
+          activityId: occurrence.activityId,
+        },
         fireAt,
         title: occurrence.title ?? activity.name,
         body: `${describe(spec.offsetMin, spec.anchor)} · ${formatMinutes(occurrence.startMinute)}`,

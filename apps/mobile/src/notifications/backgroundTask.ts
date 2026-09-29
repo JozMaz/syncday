@@ -1,11 +1,14 @@
 import * as BackgroundTask from 'expo-background-task';
 import * as TaskManager from 'expo-task-manager';
+import { sync } from '@/sync/engine';
 import { syncNotifications } from './scheduler';
 
 export const NOTIFICATION_REFRESH_TASK = 'scheduler.notifications.refresh';
 
 TaskManager.defineTask(NOTIFICATION_REFRESH_TASK, async () => {
   try {
+    // Pull first, so a goal set on another phone is scheduled here without opening the app.
+    await sync().catch(() => undefined);
     await syncNotifications();
     return BackgroundTask.BackgroundTaskResult.Success;
   } catch {
