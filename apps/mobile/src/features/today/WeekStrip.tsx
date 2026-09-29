@@ -1,23 +1,8 @@
-import { addDays, parseLocalDate, startOfIsoWeek, type LocalDate } from '@scheduler/core';
-import { useCallback, useMemo, useState } from 'react';
-import { View } from 'react-native';
-import { GestureDetector } from 'react-native-gesture-handler';
-import Animated, {
-  interpolateColor,
-  useAnimatedStyle,
-  useDerivedValue,
-  withSpring,
-  withTiming,
-  type SharedValue,
-} from 'react-native-reanimated';
-import { useTheme } from '@/theme';
-import { Column, Pressable, Row, SPRING, Text, TIMING } from '@/ui';
-import { useWeekSwipe } from './useWeekSwipe';
-
-const LETTERS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
-const DOT = 36;
-/** Caption line height plus the column gap above the day number. */
-const LETTER_HEIGHT = 17 + 4;
+import { addDays, type LocalDate } from '@scheduler/core';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { FlatList, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
+import { WeekPage } from './WeekPage';
+import { mondayAt, WEEK_COUNT, weekIndexOf } from './weekPaging';
 
 interface Props {
   date: LocalDate;
@@ -25,120 +10,73 @@ interface Props {
   onSelect: (date: LocalDate) => void;
 }
 
-interface CellProps {
-  day: LocalDate;
-  letter: string;
-  index: number;
-  selectedIndex: SharedValue<number>;
-  isToday: boolean;
-  onPress: () => void;
-}
+/** Weekday letter, gap and day dot: the page's height before it has been measured. */
+const STRIP_HEIGHT = 17 + 4 + 36;
 
-function DayCell({ day, letter, index, selectedIndex, isToday, onPress }: CellProps) {
-  const theme = useTheme();
-  const { day: dayNumber } = parseLocalDate(day);
+const PAGES = Array.from({ length: WEEK_COUNT }, (_, index) => index);
 
-  // interpolateColor needs a plain number, so the timing drives a shared value
-  // rather than being passed in as an animation object.
-  const progress = useDerivedValue(() =>
-    withTiming(selectedIndex.value === index ? 1 : 0, TIMING.fast),
-  );
-
-  const labelStyle = useAnimatedStyle(() => ({
-    color: interpolateColor(progress.value, [0, 1], [theme.color.text, theme.color.onAccent]),
-  }));
-
-  return (
-    <Pressable onPress={onPress} haptic="selection" dimOnPress={false} style={{ flex: 1 }}>
-      <Column gap="xs" align="center">
-        <Text variant="caption" color="tertiary">
-          {letter}
-        </Text>
-
-        <View
-          style={{
-            width: DOT,
-            height: DOT,
-            borderRadius: DOT / 2,
-            alignItems: 'center',
-            justifyContent: 'center',
-            borderWidth: isToday ? 1.5 : 0,
-            borderColor: theme.color.accent,
-          }}
-        >
-          <Animated.Text style={[theme.type.callout, labelStyle]}>{dayNumber}</Animated.Text>
-        </View>
-      </Column>
-    </Pressable>
-  );
-}
-
+/**
+ * The week as a pager: the neighbouring weeks ride in under the finger while
+ * swiping, and settling on one moves the selection to the same weekday there.
+ * Changing the day any other way scrolls the pager to follow.
+ */
 export function WeekStrip({ date, today, onSelect }: Props) {
-  const theme = useTheme();
   const [width, setWidth] = useState(0);
+  const list = useRef<FlatList<number>>(null);
+  // Anchored once, so page numbers stay put while the day changes.
+  const anchor = useRef(today).current;
+  const index = weekIndexOf(anchor, date);
+  const shown = useRef(index);
 
-  const days = useMemo(() => {
-    const monday = startOfIsoWeek(date);
-    return Array.from({ length: 7 }, (_, index) => addDays(monday, index));
-  }, [date]);
+  useEffect(() => {
+    if (width === 0 || shown.current === index) return;
+    shown.current = index;
+    list.current?.scrollToIndex({ index, animated: true });
+  }, [index, width]);
 
-  const turn = useCallback((direction: 1 | -1) => onSelect(addDays(date, direction * 7)), [date, onSelect]);
-  const swipe = useWeekSwipe(width, turn);
-
-  const index = days.indexOf(date);
-  const selectedIndex = useDerivedValue(() => index, [index]);
-  // No gap between cells, so a cell is exactly one seventh of the row and the
-  // highlight cannot accumulate drift across the week.
-  const cell = width / days.length;
-
-  // The highlight is one view that glides between cells, the way Calendar moves
-  // its selection rather than repainting each day.
-  const highlightStyle = useAnimatedStyle(() => ({
-    opacity: withTiming(cell > 0 && index >= 0 ? 1 : 0, TIMING.fast),
-    transform: [
-      { translateX: withSpring(index * cell + (cell - DOT) / 2, SPRING.gentle) },
-    ],
-  }));
+  const settle = useCallback(
+    (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+      if (width === 0) return;
+      const page = Math.round(event.nativeEvent.contentOffset.x / width);
+      if (page === shown.current) return;
+      const weeks = page - shown.current;
+      shown.current = page;
+      onSelect(addDays(date, weeks * 7));
+    },
+    [width, date, onSelect],
+  );
 
   return (
-    <GestureDetector gesture={swipe.gesture}>
-      <Animated.View
-        onLayout={(event) => setWidth(event.nativeEvent.layout.width)}
-        style={swipe.style}
-      >
-        <Animated.View
-          pointerEvents="none"
-          style={[
-            {
-              position: 'absolute',
-              // `left: 0` pins the origin explicitly; without it an absolutely
-              // positioned child is placed by the parent's alignment rules, which
-              // silently shifts the whole track.
-              left: 0,
-              top: LETTER_HEIGHT,
-              width: DOT,
-              height: DOT,
-              borderRadius: DOT / 2,
-              backgroundColor: theme.color.accent,
-            },
-            highlightStyle,
-          ]}
-        />
-
-        <Row align="center">
-          {days.map((day, position) => (
-            <DayCell
-              key={day}
-              day={day}
-              letter={LETTERS[position] ?? ''}
-              index={position}
-              selectedIndex={selectedIndex}
-              isToday={day === today}
-              onPress={() => onSelect(day)}
+    <View
+      onLayout={(event) => setWidth(event.nativeEvent.layout.width)}
+      style={{ minHeight: STRIP_HEIGHT }}
+    >
+      {width > 0 ? (
+        <FlatList
+          ref={list}
+          data={PAGES}
+          horizontal
+          pagingEnabled
+          showsHorizontalScrollIndicator={false}
+          extraData={`${date}${today}`}
+          initialScrollIndex={index}
+          getItemLayout={(_, page) => ({ length: width, offset: width * page, index: page })}
+          keyExtractor={(page) => String(page)}
+          initialNumToRender={1}
+          windowSize={3}
+          maxToRenderPerBatch={3}
+          onMomentumScrollEnd={settle}
+          renderItem={({ item: page }) => (
+            <WeekPage
+              monday={mondayAt(anchor, page)}
+              date={date}
+              today={today}
+              width={width}
+              onSelect={onSelect}
             />
-          ))}
-        </Row>
-      </Animated.View>
-    </GestureDetector>
+          )}
+        />
+      ) : null}
+    </View>
   );
 }
