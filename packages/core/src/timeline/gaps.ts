@@ -1,4 +1,3 @@
-import type { DaySegment } from '../domain';
 import { MINUTES_PER_DAY, type Minutes } from '../time';
 
 export interface Gap {
@@ -6,7 +5,10 @@ export interface Gap {
   endMinute: Minutes;
 }
 
-function mergeCoverage(segments: DaySegment[]): Gap[] {
+/** Anything with a start and an end, a day segment included. */
+export type Span = Gap;
+
+function mergeCoverage(segments: readonly Span[]): Gap[] {
   const merged: Gap[] = [];
   for (const segment of segments) {
     const last = merged[merged.length - 1];
@@ -24,7 +26,7 @@ export interface GapOptions {
   includeEdges?: boolean;
 }
 
-export function findGaps(segments: DaySegment[], options: GapOptions = {}): Gap[] {
+export function findGaps(segments: readonly Span[], options: GapOptions = {}): Gap[] {
   const { minMinutes = 10, includeEdges = false } = options;
   const covered = mergeCoverage(segments);
   const gaps: Gap[] = [];
