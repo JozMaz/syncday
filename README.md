@@ -1,6 +1,6 @@
 # Scheduler
 
-iOS-first day planner. Local-first SQLite, Hono API on Cloudflare Workers, Neon Postgres.
+Day planner for iOS and Android. Local-first SQLite, Hono API on Cloudflare Workers, Neon Postgres.
 
 ## Running the app
 
@@ -14,6 +14,26 @@ pnpm start    # dev server for subsequent runs
 
 `pnpm ios` is only needed after a fresh clone or when native dependencies change.
 Day to day, `pnpm start` and pressing `i` is enough.
+
+### Android
+
+```bash
+export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
+pnpm android  # native build + install on a running emulator
+adb reverse tcp:8081 tcp:8081 && adb reverse tcp:8787 tcp:8787
+```
+
+The emulator reaches Metro and a local API only through `adb reverse`, and the
+mapping can drop when the emulator restarts; `fetch failed … 127.0.0.1:8787`
+means run it again. A physical phone needs `EXPO_PUBLIC_API_URL` pointing at
+the Mac's LAN address or the deployed Worker.
+
+Android follows the classic Telegram for Android look rather than copying iOS:
+full-width list bands with the section title inside, ripples, a start-aligned
+action bar, a floating action button, and Material bottom sheets in place of
+action sheets. Screens are shared; only the primitives in `src/ui` (and a few
+navigation helpers) have `*.android.tsx` variants, with their props in a shared
+`*.types.ts` so the two cannot drift.
 
 **Port 8081 must be free.** If a stale Metro is holding it:
 
@@ -100,10 +120,21 @@ the curated picker catalogue, typed as `SFSymbol` so a mistyped name fails the
 build.
 
 `Icon` itself accepts a plain string, because a symbol read back from the
-database is arbitrary user data. On Android it falls back to a placeholder
-glyph — a real Material mapping is still to do.
+database is arbitrary user data. SF Symbol names stay the stored key on both
+platforms; Android draws the nearest Material Community icon from
+`src/ui/icons/sfToMaterial.ts`, and a test fails if the catalogue or a preset
+in `core` has no mapping.
 
 ## Things that will bite you
+
+- **Metro misses a new `*.android.tsx` for a module it has already resolved.**
+  Restart it with `--clear` after adding a platform variant. It also tries
+  `.android.ts` → `.ts` → `.android.tsx`, so keep both variants on the same
+  extension or the iOS file wins on Android.
+- **Android widgets and the running-timer notification are native.** expo-widgets
+  only renders on iOS; `apps/mobile/modules/scheduler-android` holds the Glance
+  widgets, the ongoing countdown that stands in for the Live Activity, and the
+  exact-alarm check. The app feeds both platforms the same timeline.
 
 - **Native builds are required** for widgets, glass effects and calendar access.
   Expo Go cannot run this app.
