@@ -1,5 +1,5 @@
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 import { useSyncState } from '@/sync';
 import { useTheme } from '@/theme';
@@ -17,9 +17,13 @@ export function SampleDataScreen() {
   const { runNow } = useSyncState();
   const { reset } = useLocalSearchParams<{ reset?: string }>();
   const [message, setMessage] = useState('Loading sample data…');
+  // Sync state changes while seeding re-render this screen; it must seed once.
+  const started = useRef(false);
 
   useEffect(() => {
     if (!__DEV__) return router.replace('/');
+    if (started.current) return;
+    started.current = true;
     if (hasSampleData() && reset !== '1') {
       setMessage('Sample data is already loaded.');
       return;

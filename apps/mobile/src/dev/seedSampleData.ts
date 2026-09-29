@@ -10,6 +10,8 @@ import {
 } from '@scheduler/core';
 import {
   activeActivitiesQuery,
+  activeGroupsQuery,
+  activeRulesQuery,
   activeHabitsQuery,
   addChecklistItem,
   createActivity,
@@ -22,22 +24,23 @@ import {
   logHabit,
   markOccurrence,
   settingsQuery,
+  toRule,
   toSettings,
 } from '@/db';
 import { createGroup, deleteGroup } from '@/sync';
 import { kv } from '@/storage/kv';
 import { chance, daysBetween, minutesOf, occursOn } from './sampleDays';
 import { SAMPLE_GROUP_EVENTS, SAMPLE_GROUPS } from './sampleGroups';
+import { isSampleRule, SAMPLE_GROUP_NAMES } from './sampleMatch';
 import { SAMPLE_HABITS, SAMPLE_WEEK, type SampleEvent, type SampleGroupKey } from './sampleWeek';
 
 const SEEDED_KEY = 'dev.sampleData';
 /** Two weeks of history behind this one, so Insights and streaks have something to show. */
 const HISTORY_DAYS = 14;
 
+/** Habits cannot be told apart from ones the person added, so the seed remembers its own. */
 interface Seeded {
-  rules: string[];
   habits: string[];
-  groups: string[];
 }
 
 export function hasSampleData(): boolean {
@@ -137,26 +140,39 @@ export async function seedSampleData(): Promise<void> {
 
   const groups = await seedGroups();
 
-  const rules: string[] = [];
   for (const event of [...SAMPLE_WEEK, ...SAMPLE_GROUP_EVENTS]) {
     const personal = activities.get(event.activity);
     if (!personal) continue;
     const groupId = event.group ? (groups.get(event.group) ?? null) : null;
     const activityId = await ensureActivityInGroup(personal, groupId);
-    const id = await seedEvent(event, activityId, groupId, monday, today);
-    if (id) rules.push(id);
+    await seedEvent(event, activityId, groupId, monday, today);
   }
 
   const habits = await seedHabits(today, timeZone);
-  kv.set(SEEDED_KEY, JSON.stringify({ rules, habits, groups: [...groups.values()] } satisfies Seeded));
+  kv.set(SEEDED_KEY, JSON.stringify({ habits } satisfies Seeded));
 }
 
+/**
+ * Takes the sample data back out: the sample groups by name with everything in
+ * them, personal events that match the sample week exactly, and the habits the
+ * seed created. Finding them rather than trusting a saved list also clears
+ * copies left by an earlier run.
+ */
 export async function removeSampleData(): Promise<void> {
+  const groups = (await activeGroupsQuery).filter((row) => SAMPLE_GROUP_NAMES.has(row.name));
+  const groupIds = new Set(groups.map((row) => row.id));
+  const activityNames = new Map((await activeActivitiesQuery).map((row) => [row.id, row.name]));
+
+  for (const rule of (await activeRulesQuery).map(toRule)) {
+    const sample = rule.groupId
+      ? groupIds.has(rule.groupId)
+      : isSampleRule(rule, activityNames.get(rule.activityId));
+    if (sample) await deleteRule(rule.id);
+  }
+
   const raw = kv.get(SEEDED_KEY);
-  if (!raw) return;
-  const seeded = JSON.parse(raw) as Seeded;
-  for (const id of seeded.rules) await deleteRule(id);
-  for (const id of seeded.habits) await deleteHabit(id);
-  for (const id of seeded.groups ?? []) await deleteGroup(id).catch(() => undefined);
+  const seeded = raw ? (JSON.parse(raw) as Seeded) : null;
+  for (const id of seeded?.habits ?? []) await deleteHabit(id);
+  for (const group of groups) await deleteGroup(group.id).catch(() => undefined);
   kv.remove(SEEDED_KEY);
 }
