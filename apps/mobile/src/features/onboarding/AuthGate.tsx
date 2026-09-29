@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { usePathname } from 'expo-router';
 import { useSession } from '@/sync';
 import { BootScreen } from '@/providers/BootScreen';
+import { AccountTypeFlow } from './AccountTypeFlow';
 import { AuthScreen } from './AuthScreen';
 import { ProfileSetupScreen } from './ProfileSetupScreen';
 
@@ -23,5 +24,6 @@ export function AuthGate({ children }: { children: ReactNode }) {
   // An account without a name has nothing to show next to a shared event, so
   // the profile step stands between signing up and the app itself.
   if (!account.onboarded) return <ProfileSetupScreen />;
+  if (!account.accountType) return <AccountTypeFlow />;
   return <>{children}</>;
 }

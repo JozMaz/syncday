@@ -48,14 +48,21 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  // Stored as well as held, so a step finished just before the app is closed
+  // does not come back on the next launch.
+  const adopt = useCallback((next: Account) => {
+    setAccount(next);
+    void writeAccount(next);
+  }, []);
+
   const leave = useCallback(async () => {
     await endSession();
     setAccount(null);
   }, []);
 
   const value = useMemo<SessionState>(
-    () => ({ account, loading, adopt: setAccount, refresh, leave }),
-    [account, loading, refresh, leave],
+    () => ({ account, loading, adopt, refresh, leave }),
+    [account, loading, adopt, refresh, leave],
   );
 
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;

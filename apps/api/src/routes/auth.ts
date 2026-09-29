@@ -70,6 +70,7 @@ export function toAccount(user: UserRow) {
     emailVerified: user.emailVerified,
     onboarded: user.onboardedAt !== null,
     plan: user.plan,
+    accountType: user.accountType,
   };
 }
 

@@ -1,4 +1,4 @@
-import type { ColorKey, Profile } from '@scheduler/core';
+import type { AccountType, ColorKey, Profile } from '@scheduler/core';
 import Storage from 'expo-sqlite/kv-store';
 
 export interface Account {
@@ -14,6 +14,8 @@ export interface Account {
   /** False until the profile step has been through; it gates the app, not sign-in. */
   onboarded: boolean;
   plan: 'free' | 'pro';
+  /** Null until they have said how they will use the app. */
+  accountType: AccountType | null;
 }
 
 const ACCOUNT_KEY = 'auth.account';
