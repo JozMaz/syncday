@@ -106,7 +106,7 @@ export const en = {
   'auth.registerTitle': 'Create your account',
   'auth.registerBody': 'Your schedule syncs to your account, and a group needs a name to put next to what you add.',
 
-  'onboarding.title': 'Scheduler',
+  'onboarding.title': 'Dayo',
   'onboarding.body': 'Plan your day in blocks, get reminded, and share a schedule with the people it involves.',
   'onboarding.footer': 'Your schedule syncs to your account so it follows you between devices.',
 
@@ -207,7 +207,7 @@ export const en = {
   'common.cancel': 'Cancel',
   'common.save': 'Save',
   'common.delete': 'Delete',
-  'errors.offline': "Can't reach Scheduler. Check your internet connection and try again.",
+  'errors.offline': "Can't reach Dayo. Check your internet connection and try again.",
   'errors.server': 'Something went wrong on our side. Please try again in a moment.',
   'errors.generic': 'Something went wrong. Please try again.',
   'common.edit': 'Edit',
@@ -278,7 +278,7 @@ export const en = {
   'focus.action': 'Focus',
   'focus.lockScreen': 'On Lock Screen',
 
-  'accountType.title': 'How will you use Scheduler?',
+  'accountType.title': 'How will you use Dayo?',
   'accountType.body': 'We will shape it around you. You can change this any time.',
   'accountType.continue': 'Continue',
   'accountType.setting': 'Account type',
@@ -367,7 +367,7 @@ export const en = {
   'newGroup.create': 'Create group',
   'newGroup.createAndInvite': 'Create and invite {count}',
 
-  'premium.title': 'Scheduler Pro',
+  'premium.title': 'Dayo Pro',
   'premium.titleFamily': 'Family Pro',
   'premium.titleBusiness': 'Team Pro',
   'premium.titleGroup': 'Group Pro',

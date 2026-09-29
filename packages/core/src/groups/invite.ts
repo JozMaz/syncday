@@ -39,5 +39,5 @@ export function inviteLink(token: string, scheme = 'scheduler'): string {
 
 export function inviteMessage(groupName: string, link: string, from: string | null): string {
   const who = from ? `${from} invited you` : 'You are invited';
-  return `${who} to the "${groupName}" schedule on Scheduler.\n\n${link}`;
+  return `${who} to the "${groupName}" schedule on Dayo.\n\n${link}`;
 }

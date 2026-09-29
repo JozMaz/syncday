@@ -3,7 +3,7 @@ import type { ExpoConfig } from 'expo/config';
 const BUNDLE_ID = 'com.josh.scheduler';
 
 const config: ExpoConfig = {
-  name: 'Scheduler',
+  name: 'Dayo',
   slug: 'scheduler',
   version: '0.1.0',
   scheme: 'scheduler',
@@ -38,8 +38,8 @@ const config: ExpoConfig = {
     [
       'expo-image-picker',
       {
-        photosPermission: 'Scheduler uses your photos so you can pick a profile picture.',
-        cameraPermission: 'Scheduler uses your camera so you can take a profile picture.',
+        photosPermission: 'Dayo uses your photos so you can pick a profile picture.',
+        cameraPermission: 'Dayo uses your camera so you can take a profile picture.',
       },
     ],
     'expo-sqlite',
@@ -55,7 +55,7 @@ const config: ExpoConfig = {
     [
       'expo-calendar',
       {
-        calendarPermission: 'Scheduler reads your calendar so you can import existing events into your day.',
+        calendarPermission: 'Dayo reads your calendar so you can import existing events into your day.',
       },
     ],
     [

@@ -18,9 +18,9 @@ export interface EmailSender {
 
 function inviteHtml({ groupName, invitedBy, link }: InviteEmail): string {
   const who = invitedBy ? `${invitedBy} invited you` : 'You have been invited';
-  return `<p>${who} to the <strong>${groupName}</strong> schedule on Scheduler.</p>
+  return `<p>${who} to the <strong>${groupName}</strong> schedule on Dayo.</p>
 <p><a href="${link}">Open the invitation</a></p>
-<p>If the link does not open, paste this into Scheduler: ${link}</p>`;
+<p>If the link does not open, paste this into Dayo: ${link}</p>`;
 }
 
 /**
@@ -49,23 +49,23 @@ export function resendSender(apiKey: string, from: string): EmailSender {
 
   return {
     sendInvite: (message) =>
-      send(message.to, `Join "${message.groupName}" on Scheduler`, inviteHtml(message)),
+      send(message.to, `Join "${message.groupName}" on Dayo`, inviteHtml(message)),
 
     sendVerification: (message) =>
       send(
         message.to,
-        'Confirm your email for Scheduler',
+        'Confirm your email for Dayo',
         linkHtml(
           'Open this link to confirm this address belongs to you.',
           message.link,
-          'If you did not create a Scheduler account, ignore this message.',
+          'If you did not create a Dayo account, ignore this message.',
         ),
       ),
 
     sendPasswordReset: (message) =>
       send(
         message.to,
-        'Reset your Scheduler password',
+        'Reset your Dayo password',
         linkHtml(
           'Open this link to choose a new password. It works once and expires in an hour.',
           message.link,
