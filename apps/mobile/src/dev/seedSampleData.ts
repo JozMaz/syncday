@@ -17,15 +17,18 @@ import {
   createRule,
   deleteHabit,
   deleteRule,
+  ensureActivityInGroup,
   FALLBACK_SETTINGS,
   logHabit,
   markOccurrence,
   settingsQuery,
   toSettings,
 } from '@/db';
+import { createGroup, deleteGroup } from '@/sync';
 import { kv } from '@/storage/kv';
 import { chance, daysBetween, minutesOf, occursOn } from './sampleDays';
-import { SAMPLE_HABITS, SAMPLE_WEEK, type SampleEvent } from './sampleWeek';
+import { SAMPLE_GROUP_EVENTS, SAMPLE_GROUPS } from './sampleGroups';
+import { SAMPLE_HABITS, SAMPLE_WEEK, type SampleEvent, type SampleGroupKey } from './sampleWeek';
 
 const SEEDED_KEY = 'dev.sampleData';
 /** Two weeks of history behind this one, so Insights and streaks have something to show. */
@@ -34,6 +37,7 @@ const HISTORY_DAYS = 14;
 interface Seeded {
   rules: string[];
   habits: string[];
+  groups: string[];
 }
 
 export function hasSampleData(): boolean {
@@ -50,7 +54,21 @@ async function activityIds(): Promise<Map<string, string>> {
   return byName;
 }
 
-async function seedEvent(event: SampleEvent, activityId: string, monday: LocalDate, today: LocalDate) {
+async function seedGroups(): Promise<Map<SampleGroupKey, string>> {
+  const ids = new Map<SampleGroupKey, string>();
+  for (const [key, name] of Object.entries(SAMPLE_GROUPS) as [SampleGroupKey, string][]) {
+    ids.set(key, (await createGroup(name)).id);
+  }
+  return ids;
+}
+
+async function seedEvent(
+  event: SampleEvent,
+  activityId: string,
+  groupId: string | null,
+  monday: LocalDate,
+  today: LocalDate,
+) {
   const first = addDays(monday, -HISTORY_DAYS);
   const rule = await createRule({
     activityId,
@@ -67,7 +85,7 @@ async function seedEvent(event: SampleEvent, activityId: string, monday: LocalDa
     untilDate: null,
     priority: event.priority ?? 'none',
     assigneeId: null,
-    groupId: null,
+    groupId,
   });
   if (!rule) return null;
 
@@ -108,7 +126,7 @@ async function seedHabits(today: LocalDate, timeZone: string): Promise<string[]>
 /**
  * Fills a fresh account with a believable fortnight: a recurring week with
  * most past occurrences ticked off, a few skipped, one-offs with checklists,
- * and habits with streaks. Remembers what it made so it can be taken back.
+ * three groups with their own shared plans, and habits with streaks. Remembers what it made so it can be taken back.
  */
 export async function seedSampleData(): Promise<void> {
   const [settingsRow] = await settingsQuery.limit(1);
@@ -117,16 +135,20 @@ export async function seedSampleData(): Promise<void> {
   const monday = startOfIsoWeek(today);
   const activities = await activityIds();
 
+  const groups = await seedGroups();
+
   const rules: string[] = [];
-  for (const event of SAMPLE_WEEK) {
-    const activityId = activities.get(event.activity);
-    if (!activityId) continue;
-    const id = await seedEvent(event, activityId, monday, today);
+  for (const event of [...SAMPLE_WEEK, ...SAMPLE_GROUP_EVENTS]) {
+    const personal = activities.get(event.activity);
+    if (!personal) continue;
+    const groupId = event.group ? (groups.get(event.group) ?? null) : null;
+    const activityId = await ensureActivityInGroup(personal, groupId);
+    const id = await seedEvent(event, activityId, groupId, monday, today);
     if (id) rules.push(id);
   }
 
   const habits = await seedHabits(today, timeZone);
-  kv.set(SEEDED_KEY, JSON.stringify({ rules, habits } satisfies Seeded));
+  kv.set(SEEDED_KEY, JSON.stringify({ rules, habits, groups: [...groups.values()] } satisfies Seeded));
 }
 
 export async function removeSampleData(): Promise<void> {
@@ -135,5 +157,6 @@ export async function removeSampleData(): Promise<void> {
   const seeded = JSON.parse(raw) as Seeded;
   for (const id of seeded.rules) await deleteRule(id);
   for (const id of seeded.habits) await deleteHabit(id);
+  for (const id of seeded.groups ?? []) await deleteGroup(id).catch(() => undefined);
   kv.remove(SEEDED_KEY);
 }

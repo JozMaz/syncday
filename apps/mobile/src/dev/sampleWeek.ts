@@ -11,7 +11,11 @@ export interface SampleEvent {
   dayOffset?: number;
   priority?: Priority;
   checklist?: string[];
+  /** Key into SAMPLE_GROUPS; personal when absent. */
+  group?: SampleGroupKey;
 }
+
+export type SampleGroupKey = 'family' | 'team' | 'club';
 
 /** An ordinary week: work on weekdays, training three times, a few one-offs. */
 export const SAMPLE_WEEK: readonly SampleEvent[] = [

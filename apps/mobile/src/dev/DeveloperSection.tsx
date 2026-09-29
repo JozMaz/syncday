@@ -26,7 +26,7 @@ export function DeveloperSection() {
   if (!__DEV__) return null;
 
   return (
-    <Section title="Developer" footer="A recurring week, two weeks of ticked-off history and habits with streaks.">
+    <Section title="Developer" footer="A busy week across your own plans and three groups, two weeks of history and habits with streaks.">
       <FormGroup>
         {seeded ? (
           <FormRow label="Remove sample data" destructive disabled={busy} onPress={() => void run(removeSampleData)} />
