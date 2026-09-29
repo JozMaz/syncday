@@ -1,8 +1,8 @@
 import type { Activity, ChecklistItem, DaySegment, MarkOutcome } from '@scheduler/core';
 import { useRef } from 'react';
 import { View } from 'react-native';
-import { clearMark, markOccurrence } from '@/db';
 import { EventCard } from './EventCard';
+import { useDoneToggle } from './useDoneToggle';
 import { useEventPreview, useMeasure } from './EventPreviewContext';
 
 interface Props {
@@ -42,10 +42,7 @@ export function EventPressable({
   const { open } = useEventPreview();
   const { ruleId, occurrenceDate } = segment;
 
-  const toggleDone = () =>
-    void (mark === 'done'
-      ? clearMark(ruleId, occurrenceDate)
-      : markOccurrence(ruleId, occurrenceDate, 'done'));
+  const done = useDoneToggle(segment, mark);
 
   const card = (interactive: boolean) => (
     <EventCard
@@ -54,11 +51,11 @@ export function EventPressable({
       checklist={checklist}
       conflicts={conflicts}
       hideGroup={hideGroup}
-      mark={mark}
+      mark={done.mark}
       nowProgress={nowProgress}
       onPress={interactive ? onPress : undefined}
       onLongPress={interactive ? () => void lift() : undefined}
-      onToggleDone={markable ? toggleDone : undefined}
+      onToggleDone={markable ? done.toggle : undefined}
     />
   );
 
@@ -71,7 +68,7 @@ export function EventPressable({
       date: occurrenceDate,
       repeats,
       canEdit,
-      mark: markable ? mark : undefined,
+      mark: markable ? done.mark : undefined,
       rect,
       render: () => card(false),
     });

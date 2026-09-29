@@ -1,5 +1,4 @@
 import { formatDuration, formatRange, markOf, type NowSnapshot } from '@scheduler/core';
-import { clearMark, markOccurrence } from '@/db';
 import { useActivities, useMarks, useSettings } from '@/hooks';
 import { useTheme } from '@/theme';
 import { t } from '@/i18n';
@@ -8,6 +7,7 @@ import { DoneButton } from './DoneButton';
 import { NextUp } from './NextUp';
 import { NowActions } from './NowActions';
 import { NowIdle } from './NowIdle';
+import { useDoneToggle } from './useDoneToggle';
 
 interface Props {
   snapshot: NowSnapshot;
@@ -20,6 +20,8 @@ export function NowCard({ snapshot, dayComplete }: Props) {
   const marks = useMarks();
   const { timeZone } = useSettings();
   const { current } = snapshot;
+  const stored = current ? markOf(marks, current.ruleId, current.occurrenceDate) : null;
+  const { done, toggle } = useDoneToggle(current, stored);
 
   if (!current) {
     return (
@@ -31,11 +33,6 @@ export function NowCard({ snapshot, dayComplete }: Props) {
 
   const activity = byId.get(current.activityId);
   const ramp = theme.ramp(activity?.color ?? 'graphite');
-  const done = markOf(marks, current.ruleId, current.occurrenceDate) === 'done';
-  const toggle = () =>
-    void (done
-      ? clearMark(current.ruleId, current.occurrenceDate)
-      : markOccurrence(current.ruleId, current.occurrenceDate, 'done'));
 
   return (
     <GlassSurface padded radius="xl">
