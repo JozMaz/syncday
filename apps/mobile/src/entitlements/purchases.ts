@@ -2,16 +2,19 @@ import type { Plan } from '@scheduler/core';
 import { Platform } from 'react-native';
 import Purchases, { type CustomerInfo } from 'react-native-purchases';
 
-const API_KEY = process.env.EXPO_PUBLIC_REVENUECAT_IOS_KEY;
+const API_KEY = Platform.select({
+  ios: process.env.EXPO_PUBLIC_REVENUECAT_IOS_KEY,
+  android: process.env.EXPO_PUBLIC_REVENUECAT_ANDROID_KEY,
+});
 
 /** Must match the entitlement id set up in RevenueCat and read by the webhook. */
 export const PRO_ENTITLEMENT = 'pro';
 
 let configured = false;
 
-/** Off in Expo Go, on Android, and in any build without a key. */
+/** Off in Expo Go and in any build without the platform's store key. */
 export function purchasesEnabled(): boolean {
-  return Platform.OS === 'ios' && Boolean(API_KEY);
+  return Boolean(API_KEY);
 }
 
 export function planFrom(info: CustomerInfo): Plan {

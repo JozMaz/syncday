@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
+import { View } from 'react-native';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useAccount } from '@/features/account';
+import { GOOGLE_CONFIGURED, useAccount } from '@/features/account';
 import { t } from '@/i18n';
 import { useTheme } from '@/theme';
 import { Column, Icon, Pressable, Text } from '@/ui';
@@ -30,77 +31,74 @@ export function AuthScreen() {
   const forgotten = mode === 'forgot';
 
   return (
-    <KeyboardAvoidingView
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+    <KeyboardAwareScrollView
       style={{ flex: 1, backgroundColor: theme.color.bg }}
+      bottomOffset={16}
+      contentContainerStyle={{
+        paddingHorizontal: theme.spacing.xl,
+        paddingTop: insets.top + theme.spacing.xl,
+        paddingBottom: insets.bottom + theme.spacing.xl,
+        gap: theme.spacing.xl,
+      }}
+      keyboardShouldPersistTaps="handled"
+      keyboardDismissMode="interactive"
     >
-      <ScrollView
-        contentContainerStyle={{
-          paddingHorizontal: theme.spacing.xl,
-          paddingTop: insets.top + theme.spacing.xl,
-          paddingBottom: insets.bottom + theme.spacing.xl,
-          gap: theme.spacing.xl,
-        }}
-        keyboardShouldPersistTaps="handled"
-        keyboardDismissMode="interactive"
-      >
-        <Column gap="lg" align="center">
-          <View
-            style={{
-              width: MARK,
-              height: MARK,
-              borderRadius: theme.radius.lg,
-              backgroundColor: theme.ramp(theme.accentKey).soft,
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}
-          >
-            <Icon
-              name="calendar.day.timeline.left"
-              size={32}
-              tint={theme.ramp(theme.accentKey).text}
-            />
-          </View>
+      <Column gap="lg" align="center">
+        <View
+          style={{
+            width: MARK,
+            height: MARK,
+            borderRadius: theme.radius.lg,
+            backgroundColor: theme.ramp(theme.accentKey).soft,
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <Icon
+            name="calendar.day.timeline.left"
+            size={32}
+            tint={theme.ramp(theme.accentKey).text}
+          />
+        </View>
 
-          <Column gap="sm" align="center">
-            <Text variant="title" align="center">
-              {forgotten
-                ? t('auth.forgotTitle')
-                : registering
-                  ? t('auth.registerTitle')
-                  : t('auth.signInTitle')}
+        <Column gap="sm" align="center">
+          <Text variant="title" align="center">
+            {forgotten
+              ? t('auth.forgotTitle')
+              : registering
+                ? t('auth.registerTitle')
+                : t('auth.signInTitle')}
+          </Text>
+          {forgotten ? null : (
+            <Text variant="body" color="secondary" align="center">
+              {registering ? t('auth.registerBody') : t('onboarding.footer')}
             </Text>
-            {forgotten ? null : (
-              <Text variant="body" color="secondary" align="center">
-                {registering ? t('auth.registerBody') : t('onboarding.footer')}
-              </Text>
-            )}
-          </Column>
+          )}
         </Column>
+      </Column>
 
-        {forgotten ? (
-          <ForgotPasswordForm onDone={() => setMode('signIn')} />
-        ) : (
-          <>
-            <SignInButtons account={account} />
+      {forgotten ? (
+        <ForgotPasswordForm onDone={() => setMode('signIn')} />
+      ) : (
+        <>
+          <SignInButtons account={account} />
 
-            <AuthDivider />
+          {account.appleAvailable || GOOGLE_CONFIGURED ? <AuthDivider /> : null}
 
-            {registering ? <RegisterForm onForgot={undefined} /> : (
-              <SignInForm onForgot={() => setMode('forgot')} />
-            )}
+          {registering ? <RegisterForm onForgot={undefined} /> : (
+            <SignInForm onForgot={() => setMode('forgot')} />
+          )}
 
-            <Pressable
-              haptic="selection"
-              onPress={() => setMode(registering ? 'signIn' : 'register')}
-            >
-              <Text variant="callout" tint={theme.color.accent} align="center">
-                {registering ? t('auth.haveAccount') : t('auth.needAccount')}
-              </Text>
-            </Pressable>
-          </>
-        )}
-      </ScrollView>
-    </KeyboardAvoidingView>
+          <Pressable
+            haptic="selection"
+            onPress={() => setMode(registering ? 'signIn' : 'register')}
+          >
+            <Text variant="callout" tint={theme.color.accent} align="center">
+              {registering ? t('auth.haveAccount') : t('auth.needAccount')}
+            </Text>
+          </Pressable>
+        </>
+      )}
+    </KeyboardAwareScrollView>
   );
 }

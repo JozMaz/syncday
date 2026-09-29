@@ -14,7 +14,7 @@ export interface EntitlementState {
 export const EntitlementContext = createContext<EntitlementState | null>(null);
 
 /**
- * Pro if either the App Store or the account says so. The store answers the
+ * Pro if either the app store or the account says so. The store answers the
  * moment a purchase lands; the account follows once the webhook has run, and
  * is what the other devices on the account go by.
  */

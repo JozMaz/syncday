@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ActivityIndicator } from 'react-native';
+import { ActivityIndicator, Platform } from 'react-native';
 import { purchasesEnabled } from '@/entitlements';
 import { t } from '@/i18n';
 import { Column, FilledButton, Pressable, Text } from '@/ui';
@@ -53,7 +53,7 @@ export function PurchaseSection() {
       </Pressable>
 
       <Text variant="caption" color="tertiary" align="center">
-        {t('premium.terms')}
+        {t(Platform.OS === 'android' ? 'premium.termsPlay' : 'premium.terms')}
       </Text>
     </Column>
   );

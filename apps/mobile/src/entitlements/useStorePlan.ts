@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import Purchases, { type CustomerInfo } from 'react-native-purchases';
 import { identifyPurchaser, planFrom, purchasesEnabled } from './purchases';
 
-/** What the App Store says right now, or null before it has answered. */
+/** What the app store says right now, or null before it has answered. */
 export function useStorePlan(accountId: string | null): Plan | null {
   const [plan, setPlan] = useState<Plan | null>(null);
 
