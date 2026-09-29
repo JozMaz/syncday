@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { TextInput, View } from 'react-native';
+import { TextInput } from 'react-native';
+import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import { ROW_HEIGHT, useTheme } from '@/theme';
-import { Icon, Pressable, Row } from '@/ui';
+import { AnimatedCheck, Icon, LAYOUT, Pressable, Row, TIMING } from '@/ui';
 
 interface Props {
   text: string;
@@ -10,35 +11,6 @@ interface Props {
   onRename: (text: string) => void;
   onRemove: () => void;
   editable?: boolean;
-}
-
-function Box({ done, onToggle }: { done: boolean; onToggle?: () => void }) {
-  const theme = useTheme();
-
-  const circle = (
-    <View
-      style={{
-        width: 24,
-        height: 24,
-        borderRadius: 12,
-        alignItems: 'center',
-        justifyContent: 'center',
-        borderWidth: done ? 0 : 1.5,
-        borderColor: theme.color.separator,
-        backgroundColor: done ? theme.color.accent : 'transparent',
-      }}
-    >
-      {done ? <Icon name="checkmark" size={13} tint={theme.color.onAccent} /> : null}
-    </View>
-  );
-
-  if (!onToggle) return circle;
-
-  return (
-    <Pressable haptic="light" onPress={onToggle} dimOnPress={false}>
-      {circle}
-    </Pressable>
-  );
 }
 
 /**
@@ -59,39 +31,45 @@ export function ChecklistRow({ text, done, onToggle, onRename, onRemove, editabl
   };
 
   return (
-    <Row
-      gap="md"
-      align="center"
-      style={{
-        minHeight: ROW_HEIGHT - 8,
-        paddingHorizontal: theme.spacing.lg,
-        paddingVertical: theme.spacing.sm,
-      }}
+    <Animated.View
+      entering={FadeIn.duration(TIMING.base.duration)}
+      exiting={FadeOut.duration(TIMING.fast.duration)}
+      layout={LAYOUT}
     >
-      <Box done={done} onToggle={onToggle} />
-
-      <TextInput
-        value={draft}
-        onChangeText={setDraft}
-        onBlur={commit}
-        onSubmitEditing={commit}
-        returnKeyType="done"
-        editable={editable}
-        placeholder="Item"
-        placeholderTextColor={theme.color.textTertiary}
+      <Row
+        gap="md"
+        align="center"
         style={{
-          ...theme.type.body,
-          flex: 1,
-          color: done ? theme.color.textTertiary : theme.color.text,
-          textDecorationLine: done ? 'line-through' : 'none',
+          minHeight: ROW_HEIGHT - 8,
+          paddingHorizontal: theme.spacing.lg,
+          paddingVertical: theme.spacing.sm,
         }}
-      />
+      >
+        <AnimatedCheck done={done} onToggle={onToggle} />
 
-      {editable ? (
-        <Pressable haptic="light" onPress={onRemove} dimOnPress>
-          <Icon name="xmark" size={13} tint={theme.color.textTertiary} />
-        </Pressable>
-      ) : null}
-    </Row>
+        <TextInput
+          value={draft}
+          onChangeText={setDraft}
+          onBlur={commit}
+          onSubmitEditing={commit}
+          returnKeyType="done"
+          editable={editable}
+          placeholder="Item"
+          placeholderTextColor={theme.color.textTertiary}
+          style={{
+            ...theme.type.body,
+            flex: 1,
+            color: done ? theme.color.textTertiary : theme.color.text,
+            textDecorationLine: done ? 'line-through' : 'none',
+          }}
+        />
+
+        {editable ? (
+          <Pressable haptic="light" onPress={onRemove} dimOnPress>
+            <Icon name="xmark" size={13} tint={theme.color.textTertiary} />
+          </Pressable>
+        ) : null}
+      </Row>
+    </Animated.View>
   );
 }

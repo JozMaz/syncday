@@ -1,4 +1,4 @@
-import { Children, Fragment, type ReactNode } from 'react';
+import { Children, Fragment, isValidElement, type ReactNode } from 'react';
 import { useTheme } from '@/theme';
 import { Separator } from './Separator';
 import { Surface } from './Surface';
@@ -16,7 +16,8 @@ export function FormGroup({ children, inset }: Props) {
   return (
     <Surface radius="lg">
       {items.map((child, index) => (
-        <Fragment key={index}>
+        // The child's own key, so a row keeps its identity when one above it goes.
+        <Fragment key={isValidElement(child) && child.key !== null ? child.key : index}>
           {index > 0 ? <Separator inset={inset ?? theme.spacing.lg} /> : null}
           {child}
         </Fragment>

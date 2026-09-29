@@ -2,12 +2,11 @@ import type { ReactNode } from 'react';
 import type { StyleProp, ViewStyle } from 'react-native';
 import Animated, {
   FadeOut,
-  LinearTransition,
   withDelay,
   withTiming,
   type EntryAnimationsValues,
 } from 'react-native-reanimated';
-import { RISE, TIMING } from './motion';
+import { LAYOUT, RISE, TIMING } from './motion';
 
 interface Props {
   children: ReactNode;
@@ -36,7 +35,7 @@ export function Appear({ children, style, index = 0, staggerMs = 28 }: Props) {
       style={style}
       entering={rising(index * staggerMs)}
       exiting={FadeOut.duration(TIMING.fast.duration)}
-      layout={LinearTransition.duration(TIMING.base.duration)}
+      layout={LAYOUT}
     >
       {children}
     </Animated.View>

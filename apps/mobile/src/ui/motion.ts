@@ -1,4 +1,4 @@
-import { Easing } from 'react-native-reanimated';
+import { Easing, LinearTransition } from 'react-native-reanimated';
 
 /**
  * One timing curve for the whole app. iOS motion is short and eased-out: the
@@ -17,3 +17,6 @@ export const SPRING = {
 
 /** Distance a view travels when it fades in from below. */
 export const RISE = 8;
+
+/** Springy reflow when a list item appears, leaves or changes height. */
+export const LAYOUT = LinearTransition.springify().damping(20).stiffness(180).mass(0.9);

@@ -7,7 +7,7 @@ export function EmptyDay() {
 
   return (
     <Column gap="md" align="center" style={{ paddingVertical: theme.spacing.xxl * 2 }}>
-      <Icon name="calendar.badge.plus" size={38} tint={theme.color.textTertiary} />
+      <Icon name="calendar.badge.plus" size={38} tint={theme.color.textTertiary} effect="bounce" />
       <Column gap="xs" align="center">
         <Text variant="headline" color="secondary">
           {t('today.emptyTitle')}
