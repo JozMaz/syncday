@@ -71,6 +71,13 @@ const config: ExpoConfig = {
             ],
             contentMarginsDisabled: false,
           },
+          {
+            name: 'Habits',
+            displayName: 'Habits',
+            description: 'Your water and daily goals at a glance.',
+            supportedFamilies: ['systemSmall', 'systemMedium'],
+            contentMarginsDisabled: false,
+          },
         ],
       },
     ],

@@ -2,12 +2,13 @@ import type { LocalDate } from '@scheduler/core';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback } from 'react';
 import { modifyOccurrence, updateRule } from '@/db';
+import { RsvpSection } from '@/features/club';
 import { LiveChecklist, NoteField } from '@/features/details';
 import { SharedBadge } from '@/features/groups';
 import { useCanEdit, useChecklist } from '@/hooks';
 import { headerButton } from '@/navigation/headerItems';
 import { t } from '@/i18n';
-import { Column, FormScreen, Section, Text } from '@/ui';
+import { Column, FormGroup, FormRow, FormScreen, Icon, Section, Text } from '@/ui';
 import { EventSummary } from './EventSummary';
 import { useEventDetail } from './useEventDetail';
 
@@ -91,6 +92,27 @@ export function EventDetailScreen() {
               />
             }
           />
+
+          <RsvpSection ruleId={id} date={detail.date} groupId={detail.rule.groupId} />
+
+          <FormGroup>
+            <FormRow
+              label={t('focus.action')}
+              showChevron
+              onPress={() =>
+                router.push({
+                  pathname: '/focus',
+                  params: {
+                    ruleId: id,
+                    activityId: detail.activity?.id,
+                    title: detail.title,
+                  },
+                })
+              }
+            >
+              <Icon name="timer" size={15} effect="bounce" />
+            </FormRow>
+          </FormGroup>
 
           <Section
             title={scope ? 'Note for this day' : 'Note'}
