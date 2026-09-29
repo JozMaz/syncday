@@ -1,13 +1,13 @@
 import { createLiveActivity, type LiveActivity } from 'expo-widgets';
 import { Platform } from 'react-native';
 import { TimerActivity } from './TimerActivityLayout';
-import type { TimerActivityProps } from './timerActivityTypes';
+import type { TimerActivityProps, TimerSlot } from './timerActivityTypes';
 
 export const TIMER_ACTIVITY = 'TimerActivity';
 
 const factory = Platform.OS === 'ios' ? createLiveActivity(TIMER_ACTIVITY, TimerActivity) : null;
 
-export type TimerSlot = 'focus' | 'event';
+export type { TimerSlot };
 
 /** The live activity started for each slot during this run of the app. */
 const ids: Partial<Record<TimerSlot, string>> = {};

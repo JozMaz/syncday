@@ -1,5 +1,7 @@
 import type { SymbolName, WidgetTone } from './types';
 
+export type TimerSlot = 'focus' | 'event';
+
 /** Epoch milliseconds: props cross into the extension as JSON. */
 export interface TimerActivityProps {
   title: string;

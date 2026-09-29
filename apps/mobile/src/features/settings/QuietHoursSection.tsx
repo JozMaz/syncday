@@ -3,13 +3,22 @@ import { updateSettings } from '@/db';
 import { useSettings } from '@/hooks';
 import { t } from '@/i18n';
 import { FormGroup, FormRow, Section, TimeField } from '@/ui';
+import { useExactAlarms } from './useExactAlarms';
 
 export function QuietHoursSection() {
   const { quietHours } = useSettings();
+  const alarms = useExactAlarms();
 
   return (
     <Section title={t('settings.notifications')} footer={t('settings.quietHoursFooter')}>
       <FormGroup>
+        {alarms.exact ? null : (
+          <FormRow
+            label={t('settings.exactReminders')}
+            detail={t('settings.exactRemindersOff')}
+            onPress={alarms.openSettings}
+          />
+        )}
         <FormRow label={t('settings.quietHours')}>
           <Switch
             value={quietHours.enabled}

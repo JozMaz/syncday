@@ -25,7 +25,7 @@ export function useAnnouncementAlerts() {
       const group = note.groupId ? byId.get(note.groupId)?.group.name : undefined;
       void Notifications.scheduleNotificationAsync({
         content: { title: group ?? 'Announcement', body: note.text, data: { kind: 'note' } },
-        trigger: null,
+        trigger: { channelId: 'announcements' },
       });
     }
   }, [notes, viewerId, byId]);

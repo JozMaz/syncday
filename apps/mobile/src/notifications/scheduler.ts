@@ -2,6 +2,7 @@ import { mergePlans, planFingerprint } from '@scheduler/core';
 import * as Notifications from 'expo-notifications';
 import Storage from 'expo-sqlite/kv-store';
 import { ensureDigestCategories, ensureHabitCategories } from './categories';
+import { CHANNEL_FOR, ensureChannels } from './channels';
 import { loadDigestPlan } from './loadDigestPlan';
 import { loadEventPlan } from './loadEventPlan';
 import { loadFocusPlan } from './loadFocusPlan';
@@ -52,6 +53,7 @@ export async function syncNotifications(options: SyncOptions = {}): Promise<Sync
     return { scheduled: plan.length, skipped: true };
   }
 
+  await ensureChannels();
   await Notifications.cancelAllScheduledNotificationsAsync();
 
   for (const item of plan) {
@@ -63,7 +65,11 @@ export async function syncNotifications(options: SyncOptions = {}): Promise<Sync
         categoryIdentifier: item.categoryId,
         data: { ...item.data, kind: item.kind },
       },
-      trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: item.fireAt },
+      trigger: {
+        type: Notifications.SchedulableTriggerInputTypes.DATE,
+        date: item.fireAt,
+        channelId: CHANNEL_FOR[item.kind],
+      },
     });
   }
 

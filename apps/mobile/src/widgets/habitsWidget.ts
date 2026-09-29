@@ -13,18 +13,13 @@ import {
   type HabitLog,
   type LocalDate,
 } from '@scheduler/core';
-import { createWidget } from 'expo-widgets';
 import { activeHabitsQuery, habitLogsSinceQuery, settingsQuery, toHabit, toHabitLog, toSettings, FALLBACK_SETTINGS } from '@/db';
 import { currentPlan } from '@/entitlements/currentPlan';
 import { readAccount } from '@/sync/session';
 import { rampFor } from '@/theme';
-import type { HabitWidgetItem, HabitsWidgetProps } from './habitsTypes';
-import { HabitsWidget } from './HabitsWidgetLayout';
+import type { HabitWidgetItem } from './habitsTypes';
 import type { SymbolName } from './types';
-
-export const HABITS_WIDGET = 'Habits';
-
-export const habitsWidget = createWidget<HabitsWidgetProps>(HABITS_WIDGET, HabitsWidget);
+import { pushHabits } from './widgetSink';
 
 function itemsFor(habits: Habit[], logs: HabitLog[], date: LocalDate, fresh: boolean): HabitWidgetItem[] {
   return habits
@@ -56,7 +51,7 @@ export async function refreshHabitsWidget() {
     const logs = logsBy((await habitLogsSinceQuery(addDays(today, -60))).map(toHabitLog), viewerId);
 
     const base = { locked, message: locked ? 'Track water and habits with Pro' : 'Add a habit in the app' };
-    habitsWidget.updateTimeline([
+    pushHabits([
       { date: new Date(), props: { ...base, habits: itemsFor(habits, logs, today, false) } },
       {
         date: toInstant(tomorrow, 0, settings.timeZone),

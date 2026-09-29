@@ -2,7 +2,7 @@ import { MINUTES_PER_DAY, toInstant, type Moment } from '@scheduler/core';
 import type { WidgetTimelineEntry } from 'expo-widgets';
 import { loadDayContext, propsAtMoment, type DayContext } from './snapshot';
 import type { CurrentActivityProps } from './types';
-import { currentActivityWidget } from './widget';
+import { pushCurrentActivity } from './widgetSink';
 
 const MAX_ENTRIES = 40;
 
@@ -41,7 +41,7 @@ export function buildTimeline(
 export async function refreshWidgets(now: Date = new Date()): Promise<boolean> {
   try {
     const context = await loadDayContext(now);
-    currentActivityWidget.updateTimeline(buildTimeline(context));
+    pushCurrentActivity(buildTimeline(context));
     return true;
   } catch (error) {
     console.warn('Widget refresh skipped', error);
