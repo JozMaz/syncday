@@ -10,6 +10,7 @@ import { headerActions } from '@/navigation/headerActions';
 import { t } from '@/i18n';
 import { Column, FormGroup, FormRow, FormScreen, Icon, Section, Text } from '@/ui';
 import { EventSummary } from './EventSummary';
+import { OverlapSection } from './overlaps/OverlapSection';
 import { useEventDetail } from './useEventDetail';
 
 const DATE_LABEL = new Intl.DateTimeFormat('en-US', {
@@ -93,6 +94,8 @@ export function EventDetailScreen() {
               />
             }
           />
+
+          {date ? <OverlapSection ruleId={id} date={date as LocalDate} /> : null}
 
           <RsvpSection ruleId={id} date={detail.date} groupId={detail.rule.groupId} />
 

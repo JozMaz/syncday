@@ -6,3 +6,4 @@ export * from './segments';
 export * from './completion';
 export * from './conflicts';
 export * from './scope';
+export * from './overlap';
