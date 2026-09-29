@@ -1,6 +1,5 @@
-import { TextInput } from 'react-native';
 import { useTheme } from '@/theme';
-import { FormRow } from '@/ui';
+import { FormRow, Input } from '@/ui';
 
 interface Props {
   label: string;
@@ -13,7 +12,7 @@ export function NumberRow({ label, value, onChange }: Props) {
 
   return (
     <FormRow label={label}>
-      <TextInput
+      <Input
         value={value > 0 ? String(value) : ''}
         onChangeText={(text) => onChange(Number(text.replace(/\D/g, '')) || 0)}
         keyboardType="number-pad"

@@ -3,7 +3,7 @@ import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useEntitlement } from '@/entitlements';
 import { useSession } from '@/sync';
 import { t } from '@/i18n';
-import { headerButton } from '@/navigation/headerItems';
+import { headerActions } from '@/navigation/headerActions';
 import { Column, FormScreen, Text } from '@/ui';
 import { BenefitRow } from './BenefitRow';
 import { benefitsFor } from './benefits';
@@ -21,9 +21,9 @@ export function PaywallScreen() {
       <Stack.Screen
         options={{
           title: '',
-          unstable_headerLeftItems: () => [
-            headerButton({ label: t('common.close'), sf: 'xmark', onPress: () => router.back() }),
-          ],
+          ...headerActions({
+            left: [{ label: t('common.close'), sf: 'xmark', onPress: () => router.back() }],
+          }),
         }}
       />
 

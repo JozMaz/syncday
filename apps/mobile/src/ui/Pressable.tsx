@@ -1,10 +1,5 @@
 import * as Haptics from 'expo-haptics';
-import {
-  Pressable as RNPressable,
-  type PressableProps as RNPressableProps,
-  type StyleProp,
-  type ViewStyle,
-} from 'react-native';
+import { Pressable as RNPressable } from 'react-native';
 import Animated, {
   useAnimatedStyle,
   useReducedMotion,
@@ -12,14 +7,9 @@ import Animated, {
   withSpring,
 } from 'react-native-reanimated';
 import { SPRING } from './motion';
+import type { PressableProps } from './Pressable.types';
 
-export interface PressableProps extends Omit<RNPressableProps, 'style'> {
-  style?: StyleProp<ViewStyle>;
-  haptic?: 'light' | 'medium' | 'selection' | 'none';
-  dimOnPress?: boolean;
-  /** Shrinks slightly under the finger, the way a card gives when pressed. */
-  scaleOnPress?: boolean;
-}
+export type { PressableProps };
 
 const HAPTIC_RUNNERS = {
   light: () => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light),

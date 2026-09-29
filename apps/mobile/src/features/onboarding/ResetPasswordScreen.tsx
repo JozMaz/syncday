@@ -1,7 +1,8 @@
 import { validateNewPassword, type NewPasswordInput } from '@scheduler/core';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useRef, useState } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, type TextInput } from 'react-native';
+import type { TextInput } from 'react-native';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { t } from '@/i18n';
 import { resetPassword } from '@/sync';
@@ -54,75 +55,74 @@ export function ResetPasswordScreen() {
     <>
       <Stack.Screen options={{ title: t('auth.resetTitle') }} />
 
-      <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      <KeyboardAwareScrollView
         style={{ flex: 1, backgroundColor: theme.color.bg }}
+        bottomOffset={16}
+        contentContainerStyle={{
+          paddingHorizontal: theme.spacing.xl,
+          paddingTop: insets.top + theme.spacing.xxl,
+          paddingBottom: insets.bottom + theme.spacing.xl,
+          gap: theme.spacing.lg,
+        }}
+        keyboardShouldPersistTaps="handled"
       >
-        <ScrollView
-          contentContainerStyle={{
-            paddingHorizontal: theme.spacing.xl,
-            paddingTop: insets.top + theme.spacing.xxl,
-            paddingBottom: insets.bottom + theme.spacing.xl,
-            gap: theme.spacing.lg,
-          }}
-          keyboardShouldPersistTaps="handled"
-        >
-          <Text variant="title">{t('auth.resetTitle')}</Text>
+        <Text variant="title">{t('auth.resetTitle')}</Text>
 
-          {done ? (
-            <Column gap="lg">
-              <Text variant="body" color="secondary">
-                {t('auth.resetDone')}
+        {done ? (
+          <Column gap="lg">
+            <Text variant="body" color="secondary">
+              {t('auth.resetDone')}
+            </Text>
+            <FilledButton
+              label={t('auth.backToSignIn')}
+              onPress={() => router.replace('/')}
+            />
+          </Column>
+        ) : (
+          <Column gap="md">
+            <Text variant="body" color="secondary">
+              {t('auth.resetBody')}
+            </Text>
+
+            <Field
+              label={t('auth.password')}
+              value={values.password}
+              error={errors.password}
+              onChangeText={(value) => set('password', value)}
+              secureTextEntry
+              textContentType="newPassword"
+              autoComplete="new-password"
+              returnKeyType="next"
+              onSubmitEditing={() => confirm.current?.focus()}
+            />
+
+            <Field
+              ref={confirm}
+              label={t('auth.confirmPassword')}
+              value={values.confirmPassword}
+              error={errors.confirmPassword}
+              onChangeText={(value) => set('confirmPassword', value)}
+              secureTextEntry
+              textContentType="newPassword"
+              autoComplete="new-password"
+              returnKeyType="go"
+              onSubmitEditing={() => void submit()}
+            />
+
+            {message ? (
+              <Text variant="caption" tint={theme.color.danger}>
+                {message}
               </Text>
-              <FilledButton
-                label={t('auth.backToSignIn')}
-                onPress={() => router.replace('/')}
-              />
-            </Column>
-          ) : (
-            <Column gap="md">
-              <Text variant="body" color="secondary">
-                {t('auth.resetBody')}
-              </Text>
+            ) : null}
 
-              <Field
-                label={t('auth.password')}
-                value={values.password}
-                error={errors.password}
-                onChangeText={(value) => set('password', value)}
-                secureTextEntry
-                textContentType="newPassword"
-                returnKeyType="next"
-                onSubmitEditing={() => confirm.current?.focus()}
-              />
-
-              <Field
-                ref={confirm}
-                label={t('auth.confirmPassword')}
-                value={values.confirmPassword}
-                error={errors.confirmPassword}
-                onChangeText={(value) => set('confirmPassword', value)}
-                secureTextEntry
-                textContentType="newPassword"
-                returnKeyType="go"
-                onSubmitEditing={() => void submit()}
-              />
-
-              {message ? (
-                <Text variant="caption" tint={theme.color.danger}>
-                  {message}
-                </Text>
-              ) : null}
-
-              <FilledButton
-                label={t('auth.setPassword')}
-                busy={busy}
-                onPress={() => void submit()}
-              />
-            </Column>
-          )}
-        </ScrollView>
-      </KeyboardAvoidingView>
+            <FilledButton
+              label={t('auth.setPassword')}
+              busy={busy}
+              onPress={() => void submit()}
+            />
+          </Column>
+        )}
+      </KeyboardAwareScrollView>
     </>
   );
 }

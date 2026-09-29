@@ -1,13 +1,12 @@
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
-import { TextInput } from 'react-native';
 import { useEntitlement } from '@/entitlements';
 import { SymbolPicker } from '@/features/activity-editor';
 import { usePaywall } from '@/features/premium';
 import { useGroups } from '@/hooks';
 import { t } from '@/i18n';
-import { headerButton } from '@/navigation/headerItems';
+import { headerActions } from '@/navigation/headerActions';
 import { useTheme } from '@/theme';
-import { ColorSwatches, FormBlock, FormGroup, FormRow, FormScreen, Section } from '@/ui';
+import { ColorSwatches, FormBlock, FormGroup, FormRow, FormScreen, Input, Section } from '@/ui';
 import { HabitAudienceField } from './HabitAudienceField';
 import { HabitGoalFields } from './HabitGoalFields';
 import { HabitPresetPicker } from './HabitPresetPicker';
@@ -36,19 +35,19 @@ export function HabitEditorScreen() {
       <Stack.Screen
         options={{
           title: form.isNew ? t('habits.new') : t('habits.edit'),
-          unstable_headerLeftItems: () => [
-            headerButton({ label: t('common.cancel'), sf: 'xmark', onPress: finish }),
-          ],
-          unstable_headerRightItems: () => [
-            headerButton({
-              label: t('common.save'),
-              sf: 'checkmark',
-              variant: 'prominent',
-              standalone: false,
-              disabled: !form.canSave,
-              onPress: save,
-            }),
-          ],
+          ...headerActions({
+            left: [{ label: t('common.cancel'), sf: 'xmark', onPress: finish }],
+            right: [
+              {
+                label: t('common.save'),
+                sf: 'checkmark',
+                variant: 'prominent',
+                standalone: false,
+                disabled: !form.canSave,
+                onPress: save,
+              },
+            ],
+          }),
         }}
       />
 
@@ -62,7 +61,7 @@ export function HabitEditorScreen() {
         <Section title={t('habits.name')}>
           <FormGroup>
             <FormBlock>
-              <TextInput
+              <Input
                 value={draft.name}
                 onChangeText={(name) => patch({ name })}
                 placeholder={t('habits.namePlaceholder')}

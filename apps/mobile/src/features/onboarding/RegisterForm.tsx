@@ -28,6 +28,7 @@ export function RegisterForm(_: { onForgot?: undefined }) {
         autoCorrect={false}
         keyboardType="email-address"
         textContentType="username"
+        autoComplete="email"
         returnKeyType="next"
         onSubmitEditing={() => password.current?.focus()}
       />
@@ -40,6 +41,7 @@ export function RegisterForm(_: { onForgot?: undefined }) {
         onChangeText={(value) => form.set('password', value)}
         secureTextEntry
         textContentType="newPassword"
+        autoComplete="new-password"
         returnKeyType="next"
         onSubmitEditing={() => confirm.current?.focus()}
       />
@@ -52,6 +54,7 @@ export function RegisterForm(_: { onForgot?: undefined }) {
         onChangeText={(value) => form.set('confirmPassword', value)}
         secureTextEntry
         textContentType="newPassword"
+        autoComplete="new-password"
         returnKeyType="go"
         onSubmitEditing={() => void form.run()}
       />

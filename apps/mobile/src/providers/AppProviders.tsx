@@ -2,6 +2,7 @@ import { ThemeProvider as NavigationThemeProvider } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import type { ReactNode } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { DatabaseGate } from '@/db/DatabaseGate';
 import { EntitlementProvider, useEntitlement } from '@/entitlements';
@@ -10,6 +11,7 @@ import { AuthGate } from '@/features/onboarding';
 import { useSettings } from '@/hooks';
 import { useNotificationSync } from '@/notifications';
 import { SessionProvider, SyncProvider } from '@/sync';
+import { ActionMenuProvider } from '@/ui';
 import { useWidgetSync } from '@/widgets';
 import { ThemeProvider, toNavigationTheme, useTheme } from '@/theme';
 import { BootScreen } from './BootScreen';
@@ -44,12 +46,14 @@ function SettingsBoundTheme({ children }: { children: ReactNode }) {
   return (
     <ThemeProvider settings={settings} plan={plan}>
       <ThemedShell>
-        <AuthGate>
-          <SyncProvider>
-            <BackgroundWork />
-            {children}
-          </SyncProvider>
-        </AuthGate>
+        <ActionMenuProvider>
+          <AuthGate>
+            <SyncProvider>
+              <BackgroundWork />
+              {children}
+            </SyncProvider>
+          </AuthGate>
+        </ActionMenuProvider>
       </ThemedShell>
     </ThemeProvider>
   );
@@ -59,13 +63,15 @@ export function AppProviders({ children }: { children: ReactNode }) {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SafeAreaProvider>
-        <DatabaseGate fallback={<BootScreen />}>
-          <SessionProvider>
-            <EntitlementProvider>
-              <SettingsBoundTheme>{children}</SettingsBoundTheme>
-            </EntitlementProvider>
-          </SessionProvider>
-        </DatabaseGate>
+        <KeyboardProvider>
+          <DatabaseGate fallback={<BootScreen />}>
+            <SessionProvider>
+              <EntitlementProvider>
+                <SettingsBoundTheme>{children}</SettingsBoundTheme>
+              </EntitlementProvider>
+            </SessionProvider>
+          </DatabaseGate>
+        </KeyboardProvider>
       </SafeAreaProvider>
     </GestureHandlerRootView>
   );

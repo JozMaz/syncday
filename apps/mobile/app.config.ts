@@ -25,7 +25,9 @@ const config: ExpoConfig = {
       backgroundImage: './assets/android-icon-background.png',
       monochromeImage: './assets/android-icon-monochrome.png',
     },
-    predictiveBackGestureEnabled: false,
+    versionCode: 1,
+    predictiveBackGestureEnabled: true,
+    permissions: ['android.permission.POST_NOTIFICATIONS', 'android.permission.SCHEDULE_EXACT_ALARM'],
   },
   plugins: [
     'expo-router',
@@ -84,6 +86,7 @@ const config: ExpoConfig = {
     [
       'expo-splash-screen',
       {
+        image: './assets/splash-icon.png',
         backgroundColor: '#FFFFFF',
         dark: { backgroundColor: '#000000' },
         imageWidth: 200,

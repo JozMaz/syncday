@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import { useActivities, useOccurrences, useSettings } from '@/hooks';
 import { todayIn } from '@scheduler/core';
 import { useTheme } from '@/theme';
-import { Column, FormGroup, FormRow, FormScreen, Section, Segmented, Text } from '@/ui';
+import { Column, FormGroup, FormRow, FormScreen, ROW_INSET, Section, Segmented, Text } from '@/ui';
 import { ActivityBar } from './ActivityBar';
 import { PERIODS, periodRange, type Period } from './period';
 import { ReviewSection } from './ReviewSection';
@@ -48,7 +48,7 @@ export function InsightsScreen() {
       >
         <FormGroup>
           {summary.totals.length === 0 ? (
-            <Column style={{ padding: theme.spacing.lg }}>
+            <Column style={{ paddingHorizontal: ROW_INSET, paddingVertical: theme.spacing.lg }}>
               <Text variant="body" color="tertiary">
                 No activities yet
               </Text>

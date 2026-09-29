@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react';
-import { TextInput } from 'react-native';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import { ROW_HEIGHT, useTheme } from '@/theme';
-import { AnimatedCheck, Icon, LAYOUT, Pressable, Row, TIMING } from '@/ui';
+import { AnimatedCheck, Icon, Input, LAYOUT, Pressable, Row, ROW_INSET, TIMING } from '@/ui';
 
 interface Props {
   text: string;
@@ -41,13 +40,13 @@ export function ChecklistRow({ text, done, onToggle, onRename, onRemove, editabl
         align="center"
         style={{
           minHeight: ROW_HEIGHT - 8,
-          paddingHorizontal: theme.spacing.lg,
+          paddingHorizontal: ROW_INSET,
           paddingVertical: theme.spacing.sm,
         }}
       >
         <AnimatedCheck done={done} onToggle={onToggle} />
 
-        <TextInput
+        <Input
           value={draft}
           onChangeText={setDraft}
           onBlur={commit}

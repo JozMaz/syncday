@@ -4,7 +4,7 @@ import { useCallback } from 'react';
 import { Alert } from 'react-native';
 import { useActivities, useCanEdit, useGroups, useScheduleSource, useSettings } from '@/hooks';
 import { t } from '@/i18n';
-import { headerButton } from '@/navigation/headerItems';
+import { headerActions } from '@/navigation/headerActions';
 import { DateField, FormGroup, FormRow, FormScreen, Section, TimeField } from '@/ui';
 import { ActivityGrid } from './ActivityGrid';
 import { AssigneeField } from './AssigneeField';
@@ -92,20 +92,20 @@ export function EventEditorScreen() {
       <Stack.Screen
         options={{
           title: isEditing ? 'Edit event' : 'New event',
-          unstable_headerLeftItems: () => [
-            headerButton({ label: 'Cancel', sf: 'xmark', onPress: finish }),
-          ],
-          unstable_headerRightItems: () => [
-            headerButton({
-              label: 'Save',
-              sf: 'checkmark',
-              variant: 'prominent',
-              standalone: false,
-              disabled: !canSave || !editable,
-              onPress: () =>
-                withScope(save, 'Save changes', 'Apply the time and activity changes to:'),
-            }),
-          ],
+          ...headerActions({
+            left: [{ label: 'Cancel', sf: 'xmark', onPress: finish }],
+            right: [
+              {
+                label: 'Save',
+                sf: 'checkmark',
+                variant: 'prominent',
+                standalone: false,
+                disabled: !canSave || !editable,
+                onPress: () =>
+                  withScope(save, 'Save changes', 'Apply the time and activity changes to:'),
+              },
+            ],
+          }),
         }}
       />
 

@@ -1,17 +1,7 @@
 import type { NativeStackHeaderItem, NativeStackHeaderItemButton } from 'expo-router';
+import type { HeaderAction } from './headerActions.types';
 
 type IconSpec = NativeStackHeaderItemButton['icon'];
-
-interface ButtonOptions {
-  label: string;
-  sf: string;
-  onPress: () => void;
-  variant?: NativeStackHeaderItemButton['variant'];
-  tintColor?: string;
-  disabled?: boolean;
-  /** `false` groups neighbouring buttons into one shared glass pill. */
-  standalone?: boolean;
-}
 
 export function headerButton({
   label,
@@ -21,7 +11,7 @@ export function headerButton({
   tintColor,
   disabled,
   standalone = true,
-}: ButtonOptions): NativeStackHeaderItem {
+}: HeaderAction): NativeStackHeaderItem {
   return {
     type: 'button',
     label,

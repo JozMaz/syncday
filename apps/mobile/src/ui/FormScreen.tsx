@@ -1,9 +1,14 @@
 import { type ReactNode, useState } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
+import { Platform } from 'react-native';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { CONTENT_BOTTOM, GUTTER, useTheme } from '@/theme';
+import { BleedProvider } from './Bleed';
 import { ContentWidthProvider } from './ContentWidth';
 import { Column } from './Stack';
+
+/** Android lists sit in full-width bands with a narrow grey gap between them. */
+const SECTION_GAP = Platform.OS === 'android' ? 'md' : 'xl';
 
 interface Props {
   children: ReactNode;
@@ -15,28 +20,26 @@ export function FormScreen({ children }: Props) {
   const [contentWidth, setContentWidth] = useState<number | null>(null);
 
   return (
-    <KeyboardAvoidingView
+    <KeyboardAwareScrollView
       style={{ flex: 1 }}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      bottomOffset={theme.spacing.lg}
+      contentInsetAdjustmentBehavior="automatic"
+      keyboardShouldPersistTaps="handled"
+      showsVerticalScrollIndicator={false}
+      onLayout={(event) => setContentWidth(event.nativeEvent.layout.width - GUTTER * 2)}
+      contentContainerStyle={{
+        paddingHorizontal: GUTTER,
+        paddingTop: theme.spacing.lg,
+        paddingBottom: CONTENT_BOTTOM + insets.bottom,
+      }}
     >
-      <ScrollView
-        style={{ flex: 1 }}
-        contentInsetAdjustmentBehavior="automatic"
-        keyboardShouldPersistTaps="handled"
-        showsVerticalScrollIndicator={false}
-        onLayout={(event) => setContentWidth(event.nativeEvent.layout.width - GUTTER * 2)}
-        contentContainerStyle={{
-          paddingHorizontal: GUTTER,
-          paddingTop: theme.spacing.lg,
-          paddingBottom: CONTENT_BOTTOM + insets.bottom,
-        }}
-      >
-        <ContentWidthProvider value={contentWidth}>
-          <Column gap="xl" style={contentWidth ? { width: contentWidth } : undefined}>
+      <ContentWidthProvider value={contentWidth}>
+        <BleedProvider value={GUTTER}>
+          <Column gap={SECTION_GAP} style={contentWidth ? { width: contentWidth } : undefined}>
             {children}
           </Column>
-        </ContentWidthProvider>
-      </ScrollView>
-    </KeyboardAvoidingView>
+        </BleedProvider>
+      </ContentWidthProvider>
+    </KeyboardAwareScrollView>
   );
 }

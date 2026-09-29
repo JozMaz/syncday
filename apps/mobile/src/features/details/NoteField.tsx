@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
-import { TextInput } from 'react-native';
 import { useTheme } from '@/theme';
-import { FormBlock, FormGroup } from '@/ui';
+import { FormBlock, FormGroup, Input } from '@/ui';
 
 interface Props {
   value: string;
@@ -24,7 +23,7 @@ export function NoteField({ value, onChange, saveOnBlur = false, editable = true
   return (
     <FormGroup>
       <FormBlock>
-        <TextInput
+        <Input
           value={draft}
           onChangeText={(text) => {
             setDraft(text);

@@ -1,15 +1,10 @@
 import { DateTimePicker } from '@expo/ui/community/datetime-picker';
-import { formatLocalDate, parseLocalDate, type LocalDate } from '@scheduler/core';
+import { formatLocalDate, parseLocalDate } from '@scheduler/core';
 import { useMemo } from 'react';
 import { FormRow } from './FormRow';
+import type { DateFieldProps } from './DateField.types';
 
-interface Props {
-  label: string;
-  value: LocalDate;
-  onChange: (date: LocalDate) => void;
-}
-
-export function DateField({ label, value, onChange }: Props) {
+export function DateField({ label, value, onChange }: DateFieldProps) {
   const date = useMemo(() => {
     const { year, month, day } = parseLocalDate(value);
     return new Date(year, month - 1, day);

@@ -1,7 +1,7 @@
 import type { AccountType } from '@scheduler/core';
 import { View } from 'react-native';
 import { t } from '@/i18n';
-import { useTheme } from '@/theme';
+import { glow, useTheme } from '@/theme';
 import { Appear, Column, Icon, Text } from '@/ui';
 
 const TITLES = {
@@ -25,10 +25,7 @@ export function PaywallHero({ accountType }: { accountType: AccountType | null }
             backgroundColor: theme.color.accent,
             alignItems: 'center',
             justifyContent: 'center',
-            shadowColor: theme.color.accent,
-            shadowOpacity: 0.45,
-            shadowRadius: 18,
-            shadowOffset: { width: 0, height: 8 },
+            ...glow({ color: theme.color.accent, opacity: 0.45, radius: 18, offsetY: 8 }),
           }}
         >
           <Icon name="crown.fill" size={38} tint={theme.color.onAccent} effect="bounce" />

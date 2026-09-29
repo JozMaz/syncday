@@ -1,9 +1,9 @@
 import { inviteMessage, isEmail, type GroupInvite } from '@scheduler/core';
 import { useState } from 'react';
-import { Alert, Share, TextInput } from 'react-native';
+import { Alert, Share } from 'react-native';
 import { t } from '@/i18n';
 import { ROW_HEIGHT, useTheme } from '@/theme';
-import { FormGroup, FormRow, Icon, ProBadge, Row, Section } from '@/ui';
+import { FormGroup, FormRow, Icon, Input, ProBadge, Row, ROW_INSET, Section } from '@/ui';
 import type { CreatedInvite } from '@/sync';
 
 interface Props {
@@ -33,12 +33,12 @@ function AddRow({ busy, onSubmit }: { busy: boolean; onSubmit: (email: string) =
       align="center"
       style={{
         minHeight: ROW_HEIGHT,
-        paddingHorizontal: theme.spacing.lg,
+        paddingHorizontal: ROW_INSET,
         opacity: busy ? 0.4 : 1,
       }}
     >
       <Icon name="envelope" size={20} tint={theme.color.accent} />
-      <TextInput
+      <Input
         value={draft}
         onChangeText={setDraft}
         onSubmitEditing={commit}

@@ -28,6 +28,7 @@ export function SignInForm({ onForgot }: { onForgot: () => void }) {
         autoCorrect={false}
         keyboardType="email-address"
         textContentType="username"
+        autoComplete="email"
         returnKeyType="next"
         onSubmitEditing={() => password.current?.focus()}
       />
@@ -40,6 +41,7 @@ export function SignInForm({ onForgot }: { onForgot: () => void }) {
         onChangeText={(value) => form.set('password', value)}
         secureTextEntry
         textContentType="password"
+        autoComplete="current-password"
         returnKeyType="go"
         onSubmitEditing={() => void form.run()}
       />

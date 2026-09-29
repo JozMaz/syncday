@@ -3,7 +3,8 @@ import { useRouter } from 'expo-router';
 import { useCallback } from 'react';
 import { useDayTimeline, useMarks, useNow, useNowSnapshot, useSettings } from '@/hooks';
 import { useTheme } from '@/theme';
-import { Column } from '@/ui';
+import { t } from '@/i18n';
+import { Column, Fab } from '@/ui';
 import { useEntitlement } from '@/entitlements';
 import { AnnouncementBanner } from '@/features/club';
 import { HabitsStrip, SharedGoalsCard } from '@/features/habits';
@@ -16,6 +17,7 @@ import { ScopeSwitcher } from './ScopeSwitcher';
 import { useSelectedDate } from './SelectedDateContext';
 import { EventPreviewOverlay } from './EventPreviewOverlay';
 import { useEventActions } from './useEventActions';
+import { useNewEvent } from './useNewEvent';
 import { WeekStrip } from './WeekStrip';
 
 export function TodayScreen() {
@@ -25,6 +27,7 @@ export function TodayScreen() {
   const moment = useNow(settings.timeZone);
   const { date, today, isToday, setDate } = useSelectedDate();
   const runAction = useEventActions();
+  const newEvent = useNewEvent();
   const { can } = useEntitlement();
   const openPaywall = usePaywall();
   usePendingPaywall();
@@ -95,6 +98,7 @@ export function TodayScreen() {
         onFillGap={date >= today ? fillGap : undefined}
         onSelectSegment={openSegment}
       />
+      <Fab sf="plus" label={t('today.newEvent')} onPress={newEvent} />
     </>
   );
 }

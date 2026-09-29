@@ -1,13 +1,13 @@
 import { COLOR_KEYS, formatDuration, type ColorKey } from '@scheduler/core';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Switch, TextInput, View } from 'react-native';
+import { Switch, View } from 'react-native';
 import { createActivity, deleteActivity, setActivityArchived, updateActivity } from '@/db';
 import { useActivity } from '@/hooks';
 import { t } from '@/i18n';
-import { headerButton } from '@/navigation/headerItems';
+import { headerActions } from '@/navigation/headerActions';
 import { useTheme } from '@/theme';
-import { ColorSwatches, Column, FormBlock, FormGroup, FormRow, FormScreen, Icon, Section } from '@/ui';
+import { ColorSwatches, Column, FormBlock, FormGroup, FormRow, FormScreen, Icon, Input, Section } from '@/ui';
 import { SymbolPicker } from './SymbolPicker';
 import { DEFAULT_SYMBOL } from './symbols';
 
@@ -60,19 +60,19 @@ export function ActivityEditorScreen() {
       <Stack.Screen
         options={{
           title: isNew ? 'New activity' : 'Activity',
-          unstable_headerLeftItems: () => [
-            headerButton({ label: 'Cancel', sf: 'xmark', onPress: finish }),
-          ],
-          unstable_headerRightItems: () => [
-            headerButton({
-              label: 'Save',
-              sf: 'checkmark',
-              variant: 'prominent',
-              standalone: false,
-              disabled: name.trim().length === 0,
-              onPress: () => void save(),
-            }),
-          ],
+          ...headerActions({
+            left: [{ label: 'Cancel', sf: 'xmark', onPress: finish }],
+            right: [
+              {
+                label: 'Save',
+                sf: 'checkmark',
+                variant: 'prominent',
+                standalone: false,
+                disabled: name.trim().length === 0,
+                onPress: () => void save(),
+              },
+            ],
+          }),
         }}
       />
 
@@ -95,7 +95,7 @@ export function ActivityEditorScreen() {
         <Section title="Name">
           <FormGroup>
             <FormRow>
-              <TextInput
+              <Input
                 value={name}
                 onChangeText={setName}
                 placeholder="Activity name"

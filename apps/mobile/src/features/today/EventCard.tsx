@@ -7,7 +7,7 @@ import {
   type MarkOutcome,
 } from '@scheduler/core';
 import { View } from 'react-native';
-import { useTheme } from '@/theme';
+import { glow, useTheme } from '@/theme';
 import { t } from '@/i18n';
 import { AnimatedCheck, Column, Pressable, Row, Text } from '@/ui';
 import { RsvpTag } from '@/features/club';
@@ -74,10 +74,7 @@ export function EventCard({
         style={{
           flex: 1,
           borderRadius: theme.radius.lg,
-          shadowColor: style.glow ?? 'transparent',
-          shadowOpacity: style.glow ? 0.35 : 0,
-          shadowRadius: 10,
-          shadowOffset: { width: 0, height: 4 },
+          ...glow({ color: style.glow, opacity: 0.35, radius: 10, offsetY: 4 }),
         }}
       >
         <View

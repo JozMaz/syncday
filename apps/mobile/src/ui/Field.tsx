@@ -1,6 +1,7 @@
 import { forwardRef } from 'react';
 import { TextInput, type TextInputProps, View } from 'react-native';
 import { useTheme } from '@/theme';
+import { Input } from './Input';
 import { Column } from './Stack';
 import { Text } from './Text';
 
@@ -34,7 +35,7 @@ export const Field = forwardRef<TextInput, Props>(function Field(
           paddingHorizontal: theme.spacing.md,
         }}
       >
-        <TextInput
+        <Input
           ref={ref}
           placeholderTextColor={theme.color.textTertiary}
           style={[

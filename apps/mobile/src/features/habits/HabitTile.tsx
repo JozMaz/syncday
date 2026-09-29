@@ -1,12 +1,11 @@
 import { canEditHabit, formatAmount, minuteOfDayIn, type LocalDate } from '@scheduler/core';
-import { ActionSheetIOS } from 'react-native';
 import { useRouter } from 'expo-router';
 import { logHabit, undoLastLog } from '@/db';
 import { useViewerId } from '@/sync';
 import { useGroups, type HabitDay } from '@/hooks';
 import { t } from '@/i18n';
 import { useTheme } from '@/theme';
-import { Icon, Ring, Text } from '@/ui';
+import { Icon, Ring, Text, useActionMenu } from '@/ui';
 import { FromLine } from './FromLine';
 import { StreakFlame } from './StreakFlame';
 import { RING_SIZE, TileFrame } from './TileFrame';
@@ -28,18 +27,24 @@ export function HabitTile({ day, date, timeZone }: Props) {
 
   const { access } = useGroups();
   const editable = canEditHabit(habit, viewerId, habit.groupId ? access(habit.groupId) : undefined);
-  const options = editable
-    ? [t('habits.undo'), t('habits.edit'), t('common.cancel')]
-    : [t('habits.undo'), t('common.cancel')];
+  const showMenu = useActionMenu();
 
   const openMenu = () =>
-    ActionSheetIOS.showActionSheetWithOptions(
-      { title: habit.name, options, cancelButtonIndex: options.length - 1 },
-      (index) => {
-        if (index === 0) void undoLastLog(habit.id, date, viewerId);
-        if (index === 1 && editable) router.push({ pathname: '/habit/[id]', params: { id: habit.id } });
-      },
-    );
+    showMenu({
+      title: habit.name,
+      cancelLabel: t('common.cancel'),
+      options: [
+        { label: t('habits.undo'), onPress: () => void undoLastLog(habit.id, date, viewerId) },
+        ...(editable
+          ? [
+              {
+                label: t('habits.edit'),
+                onPress: () => router.push({ pathname: '/habit/[id]', params: { id: habit.id } }),
+              },
+            ]
+          : []),
+      ],
+    });
 
   const amount =
     habit.kind === 'check'

@@ -1,7 +1,6 @@
-import { ActionSheetIOS } from 'react-native';
 import { useGroups } from '@/hooks';
 import { t } from '@/i18n';
-import { FormGroup, FormRow, Section } from '@/ui';
+import { FormGroup, FormRow, Section, useActionMenu } from '@/ui';
 
 interface Props {
   value: string | null;
@@ -14,6 +13,7 @@ interface Props {
  */
 export function SharedWithField({ value, onChange }: Props) {
   const { writable, byId } = useGroups();
+  const showMenu = useActionMenu();
   if (writable.length === 0) return null;
 
   const options = [
@@ -22,16 +22,11 @@ export function SharedWithField({ value, onChange }: Props) {
   ];
 
   const open = () =>
-    ActionSheetIOS.showActionSheetWithOptions(
-      {
-        options: [...options.map((option) => option.label), t('common.cancel')],
-        cancelButtonIndex: options.length,
-        title: t('event.sharedWith'),
-      },
-      (index) => {
-        if (index < options.length) onChange(options[index]!.id);
-      },
-    );
+    showMenu({
+      title: t('event.sharedWith'),
+      cancelLabel: t('common.cancel'),
+      options: options.map((option) => ({ label: option.label, onPress: () => onChange(option.id) })),
+    });
 
   const current = value ? (byId.get(value)?.group.name ?? t('event.personal')) : t('event.personal');
 

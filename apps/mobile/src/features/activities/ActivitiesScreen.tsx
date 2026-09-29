@@ -6,7 +6,7 @@ import { deleteActivity, reorderActivities } from '@/db';
 import { useActivities } from '@/hooks';
 import { t } from '@/i18n';
 import { useTheme } from '@/theme';
-import { Column, Text } from '@/ui';
+import { Column, Fab, Text } from '@/ui';
 import { ActivityList } from './ActivityList';
 import { moveByIndex } from './reorder';
 
@@ -39,6 +39,10 @@ export function ActivitiesScreen() {
     );
   }, []);
 
+  const fab = (
+    <Fab sf="plus" label={t('activities.new')} onPress={() => router.push('/activity/new')} />
+  );
+
   if (list.length === 0) {
     return (
       <View style={{ flex: 1, justifyContent: 'center' }}>
@@ -50,6 +54,7 @@ export function ActivitiesScreen() {
             {t('activities.emptyBody')}
           </Text>
         </Column>
+        {fab}
       </View>
     );
   }
@@ -64,6 +69,7 @@ export function ActivitiesScreen() {
           router.push({ pathname: '/activity/[id]', params: { id: activity.id } })
         }
       />
+      {fab}
     </View>
   );
 }

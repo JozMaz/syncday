@@ -1,11 +1,10 @@
 import { canWriteEvents, type Group } from '@scheduler/core';
 import { useState } from 'react';
-import { TextInput } from 'react-native';
 import { postNote } from '@/db';
 import { useGroupNotes, useGroups, useProfiles } from '@/hooks';
 import { t } from '@/i18n';
 import { useTheme } from '@/theme';
-import { Column, FormBlock, FormGroup, Pressable, Row, Section, Text } from '@/ui';
+import { Column, FormBlock, FormGroup, Input, Pressable, Row, Section, Text } from '@/ui';
 
 const SHOWN = 3;
 const DATE = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' });
@@ -43,7 +42,7 @@ export function GroupNotesSection({ group }: { group: Group }) {
         {canPost ? (
           <FormBlock>
             <Row gap="sm" align="center">
-              <TextInput
+              <Input
                 value={draft}
                 onChangeText={setDraft}
                 placeholder={t('notes.placeholder')}

@@ -1,5 +1,5 @@
 import { View } from 'react-native';
-import type { Ramp } from '@/theme';
+import { glow, type Ramp } from '@/theme';
 import { Column, Icon, Text } from '@/ui';
 
 interface Props {
@@ -21,10 +21,7 @@ export function OnboardingHero({ symbol, ramp, title, body }: Props) {
           backgroundColor: ramp.base,
           alignItems: 'center',
           justifyContent: 'center',
-          shadowColor: ramp.base,
-          shadowOpacity: 0.45,
-          shadowRadius: 20,
-          shadowOffset: { width: 0, height: 10 },
+          ...glow({ color: ramp.base, opacity: 0.45, radius: 20, offsetY: 10 }),
         }}
       >
         <Icon name={symbol} size={42} tint={ramp.onBase} effect="pop" trigger={symbol} />

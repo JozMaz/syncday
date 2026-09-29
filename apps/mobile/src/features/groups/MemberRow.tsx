@@ -3,7 +3,7 @@ import { Alert } from 'react-native';
 import type { ProfilesState } from '@/hooks';
 import { t } from '@/i18n';
 import { ROW_HEIGHT, useTheme } from '@/theme';
-import { Avatar, Icon, Pressable, Row, Text } from '@/ui';
+import { Avatar, Icon, Pressable, Row, ROW_INSET, Text } from '@/ui';
 
 interface Props {
   member: GroupMember;
@@ -31,7 +31,7 @@ function Body({ member, profiles, isSelf, manageable }: Props & { manageable: bo
       align="center"
       style={{
         minHeight: ROW_HEIGHT,
-        paddingHorizontal: theme.spacing.lg,
+        paddingHorizontal: ROW_INSET,
         paddingVertical: theme.spacing.sm,
       }}
     >

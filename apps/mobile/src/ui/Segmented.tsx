@@ -1,16 +1,8 @@
 import { SegmentedControl } from '@expo/ui/community/segmented-control';
 import { useTheme } from '@/theme';
+import type { SegmentedOption, SegmentedProps } from './Segmented.types';
 
-export interface SegmentedOption<T extends string> {
-  value: T;
-  label: string;
-}
-
-export interface SegmentedProps<T extends string> {
-  options: readonly SegmentedOption<T>[];
-  value: T;
-  onChange: (value: T) => void;
-}
+export type { SegmentedOption, SegmentedProps };
 
 export function Segmented<T extends string>({ options, value, onChange }: SegmentedProps<T>) {
   const theme = useTheme();

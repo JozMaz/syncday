@@ -2,7 +2,7 @@ import { ACCOUNT_PROFILES, type AccountType } from '@scheduler/core';
 import { View } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
 import { t } from '@/i18n';
-import { useTheme } from '@/theme';
+import { glow, useTheme } from '@/theme';
 import { Column, FeatureLine, Icon, LAYOUT, Pressable, Row, Text } from '@/ui';
 import { TYPE_COPY } from './accountTypeCopy';
 
@@ -33,10 +33,7 @@ export function AccountTypeCard({ type, selected, onSelect }: Props) {
           borderColor: selected ? ramp.base : theme.color.separator,
           backgroundColor: selected ? ramp.soft : theme.color.surface,
           padding: theme.spacing.lg,
-          shadowColor: ramp.base,
-          shadowOpacity: selected ? 0.3 : 0,
-          shadowRadius: 14,
-          shadowOffset: { width: 0, height: 6 },
+          ...glow({ color: ramp.base, opacity: selected ? 0.3 : 0, radius: 14, offsetY: 6 }),
         }}
       >
         <Column gap="md">

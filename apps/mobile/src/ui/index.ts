@@ -20,6 +20,13 @@ export { Segmented, type SegmentedOption, type SegmentedProps } from './Segmente
 export { DateField } from './DateField';
 export { Field } from './Field';
 export { FeatureLine } from './FeatureLine';
+export { ActionMenuProvider, useActionMenu } from './ActionMenu';
+export type { ActionMenuOption, ActionMenuRequest } from './ActionMenu.types';
+export { Chevron } from './Chevron';
+export { Fab } from './Fab';
+export { Frosted } from './Frosted';
+export { Input } from './Input';
+export { ROW_INSET } from './rowInset';
 export { FilledButton } from './FilledButton';
 export { LAYOUT, RISE, SPRING, TIMING } from './motion';
 export { Column, Row, type StackProps } from './Stack';

@@ -1,4 +1,3 @@
-import type { Activity } from '@scheduler/core';
 import { Host, HStack, Image, List, Spacer, Text } from '@expo/ui/swift-ui';
 import {
   background,
@@ -9,13 +8,7 @@ import {
   onTapGesture,
 } from '@expo/ui/swift-ui/modifiers';
 import { useTheme } from '@/theme';
-
-interface Props {
-  activities: readonly Activity[];
-  onMove: (from: number, to: number) => void;
-  onDelete: (activity: Activity) => void;
-  onSelect: (activity: Activity) => void;
-}
+import type { ActivityListProps } from './ActivityList.types';
 
 const TILE = 30;
 
@@ -24,7 +17,7 @@ const TILE = 30;
  * it. Re-implementing either in JS would mean rebuilding gestures the platform
  * already ships.
  */
-export function ActivityList({ activities, onMove, onDelete, onSelect }: Props) {
+export function ActivityList({ activities, onMove, onDelete, onSelect }: ActivityListProps) {
   const theme = useTheme();
 
   return (

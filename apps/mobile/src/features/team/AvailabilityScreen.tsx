@@ -5,7 +5,7 @@ import { ActivityIndicator } from 'react-native';
 import { usePaywall } from '@/features/premium';
 import { useGroups, useSettings } from '@/hooks';
 import { t } from '@/i18n';
-import { headerButton } from '@/navigation/headerItems';
+import { headerActions } from '@/navigation/headerActions';
 import { Column, FilledButton, FormScreen, Section, Surface, Text } from '@/ui';
 import { FindTime } from './FindTime';
 import { HourRuler } from './HourRuler';
@@ -28,13 +28,13 @@ export function AvailabilityScreen() {
       <Stack.Screen
         options={{
           title: byId.get(id)?.group.name ?? t('team.title'),
-          unstable_headerLeftItems: () => [
-            headerButton({ label: t('common.close'), sf: 'xmark', onPress: () => router.back() }),
-          ],
-          unstable_headerRightItems: () => [
-            headerButton({ label: 'Previous day', sf: 'chevron.left', standalone: false, onPress: () => setDate((d) => addDays(d, -1)) }),
-            headerButton({ label: 'Next day', sf: 'chevron.right', standalone: false, onPress: () => setDate((d) => addDays(d, 1)) }),
-          ],
+          ...headerActions({
+            left: [{ label: t('common.close'), sf: 'xmark', onPress: () => router.back() }],
+            right: [
+              { label: 'Previous day', sf: 'chevron.left', standalone: false, onPress: () => setDate((d) => addDays(d, -1)) },
+              { label: 'Next day', sf: 'chevron.right', standalone: false, onPress: () => setDate((d) => addDays(d, 1)) },
+            ],
+          }),
         }}
       />
       <FormScreen>

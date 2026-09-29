@@ -2,7 +2,7 @@ import { formatRange, type GapSuggestion, type LocalDate } from '@scheduler/core
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { createRule } from '@/db';
 import { t } from '@/i18n';
-import { headerButton } from '@/navigation/headerItems';
+import { headerActions } from '@/navigation/headerActions';
 import { Column, FormGroup, FormRow, FormScreen, Section, Text } from '@/ui';
 import { SuggestionCard } from './SuggestionCard';
 import { useGapSuggestions } from './useGapSuggestions';
@@ -51,9 +51,9 @@ export function FillGapScreen() {
       <Stack.Screen
         options={{
           title: t('planning.fillTitle'),
-          unstable_headerLeftItems: () => [
-            headerButton({ label: t('common.close'), sf: 'xmark', onPress: () => router.back() }),
-          ],
+          ...headerActions({
+            left: [{ label: t('common.close'), sf: 'xmark', onPress: () => router.back() }],
+          }),
         }}
       />
       <FormScreen>

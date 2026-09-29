@@ -6,7 +6,7 @@ import { RsvpSection } from '@/features/club';
 import { LiveChecklist, NoteField } from '@/features/details';
 import { SharedBadge } from '@/features/groups';
 import { useCanEdit, useChecklist } from '@/hooks';
-import { headerButton } from '@/navigation/headerItems';
+import { headerActions } from '@/navigation/headerActions';
 import { t } from '@/i18n';
 import { Column, FormGroup, FormRow, FormScreen, Icon, Section, Text } from '@/ui';
 import { EventSummary } from './EventSummary';
@@ -54,10 +54,10 @@ export function EventDetailScreen() {
           title: '',
           // Without the right to change it there is nothing for the pen to open,
           // and offering it would only produce a rejected write.
-          unstable_headerRightItems: () =>
-            editable
+          ...headerActions({
+            right: editable
               ? [
-                  headerButton({
+                  {
                     label: 'Edit',
                     sf: 'pencil',
                     variant: 'prominent',
@@ -69,9 +69,10 @@ export function EventDetailScreen() {
                         pathname: '/event/[id]/edit',
                         params: date ? { id, date } : { id },
                       }),
-                  }),
+                  },
                 ]
               : [],
+          }),
         }}
       />
 

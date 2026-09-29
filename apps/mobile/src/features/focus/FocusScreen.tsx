@@ -1,7 +1,7 @@
 import { Stack, useRouter } from 'expo-router';
 import { PremiumGate, usePaywall } from '@/features/premium';
 import { t } from '@/i18n';
-import { headerButton } from '@/navigation/headerItems';
+import { headerActions } from '@/navigation/headerActions';
 import { FilledButton, FormScreen } from '@/ui';
 import { FocusRunning } from './FocusRunning';
 import { FocusStart } from './FocusStart';
@@ -19,9 +19,9 @@ export function FocusScreen() {
       <Stack.Screen
         options={{
           title: t('focus.title'),
-          unstable_headerLeftItems: () => [
-            headerButton({ label: t('common.close'), sf: 'chevron.down', onPress: () => router.back() }),
-          ],
+          ...headerActions({
+            left: [{ label: t('common.close'), sf: 'chevron.down', onPress: () => router.back() }],
+          }),
         }}
       />
       <FormScreen>

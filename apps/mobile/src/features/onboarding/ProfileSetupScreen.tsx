@@ -5,12 +5,13 @@ import {
   type ProfileInput,
 } from '@scheduler/core';
 import { useRef, useState } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, type TextInput } from 'react-native';
+import type { TextInput } from 'react-native';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { t } from '@/i18n';
 import { accountProfile, avatarSource, updateProfile, useSession } from '@/sync';
 import { useTheme } from '@/theme';
-import { Field, FilledButton, Column, Row, Text } from '@/ui';
+import { Column, Field, FilledButton, Row, Text } from '@/ui';
 import { AvatarPicker } from '@/features/account';
 
 /**
@@ -59,76 +60,75 @@ export function ProfileSetupScreen() {
   };
 
   return (
-    <KeyboardAvoidingView
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+    <KeyboardAwareScrollView
       style={{ flex: 1, backgroundColor: theme.color.bg }}
+      bottomOffset={16}
+      contentContainerStyle={{
+        paddingHorizontal: theme.spacing.xl,
+        paddingTop: insets.top + theme.spacing.xxl,
+        paddingBottom: insets.bottom + theme.spacing.xl,
+        gap: theme.spacing.xl,
+      }}
+      keyboardShouldPersistTaps="handled"
     >
-      <ScrollView
-        contentContainerStyle={{
-          paddingHorizontal: theme.spacing.xl,
-          paddingTop: insets.top + theme.spacing.xxl,
-          paddingBottom: insets.bottom + theme.spacing.xl,
-          gap: theme.spacing.xl,
-        }}
-        keyboardShouldPersistTaps="handled"
-      >
-        <Column gap="sm" align="center">
-          <Text variant="title" align="center">
-            {t('profile.setupTitle')}
-          </Text>
-          <Text variant="body" color="secondary" align="center">
-            {t('profile.setupBody')}
-          </Text>
+      <Column gap="sm" align="center">
+        <Text variant="title" align="center">
+          {t('profile.setupTitle')}
+        </Text>
+        <Text variant="body" color="secondary" align="center">
+          {t('profile.setupBody')}
+        </Text>
+      </Column>
+
+      <AvatarPicker
+        source={avatarSource(account?.avatarUrl)}
+        initials={initials({
+          ...(account ? accountProfile(account) : null)!,
+          firstName: values.firstName || null,
+          lastName: values.lastName || null,
+        })}
+        colour={account ? profileColour(accountProfile(account)) : 'blue'}
+        onChanged={() => setMessage(null)}
+        hint={t('profile.photoHint')}
+      />
+
+      <Row gap="md">
+        <Column style={{ flex: 1 }}>
+          <Field
+            label={t('auth.firstName')}
+            value={values.firstName}
+            error={errors.firstName}
+            onChangeText={(value) => set('firstName', value)}
+            autoCapitalize="words"
+            textContentType="givenName"
+            autoComplete="given-name"
+            returnKeyType="next"
+            onSubmitEditing={() => last.current?.focus()}
+          />
         </Column>
+        <Column style={{ flex: 1 }}>
+          <Field
+            ref={last}
+            label={t('auth.lastName')}
+            value={values.lastName}
+            error={errors.lastName}
+            onChangeText={(value) => set('lastName', value)}
+            autoCapitalize="words"
+            textContentType="familyName"
+            autoComplete="family-name"
+            returnKeyType="go"
+            onSubmitEditing={() => void finish()}
+          />
+        </Column>
+      </Row>
 
-        <AvatarPicker
-          source={avatarSource(account?.avatarUrl)}
-          initials={initials({
-            ...(account ? accountProfile(account) : null)!,
-            firstName: values.firstName || null,
-            lastName: values.lastName || null,
-          })}
-          colour={account ? profileColour(accountProfile(account)) : 'blue'}
-          onChanged={() => setMessage(null)}
-          hint={t('profile.photoHint')}
-        />
+      {message ? (
+        <Text variant="caption" tint={theme.color.danger}>
+          {message}
+        </Text>
+      ) : null}
 
-        <Row gap="md">
-          <Column style={{ flex: 1 }}>
-            <Field
-              label={t('auth.firstName')}
-              value={values.firstName}
-              error={errors.firstName}
-              onChangeText={(value) => set('firstName', value)}
-              autoCapitalize="words"
-              textContentType="givenName"
-              returnKeyType="next"
-              onSubmitEditing={() => last.current?.focus()}
-            />
-          </Column>
-          <Column style={{ flex: 1 }}>
-            <Field
-              ref={last}
-              label={t('auth.lastName')}
-              value={values.lastName}
-              error={errors.lastName}
-              onChangeText={(value) => set('lastName', value)}
-              autoCapitalize="words"
-              textContentType="familyName"
-              returnKeyType="go"
-              onSubmitEditing={() => void finish()}
-            />
-          </Column>
-        </Row>
-
-        {message ? (
-          <Text variant="caption" tint={theme.color.danger}>
-            {message}
-          </Text>
-        ) : null}
-
-        <FilledButton label={t('profile.setupContinue')} busy={busy} onPress={() => void finish()} />
-      </ScrollView>
-    </KeyboardAvoidingView>
+      <FilledButton label={t('profile.setupContinue')} busy={busy} onPress={() => void finish()} />
+    </KeyboardAwareScrollView>
   );
 }

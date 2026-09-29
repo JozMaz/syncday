@@ -1,21 +1,11 @@
-import type { ReactNode } from 'react';
 import { View } from 'react-native';
 import { ROW_HEIGHT, useTheme } from '@/theme';
-import { Icon } from './Icon';
+import type { FormBlockProps, FormRowProps } from './FormRow.types';
+import { Chevron } from './Chevron';
 import { Pressable } from './Pressable';
+import { ROW_INSET } from './rowInset';
 import { Row } from './Stack';
 import { Text } from './Text';
-
-interface Props {
-  label?: string;
-  detail?: string;
-  children?: ReactNode;
-  onPress?: () => void;
-  showChevron?: boolean;
-  destructive?: boolean;
-  disabled?: boolean;
-  align?: 'center' | 'flex-start';
-}
 
 function Body({
   label,
@@ -25,7 +15,7 @@ function Body({
   destructive,
   disabled,
   align = 'center',
-}: Props) {
+}: FormRowProps) {
   const theme = useTheme();
 
   return (
@@ -35,7 +25,7 @@ function Body({
       justify="space-between"
       style={{
         minHeight: ROW_HEIGHT,
-        paddingHorizontal: theme.spacing.lg,
+        paddingHorizontal: ROW_INSET,
         paddingVertical: theme.spacing.md,
         opacity: disabled ? 0.4 : 1,
       }}
@@ -53,15 +43,13 @@ function Body({
             {detail}
           </Text>
         ) : null}
-        {showChevron ? (
-          <Icon name="chevron.right" size={13} tint={theme.color.textTertiary} />
-        ) : null}
+        {showChevron ? <Chevron /> : null}
       </Row>
     </Row>
   );
 }
 
-export function FormRow(props: Props) {
+export function FormRow(props: FormRowProps) {
   if (!props.onPress || props.disabled) return <Body {...props} />;
   return (
     <Pressable onPress={props.onPress} haptic="selection">
@@ -71,11 +59,11 @@ export function FormRow(props: Props) {
 }
 
 /** Full-width row for content that manages its own layout, e.g. a picker strip. */
-export function FormBlock({ children, title }: { children: ReactNode; title?: string }) {
+export function FormBlock({ children, title }: FormBlockProps) {
   const theme = useTheme();
 
   return (
-    <View style={{ paddingHorizontal: theme.spacing.lg, paddingVertical: theme.spacing.md }}>
+    <View style={{ paddingHorizontal: ROW_INSET, paddingVertical: theme.spacing.md }}>
       {title ? (
         <Text variant="callout" color="secondary" style={{ marginBottom: theme.spacing.sm }}>
           {title}

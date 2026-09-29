@@ -1,7 +1,7 @@
 import { formatDuration, type Activity, type ActivityTotal } from '@scheduler/core';
 import { View } from 'react-native';
 import { useTheme } from '@/theme';
-import { Column, Icon, Row, Text } from '@/ui';
+import { Column, Icon, Row, ROW_INSET, Text } from '@/ui';
 
 interface Props {
   total: ActivityTotal;
@@ -13,7 +13,7 @@ export function ActivityBar({ total, activity }: Props) {
   const ramp = theme.ramp(activity?.color ?? 'graphite');
 
   return (
-    <Column gap="xs" style={{ paddingHorizontal: theme.spacing.lg, paddingVertical: theme.spacing.sm }}>
+    <Column gap="xs" style={{ paddingHorizontal: ROW_INSET, paddingVertical: theme.spacing.sm }}>
       <Row gap="sm" align="center">
         <Icon name={activity?.symbol ?? 'circle.fill'} size={14} tint={ramp.text} />
         <Text variant="callout" numberOfLines={1} style={{ flex: 1 }}>

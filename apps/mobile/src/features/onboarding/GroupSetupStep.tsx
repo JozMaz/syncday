@@ -1,9 +1,9 @@
 import { ACCOUNT_PROFILES, isEmail, type AccountType } from '@scheduler/core';
 import { useState } from 'react';
-import { Switch, TextInput } from 'react-native';
+import { Switch } from 'react-native';
 import { t } from '@/i18n';
 import { useTheme } from '@/theme';
-import { FilledButton, FormBlock, FormGroup, FormRow, Pressable, Section, Text } from '@/ui';
+import { FilledButton, FormBlock, FormGroup, FormRow, Input, Pressable, Section, Text } from '@/ui';
 import { TYPE_COPY } from './accountTypeCopy';
 import { OnboardingFrame } from './OnboardingFrame';
 import { OnboardingHero } from './OnboardingHero';
@@ -58,7 +58,7 @@ export function GroupSetupStep({ type, busy, error, onCreate, onSkip }: Props) {
 
       <FormGroup>
         <FormBlock>
-          <TextInput
+          <Input
             value={name}
             onChangeText={setName}
             placeholder={copy.groupPlaceholder ? t(copy.groupPlaceholder) : undefined}
@@ -83,7 +83,7 @@ export function GroupSetupStep({ type, busy, error, onCreate, onSkip }: Props) {
         <FormGroup>
           {emails.map((email, index) => (
             <FormBlock key={index}>
-              <TextInput
+              <Input
                 value={email}
                 onChangeText={(text) =>
                   setEmails((current) => current.map((value, i) => (i === index ? text : value)))

@@ -1,7 +1,6 @@
 import { useState } from 'react';
-import { TextInput } from 'react-native';
 import { ROW_HEIGHT, useTheme } from '@/theme';
-import { Icon, Row } from '@/ui';
+import { Icon, Input, Row, ROW_INSET } from '@/ui';
 
 interface Props {
   onAdd: (text: string) => void;
@@ -24,12 +23,12 @@ export function ChecklistAddRow({ onAdd }: Props) {
       align="center"
       style={{
         minHeight: ROW_HEIGHT - 8,
-        paddingHorizontal: theme.spacing.lg,
+        paddingHorizontal: ROW_INSET,
         paddingVertical: theme.spacing.sm,
       }}
     >
       <Icon name="plus.circle" size={22} tint={theme.color.accent} />
-      <TextInput
+      <Input
         value={draft}
         onChangeText={setDraft}
         onSubmitEditing={commit}

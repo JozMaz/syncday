@@ -2,7 +2,7 @@ import type { AccountType } from '@scheduler/core';
 import { Stack, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { t } from '@/i18n';
-import { headerButton } from '@/navigation/headerItems';
+import { headerActions } from '@/navigation/headerActions';
 import { updateProfile, useSession } from '@/sync';
 import { AccountTypeStep } from './AccountTypeStep';
 
@@ -28,9 +28,9 @@ export function AccountTypeSettingScreen() {
       <Stack.Screen
         options={{
           title: '',
-          unstable_headerLeftItems: () => [
-            headerButton({ label: t('common.close'), sf: 'xmark', onPress: () => router.back() }),
-          ],
+          ...headerActions({
+            left: [{ label: t('common.close'), sf: 'xmark', onPress: () => router.back() }],
+          }),
         }}
       />
       <AccountTypeStep

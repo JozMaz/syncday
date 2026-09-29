@@ -1,9 +1,9 @@
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Alert, TextInput } from 'react-native';
+import { Alert } from 'react-native';
 import { t } from '@/i18n';
 import { useTheme } from '@/theme';
-import { Column, FormBlock, FormGroup, FormRow, FormScreen, Section, Text } from '@/ui';
+import { Column, FormBlock, FormGroup, FormRow, FormScreen, Input, Section, Text } from '@/ui';
 import { InviteField } from './InviteField';
 import { MemberRow } from './MemberRow';
 import { PolicyField } from './PolicyField';
@@ -26,7 +26,7 @@ function NameField({ value, editable, onCommit }: {
   return (
     <FormGroup>
       <FormBlock>
-        <TextInput
+        <Input
           value={draft}
           onChangeText={setDraft}
           onBlur={() => {

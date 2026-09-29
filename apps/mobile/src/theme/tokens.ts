@@ -1,7 +1,10 @@
 import type { ColorKey, ThemeId } from '@scheduler/core';
-import type { TextStyle } from 'react-native';
+import { withAlpha } from './color/oklch';
 import { rampFor, type Ramp, type Scheme } from './palette';
 import { themeById, type NeutralColors } from './themes';
+import { TYPE } from './typography';
+
+export { TYPE };
 
 export type { NeutralColors };
 
@@ -22,16 +25,6 @@ export const RADIUS = {
   pill: 999,
 } as const;
 
-export const TYPE = {
-  display: { fontSize: 32, lineHeight: 38, fontWeight: '700' },
-  title: { fontSize: 22, lineHeight: 28, fontWeight: '600' },
-  headline: { fontSize: 17, lineHeight: 22, fontWeight: '600' },
-  body: { fontSize: 16, lineHeight: 21, fontWeight: '400' },
-  callout: { fontSize: 15, lineHeight: 20, fontWeight: '500' },
-  caption: { fontSize: 13, lineHeight: 17, fontWeight: '500' },
-  mono: { fontSize: 13, lineHeight: 16, fontWeight: '600' },
-} satisfies Record<string, TextStyle>;
-
 export type TypeVariant = keyof typeof TYPE;
 
 export interface Theme {
@@ -45,6 +38,8 @@ export interface Theme {
     accentText: string;
     onAccent: string;
     danger: string;
+    /** Touch feedback on Android, drawn over whatever the row sits on. */
+    ripple: string;
   };
   ramp: (key: ColorKey) => Ramp;
   spacing: typeof SPACING;
@@ -54,18 +49,20 @@ export interface Theme {
 
 export function buildTheme(scheme: Scheme, accentKey: ColorKey, themeId: ThemeId = 'default'): Theme {
   const accent = rampFor(accentKey, scheme);
+  const neutrals = themeById(themeId).neutrals[scheme];
   return {
     scheme,
     accentKey,
     themeId,
     color: {
-      ...themeById(themeId).neutrals[scheme],
+      ...neutrals,
       accent: accent.base,
       accentSoft: accent.soft,
       accentBorder: accent.border,
       accentText: accent.text,
       onAccent: accent.onBase,
       danger: rampFor('red', scheme).base,
+      ripple: withAlpha(neutrals.text, scheme === 'dark' ? 0.14 : 0.08),
     },
     ramp: (key) => rampFor(key, scheme),
     spacing: SPACING,

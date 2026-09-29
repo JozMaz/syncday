@@ -1,9 +1,8 @@
-import { BlurView } from 'expo-blur';
 import { Modal, Pressable as RawPressable, View, useWindowDimensions } from 'react-native';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '@/theme';
-import { Icon, Row, Text } from '@/ui';
+import { Frosted, Icon, Row, Text } from '@/ui';
 import { buildContextMenu, type EventAction } from './eventActions';
 import { useEventPreview } from './EventPreviewContext';
 import { MENU_ROW_HEIGHT, MENU_WIDTH, placePreview } from './previewLayout';
@@ -38,11 +37,7 @@ export function EventPreviewOverlay({ onRunAction }: Props) {
     <Modal transparent animationType="none" onRequestClose={close} statusBarTranslucent>
       <Animated.View entering={FadeIn.duration(180)} exiting={FadeOut.duration(140)} style={{ flex: 1 }}>
         <RawPressable style={{ flex: 1 }} onPress={close}>
-          <BlurView
-            intensity={40}
-            tint={theme.scheme === 'dark' ? 'dark' : 'light'}
-            style={{ flex: 1 }}
-          />
+          <Frosted tone="backdrop" style={{ flex: 1 }} />
         </RawPressable>
 
         <View
@@ -67,10 +62,7 @@ export function EventPreviewOverlay({ onRunAction }: Props) {
             overflow: 'hidden',
           }}
         >
-          <BlurView
-            intensity={80}
-            tint={theme.scheme === 'dark' ? 'systemMaterialDark' : 'systemMaterialLight'}
-          >
+          <Frosted tone="menu">
             {entries.map((entry, index) => (
               <RawPressable key={entry.action} onPress={() => run(entry.action)}>
                 <Row
@@ -97,7 +89,7 @@ export function EventPreviewOverlay({ onRunAction }: Props) {
                 </Row>
               </RawPressable>
             ))}
-          </BlurView>
+          </Frosted>
         </View>
       </Animated.View>
     </Modal>

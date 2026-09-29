@@ -1,15 +1,9 @@
-import type { ReactNode } from 'react';
 import { useTheme } from '@/theme';
+import type { SectionProps } from './Section.types';
 import { Column } from './Stack';
 import { Text } from './Text';
 
-interface Props {
-  title?: string;
-  footer?: string;
-  children: ReactNode;
-}
-
-export function Section({ title, footer, children }: Props) {
+export function Section({ title, footer, children }: SectionProps) {
   const theme = useTheme();
   const sideInset = { paddingHorizontal: theme.spacing.xs };
 
