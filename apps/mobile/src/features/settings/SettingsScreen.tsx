@@ -1,3 +1,4 @@
+import { DeveloperSection } from '@/dev/DeveloperSection';
 import { AccountSection, ProfileSection } from '@/features/account';
 import { GroupsSection } from '@/features/groups';
 import { SubscriptionSection } from '@/features/premium';
@@ -18,6 +19,7 @@ export function SettingsScreen() {
       <DigestSection />
       <QuietHoursSection />
       <AccountSection />
+      <DeveloperSection />
     </FormScreen>
   );
 }
