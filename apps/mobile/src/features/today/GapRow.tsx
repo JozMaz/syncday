@@ -14,6 +14,7 @@ interface Props {
 }
 
 const FILLABLE_MIN = 15;
+const PILL_HEIGHT = 22;
 
 function FillPill({ onPress }: { onPress: () => void }) {
   const theme = useTheme();
@@ -26,18 +27,21 @@ function FillPill({ onPress }: { onPress: () => void }) {
       dimOnPress={false}
       hitSlop={8}
       style={{
-        borderRadius: theme.radius.pill,
-        paddingHorizontal: 8,
-        paddingVertical: 3,
+        height: PILL_HEIGHT,
+        borderRadius: PILL_HEIGHT / 2,
+        paddingHorizontal: 9,
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: 4,
         backgroundColor: theme.color.accentSoft,
       }}
     >
-      <Row gap="xs" align="center">
-        <Icon name="sparkles" size={10} tint={theme.color.accentText} effect="pulse" />
-        <Text variant="caption" tint={theme.color.accentText} style={{ fontSize: 11 }}>
-          {t('planning.fill')}
-        </Text>
-      </Row>
+      <Icon name="sparkles" size={10} tint={theme.color.accentText} effect="pulse" />
+      {/* A line box close to the glyphs, so the word sits level with the icon. */}
+      <Text variant="caption" tint={theme.color.accentText} style={{ fontSize: 11, lineHeight: 13 }}>
+        {t('planning.fill')}
+      </Text>
     </Pressable>
   );
 }

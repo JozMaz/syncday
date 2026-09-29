@@ -1,5 +1,5 @@
 import * as Haptics from 'expo-haptics';
-import { Pressable as RNPressable } from 'react-native';
+import { Pressable as RNPressable, StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 import Animated, {
   useAnimatedStyle,
   useReducedMotion,
@@ -19,6 +19,31 @@ const HAPTIC_RUNNERS = {
 };
 
 const PRESSED_SCALE = 0.97;
+
+const CONTENT_LAYOUT = [
+  'alignItems',
+  'justifyContent',
+  'flexDirection',
+  'flexWrap',
+  'alignContent',
+  'gap',
+  'rowGap',
+  'columnGap',
+] as const;
+
+/**
+ * With `scaleOnPress` the caller's box moves to the scaling wrapper, so the
+ * touch area inside must fill it and lay out the children the way the caller
+ * asked; otherwise an icon in a round button sits at the top instead of the middle.
+ */
+function innerLayout(style: StyleProp<ViewStyle>): ViewStyle {
+  const flat = StyleSheet.flatten(style) ?? {};
+  const layout: ViewStyle = { flexGrow: 1, alignSelf: 'stretch' };
+  for (const key of CONTENT_LAYOUT) {
+    if (flat[key] !== undefined) Object.assign(layout, { [key]: flat[key] });
+  }
+  return layout;
+}
 
 export function Pressable({
   haptic = 'light',
@@ -50,7 +75,7 @@ export function Pressable({
         onPressOut?.(event);
       }}
       style={({ pressed }) => [
-        scaleOnPress ? { flexGrow: 1 } : style,
+        scaleOnPress ? innerLayout(style) : style,
         dimOnPress && pressed ? { opacity: 0.6 } : null,
       ]}
       {...rest}
