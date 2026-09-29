@@ -1,4 +1,4 @@
-import { index, pgTable, text, timestamp, uniqueIndex } from 'drizzle-orm/pg-core';
+import { boolean, index, integer, pgTable, text, timestamp, uniqueIndex } from 'drizzle-orm/pg-core';
 import type { EventPolicy, GroupRole, InviteStatus } from '@scheduler/core';
 import { syncColumns } from './columns';
 import { users } from './users';
@@ -17,6 +17,9 @@ export const groups = pgTable(
       .notNull()
       .references(() => users.id, { onDelete: 'cascade' }),
     eventPolicy: text('event_policy').$type<EventPolicy>().notNull().default('everyone'),
+    /** Working hours, minutes of the day; group reminders stay quiet outside them. */
+    workFrom: integer('work_from'),
+    workTo: integer('work_to'),
     ...syncColumns,
   },
   (table) => [index('groups_owner_idx').on(table.ownerId)],
@@ -33,6 +36,8 @@ export const groupMembers = pgTable(
       .notNull()
       .references(() => users.id, { onDelete: 'cascade' }),
     role: text('role').$type<GroupRole>().notNull().default('member'),
+    /** Lets the group see when this member is busy with their own plans, never what. */
+    shareBusy: boolean('share_busy').notNull().default(false),
     ...syncColumns,
   },
   (table) => [

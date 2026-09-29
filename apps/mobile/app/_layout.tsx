@@ -21,6 +21,13 @@ function AppStack() {
       <Stack.Screen name="invite/[token]" options={modal} />
       <Stack.Screen name="reset/[token]" options={modal} />
       <Stack.Screen name="verify/[token]" options={modal} />
+      <Stack.Screen name="paywall" options={modal} />
+      <Stack.Screen name="habit/new" options={modal} />
+      <Stack.Screen name="habit/[id]" options={modal} />
+      <Stack.Screen name="plan/fill" options={modal} />
+      <Stack.Screen name="focus" options={modal} />
+      <Stack.Screen name="account-type" options={modal} />
+      <Stack.Screen name="team/[id]" options={modal} />
     </Stack>
   );
 }

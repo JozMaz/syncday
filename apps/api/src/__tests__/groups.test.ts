@@ -31,11 +31,12 @@ interface Actor {
   token: string;
 }
 
-async function makeActor(firstName: string): Promise<Actor> {
+async function makeActor(firstName: string, plan: 'free' | 'pro' = 'free'): Promise<Actor> {
   const id = newId();
   const email = `${id}@example.com`;
-  // Signed in through a provider, which is what vouches for the address.
-  await db.insert(users).values({ id, email, firstName, emailVerified: true });
+  // Signed in through a provider, which is what vouches for the address. The
+  // token always says free, so a pro account proves the plan is read from the row.
+  await db.insert(users).values({ id, email, firstName, emailVerified: true, plan });
   return { id, email, token: await signAccessToken(env.JWT_SECRET, { sub: id, plan: 'free' }) };
 }
 
@@ -504,5 +505,280 @@ describe('profiles', () => {
     await groupWith('everyone');
     const { changes } = await pull(owner);
     expect((changes.profiles ?? []).map((p) => p.id)).not.toContain(stranger.id);
+  });
+});
+
+describe('plan limits', () => {
+  const limitCode = async (response: Response) => ((await response.json()) as { code?: string }).code;
+
+  it('lets a free owner run one group only', async () => {
+    const owner = await makeActor('Olga');
+    expect((await post('/v1/groups', owner, { name: 'One' })).status).toBe(201);
+
+    const second = await post('/v1/groups', owner, { name: 'Two' });
+    expect(second.status).toBe(402);
+    expect(await limitCode(second)).toBe('group_limit');
+  });
+
+  it('frees the slot when the group is deleted', async () => {
+    const owner = await makeActor('Olga');
+    const group = await createGroup(owner);
+    await del(`/v1/groups/${group.id}`, owner);
+    expect((await post('/v1/groups', owner, { name: 'Again' })).status).toBe(201);
+  });
+
+  it('reads pro from the account, not the token', async () => {
+    const owner = await makeActor('Petr', 'pro');
+    await createGroup(owner, 'A');
+    expect((await post('/v1/groups', owner, { name: 'B' })).status).toBe(201);
+  });
+
+  it('holds a free group to three people, counting pending invitations', async () => {
+    const owner = await makeActor('Olga');
+    const group = await createGroup(owner);
+    await invite(owner, group.id, 'a@example.com');
+    await invite(owner, group.id, 'b@example.com');
+
+    const third = await post(`/v1/groups/${group.id}/invites`, owner, { email: 'c@example.com' });
+    expect(third.status).toBe(402);
+    expect(await limitCode(third)).toBe('member_limit');
+
+    // Resending to someone already invited replaces the invitation rather than taking a seat.
+    const resend = await post(`/v1/groups/${group.id}/invites`, owner, { email: 'b@example.com' });
+    expect(resend.status).toBe(201);
+  });
+
+  it('gives a seat back when an invitation is revoked or expires', async () => {
+    const owner = await makeActor('Olga');
+    const group = await createGroup(owner);
+    const first = await invite(owner, group.id, 'a@example.com');
+    await invite(owner, group.id, 'b@example.com');
+
+    await del(`/v1/groups/${group.id}/invites/${first.invite.id}`, owner);
+    expect((await post(`/v1/groups/${group.id}/invites`, owner, { email: 'c@example.com' })).status).toBe(201);
+
+    await db.update(groupInvites).set({ expiresAt: new Date(Date.now() - 1000) }).where(eq(groupInvites.groupId, group.id));
+    expect((await post(`/v1/groups/${group.id}/invites`, owner, { email: 'd@example.com' })).status).toBe(201);
+  });
+
+  it('lets nobody new into a group over the limit after a downgrade', async () => {
+    const owner = await makeActor('Petr', 'pro');
+    const group = await createGroup(owner);
+    const people = await Promise.all(['A', 'B', 'C', 'D'].map((name) => makeActor(name)));
+    const links = [];
+    for (const person of people) links.push((await invite(owner, group.id, person.email)).link);
+    for (const [index, person] of people.slice(0, 3).entries()) {
+      expect((await post('/v1/invites/accept', person, { token: tokenFrom(links[index]!) })).status).toBe(200);
+    }
+
+    await db.update(users).set({ plan: 'free' }).where(eq(users.id, owner.id));
+
+    const late = await post('/v1/invites/accept', people[3]!, { token: tokenFrom(links[3]!) });
+    expect(late.status).toBe(402);
+    expect(await limitCode(late)).toBe('member_limit');
+
+    const again = await post('/v1/invites/accept', people[0]!, { token: tokenFrom(links[0]!) });
+    expect(again.status).not.toBe(402);
+  });
+
+  it('goes by the owner plan, not the one joining', async () => {
+    const owner = await makeActor('Petr', 'pro');
+    const group = await createGroup(owner);
+    const guests = await Promise.all(['A', 'B', 'C', 'D'].map((name) => makeActor(name)));
+    for (const guest of guests) {
+      const { link } = await invite(owner, group.id, guest.email);
+      expect((await post('/v1/invites/accept', guest, { token: tokenFrom(link) })).status).toBe(200);
+    }
+  });
+});
+
+describe('shared family goals', () => {
+  const now = () => new Date().toISOString();
+
+  const habitRow = (overrides: Record<string, unknown>) => ({
+    id: newId(),
+    name: 'Water',
+    symbol: 'drop.fill',
+    color: 'sky',
+    kind: 'water',
+    unit: 'ml',
+    target: 1500,
+    step: 250,
+    remindEveryMin: 90,
+    windowFrom: 480,
+    windowTo: 1260,
+    sortOrder: 0,
+    isArchived: false,
+    assigneeId: null,
+    groupId: null,
+    createdAt: now(),
+    updatedAt: now(),
+    deletedAt: null,
+    ...overrides,
+  });
+
+  const logRow = (habitId: string, groupId: string | null = null) => ({
+    id: newId(),
+    habitId,
+    date: '2026-09-29',
+    amount: 250,
+    minute: 600,
+    groupId,
+    createdAt: now(),
+    updatedAt: now(),
+    deletedAt: null,
+  });
+
+  const push = (actor: Actor, changes: Record<string, unknown[]>) =>
+    post('/v1/sync/push', actor, { changes });
+
+  async function family() {
+    const mum = await makeActor('Mum', 'pro');
+    const kid = await makeActor('Kid');
+    const dad = await makeActor('Dad');
+    const group = await createGroup(mum, 'Novaks');
+    await patch(`/v1/groups/${group.id}`, mum, { eventPolicy: 'editors' });
+    for (const person of [kid, dad]) {
+      const { link } = await invite(mum, group.id, person.email);
+      await post('/v1/invites/accept', person, { token: tokenFrom(link) });
+    }
+    return { mum, kid, dad, group };
+  }
+
+  it('reaches the child it is set for, who can log it', async () => {
+    const { mum, kid, group } = await family();
+    const habit = habitRow({ groupId: group.id, assigneeId: kid.id });
+    await push(mum, { habits: [habit] });
+
+    const pulled = await pull(kid);
+    expect(pulled.changes.habits?.map((row) => row.id)).toContain(habit.id);
+    expect(pulled.changes.groups?.find((row) => row.id === group.id)?.ownerPlan).toBe('pro');
+
+    const response = await push(kid, { habitLogs: [logRow(habit.id)] });
+    expect(((await response.json()) as { rejected: Record<string, string[]> }).rejected).toEqual({});
+
+    const seen = await pull(mum);
+    const log = seen.changes.habitLogs?.find((row) => row.habitId === habit.id);
+    expect(log).toMatchObject({ groupId: group.id, authorId: kid.id });
+  });
+
+  it('refuses a log from someone the goal is not for', async () => {
+    const { mum, kid, dad, group } = await family();
+    const habit = habitRow({ groupId: group.id, assigneeId: kid.id });
+    await push(mum, { habits: [habit] });
+
+    const response = await push(dad, { habitLogs: [logRow(habit.id, group.id)] });
+    const body = (await response.json()) as { rejected: Record<string, string[]> };
+    expect(body.rejected.habitLogs).toHaveLength(1);
+  });
+
+  it('keeps a plain member from changing the goal', async () => {
+    const { mum, kid, group } = await family();
+    const habit = habitRow({ groupId: group.id, assigneeId: kid.id });
+    await push(mum, { habits: [habit] });
+
+    const response = await push(kid, {
+      habits: [{ ...habit, target: 100, updatedAt: new Date(Date.now() + 1000).toISOString() }],
+    });
+    const body = (await response.json()) as { rejected: Record<string, string[]> };
+    expect(body.rejected.habits).toEqual([habit.id]);
+  });
+});
+
+describe('team', () => {
+  async function team() {
+    const boss = await makeActor('Boss', 'pro');
+    const anna = await makeActor('Anna');
+    const group = await createGroup(boss, 'ACME');
+    const { link } = await invite(boss, group.id, anna.email);
+    await post('/v1/invites/accept', anna, { token: tokenFrom(link) });
+    return { boss, anna, group };
+  }
+
+  type Availability = { members: { userId: string; busy: { startMinute: number; title: string | null }[] }[] };
+
+  it('shows group events to everyone and private time only by consent', async () => {
+    const { boss, anna, group } = await team();
+    await pushRules(boss, [ruleRow({ groupId: group.id, title: 'Standup', startDate: '2026-10-01' })]);
+    await pushRules(anna, [ruleRow({ title: 'Dentist', startMinute: 780, startDate: '2026-10-01' })]);
+
+    const before = (await (await call(`/v1/groups/${group.id}/availability?date=2026-10-01`, boss)).json()) as Availability;
+    const annaBefore = before.members.find((m) => m.userId === anna.id)!;
+    expect(annaBefore.busy.map((b) => b.title)).toEqual(['Standup']);
+
+    await patch(`/v1/groups/${group.id}/sharing`, anna, { shareBusy: true });
+    const after = (await (await call(`/v1/groups/${group.id}/availability?date=2026-10-01`, boss)).json()) as Availability;
+    const annaAfter = after.members.find((m) => m.userId === anna.id)!;
+    expect(annaAfter.busy).toHaveLength(2);
+    expect(annaAfter.busy[1]).toMatchObject({ startMinute: 780, title: null });
+  });
+
+  it('needs the owner to be on Pro', async () => {
+    const owner = await makeActor('Free');
+    const group = await createGroup(owner);
+    const response = await call(`/v1/groups/${group.id}/availability?date=2026-10-01`, owner);
+    expect(response.status).toBe(402);
+    expect(((await response.json()) as { code: string }).code).toBe('pro_required');
+  });
+
+  it('counts planned and done per member for those running the group', async () => {
+    const { boss, anna, group } = await team();
+    const rule = ruleRow({ groupId: group.id, startDate: '2026-09-01' });
+    await pushRules(boss, [rule]);
+    await post('/v1/sync/push', anna, {
+      changes: {
+        occurrenceMarks: [
+          {
+            id: newId(),
+            ruleId: rule.id,
+            occurrenceDate: '2026-09-01',
+            outcome: 'done',
+            createdAt: new Date().toISOString(),
+            updatedAt: new Date().toISOString(),
+            deletedAt: null,
+          },
+        ],
+      },
+    });
+
+    const response = await call(`/v1/groups/${group.id}/progress?from=2026-09-01&to=2026-09-01`, boss);
+    const body = (await response.json()) as { members: { userId: string; planned: number; done: number }[] };
+    expect(body.members.find((m) => m.userId === anna.id)).toMatchObject({ planned: 1, done: 1 });
+
+    expect((await call(`/v1/groups/${group.id}/progress?from=2026-09-01&to=2026-09-01`, anna)).status).toBe(403);
+  });
+});
+
+describe('club answers and announcements', () => {
+  const stamp = () => ({ createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(), deletedAt: null });
+
+  async function club() {
+    const coach = await makeActor('Coach');
+    const player = await makeActor('Player');
+    const group = await createGroup(coach, 'Tuesday football');
+    await patch(`/v1/groups/${group.id}`, coach, { eventPolicy: 'owner' });
+    const { link } = await invite(coach, group.id, player.email);
+    await post('/v1/invites/accept', player, { token: tokenFrom(link) });
+    return { coach, player, group };
+  }
+
+  const rejected = async (response: Response) =>
+    ((await response.json()) as { rejected: Record<string, string[]> }).rejected;
+
+  it('lets any member answer, but nobody outside the group', async () => {
+    const { player, group } = await club();
+    const answer = { id: newId(), ruleId: 'r', occurrenceDate: '2026-10-01', answer: 'going', groupId: group.id, ...stamp() };
+    expect(await rejected(await post('/v1/sync/push', player, { changes: { eventResponses: [answer] } }))).toEqual({});
+
+    const outsider = await makeActor('Outsider');
+    const intruder = { ...answer, id: newId() };
+    expect((await rejected(await post('/v1/sync/push', outsider, { changes: { eventResponses: [intruder] } }))).eventResponses).toHaveLength(1);
+  });
+
+  it('keeps announcements to those who run the group', async () => {
+    const { coach, player, group } = await club();
+    const note = (text: string) => ({ id: newId(), text, groupId: group.id, ...stamp() });
+    expect(await rejected(await post('/v1/sync/push', coach, { changes: { groupNotes: [note('No practice Thursday')] } }))).toEqual({});
+    expect((await rejected(await post('/v1/sync/push', player, { changes: { groupNotes: [note('Party!')] } }))).groupNotes).toHaveLength(1);
   });
 });

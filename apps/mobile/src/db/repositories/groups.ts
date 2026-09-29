@@ -4,8 +4,12 @@ import { db } from '../client';
 import {
   activities,
   checklistItems,
+  eventResponses,
   groupMembers,
+  groupNotes,
   groups,
+  habitLogs,
+  habits,
   localState,
   occurrenceOverrides,
   profiles,
@@ -32,6 +36,9 @@ export function toGroup(row: GroupRow): Group {
     name: row.name,
     ownerId: row.ownerId,
     eventPolicy: row.eventPolicy,
+    ownerPlan: row.ownerPlan,
+    workFrom: row.workFrom,
+    workTo: row.workTo,
     createdAt: row.createdAt,
     updatedAt: row.updatedAt,
     deletedAt: row.deletedAt,
@@ -44,6 +51,7 @@ export function toGroupMember(row: GroupMemberRow): GroupMember {
     groupId: row.groupId,
     userId: row.userId,
     role: row.role,
+    shareBusy: row.shareBusy,
     createdAt: row.createdAt,
     updatedAt: row.updatedAt,
     deletedAt: row.deletedAt,
@@ -63,7 +71,16 @@ export function toProfile(row: ProfileRow): Profile {
 }
 
 /** Every table whose rows disappear along with the group they belong to. */
-const SHARED_CONTENT = [activities, scheduleRules, occurrenceOverrides, checklistItems] as const;
+const SHARED_CONTENT = [
+  activities,
+  scheduleRules,
+  occurrenceOverrides,
+  checklistItems,
+  habits,
+  habitLogs,
+  eventResponses,
+  groupNotes,
+] as const;
 
 /**
  * Drops everything belonging to a group the account is no longer in. These rows

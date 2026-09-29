@@ -1,5 +1,6 @@
-import { index, sqliteTable, text, uniqueIndex } from 'drizzle-orm/sqlite-core';
-import type { ColorKey, EventPolicy, GroupRole } from '@scheduler/core';
+import { index, integer, sqliteTable, text, uniqueIndex } from 'drizzle-orm/sqlite-core';
+import { boolean } from './columns';
+import type { ColorKey, EventPolicy, GroupRole, Plan } from '@scheduler/core';
 import { mirrorColumns } from './columns';
 
 export const groups = sqliteTable('groups', {
@@ -7,6 +8,9 @@ export const groups = sqliteTable('groups', {
   name: text('name').notNull(),
   ownerId: text('owner_id').notNull(),
   eventPolicy: text('event_policy').$type<EventPolicy>().notNull().default('everyone'),
+  ownerPlan: text('owner_plan').$type<Plan>().notNull().default('free'),
+  workFrom: integer('work_from'),
+  workTo: integer('work_to'),
   ...mirrorColumns,
 });
 
@@ -17,6 +21,7 @@ export const groupMembers = sqliteTable(
     groupId: text('group_id').notNull(),
     userId: text('user_id').notNull(),
     role: text('role').$type<GroupRole>().notNull().default('member'),
+    shareBusy: boolean('share_busy'),
     ...mirrorColumns,
   },
   (table) => [

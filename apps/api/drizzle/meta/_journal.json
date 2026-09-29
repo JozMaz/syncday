@@ -71,6 +71,76 @@
       "when": 1787685052487,
       "tag": "0009_email_tokens",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1790667364197,
+      "tag": "0010_priority_marks",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1790668036612,
+      "tag": "0011_habits",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1790668418076,
+      "tag": "0012_plan_expiry",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1790668558716,
+      "tag": "0013_settings_extras",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1790668920138,
+      "tag": "0014_focus_sessions",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1790674268882,
+      "tag": "0015_account_type",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1790674887609,
+      "tag": "0016_shared_habits",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1790675173095,
+      "tag": "0017_assignee",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1790675300965,
+      "tag": "0018_team",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1790675475385,
+      "tag": "0019_rsvp_notes",
+      "breakpoints": true
     }
   ]
 }

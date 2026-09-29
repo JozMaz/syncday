@@ -6,6 +6,8 @@ import { useTheme } from '@/theme';
 import { Column, FormGroup, FormRow, FormScreen, Section, Segmented, Text } from '@/ui';
 import { ActivityBar } from './ActivityBar';
 import { PERIODS, periodRange, type Period } from './period';
+import { ReviewSection } from './ReviewSection';
+import { TeamProgress } from './TeamProgress';
 
 export function InsightsScreen() {
   const theme = useTheme();
@@ -13,10 +15,8 @@ export function InsightsScreen() {
   const { byId } = useActivities();
   const [period, setPeriod] = useState<Period>('week');
 
-  const range = useMemo(
-    () => periodRange(period, todayIn(settings.timeZone)),
-    [period, settings.timeZone],
-  );
+  const today = todayIn(settings.timeZone);
+  const range = useMemo(() => periodRange(period, today), [period, today]);
 
   const occurrences = useOccurrences(range.from, range.to);
   const summary = useMemo(() => summariseByActivity(occurrences), [occurrences]);
@@ -25,6 +25,9 @@ export function InsightsScreen() {
   return (
     <FormScreen>
       <Segmented options={PERIODS} value={period} onChange={setPeriod} />
+
+      <ReviewSection range={range} today={today} />
+      <TeamProgress from={range.from} to={range.to} />
 
       <Section title="Planned time">
         <FormGroup>

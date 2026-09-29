@@ -4,6 +4,8 @@ import type { ReactNode } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { DatabaseGate } from '@/db/DatabaseGate';
+import { EntitlementProvider, useEntitlement } from '@/entitlements';
+import { useAnnouncementAlerts } from '@/features/club';
 import { AuthGate } from '@/features/onboarding';
 import { useSettings } from '@/hooks';
 import { useNotificationSync } from '@/notifications';
@@ -26,6 +28,7 @@ function ThemedShell({ children }: { children: ReactNode }) {
 function BackgroundWork() {
   useNotificationSync();
   useWidgetSync();
+  useAnnouncementAlerts();
   return null;
 }
 
@@ -36,9 +39,10 @@ function BackgroundWork() {
  */
 function SettingsBoundTheme({ children }: { children: ReactNode }) {
   const settings = useSettings();
+  const { plan } = useEntitlement();
 
   return (
-    <ThemeProvider settings={settings}>
+    <ThemeProvider settings={settings} plan={plan}>
       <ThemedShell>
         <AuthGate>
           <SyncProvider>
@@ -57,7 +61,9 @@ export function AppProviders({ children }: { children: ReactNode }) {
       <SafeAreaProvider>
         <DatabaseGate fallback={<BootScreen />}>
           <SessionProvider>
-            <SettingsBoundTheme>{children}</SettingsBoundTheme>
+            <EntitlementProvider>
+              <SettingsBoundTheme>{children}</SettingsBoundTheme>
+            </EntitlementProvider>
           </SessionProvider>
         </DatabaseGate>
       </SafeAreaProvider>

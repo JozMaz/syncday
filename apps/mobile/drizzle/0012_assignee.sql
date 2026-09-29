@@ -1,0 +1,1 @@
+ALTER TABLE `schedule_rules` ADD `assignee_id` text;
