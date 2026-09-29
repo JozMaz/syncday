@@ -13,6 +13,21 @@ export class ApiError extends Error {
 }
 
 /**
+ * The request never reached the server: no signal, wrong network, server down.
+ * The platform's own wording ("fetch failed", "Network request failed") means
+ * nothing to the person reading it.
+ */
+export class OfflineError extends Error {
+  constructor(
+    message: string,
+    readonly cause?: unknown,
+  ) {
+    super(message);
+    this.name = 'OfflineError';
+  }
+}
+
+/**
  * Whether a failed token refresh means the session is over, or only that we
  * could not ask. Being offline is not a reason to sign somebody out: the access
  * token lasts fifteen minutes, so treating every failure as a refusal logs

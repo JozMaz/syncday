@@ -1,5 +1,6 @@
 import { API_URL } from './config';
-import { ApiError, sessionIsGone } from './errors';
+import { t } from '@/i18n';
+import { ApiError, OfflineError, sessionIsGone } from './errors';
 import { clearAccount } from './session';
 import { clearTokens, readTokens, writeTokens } from './tokens';
 
@@ -13,7 +14,10 @@ async function raise(response: Response): Promise<never> {
   const body = (await parse(response).catch(() => null)) as
     | { error?: string; fields?: Record<string, string>; code?: string }
     | null;
-  throw new ApiError(response.status, body?.error ?? response.statusText, body?.fields, body?.code);
+  // A crash on the server says nothing useful to the person; a refusal does.
+  const message =
+    response.status >= 500 ? t('errors.server') : (body?.error ?? t('errors.generic'));
+  throw new ApiError(response.status, message, body?.fields, body?.code);
 }
 
 export async function request<T>(
@@ -21,14 +25,19 @@ export async function request<T>(
   init: RequestInit = {},
   token?: string,
 ): Promise<T> {
-  const response = await fetch(`${API_URL}${path}`, {
-    ...init,
-    headers: {
-      'Content-Type': 'application/json',
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      ...init.headers,
-    },
-  });
+  let response: Response;
+  try {
+    response = await fetch(`${API_URL}${path}`, {
+      ...init,
+      headers: {
+        'Content-Type': 'application/json',
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        ...init.headers,
+      },
+    });
+  } catch (cause) {
+    throw new OfflineError(t('errors.offline'), cause);
+  }
 
   if (!response.ok) await raise(response);
   return (await parse(response)) as T;

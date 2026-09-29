@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ApiError, isLimitError, sessionIsGone } from './errors';
+import { ApiError, isLimitError, OfflineError, sessionIsGone } from './errors';
 
 describe('sessionIsGone', () => {
   it('is true when the server refuses the refresh token', () => {
@@ -14,6 +14,7 @@ describe('sessionIsGone', () => {
   it('is false when the request never arrived', () => {
     // The usual shape of an offline fetch, which must not end the session.
     expect(sessionIsGone(new TypeError('Network request failed'))).toBe(false);
+    expect(sessionIsGone(new OfflineError('Offline', new TypeError('fetch failed')))).toBe(false);
     expect(sessionIsGone(undefined)).toBe(false);
   });
 });
