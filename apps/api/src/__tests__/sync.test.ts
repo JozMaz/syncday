@@ -61,7 +61,7 @@ type Changes = Record<string, Record<string, unknown>[] | undefined> & {
 
 const pull = async (since?: string, bearer = token) => {
   const response = await call(`/v1/sync/pull${since ? `?since=${encodeURIComponent(since)}` : ''}`, {}, bearer);
-  return response.json() as Promise<{ cursor: string; changes: Changes }>;
+  return response.json() as Promise<{ cursor: string; hasMore: boolean; changes: Changes }>;
 };
 
 beforeAll(async () => {
@@ -98,6 +98,29 @@ describe('sync round trip', () => {
 
     const second = await pull(first.cursor);
     expect(second.changes.activities).toEqual([]);
+  });
+});
+
+describe('paging', () => {
+  it('hands back a large table across several pulls without losing rows', async () => {
+    const base = Date.now() - 10_000;
+    const rows = Array.from({ length: 1005 }, (_, i) => ({
+      ...activityRow(),
+      userId,
+      updatedAt: new Date(base + i),
+      createdAt: new Date(base + i),
+    }));
+    await db.insert(activities).values(rows as never);
+
+    const first = await pull();
+    expect(first.hasMore).toBe(true);
+    expect(first.changes.activities).toHaveLength(1000);
+
+    const second = await pull(first.cursor);
+    expect(second.hasMore).toBe(false);
+
+    const seen = new Set([...first.changes.activities, ...second.changes.activities].map((r) => r.id));
+    expect(seen.size).toBe(1005);
   });
 });
 

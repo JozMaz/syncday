@@ -2,7 +2,7 @@ import type { LocalDate } from '@scheduler/core';
 import { useRouter } from 'expo-router';
 import { useCallback } from 'react';
 import { Alert } from 'react-native';
-import { cancelOccurrence, deleteRule, duplicateRuleOnDate } from '@/db';
+import { cancelOccurrence, clearMark, deleteRule, duplicateRuleOnDate, markOccurrence } from '@/db';
 import type { EventAction } from './eventActions';
 
 export type RunEventAction = (
@@ -27,6 +27,15 @@ export function useEventActions(): RunEventAction {
   return useCallback(
     (action, ruleId, date) => {
       switch (action) {
+        case 'done':
+          void markOccurrence(ruleId, date, 'done');
+          return;
+        case 'missed':
+          void markOccurrence(ruleId, date, 'skipped');
+          return;
+        case 'unmark':
+          void clearMark(ruleId, date);
+          return;
         case 'edit':
           router.push({ pathname: '/event/[id]/edit', params: { id: ruleId, date } });
           return;

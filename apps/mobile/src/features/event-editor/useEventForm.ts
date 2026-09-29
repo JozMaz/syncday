@@ -4,6 +4,7 @@ import {
   weekdayOf,
   type Frequency,
   type LocalDate,
+  type Priority,
   type ScheduleRule,
 } from '@scheduler/core';
 import { useCallback, useEffect, useState } from 'react';
@@ -32,8 +33,11 @@ export interface EventFormState {
   byWeekday: number | null;
   startDate: LocalDate;
   untilDate: LocalDate | null;
+  priority: Priority;
   /** Null keeps the event personal; a group id shares it with that group. */
   groupId: string | null;
+  /** One member of the group the event is for; null means everyone in it. */
+  assigneeId: string | null;
   reminders: ReminderSpec[];
 }
 
@@ -60,7 +64,9 @@ function initialState(options: Options): EventFormState {
     byWeekday: null,
     startDate,
     untilDate: null,
+    priority: 'none',
     groupId: options.groupId ?? null,
+    assigneeId: null,
     reminders: options.defaultReminders,
   };
 }
@@ -76,7 +82,9 @@ function fromRule(rule: ScheduleRule, reminders: ReminderSpec[]): EventFormState
     byWeekday: rule.byWeekday,
     startDate: rule.startDate,
     untilDate: rule.untilDate,
+    priority: rule.priority,
     groupId: rule.groupId,
+    assigneeId: rule.assigneeId,
     reminders,
   };
 }
@@ -99,6 +107,14 @@ export function useEventForm(options: Options) {
       setLoaded(true);
     })();
   }, [options.ruleId]);
+
+  // Groups arrive from a live query too; a new event opened from a group's view
+  // takes that group as soon as it is known.
+  useEffect(() => {
+    const preset = options.groupId;
+    if (!preset || options.ruleId) return;
+    setState((current) => (current.groupId ? current : { ...current, groupId: preset }));
+  }, [options.groupId, options.ruleId]);
 
   // Activities arrive from a live query, so the first one lands after the
   // initial state and needs to fill an empty selection.
@@ -152,7 +168,9 @@ export function useEventForm(options: Options) {
         byMonthDay: null,
         startDate: state.startDate,
         untilDate: state.untilDate,
+        priority: state.priority,
         groupId: state.groupId,
+        assigneeId: state.groupId ? state.assigneeId : null,
       };
 
       if (!ruleId) {
@@ -168,6 +186,7 @@ export function useEventForm(options: Options) {
           durationMin: state.durationMin,
           activityId,
           title: draft.title,
+          priority: state.priority,
         });
         return ruleId;
       }

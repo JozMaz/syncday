@@ -1,5 +1,5 @@
 import { canMoveShared, canWriteEvents } from '@scheduler/core';
-import { and, eq, gt, inArray, isNull, lt, or, type SQL } from 'drizzle-orm';
+import { and, asc, eq, gt, inArray, isNull, lt, or, type SQL } from 'drizzle-orm';
 import { Hono } from 'hono';
 import { z } from 'zod';
 import { requireAuth } from '../auth/middleware';
@@ -7,8 +7,14 @@ import { createDb, type Database } from '../db/client';
 import {
   activities,
   checklistItems,
+  eventResponses,
+  focusSessions,
   groupMembers,
+  groupNotes,
   groups,
+  habitLogs,
+  habits,
+  occurrenceMarks,
   occurrenceOverrides,
   reminders,
   scheduleRules,
@@ -17,6 +23,8 @@ import {
 } from '../db/schema';
 import type { AppBindings } from '../lib/env';
 import { badRequest } from '../lib/errors';
+import { withOwnerPlans } from '../lib/groupLimits';
+import { PULL_PAGE_SIZE, cutPage } from '../lib/pageCursor';
 import { loadMembership, type Membership } from '../lib/membership';
 import { toProfile } from '../lib/profile';
 
@@ -26,11 +34,20 @@ const SHARED_TABLES = {
   scheduleRules,
   occurrenceOverrides,
   checklistItems,
+  habits,
+  habitLogs,
+  eventResponses,
+  groupNotes,
 } as const;
 
 /** Tables that stay private to one account, reminders above all: a shared event
  * still notifies each member on their own schedule. */
-const PRIVATE_TABLES = { reminders, userSettings } as const;
+const PRIVATE_TABLES = {
+  reminders,
+  userSettings,
+  occurrenceMarks,
+  focusSessions,
+} as const;
 
 const TABLES = { ...SHARED_TABLES, ...PRIVATE_TABLES };
 
@@ -68,11 +85,20 @@ async function pullTable(
   since: Date,
 ) {
   const table = TABLES[name];
-  return db
+  const rows = await db
     .select()
     .from(table)
     .where(and(visibilityFilter(name, userId, groupIds), gt(table.updatedAt, since)))
-    .limit(1000);
+    .orderBy(asc(table.updatedAt), asc(table.id))
+    .limit(PULL_PAGE_SIZE + 1);
+  return cutPage(rows);
+}
+
+/** The earliest point any truncated table has to resume from, or null when all fit. */
+function resumePoint(pages: { resumeAfter: Date | null }[]): Date | null {
+  const points = pages.map((page) => page.resumeAfter).filter((at): at is Date => at !== null);
+  if (points.length === 0) return null;
+  return new Date(Math.min(...points.map((at) => at.getTime())));
 }
 
 const TIMESTAMP_COLUMNS = ['createdAt', 'updatedAt', 'deletedAt'] as const;
@@ -157,6 +183,58 @@ function authorize(
   return { ...row, userId: existing.userId, authorId: existing.authorId, groupId: target };
 }
 
+interface HabitTarget {
+  groupId: string | null;
+  assigneeId: string | null;
+}
+
+async function loadHabitTargets(db: Database, rows: Record<string, unknown>[]) {
+  const ids = [...new Set(rows.map((row) => row.habitId).filter((id): id is string => typeof id === 'string'))];
+  if (ids.length === 0) return new Map<string, HabitTarget>();
+  const found = await db
+    .select({ id: habits.id, groupId: habits.groupId, assigneeId: habits.assigneeId })
+    .from(habits)
+    .where(inArray(habits.id, ids));
+  return new Map(found.map(({ id, ...target }) => [id, target]));
+}
+
+/**
+ * An answer is the member's own: anyone in the group may give one, even where
+ * only editors may add events, and nobody may answer for someone else.
+ */
+function authorizeAnswer(
+  row: Record<string, unknown>,
+  existing: Existing | undefined,
+  userId: string,
+  membership: Membership,
+): Record<string, unknown> | null {
+  if (existing && existing.userId !== userId) return null;
+  const groupId = typeof row.groupId === 'string' ? row.groupId : null;
+  if (groupId && !membership.lookup(groupId)) return null;
+  return { ...row, userId, authorId: userId, groupId };
+}
+
+/**
+ * A log follows its habit into the group, whatever the device claims. Any
+ * member may log, even where only editors may add events, but only against a
+ * goal meant for them; and only its author can take a log back.
+ */
+function authorizeLog(
+  row: Record<string, unknown>,
+  existing: Existing | undefined,
+  userId: string,
+  membership: Membership,
+  habit: HabitTarget | undefined,
+): Record<string, unknown> | null {
+  if (existing && existing.userId !== userId) return null;
+  const groupId = habit?.groupId ?? null;
+  const stamped = { ...row, userId, authorId: userId, groupId };
+  if (!groupId) return stamped;
+  if (!membership.lookup(groupId)) return null;
+  if (habit?.assigneeId && habit.assigneeId !== userId) return null;
+  return stamped;
+}
+
 interface PushOutcome {
   applied: number;
   /** Ids the caller was not allowed to write, so it can stop resending them. */
@@ -177,6 +255,7 @@ async function pushTable(
   const table = TABLES[name];
   const ids = rows.map((row) => row.id).filter((id): id is string => typeof id === 'string');
   const existing = await loadExisting(db, name, ids);
+  const habitTargets = name === 'habitLogs' ? await loadHabitTargets(db, rows) : null;
 
   let applied = 0;
   const rejected: string[] = [];
@@ -185,7 +264,11 @@ async function pushTable(
     const id = row.id;
     if (typeof id !== 'string') continue;
 
-    const authorized = authorize(name, row, existing.get(id), userId, membership);
+    const authorized = habitTargets
+      ? authorizeLog(row, existing.get(id), userId, membership, habitTargets.get(row.habitId as string))
+      : name === 'eventResponses'
+        ? authorizeAnswer(row, existing.get(id), userId, membership)
+        : authorize(name, row, existing.get(id), userId, membership);
     if (!authorized) {
       rejected.push(id);
       continue;
@@ -246,7 +329,7 @@ async function pullGroupContext(db: Database, userId: string, groupIds: string[]
     .where(and(inArray(users.id, peerIds), gt(users.updatedAt, since)));
 
   return {
-    groups: groupRows,
+    groups: await withOwnerPlans(db, groupRows),
     groupMembers: memberRows,
     profiles: profileRows.map(toProfile),
   };
@@ -262,20 +345,22 @@ export const syncRoutes = new Hono<AppBindings>()
 
     const db = createDb(c.env.DATABASE_URL);
     const userId = c.get('user').id;
-    const cursor = new Date().toISOString();
+    const now = new Date();
     const membership = await loadMembership(db, userId);
 
-    const entries = await Promise.all(
-      TABLE_NAMES.map(
-        async (name) =>
-          [name, await pullTable(db, name, userId, membership.groupIds, since)] as const,
-      ),
+    const pages = await Promise.all(
+      TABLE_NAMES.map((name) => pullTable(db, name, userId, membership.groupIds, since)),
     );
+    const entries = TABLE_NAMES.map((name, i) => [name, pages[i]!.rows] as const);
+    const resume = resumePoint(pages);
 
     const context = await pullGroupContext(db, userId, membership.groupIds, since);
 
     return c.json({
-      cursor,
+      // A truncated table holds the cursor back so the next page picks up where
+      // this one stopped; rows from the other tables may repeat, which is harmless.
+      cursor: (resume ?? now).toISOString(),
+      hasMore: resume !== null,
       // The full list, not a delta: the app drops anything belonging to a group
       // that is missing from it, which is how leaving a group clears its events.
       groupIds: membership.groupIds,

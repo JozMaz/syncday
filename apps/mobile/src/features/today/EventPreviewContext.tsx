@@ -1,4 +1,4 @@
-import type { LocalDate } from '@scheduler/core';
+import type { LocalDate, MarkOutcome } from '@scheduler/core';
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
 
 export interface PreviewRect {
@@ -14,6 +14,8 @@ export interface PreviewTarget {
   repeats: boolean;
   /** False when the viewer only has read access to the group it belongs to. */
   canEdit: boolean;
+  /** Undefined when the event cannot be marked yet, e.g. a day still ahead. */
+  mark?: MarkOutcome | null;
   rect: PreviewRect;
   render: () => ReactNode;
 }

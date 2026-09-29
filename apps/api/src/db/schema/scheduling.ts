@@ -3,8 +3,12 @@ import type {
   ColorKey,
   DetailScope,
   Frequency,
+  MarkOutcome,
   OverrideStatus,
+  Priority,
   ReminderAnchor,
+  RsvpAnswer,
+  ThemeId,
   ThemeMode,
 } from '@scheduler/core';
 import { syncColumns } from './columns';
@@ -63,6 +67,8 @@ export const scheduleRules = pgTable(
     byMonthDay: integer('by_month_day'),
     startDate: text('start_date').notNull(),
     untilDate: text('until_date'),
+    priority: text('priority').$type<Priority>().notNull().default('none'),
+    assigneeId: text('assignee_id'),
     ...shared(),
     ...syncColumns,
   },
@@ -85,6 +91,7 @@ export const occurrenceOverrides = pgTable(
     activityId: text('activity_id'),
     title: text('title'),
     notes: text('notes'),
+    priority: text('priority').$type<Priority>(),
     ...shared(),
     ...syncColumns,
   },
@@ -107,6 +114,23 @@ export const reminders = pgTable(
     ...syncColumns,
   },
   (table) => [index('reminders_user_updated_idx').on(table.userId, table.updatedAt)],
+);
+
+/** Private to the account that ticked it, so a shared event is not done for everyone. */
+export const occurrenceMarks = pgTable(
+  'occurrence_marks',
+  {
+    id: text('id').primaryKey(),
+    userId: owner(),
+    ruleId: text('rule_id').notNull(),
+    occurrenceDate: text('occurrence_date').notNull(),
+    outcome: text('outcome').$type<MarkOutcome>().notNull(),
+    ...syncColumns,
+  },
+  (table) => [
+    index('marks_occurrence_idx').on(table.ruleId, table.occurrenceDate),
+    index('marks_user_updated_idx').on(table.userId, table.updatedAt),
+  ],
 );
 
 export const checklistItems = pgTable(
@@ -142,5 +166,43 @@ export const userSettings = pgTable('user_settings', {
   quietHoursEnabled: boolean('quiet_hours_enabled').notNull().default(false),
   quietHoursFrom: integer('quiet_hours_from').notNull().default(1320),
   quietHoursTo: integer('quiet_hours_to').notNull().default(480),
+  briefingMinute: integer('briefing_minute'),
+  reviewMinute: integer('review_minute'),
+  themeId: text('theme_id').$type<ThemeId>().notNull().default('default'),
   ...syncColumns,
 });
+
+/** Going / maybe / no, one row per member per occurrence of a group event. */
+export const eventResponses = pgTable(
+  'event_responses',
+  {
+    id: text('id').primaryKey(),
+    userId: owner(),
+    ruleId: text('rule_id').notNull(),
+    occurrenceDate: text('occurrence_date').notNull(),
+    answer: text('answer').$type<RsvpAnswer>().notNull(),
+    ...shared(),
+    ...syncColumns,
+  },
+  (table) => [
+    index('responses_occurrence_idx').on(table.ruleId, table.occurrenceDate),
+    index('responses_group_updated_idx').on(table.groupId, table.updatedAt),
+    index('responses_user_updated_idx').on(table.userId, table.updatedAt),
+  ],
+);
+
+/** Announcements pinned to a group by the people who run it. */
+export const groupNotes = pgTable(
+  'group_notes',
+  {
+    id: text('id').primaryKey(),
+    userId: owner(),
+    text: text('text').notNull(),
+    ...shared(),
+    ...syncColumns,
+  },
+  (table) => [
+    index('notes_group_updated_idx').on(table.groupId, table.updatedAt),
+    index('notes_user_updated_idx').on(table.userId, table.updatedAt),
+  ],
+);

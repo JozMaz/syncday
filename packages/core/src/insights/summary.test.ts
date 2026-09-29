@@ -10,9 +10,11 @@ const occurrence = (activityId: string, durationMin: number): Occurrence => ({
   startMinute: 540,
   durationMin,
   title: null,
+  priority: 'none',
   notes: null,
   groupId: null,
   authorId: null,
+  assigneeId: null,
   isOverridden: false,
 });
 

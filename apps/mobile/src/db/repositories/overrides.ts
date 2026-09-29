@@ -1,4 +1,4 @@
-import type { OverrideStatus } from '@scheduler/core';
+import type { OverrideStatus, Priority } from '@scheduler/core';
 import { and, eq, isNull } from 'drizzle-orm';
 import { db } from '../client';
 import { created, tombstoned, touched } from '../mutation';
@@ -10,6 +10,7 @@ export interface OverridePatch {
   activityId?: string | null;
   title?: string | null;
   notes?: string | null;
+  priority?: Priority | null;
 }
 
 const forOccurrence = (ruleId: string, occurrenceDate: string) =>
@@ -50,6 +51,7 @@ async function upsert(
         activityId: patch.activityId ?? null,
         title: patch.title ?? null,
         notes: patch.notes ?? null,
+        priority: patch.priority ?? null,
       }),
     )
     .returning({ id: occurrenceOverrides.id });

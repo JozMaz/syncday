@@ -2,19 +2,24 @@ import type { LocalDate } from '@scheduler/core';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback } from 'react';
 import { Alert } from 'react-native';
-import { useActivities, useCanEdit, useScheduleSource, useSettings } from '@/hooks';
+import { useActivities, useCanEdit, useGroups, useScheduleSource, useSettings } from '@/hooks';
+import { t } from '@/i18n';
 import { headerButton } from '@/navigation/headerItems';
 import { DateField, FormGroup, FormRow, FormScreen, Section, TimeField } from '@/ui';
 import { ActivityGrid } from './ActivityGrid';
+import { AssigneeField } from './AssigneeField';
 import { DetailsFields } from './DetailsFields';
+import { PriorityField } from './PriorityField';
 import { ReminderField } from './ReminderField';
 import { SharedWithField } from './SharedWithField';
 import { RepeatField } from './RepeatField';
 import { useEventDetails } from './useEventDetails';
 import { useEventForm, type EditScope } from './useEventForm';
+import { useSlotConflicts } from './useSlotConflicts';
+import { ConflictNote } from '@/features/today';
 import { useSelectCreatedActivity } from './useSelectCreatedActivity';
 
-type Params = { id?: string; date?: string; startMinute?: string };
+type Params = { id?: string; date?: string; startMinute?: string; groupId?: string };
 
 const DATE_LABEL = new Intl.DateTimeFormat('en-US', {
   month: 'long',
@@ -27,11 +32,16 @@ export function EventEditorScreen() {
   const settings = useSettings();
   const params = useLocalSearchParams<Params>();
   const { visible: activities } = useActivities();
+  const { writable } = useGroups();
+  const presetGroup = writable.some((summary) => summary.group.id === params.groupId)
+    ? params.groupId
+    : undefined;
 
   const form = useEventForm({
     ruleId: params.id,
     date: params.date,
     startMinute: params.startMinute ? Number(params.startMinute) : undefined,
+    groupId: presetGroup,
     defaultActivityId: activities[0]?.id,
     defaultReminders: settings.defaultReminders,
     timeZone: settings.timeZone,
@@ -40,6 +50,7 @@ export function EventEditorScreen() {
   const { state, patch, setFreq, setEnd, isEditing, isRecurring, endMinute, canSave } = form;
   const details = useEventDetails(params.id, params.date as LocalDate | undefined);
   const occurrenceDate = (params.date as LocalDate | undefined) ?? state.startDate;
+  const clashes = useSlotConflicts(occurrenceDate, state.startMinute, state.durationMin, params.id);
 
   // A backstop: the entry points are already hidden for an event the viewer
   // cannot change, but a deep link could still land here.
@@ -101,7 +112,13 @@ export function EventEditorScreen() {
       <FormScreen>
         <SharedWithField
           value={state.groupId}
-          onChange={(groupId) => patch({ groupId })}
+          onChange={(groupId) => patch({ groupId, assigneeId: null })}
+        />
+
+        <AssigneeField
+          groupId={state.groupId}
+          value={state.assigneeId}
+          onChange={(assigneeId) => patch({ assigneeId })}
         />
 
         <Section title="Activity">
@@ -110,6 +127,12 @@ export function EventEditorScreen() {
             groupId={state.groupId}
             onChange={(activityId) => patch({ activityId })}
           />
+        </Section>
+
+        <Section footer={t('editor.priorityFooter')}>
+          <FormGroup>
+            <PriorityField value={state.priority} onChange={(priority) => patch({ priority })} />
+          </FormGroup>
         </Section>
 
         <Section title="When">
@@ -127,6 +150,8 @@ export function EventEditorScreen() {
             />
           </FormGroup>
         </Section>
+
+        <ConflictNote conflicts={clashes} />
 
         <Section title="Repeat">
           <FormGroup>

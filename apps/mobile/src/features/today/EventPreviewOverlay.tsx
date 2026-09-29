@@ -26,7 +26,7 @@ export function EventPreviewOverlay({ onRunAction }: Props) {
 
   if (!target) return null;
 
-  const entries = buildContextMenu(target.repeats, target.canEdit);
+  const entries = buildContextMenu(target.repeats, target.canEdit, target.mark);
   const placement = placePreview(target.rect, entries.length, screen, insets);
 
   const run = (action: Exclude<EventAction, 'cancel'>) => {

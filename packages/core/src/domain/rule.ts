@@ -1,4 +1,4 @@
-import type { Id, SyncMeta } from './common';
+import type { Id, Priority, SyncMeta } from './common';
 import type { DurationMinutes, LocalDate, Minutes } from '../time';
 
 export type Frequency = 'none' | 'daily' | 'weekly' | 'monthly';
@@ -30,10 +30,13 @@ export interface ScheduleRule extends SyncMeta {
   byMonthDay: number | null;
   startDate: LocalDate;
   untilDate: LocalDate | null;
+  priority: Priority;
   /** Null for a personal event; set when the event belongs to a group. */
   groupId: Id | null;
   /** Who created it. Survives edits by other members, so a card can say whose it is. */
   authorId: Id | null;
+  /** The one member a group event is for, e.g. a shift; null means everyone. */
+  assigneeId: Id | null;
 }
 
 export type ScheduleRuleDraft = Omit<ScheduleRule, keyof SyncMeta | 'id'>;

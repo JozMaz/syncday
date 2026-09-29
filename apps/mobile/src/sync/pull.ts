@@ -18,6 +18,8 @@ type AnyTableName = SyncTableName | MirrorTableName;
 
 interface PullResponse {
   cursor: string;
+  /** A table was cut short; pull again from `cursor` for the rest. */
+  hasMore?: boolean;
   /** Every group the account is still in, not a delta — see `purgeLeftGroups`. */
   groupIds: string[];
   changes: Partial<Record<AnyTableName, Incoming[]>>;
@@ -68,8 +70,10 @@ export interface PullResult {
   cursor: string;
 }
 
-export async function pullChanges(): Promise<PullResult> {
-  const since = await readCursor();
+/** Stops a server that never clears `hasMore` from pinning the sync loop. */
+const MAX_PAGES = 50;
+
+async function pullPage(since: string | null) {
   const query = since ? `?since=${encodeURIComponent(since)}` : '';
   const response = await authedRequest<PullResponse>(`/v1/sync/pull${query}`);
 
@@ -83,7 +87,20 @@ export async function pullChanges(): Promise<PullResult> {
   }
 
   await purgeLeftGroups(response.groupIds ?? []);
-
   await writeCursor(response.cursor);
-  return { applied, cursor: response.cursor };
+  return { applied, response };
+}
+
+export async function pullChanges(): Promise<PullResult> {
+  let since = await readCursor();
+  let applied = 0;
+
+  for (let page = 0; page < MAX_PAGES; page += 1) {
+    const result = await pullPage(since);
+    applied += result.applied;
+    since = result.response.cursor;
+    if (!result.response.hasMore) break;
+  }
+
+  return { applied, cursor: since ?? '' };
 }

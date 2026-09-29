@@ -56,8 +56,10 @@ export function makeRule(overrides: Partial<ScheduleRule> = {}): ScheduleRule {
     byMonthDay: null,
     startDate: '2026-08-24' as LocalDate,
     untilDate: null,
+    priority: 'none',
     groupId: null,
     authorId: null,
+    assigneeId: null,
     ...overrides,
   };
 }
@@ -74,6 +76,7 @@ export function makeOverride(overrides: Partial<OccurrenceOverride> = {}): Occur
     activityId: null,
     title: null,
     notes: null,
+    priority: null,
     ...overrides,
   };
 }
@@ -103,9 +106,11 @@ export function makeSegment(overrides: Partial<DaySegment> = {}): DaySegment {
     endMinute: startMinute + 60,
     title: null,
     notes: null,
+    priority: 'none',
     isOverridden: false,
     groupId: null,
     authorId: null,
+    assigneeId: null,
     continuesFromPrevDay: false,
     continuesToNextDay: false,
     ...overrides,

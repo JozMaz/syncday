@@ -1,4 +1,4 @@
-import type { Id, SyncMeta } from './common';
+import type { Id, Priority, SyncMeta } from './common';
 import type { DurationMinutes, LocalDate, Minutes } from '../time';
 
 export type OverrideStatus = 'modified' | 'cancelled';
@@ -18,6 +18,8 @@ export interface OccurrenceOverride extends SyncMeta {
   activityId: Id | null;
   title: string | null;
   notes: string | null;
+  /** Null inherits the rule's priority. */
+  priority: Priority | null;
 }
 
 export function overrideKey(ruleId: Id, occurrenceDate: LocalDate): string {

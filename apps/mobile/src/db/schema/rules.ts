@@ -1,5 +1,5 @@
 import { index, integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
-import type { DetailScope, Frequency } from '@scheduler/core';
+import type { DetailScope, Frequency, Priority } from '@scheduler/core';
 import { sharedColumns, syncColumns } from './columns';
 import { activities } from './activities';
 
@@ -21,6 +21,8 @@ export const scheduleRules = sqliteTable(
     byMonthDay: integer('by_month_day'),
     startDate: text('start_date').notNull(),
     untilDate: text('until_date'),
+    priority: text('priority').$type<Priority>().notNull().default('none'),
+    assigneeId: text('assignee_id'),
     ...sharedColumns,
     ...syncColumns,
   },

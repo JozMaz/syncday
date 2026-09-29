@@ -99,3 +99,30 @@ describe('without the right to edit', () => {
     ]);
   });
 });
+
+describe('marking', () => {
+  it('offers done and missed on an unmarked event', () => {
+    expect(buildContextMenu(false, true, null).map((e) => e.action).slice(0, 2)).toEqual([
+      'done',
+      'missed',
+    ]);
+  });
+
+  it('offers only an undo once marked', () => {
+    const actions = buildContextMenu(false, true, 'done').map((e) => e.action);
+    expect(actions).toContain('unmark');
+    expect(actions).not.toContain('done');
+  });
+
+  it('lets a read-only member mark it for themselves', () => {
+    expect(buildContextMenu(true, false, null).map((e) => e.action)).toEqual([
+      'done',
+      'missed',
+      'duplicate',
+    ]);
+  });
+
+  it('leaves marking out when not asked for', () => {
+    expect(buildContextMenu(true).map((e) => e.action)).not.toContain('done');
+  });
+});

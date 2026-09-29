@@ -4,41 +4,60 @@ import {
   type Activity,
   type ChecklistItem,
   type DaySegment,
+  type MarkOutcome,
 } from '@scheduler/core';
 import { View } from 'react-native';
 import { useTheme } from '@/theme';
 import { t } from '@/i18n';
-import { Column, Icon, Pressable, Row, Text } from '@/ui';
+import { AnimatedCheck, Column, Pressable, Row, Text } from '@/ui';
+import { RsvpTag } from '@/features/club';
 import { SharedBadge } from '@/features/groups';
+import { AssigneeTag } from './AssigneeTag';
 import { CardChecklist } from './CardChecklist';
+import { CardTitleRow } from './CardTitleRow';
+import { cardStyle } from './cardStyle';
+import { ConflictNote } from './ConflictNote';
 import { cardHeightWithChecklist } from './layout';
+import { NowFill } from './NowFill';
 import { TimeRail } from './TimeRail';
 
 interface Props {
   segment: DaySegment;
   activity: Activity | undefined;
-  overlapping?: boolean;
+  conflicts?: readonly DaySegment[];
+  /** Inside one group's view its name on every card would only repeat itself. */
+  hideGroup?: boolean;
   checklist?: ChecklistItem[];
+  mark?: MarkOutcome | null;
+  /** How far through the event we are, when it is the one happening now. */
+  nowProgress?: number | null;
   onPress?: () => void;
   onLongPress?: () => void;
+  onToggleDone?: () => void;
 }
 
 export function EventCard({
   segment,
   activity,
-  overlapping,
+  conflicts,
+  hideGroup,
   checklist = [],
+  mark = null,
+  nowProgress = null,
   onPress,
   onLongPress,
+  onToggleDone,
 }: Props) {
   const theme = useTheme();
   const ramp = theme.ramp(activity?.color ?? 'graphite');
   const duration = segment.endMinute - segment.startMinute;
   const preview = checklistPreview(checklist, duration);
   const height = cardHeightWithChecklist(duration, preview.shown.length, Boolean(segment.groupId));
+  const isNow = nowProgress !== null;
+  const style = cardStyle(ramp, { priority: segment.priority, mark, isNow });
 
   return (
-    <Row gap="sm" align="stretch" style={{ minHeight: height }}>
+    <Row gap="sm" align="stretch" style={{ minHeight: height, opacity: style.opacity }}>
       <TimeRail
         startMinute={segment.startMinute}
         endMinute={segment.endMinute}
@@ -47,27 +66,36 @@ export function EventCard({
         continuesToNextDay={segment.continuesToNextDay}
       />
 
-      <Pressable onPress={onPress} onLongPress={onLongPress} style={{ flex: 1 }}>
+      <Pressable
+        onPress={onPress}
+        onLongPress={onLongPress}
+        scaleOnPress
+        dimOnPress={false}
+        style={{
+          flex: 1,
+          borderRadius: theme.radius.lg,
+          shadowColor: style.glow ?? 'transparent',
+          shadowOpacity: style.glow ? 0.35 : 0,
+          shadowRadius: 10,
+          shadowOffset: { width: 0, height: 4 },
+        }}
+      >
         <View
           style={{
             flex: 1,
             flexDirection: 'row',
             borderRadius: theme.radius.lg,
-            backgroundColor: ramp.soft,
-            borderWidth: 1,
-            borderColor: ramp.border,
+            backgroundColor: style.background,
+            borderWidth: style.borderWidth,
+            borderColor: style.borderColor,
             overflow: 'hidden',
           }}
         >
-          <View style={{ width: 4, backgroundColor: ramp.base }} />
+          {isNow && !mark ? <NowFill progress={nowProgress} tint={ramp.base} /> : null}
+          <View style={{ width: style.stripeWidth, backgroundColor: ramp.base }} />
 
           <Column gap="xs" justify="center" style={{ flex: 1, padding: theme.spacing.md }}>
-            <Row gap="sm" align="center">
-              {activity ? <Icon name={activity.symbol} size={16} tint={ramp.text} /> : null}
-              <Text variant="headline" numberOfLines={1} style={{ flex: 1 }}>
-                {segment.title ?? activity?.name ?? t('today.untitled')}
-              </Text>
-            </Row>
+            <CardTitleRow title={segment.title} activity={activity} ramp={ramp} style={style} />
 
             <CardChecklist
               items={preview.shown}
@@ -76,7 +104,9 @@ export function EventCard({
               tint={ramp.base}
             />
 
-            <SharedBadge groupId={segment.groupId} authorId={segment.authorId} />
+            <SharedBadge groupId={segment.groupId} authorId={segment.authorId} hideGroup={hideGroup} />
+            <AssigneeTag assigneeId={segment.assigneeId} />
+            {segment.groupId ? <RsvpTag ruleId={segment.ruleId} date={segment.occurrenceDate} /> : null}
 
             <Row gap="sm" align="center">
               <Text variant="caption" color="secondary">
@@ -87,16 +117,20 @@ export function EventCard({
                   {t('today.edited')}
                 </Text>
               ) : null}
-              {overlapping ? (
-                <Row gap="xs" align="center">
-                  <Icon name="exclamationmark.triangle.fill" size={11} tint={theme.color.danger} />
-                  <Text variant="caption" tint={theme.color.danger}>
-                    {t('today.overlaps')}
-                  </Text>
-                </Row>
-              ) : null}
+              <ConflictNote conflicts={conflicts} />
             </Row>
           </Column>
+
+          {onToggleDone ? (
+            <View style={{ justifyContent: 'center', paddingRight: theme.spacing.md }}>
+              <AnimatedCheck
+                done={mark === 'done'}
+                onToggle={onToggleDone}
+                tint={ramp.base}
+                onTint={ramp.onBase}
+              />
+            </View>
+          ) : null}
         </View>
       </Pressable>
     </Row>

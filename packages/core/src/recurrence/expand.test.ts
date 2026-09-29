@@ -148,3 +148,21 @@ describe('blocks spanning midnight', () => {
     expect(dates(found)).toEqual(['2026-08-25']);
   });
 });
+
+describe('expandRules priority', () => {
+  const day = '2026-08-24';
+
+  it('takes the rule priority', () => {
+    const rule = makeRule({ id: 'r', priority: 'high' });
+    expect(expandDay([rule], [], day)[0]?.priority).toBe('high');
+  });
+
+  it('lets an override raise or clear it for one day', () => {
+    const rule = makeRule({ id: 'r', priority: 'high' });
+    const cleared = makeOverride({ ruleId: 'r', occurrenceDate: day, priority: 'none' });
+    expect(expandDay([rule], [cleared], day)[0]?.priority).toBe('none');
+
+    const inherited = makeOverride({ ruleId: 'r', occurrenceDate: day, title: 'x' });
+    expect(expandDay([rule], [inherited], day)[0]?.priority).toBe('high');
+  });
+});

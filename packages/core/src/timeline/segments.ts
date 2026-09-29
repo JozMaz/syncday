@@ -20,9 +20,11 @@ function clipToDay(occurrence: Occurrence, date: LocalDate): DaySegment | null {
     endMinute: Math.min(MINUTES_PER_DAY, end),
     title: occurrence.title,
     notes: occurrence.notes,
+    priority: occurrence.priority,
     isOverridden: occurrence.isOverridden,
     groupId: occurrence.groupId,
     authorId: occurrence.authorId,
+    assigneeId: occurrence.assigneeId,
     continuesFromPrevDay: start < 0,
     continuesToNextDay: end > MINUTES_PER_DAY,
   };

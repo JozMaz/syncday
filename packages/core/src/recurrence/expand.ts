@@ -49,9 +49,11 @@ function buildOccurrence(
     durationMin: override?.durationMin ?? rule.durationMin,
     title: override?.title ?? rule.title,
     notes: override?.notes ?? rule.notes,
+    priority: override?.priority ?? rule.priority,
     isOverridden: override != null,
     groupId: rule.groupId,
     authorId: rule.authorId,
+    assigneeId: rule.assigneeId,
   };
 }
 

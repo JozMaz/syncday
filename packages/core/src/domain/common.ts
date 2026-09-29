@@ -52,4 +52,13 @@ export type AccentKey = (typeof ACCENT_KEYS)[number];
 
 export type ThemeMode = 'system' | 'light' | 'dark';
 
+/** Full-app looks beyond the accent. `default` is the free one. */
+export const THEME_IDS = ['default', 'midnight', 'paper', 'forest', 'rose'] as const;
+
+export type ThemeId = (typeof THEME_IDS)[number];
+
+export const PRIORITIES = ['none', 'high'] as const;
+
+export type Priority = (typeof PRIORITIES)[number];
+
 export type Plan = 'free' | 'pro';

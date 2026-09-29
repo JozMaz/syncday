@@ -1,4 +1,4 @@
-import type { Id } from './common';
+import type { Id, Priority } from './common';
 import type { DurationMinutes, LocalDate, Minutes } from '../time';
 
 /** A single materialised instance of a rule, before being clipped to a day. */
@@ -11,9 +11,11 @@ export interface Occurrence {
   durationMin: DurationMinutes;
   title: string | null;
   notes: string | null;
+  priority: Priority;
   isOverridden: boolean;
   groupId: Id | null;
   authorId: Id | null;
+  assigneeId: Id | null;
 }
 
 /** An occurrence clipped to one calendar day, ready to render. */
@@ -34,9 +36,11 @@ export interface DaySegment {
   endMinute: Minutes;
   title: string | null;
   notes: string | null;
+  priority: Priority;
   isOverridden: boolean;
   groupId: Id | null;
   authorId: Id | null;
+  assigneeId: Id | null;
   continuesFromPrevDay: boolean;
   continuesToNextDay: boolean;
 }

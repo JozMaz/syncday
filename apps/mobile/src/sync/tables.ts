@@ -1,8 +1,14 @@
 import {
   activities,
   checklistItems,
+  eventResponses,
+  focusSessions,
   groupMembers,
+  groupNotes,
   groups,
+  habitLogs,
+  habits,
+  occurrenceMarks,
   occurrenceOverrides,
   profiles,
   reminders,
@@ -21,6 +27,12 @@ export const SYNC_TABLES = {
   reminders,
   checklistItems,
   userSettings,
+  occurrenceMarks,
+  habits,
+  habitLogs,
+  focusSessions,
+  eventResponses,
+  groupNotes,
 } as const;
 
 export type SyncTableName = keyof typeof SYNC_TABLES;
