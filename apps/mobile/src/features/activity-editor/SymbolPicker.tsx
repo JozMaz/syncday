@@ -2,7 +2,7 @@ import { View } from 'react-native';
 import { useTheme } from '@/theme';
 import { Column, Icon, Pressable, Text, TileGrid } from '@/ui';
 import type { SFSymbol } from 'sf-symbols-typescript';
-import { SYMBOL_GROUPS } from './symbols';
+import { SYMBOL_GROUPS, type SymbolGroup } from './symbols';
 
 const RING_GAP = 3;
 const RING_WIDTH = 2;
@@ -13,14 +13,15 @@ interface Props {
   tint: string;
   onChange: (symbol: SFSymbol) => void;
   inset?: number;
+  groups?: readonly SymbolGroup[];
 }
 
-export function SymbolPicker({ value, tint, onChange, inset = 0 }: Props) {
+export function SymbolPicker({ value, tint, onChange, inset = 0, groups = SYMBOL_GROUPS }: Props) {
   const theme = useTheme();
 
   return (
     <Column gap="lg">
-      {SYMBOL_GROUPS.map((group) => (
+      {groups.map((group) => (
         <Column key={group.title} gap="sm">
           <Text variant="caption" color="tertiary">
             {group.title.toUpperCase()}

@@ -8,7 +8,7 @@ import { t } from '@/i18n';
 import { headerActions } from '@/navigation/headerActions';
 import { useTheme } from '@/theme';
 import { ColorSwatches, Column, FormBlock, FormGroup, FormRow, FormScreen, Icon, Input, Section } from '@/ui';
-import { SymbolPicker } from './SymbolPicker';
+import { SymbolField } from './SymbolField';
 import { DEFAULT_SYMBOL } from './symbols';
 
 const DEFAULT_DURATION_MIN = 60;
@@ -120,16 +120,13 @@ export function ActivityEditorScreen() {
           </FormGroup>
         </Section>
 
-        <Section title="Color">
+        <Section title={t('editor.look')}>
           <FormGroup>
             <FormBlock>
               <ColorSwatches value={color} onChange={setColor} />
             </FormBlock>
+            <SymbolField value={symbol} color={color} onChange={setSymbol} />
           </FormGroup>
-        </Section>
-
-        <Section title="Icon">
-          <SymbolPicker value={symbol} tint={ramp.base} onChange={setSymbol} />
         </Section>
 
         {isNew ? null : (

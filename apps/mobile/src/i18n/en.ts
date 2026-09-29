@@ -211,6 +211,10 @@ export const en = {
   'errors.server': 'Something went wrong on our side. Please try again in a moment.',
   'errors.generic': 'Something went wrong. Please try again.',
   'common.edit': 'Edit',
+  'editor.look': 'Look',
+  'icons.title': 'Icon',
+  'icons.search': 'Search icons',
+  'icons.none': 'No icons match that.',
   'common.done': 'Done',
   'common.close': 'Close',
 

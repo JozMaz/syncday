@@ -1,6 +1,6 @@
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useEntitlement } from '@/entitlements';
-import { SymbolPicker } from '@/features/activity-editor';
+import { SymbolField } from '@/features/activity-editor';
 import { usePaywall } from '@/features/premium';
 import { useGroups } from '@/hooks';
 import { t } from '@/i18n';
@@ -82,13 +82,7 @@ export function HabitEditorScreen() {
             <FormBlock>
               <ColorSwatches value={draft.color} onChange={(color) => patch({ color })} />
             </FormBlock>
-            <FormBlock>
-              <SymbolPicker
-                value={draft.symbol}
-                tint={theme.ramp(draft.color).base}
-                onChange={(symbol) => patch({ symbol })}
-              />
-            </FormBlock>
+            <SymbolField value={draft.symbol} color={draft.color} onChange={(symbol) => patch({ symbol })} />
           </FormGroup>
         </Section>
 
