@@ -1,13 +1,10 @@
-import { ACCOUNT_PROFILES, inviteMessage, todayIn, deviceTimeZone, weekdayMask, type AccountType } from '@scheduler/core';
+import { ACCOUNT_PROFILES, type AccountType } from '@scheduler/core';
 import { kv } from '@/storage/kv';
 import { useState } from 'react';
-import { Share } from 'react-native';
-import { createActivity, createRule } from '@/db';
+import { createGroupSetup, DEFAULT_POLICY } from '@/features/groups/new/groupKinds';
 import { PENDING_PAYWALL_KEY } from '@/features/premium';
 import { t } from '@/i18n';
 import {
-  createGroup,
-  inviteToGroup,
   isLimitError,
   updateProfile,
   useSession,
@@ -55,14 +52,7 @@ export function useAccountTypeFlow() {
 
   const createWithInvites = (name: string, emails: string[], practice: boolean) =>
     attempt(async () => {
-      const group = await createGroup(name);
-      if (practice) await addWeeklyPractice(group.id);
-      for (const email of emails) {
-        const invite = await inviteToGroup(group.id, email, 'member');
-        await Share.share({
-          message: inviteMessage(invite.groupName, invite.link, invite.invitedByName),
-        }).catch(() => undefined);
-      }
+      await createGroupSetup({ name, policy: DEFAULT_POLICY[type], emails, practice });
       setStep('pro');
     });
 
@@ -84,31 +74,3 @@ export function useAccountTypeFlow() {
   };
 }
 
-/** The club template: practice every Tuesday and Thursday at six, for everyone. */
-async function addWeeklyPractice(groupId: string) {
-  const activity = await createActivity({
-    name: 'Practice',
-    symbol: 'figure.run',
-    color: 'teal',
-    defaultDurationMin: 90,
-    groupId,
-  });
-  if (!activity) return;
-  await createRule({
-    activityId: activity.id,
-    title: null,
-    notes: null,
-    startMinute: 18 * 60,
-    durationMin: 90,
-    freq: 'weekly',
-    detailScope: 'series',
-    interval: 1,
-    byWeekday: weekdayMask(2, 4),
-    byMonthDay: null,
-    startDate: todayIn(deviceTimeZone()),
-    untilDate: null,
-    priority: 'none',
-    assigneeId: null,
-    groupId,
-  });
-}

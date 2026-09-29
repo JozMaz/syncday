@@ -1,84 +1,98 @@
-import { Stack, useRouter } from 'expo-router';
-import { useState } from 'react';
-import { TextInput } from 'react-native';
+import { ACCOUNT_PROFILES } from '@scheduler/core';
+import { Stack } from 'expo-router';
+import { Switch } from 'react-native';
+import { TYPE_COPY } from '@/features/onboarding/accountTypeCopy';
 import { t } from '@/i18n';
-import { headerButton } from '@/navigation/headerItems';
-import { usePaywall } from '@/features/premium';
-import { createGroup, isLimitError, useSyncState } from '@/sync';
+import { headerActions } from '@/navigation/headerActions';
 import { useTheme } from '@/theme';
-import { Column, FormBlock, FormGroup, FormScreen, Section, Text } from '@/ui';
+import { Appear, FilledButton, FormBlock, FormGroup, FormRow, FormScreen, Input, Section, Text } from '@/ui';
+import { GroupKindPicker } from './new/GroupKindPicker';
+import { GroupPreviewCard } from './new/GroupPreviewCard';
+import { InviteEmails } from './new/InviteEmails';
+import { PolicyChoice } from './new/PolicyChoice';
+import { useNewGroupForm } from './new/useNewGroupForm';
 
 export function NewGroupScreen() {
-  const router = useRouter();
   const theme = useTheme();
-  const { runNow } = useSyncState();
-  const openPaywall = usePaywall();
-  const [name, setName] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  const save = async () => {
-    setBusy(true);
-    setError(null);
-    try {
-      const group = await createGroup(name.trim());
-      await runNow();
-      router.replace({ pathname: '/group/[id]', params: { id: group.id } });
-    } catch (cause) {
-      if (isLimitError(cause)) {
-        router.back();
-        openPaywall('largeGroups');
-        return;
-      }
-      setError(cause instanceof Error ? cause.message : String(cause));
-      setBusy(false);
-    }
-  };
+  const form = useNewGroupForm();
+  const ramp = theme.ramp(ACCOUNT_PROFILES[form.kind].color);
 
   return (
     <>
       <Stack.Screen
         options={{
           title: t('groups.create'),
-          unstable_headerRightItems: () => [
-            headerButton({
-              label: t('common.save'),
-              sf: 'checkmark',
-              variant: 'prominent',
-              standalone: false,
-              disabled: name.trim().length === 0 || busy,
-              onPress: () => void save(),
-            }),
-          ],
+          ...headerActions({
+            right: [
+              {
+                label: t('newGroup.create'),
+                sf: 'checkmark',
+                variant: 'prominent',
+                standalone: false,
+                disabled: !form.canCreate,
+                onPress: () => void form.create(),
+              },
+            ],
+          }),
         }}
       />
 
       <FormScreen>
-        <Column gap="md">
-          <Section title={t('groups.nameTitle')} footer={t('groups.createFooter')}>
+        <Appear>
+          <GroupPreviewCard kind={form.kind} name={form.name.trim()} emails={form.valid} />
+        </Appear>
+
+        <GroupKindPicker value={form.kind} onChange={form.setKind} />
+
+        <Section title={t('groups.nameTitle')}>
+          <FormGroup>
+            <FormBlock>
+              <Input
+                value={form.name}
+                onChangeText={form.setName}
+                placeholder={t(TYPE_COPY[form.kind].groupPlaceholder ?? 'groups.namePlaceholder')}
+                placeholderTextColor={theme.color.textTertiary}
+                autoCapitalize="words"
+                returnKeyType="done"
+                maxLength={60}
+                style={{ ...theme.type.body, color: theme.color.text }}
+              />
+            </FormBlock>
+          </FormGroup>
+        </Section>
+
+        <PolicyChoice value={form.policy} onChange={form.setPolicy} />
+
+        {form.kind === 'group' ? (
+          <Section footer={t('newGroup.practiceFooter')}>
             <FormGroup>
-              <FormBlock>
-                <TextInput
-                  value={name}
-                  onChangeText={setName}
-                  placeholder={t('groups.namePlaceholder')}
-                  placeholderTextColor={theme.color.textTertiary}
-                  autoFocus
-                  autoCapitalize="words"
-                  returnKeyType="done"
-                  onSubmitEditing={() => void save()}
-                  style={{ ...theme.type.body, color: theme.color.text }}
-                />
-              </FormBlock>
+              <FormRow label={t('accountType.practice')}>
+                <Switch value={form.practice} onValueChange={form.setPractice} />
+              </FormRow>
             </FormGroup>
           </Section>
+        ) : null}
 
-          {error ? (
-            <Text variant="caption" tint={theme.color.danger}>
-              {error}
-            </Text>
-          ) : null}
-        </Column>
+        <InviteEmails
+          emails={form.emails}
+          onChange={form.setEmails}
+          seats={form.seats}
+          maxPeople={form.maxPeople}
+        />
+
+        {form.error ? (
+          <Text variant="caption" tint={theme.color.danger}>
+            {form.error}
+          </Text>
+        ) : null}
+
+        <FilledButton
+          label={form.valid.length > 0 ? t('newGroup.createAndInvite', { count: form.valid.length }) : t('newGroup.create')}
+          tint={ramp.base}
+          busy={form.busy}
+          disabled={!form.canCreate}
+          onPress={() => void form.create()}
+        />
       </FormScreen>
     </>
   );

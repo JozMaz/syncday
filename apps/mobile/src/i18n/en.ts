@@ -142,7 +142,6 @@ export const en = {
   'groups.title': 'Groups',
   'groups.emptyBody': 'A group shares one schedule with the people it involves.',
   'groups.create': 'New group',
-  'groups.createFooter': 'You can invite people once the group exists.',
   'groups.nameTitle': 'Name',
   'groups.namePlaceholder': 'Family, Team, Flatmates…',
   'groups.youOwn': 'You own it',
