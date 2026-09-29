@@ -1,5 +1,5 @@
 import type { Minutes } from '../time';
-import type { Span } from './gaps';
+import { mergeCoverage, type Span } from './gaps';
 
 export interface OverlapWindow extends Span {
   minutes: Minutes;
@@ -13,11 +13,7 @@ export function overlapWindow(a: Span, b: Span): OverlapWindow | null {
   return { startMinute, endMinute, minutes: endMinute - startMinute };
 }
 
-/** The smallest span covering every block, for drawing them on one axis. */
-export function spanOf(spans: readonly Span[]): Span | null {
-  if (spans.length === 0) return null;
-  return {
-    startMinute: Math.min(...spans.map((span) => span.startMinute)),
-    endMinute: Math.max(...spans.map((span) => span.endMinute)),
-  };
+/** Overlapping or touching stretches folded into one, in time order. */
+export function mergeSpans(spans: readonly Span[]): Span[] {
+  return mergeCoverage([...spans].sort((a, b) => a.startMinute - b.startMinute));
 }

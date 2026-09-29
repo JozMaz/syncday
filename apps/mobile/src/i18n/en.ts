@@ -17,6 +17,8 @@ export const en = {
   'overlap.window': 'Overlaps {range} · {duration}',
   'overlap.whole': 'Overlaps the whole time · {duration}',
   'overlap.footer': 'Tap an event to open it.',
+  'overlap.share': ' of {total} overlaps with something else',
+  'overlap.shareWhole': 'The whole event overlaps with something else',
   'today.overlapsWithIn': 'Overlaps with {title} · {group}',
   'today.overlapsMore': 'Overlaps with {title} and {count} more',
   'today.scopeAll': 'All',

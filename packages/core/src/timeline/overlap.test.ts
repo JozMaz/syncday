@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { overlapWindow, spanOf } from './overlap';
+import { mergeSpans, overlapWindow } from './overlap';
 
 const span = (startMinute: number, endMinute: number) => ({ startMinute, endMinute });
 
@@ -23,12 +23,15 @@ describe('overlapWindow', () => {
   });
 });
 
-describe('spanOf', () => {
-  it('covers every block', () => {
-    expect(spanOf([span(780, 960), span(540, 600), span(900, 1000)])).toEqual(span(540, 1000));
+describe('mergeSpans', () => {
+  it('folds overlapping and touching stretches into one', () => {
+    expect(mergeSpans([span(840, 900), span(570, 585), span(810, 855), span(900, 930)])).toEqual([
+      span(570, 585),
+      span(810, 930),
+    ]);
   });
 
-  it('is null for nothing', () => {
-    expect(spanOf([])).toBeNull();
+  it('is empty for nothing', () => {
+    expect(mergeSpans([])).toEqual([]);
   });
 });

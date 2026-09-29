@@ -8,7 +8,7 @@ export interface Gap {
 /** Anything with a start and an end, a day segment included. */
 export type Span = Gap;
 
-function mergeCoverage(segments: readonly Span[]): Gap[] {
+export function mergeCoverage(segments: readonly Span[]): Gap[] {
   const merged: Gap[] = [];
   for (const segment of segments) {
     const last = merged[merged.length - 1];
