@@ -1,9 +1,11 @@
 import { EVENT_POLICIES, type EventPolicy, type GroupInvite } from '@scheduler/core';
 import { useCallback, useEffect, useState } from 'react';
+import { usePaywall } from '@/features/premium';
 import { useGroups, useProfiles } from '@/hooks';
 import {
   deleteGroup,
   inviteToGroup,
+  isLimitError,
   leaveGroup,
   listGroupInvites,
   removeMember,
@@ -23,6 +25,7 @@ export function useGroupDetail(groupId: string) {
   const profiles = useProfiles();
   const viewerId = useViewerId();
   const { runNow } = useSyncState();
+  const openPaywall = usePaywall();
 
   const [invites, setInvites] = useState<GroupInvite[]>([]);
   const [error, setError] = useState<string | null>(null);
@@ -55,13 +58,14 @@ export function useGroupDetail(groupId: string) {
         await runNow();
         return result;
       } catch (cause) {
-        setError(cause instanceof Error ? cause.message : String(cause));
+        if (isLimitError(cause)) openPaywall('largeGroups');
+        else setError(cause instanceof Error ? cause.message : String(cause));
         return null;
       } finally {
         setBusy(false);
       }
     },
-    [runNow],
+    [runNow, openPaywall],
   );
 
   return {

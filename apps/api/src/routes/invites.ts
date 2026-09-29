@@ -8,6 +8,7 @@ import { createDb, type Database } from '../db/client';
 import { groupInvites, groupMembers, groups, users, type GroupInviteRow } from '../db/schema';
 import { badRequest, conflict, forbidden, notFound } from '../lib/errors';
 import type { AppBindings } from '../lib/env';
+import { assertCanJoin } from '../lib/groupLimits';
 import { fullNameOf } from '../lib/profile';
 
 const acceptBody = z.object({ token: z.string().min(8) });
@@ -36,6 +37,13 @@ async function join(db: Database, invite: GroupInviteRow, userId: string) {
     .limit(1);
 
   const now = new Date();
+
+  // Anyone already in walks straight through; only a new seat is counted.
+  if (!existing || existing.deletedAt) {
+    const [group] = await db.select().from(groups).where(eq(groups.id, invite.groupId)).limit(1);
+    if (!group || group.deletedAt) throw notFound('That group no longer exists');
+    await assertCanJoin(db, group);
+  }
 
   if (existing) {
     await db

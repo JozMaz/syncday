@@ -11,9 +11,9 @@ async function parse(response: Response): Promise<unknown> {
 
 async function raise(response: Response): Promise<never> {
   const body = (await parse(response).catch(() => null)) as
-    | { error?: string; fields?: Record<string, string> }
+    | { error?: string; fields?: Record<string, string>; code?: string }
     | null;
-  throw new ApiError(response.status, body?.error ?? response.statusText, body?.fields);
+  throw new ApiError(response.status, body?.error ?? response.statusText, body?.fields, body?.code);
 }
 
 export async function request<T>(

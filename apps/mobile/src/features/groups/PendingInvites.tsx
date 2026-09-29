@@ -1,6 +1,7 @@
 import type { GroupInvite } from '@scheduler/core';
 import { useCallback, useEffect, useState } from 'react';
-import { acceptInvite, declineInvite, pendingInvites, useSyncState } from '@/sync';
+import { Alert } from 'react-native';
+import { acceptInvite, declineInvite, isLimitError, pendingInvites, useSyncState } from '@/sync';
 import { t } from '@/i18n';
 import { Column, FormGroup, FormRow, Row, Section, Text } from '@/ui';
 
@@ -32,6 +33,8 @@ export function PendingInvites() {
       await (join ? acceptInvite(invite.id) : declineInvite(invite.id));
       setInvites((current) => current.filter((item) => item.id !== invite.id));
       if (join) await runNow();
+    } catch (cause) {
+      if (isLimitError(cause)) Alert.alert(t('groups.groupFull'));
     } finally {
       setBusy(null);
     }

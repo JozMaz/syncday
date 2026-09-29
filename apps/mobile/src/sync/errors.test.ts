@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ApiError, sessionIsGone } from './errors';
+import { ApiError, isLimitError, sessionIsGone } from './errors';
 
 describe('sessionIsGone', () => {
   it('is true when the server refuses the refresh token', () => {
@@ -22,5 +22,14 @@ describe('ApiError', () => {
   it('carries field complaints from a form endpoint', () => {
     const error = new ApiError(400, 'Some details need fixing', { email: 'Required' });
     expect(error.fields).toEqual({ email: 'Required' });
+  });
+});
+
+describe('isLimitError', () => {
+  it('spots a plan limit by its code', () => {
+    expect(isLimitError(new ApiError(402, 'Full', undefined, 'member_limit'))).toBe(true);
+    expect(isLimitError(new ApiError(402, 'Pay', undefined, 'other'))).toBe(false);
+    expect(isLimitError(new ApiError(409, 'Taken', undefined, 'member_limit'))).toBe(false);
+    expect(isLimitError(new Error('nope'))).toBe(false);
   });
 });

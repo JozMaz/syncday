@@ -2,19 +2,22 @@ import { useGroups, useProfiles } from '@/hooks';
 import { t } from '@/i18n';
 import { useViewerId } from '@/sync';
 import { useTheme } from '@/theme';
-import { Avatar, Icon, Row, Text } from '@/ui';
+import { Avatar, Row, Text } from '@/ui';
+import { GroupDot } from './GroupDot';
 
 interface Props {
   groupId: string | null;
   authorId: string | null;
   size?: 'compact' | 'full';
+  /** Leaves out the group name, e.g. in a view showing only that group. */
+  hideGroup?: boolean;
 }
 
 /**
- * Says whose event this is. Shown only for a group event somebody else added —
- * on your own, the name would be noise.
+ * Says which group an event belongs to, in the group's colour, and who added
+ * it when that was somebody else. Personal events carry no badge.
  */
-export function SharedBadge({ groupId, authorId, size = 'compact' }: Props) {
+export function SharedBadge({ groupId, authorId, size = 'compact', hideGroup }: Props) {
   const theme = useTheme();
   const viewerId = useViewerId();
   const { byId } = useGroups();
@@ -26,14 +29,18 @@ export function SharedBadge({ groupId, authorId, size = 'compact' }: Props) {
   const mine = !authorId || authorId === viewerId;
   const compact = size === 'compact';
 
+  const groupName = group?.group.name ?? t('groups.title');
+  if (mine && hideGroup) return null;
   const label = mine
-    ? (group?.group.name ?? t('groups.title'))
-    : `${profiles.nameOf(authorId)} · ${group?.group.name ?? t('groups.title')}`;
+    ? groupName
+    : hideGroup
+      ? profiles.nameOf(authorId)
+      : `${profiles.nameOf(authorId)} · ${groupName}`;
 
   return (
     <Row gap="xs" align="center">
       {mine ? (
-        <Icon name="person.2.fill" size={compact ? 10 : 13} tint={theme.color.textTertiary} />
+        <GroupDot groupId={groupId} size={compact ? 7 : 10} />
       ) : (
         <Avatar
           initials={profiles.initialsOf(authorId)}

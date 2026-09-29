@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Alert, Share, TextInput } from 'react-native';
 import { t } from '@/i18n';
 import { ROW_HEIGHT, useTheme } from '@/theme';
-import { FormGroup, FormRow, Icon, Row, Section } from '@/ui';
+import { FormGroup, FormRow, Icon, ProBadge, Row, Section } from '@/ui';
 import type { CreatedInvite } from '@/sync';
 
 interface Props {
@@ -12,6 +12,8 @@ interface Props {
   busy: boolean;
   onInvite: (email: string) => Promise<CreatedInvite | null>;
   onCancel: (inviteId: string) => void;
+  seats: { used: number; max: number; full: boolean };
+  onFull: () => void;
 }
 
 function AddRow({ busy, onSubmit }: { busy: boolean; onSubmit: (email: string) => void }) {
@@ -58,7 +60,7 @@ function AddRow({ busy, onSubmit }: { busy: boolean; onSubmit: (email: string) =
  * with no mail provider configured the link is the only way it reaches anyone,
  * so it must never be created and then left sitting on the server.
  */
-export function InviteField({ groupName, invites, busy, onInvite, onCancel }: Props) {
+export function InviteField({ groupName, invites, busy, onInvite, onCancel, seats, onFull }: Props) {
   const send = async (email: string) => {
     const created = await onInvite(email);
     if (!created) return;
@@ -79,7 +81,10 @@ export function InviteField({ groupName, invites, busy, onInvite, onCancel }: Pr
     ]);
 
   return (
-    <Section title={t('groups.inviteTitle')} footer={t('groups.inviteFooter')}>
+    <Section
+      title={t('groups.inviteTitle')}
+      footer={`${t('groups.seats', { used: seats.used, max: seats.max })} · ${t('groups.inviteFooter')}`}
+    >
       <FormGroup>
         {invites.map((invite) => (
           <FormRow
@@ -89,7 +94,13 @@ export function InviteField({ groupName, invites, busy, onInvite, onCancel }: Pr
             onPress={() => confirmCancel(invite)}
           />
         ))}
-        <AddRow busy={busy} onSubmit={(email) => void send(email)} />
+        {seats.full ? (
+          <FormRow label={t('groups.seatsFull')} onPress={onFull} showChevron>
+            <ProBadge />
+          </FormRow>
+        ) : (
+          <AddRow busy={busy} onSubmit={(email) => void send(email)} />
+        )}
       </FormGroup>
     </Section>
   );

@@ -1,7 +1,7 @@
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { t } from '@/i18n';
-import { acceptInviteToken, useSyncState } from '@/sync';
+import { acceptInviteToken, isLimitError, useSyncState } from '@/sync';
 import { useTheme } from '@/theme';
 import { Column, FormGroup, FormRow, FormScreen, Text } from '@/ui';
 
@@ -29,7 +29,8 @@ export function AcceptInviteScreen() {
         await runNow();
         setStatus('joined');
       } catch (cause) {
-        setError(cause instanceof Error ? cause.message : String(cause));
+        const message = cause instanceof Error ? cause.message : String(cause);
+        setError(isLimitError(cause) ? t('groups.groupFull') : message);
         setStatus('failed');
       }
     })();

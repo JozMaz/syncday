@@ -10,6 +10,7 @@ import { senderFor } from '../lib/email';
 import { badRequest, conflict, forbidden, notFound } from '../lib/errors';
 import type { AppBindings } from '../lib/env';
 import { loadMembership, requireMember, requireOwner } from '../lib/groupGuards';
+import { assertCanCreateGroup, assertCanInvite, withOwnerPlans } from '../lib/groupLimits';
 import { fullNameOf } from '../lib/profile';
 
 const createBody = z.object({ name: z.string().trim().min(1).max(60) });
@@ -17,6 +18,8 @@ const createBody = z.object({ name: z.string().trim().min(1).max(60) });
 const patchBody = z.object({
   name: z.string().trim().min(1).max(60).optional(),
   eventPolicy: z.enum(['owner', 'editors', 'everyone']).optional(),
+  workFrom: z.number().int().min(0).max(1439).nullable().optional(),
+  workTo: z.number().int().min(0).max(1440).nullable().optional(),
 });
 
 const inviteBody = z.object({
@@ -35,6 +38,7 @@ export const groupRoutes = new Hono<AppBindings>()
 
     const db = createDb(c.env.DATABASE_URL);
     const userId = c.get('user').id;
+    await assertCanCreateGroup(db, userId);
     const id = newId();
 
     const [group] = await db
@@ -49,7 +53,8 @@ export const groupRoutes = new Hono<AppBindings>()
 
     // Both rows go back so the app can show the group at once, rather than
     // waiting on a sync round that may already be in flight.
-    return c.json({ group, member }, 201);
+    const [stamped] = await withOwnerPlans(db, [group!]);
+    return c.json({ group: stamped, member }, 201);
   })
 
   .patch('/:id', async (c) => {
@@ -195,6 +200,7 @@ export const groupRoutes = new Hono<AppBindings>()
       .limit(1);
 
     if (alreadyIn) throw conflict('That person is already in the group');
+    await assertCanInvite(db, group, email);
 
     // A second invitation to the same address replaces the first, so a resend
     // cannot leave two live tokens behind.

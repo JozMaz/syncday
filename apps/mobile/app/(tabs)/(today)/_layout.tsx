@@ -1,5 +1,11 @@
 import { Stack, useRouter } from 'expo-router';
-import { EventPreviewProvider, SelectedDateProvider, useSelectedDate } from '@/features/today';
+import {
+  EventPreviewProvider,
+  ScopeProvider,
+  SelectedDateProvider,
+  useScope,
+  useSelectedDate,
+} from '@/features/today';
 import { headerButton } from '@/navigation/headerItems';
 import { useTheme } from '@/theme';
 import { t } from '@/i18n';
@@ -15,6 +21,7 @@ function TodayStack() {
   const theme = useTheme();
   const router = useRouter();
   const { date, isToday, shift, goToToday } = useSelectedDate();
+  const { target } = useScope();
   const value = new Date(`${date}T00:00:00Z`);
 
   return (
@@ -52,7 +59,11 @@ function TodayStack() {
             sf: 'plus',
             variant: 'prominent',
             standalone: false,
-            onPress: () => router.push({ pathname: '/event/new', params: { date } }),
+            onPress: () =>
+              router.push({
+                pathname: '/event/new',
+                params: target ? { date, groupId: target } : { date },
+              }),
           }),
         ],
       }}
@@ -63,9 +74,11 @@ function TodayStack() {
 export default function TodayLayout() {
   return (
     <SelectedDateProvider>
-      <EventPreviewProvider>
-        <TodayStack />
-      </EventPreviewProvider>
+      <ScopeProvider>
+        <EventPreviewProvider>
+          <TodayStack />
+        </EventPreviewProvider>
+      </ScopeProvider>
     </SelectedDateProvider>
   );
 }

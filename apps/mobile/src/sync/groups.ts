@@ -1,4 +1,5 @@
 import type {
+  AccountType,
   ColorKey,
   EventPolicy,
   Group,
@@ -35,7 +36,10 @@ export async function createGroup(name: string): Promise<Group> {
   return group;
 }
 
-export function updateGroup(id: string, patch: { name?: string; eventPolicy?: EventPolicy }) {
+export function updateGroup(
+  id: string,
+  patch: { name?: string; eventPolicy?: EventPolicy; workFrom?: number | null; workTo?: number | null },
+) {
   return authedRequest<Group>(`/v1/groups/${id}`, {
     method: 'PATCH',
     body: JSON.stringify(patch),
@@ -101,6 +105,7 @@ export function updateProfile(patch: {
   lastName?: string | null;
   color?: ColorKey;
   onboarded?: true;
+  accountType?: AccountType;
 }) {
   return authedRequest<Account>('/v1/me', { method: 'PATCH', body: JSON.stringify(patch) });
 }

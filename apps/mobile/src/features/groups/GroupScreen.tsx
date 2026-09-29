@@ -7,7 +7,11 @@ import { Column, FormBlock, FormGroup, FormRow, FormScreen, Section, Text } from
 import { InviteField } from './InviteField';
 import { MemberRow } from './MemberRow';
 import { PolicyField } from './PolicyField';
+import { TeamSection } from './TeamSection';
+import { GroupNotesSection } from '@/features/club';
 import { useGroupDetail } from './useGroupDetail';
+import { useGroupLimits } from './useGroupLimits';
+import { usePaywall } from '@/features/premium';
 
 function NameField({ value, editable, onCommit }: {
   value: string;
@@ -45,6 +49,8 @@ export function GroupScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const detail = useGroupDetail(id);
   const theme = useTheme();
+  const { seatsFor } = useGroupLimits();
+  const openPaywall = usePaywall();
 
   if (!detail.summary) {
     return (
@@ -88,6 +94,10 @@ export function GroupScreen() {
             onChange={detail.setPolicy}
           />
 
+          <GroupNotesSection group={group} />
+
+          <TeamSection group={group} isOwner={detail.isOwner} />
+
           <Section title={t('groups.membersTitle')}>
             <FormGroup>
               {detail.members.map((member) => (
@@ -111,6 +121,8 @@ export function GroupScreen() {
               busy={detail.busy}
               onInvite={(email) => detail.invite(email, 'member')}
               onCancel={(inviteId) => void detail.cancelInvite(inviteId)}
+              seats={seatsFor(detail.members.length, detail.invites.length)}
+              onFull={() => openPaywall('largeGroups')}
             />
           ) : null}
 

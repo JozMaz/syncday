@@ -3,7 +3,8 @@ import { useState } from 'react';
 import { TextInput } from 'react-native';
 import { t } from '@/i18n';
 import { headerButton } from '@/navigation/headerItems';
-import { createGroup, useSyncState } from '@/sync';
+import { usePaywall } from '@/features/premium';
+import { createGroup, isLimitError, useSyncState } from '@/sync';
 import { useTheme } from '@/theme';
 import { Column, FormBlock, FormGroup, FormScreen, Section, Text } from '@/ui';
 
@@ -11,6 +12,7 @@ export function NewGroupScreen() {
   const router = useRouter();
   const theme = useTheme();
   const { runNow } = useSyncState();
+  const openPaywall = usePaywall();
   const [name, setName] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -23,6 +25,11 @@ export function NewGroupScreen() {
       await runNow();
       router.replace({ pathname: '/group/[id]', params: { id: group.id } });
     } catch (cause) {
+      if (isLimitError(cause)) {
+        router.back();
+        openPaywall('largeGroups');
+        return;
+      }
       setError(cause instanceof Error ? cause.message : String(cause));
       setBusy(false);
     }
