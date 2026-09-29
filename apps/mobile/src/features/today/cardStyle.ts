@@ -39,7 +39,8 @@ export function cardStyle(ramp: Ramp, { priority, mark, isNow }: CardState): Car
       glow: null,
       opacity: mark === 'done' ? 0.55 : 0.45,
       struck: true,
-      badge: mark === 'done' ? 'checkmark.circle.fill' : 'arrow.uturn.forward.circle',
+      // Done already shows as the filled tick on the card; only a skip needs saying.
+      badge: mark === 'done' ? null : 'arrow.uturn.forward.circle',
     };
   }
 

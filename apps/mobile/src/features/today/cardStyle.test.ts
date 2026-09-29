@@ -30,10 +30,11 @@ describe('cardStyle', () => {
 
   it('lets a finished card step back, even an important one', () => {
     const done = cardStyle(ramp, { priority: 'high', mark: 'done', isNow: true });
-    expect(done).toMatchObject({ struck: true, glow: null, badge: 'checkmark.circle.fill' });
+    expect(done).toMatchObject({ struck: true, glow: null, badge: null });
     expect(done.opacity).toBeLessThan(1);
 
     const skipped = cardStyle(ramp, { priority: 'none', mark: 'skipped', isNow: false });
     expect(skipped.opacity).toBeLessThan(done.opacity);
+    expect(skipped.badge).toBe('arrow.uturn.forward.circle');
   });
 });
