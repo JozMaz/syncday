@@ -1,6 +1,7 @@
 import { addDays, parseLocalDate, startOfIsoWeek, type LocalDate } from '@scheduler/core';
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { View } from 'react-native';
+import { GestureDetector } from 'react-native-gesture-handler';
 import Animated, {
   interpolateColor,
   useAnimatedStyle,
@@ -11,6 +12,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { useTheme } from '@/theme';
 import { Column, Pressable, Row, SPRING, Text, TIMING } from '@/ui';
+import { useWeekSwipe } from './useWeekSwipe';
 
 const LETTERS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 const DOT = 36;
@@ -80,6 +82,9 @@ export function WeekStrip({ date, today, onSelect }: Props) {
     return Array.from({ length: 7 }, (_, index) => addDays(monday, index));
   }, [date]);
 
+  const turn = useCallback((direction: 1 | -1) => onSelect(addDays(date, direction * 7)), [date, onSelect]);
+  const swipe = useWeekSwipe(width, turn);
+
   const index = days.indexOf(date);
   const selectedIndex = useDerivedValue(() => index, [index]);
   // No gap between cells, so a cell is exactly one seventh of the row and the
@@ -96,39 +101,44 @@ export function WeekStrip({ date, today, onSelect }: Props) {
   }));
 
   return (
-    <View onLayout={(event) => setWidth(event.nativeEvent.layout.width)}>
+    <GestureDetector gesture={swipe.gesture}>
       <Animated.View
-        pointerEvents="none"
-        style={[
-          {
-            position: 'absolute',
-            // `left: 0` pins the origin explicitly; without it an absolutely
-            // positioned child is placed by the parent's alignment rules, which
-            // silently shifts the whole track.
-            left: 0,
-            top: LETTER_HEIGHT,
-            width: DOT,
-            height: DOT,
-            borderRadius: DOT / 2,
-            backgroundColor: theme.color.accent,
-          },
-          highlightStyle,
-        ]}
-      />
+        onLayout={(event) => setWidth(event.nativeEvent.layout.width)}
+        style={swipe.style}
+      >
+        <Animated.View
+          pointerEvents="none"
+          style={[
+            {
+              position: 'absolute',
+              // `left: 0` pins the origin explicitly; without it an absolutely
+              // positioned child is placed by the parent's alignment rules, which
+              // silently shifts the whole track.
+              left: 0,
+              top: LETTER_HEIGHT,
+              width: DOT,
+              height: DOT,
+              borderRadius: DOT / 2,
+              backgroundColor: theme.color.accent,
+            },
+            highlightStyle,
+          ]}
+        />
 
-      <Row align="center">
-        {days.map((day, position) => (
-          <DayCell
-            key={day}
-            day={day}
-            letter={LETTERS[position] ?? ''}
-            index={position}
-            selectedIndex={selectedIndex}
-            isToday={day === today}
-            onPress={() => onSelect(day)}
-          />
-        ))}
-      </Row>
-    </View>
+        <Row align="center">
+          {days.map((day, position) => (
+            <DayCell
+              key={day}
+              day={day}
+              letter={LETTERS[position] ?? ''}
+              index={position}
+              selectedIndex={selectedIndex}
+              isToday={day === today}
+              onPress={() => onSelect(day)}
+            />
+          ))}
+        </Row>
+      </Animated.View>
+    </GestureDetector>
   );
 }
