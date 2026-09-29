@@ -1,4 +1,4 @@
-import type { ColorKey, ThemeMode } from './common';
+import type { ColorKey, ThemeId, ThemeMode } from './common';
 import type { Weekday } from '../time';
 import type { ReminderAnchor } from './reminder';
 
@@ -20,6 +20,11 @@ export interface UserSettings {
   weekStart: Weekday;
   defaultReminders: DefaultReminder[];
   quietHours: QuietHours;
+  /** Minute of the day for the morning briefing; null when off. */
+  briefingMinute: number | null;
+  /** Minute of the day for the evening review; null when off. */
+  reviewMinute: number | null;
+  themeId: ThemeId;
   timeZone: string;
 }
 
@@ -30,4 +35,7 @@ export const DEFAULT_SETTINGS: Omit<UserSettings, 'timeZone'> = {
   weekStart: 1,
   defaultReminders: [{ anchor: 'start', offsetMin: -5 }],
   quietHours: { enabled: false, fromMinute: 1320, toMinute: 480 },
+  briefingMinute: null,
+  reviewMinute: null,
+  themeId: 'default',
 };

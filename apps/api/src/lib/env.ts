@@ -9,6 +9,10 @@ export interface Env {
   INVITE_FROM_EMAIL?: string;
   /** Deep-link scheme the invite links are built with. */
   INVITE_LINK_SCHEME?: string;
+  /** The Authorization header RevenueCat sends with each webhook. */
+  REVENUECAT_WEBHOOK_AUTH?: string;
+  /** Secret API key, used to read a subscriber's entitlements back. */
+  REVENUECAT_SECRET_KEY?: string;
   /** Profile photos. Objects are keyed randomly, never by user id. */
   AVATARS: R2Bucket;
 }

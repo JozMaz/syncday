@@ -1,4 +1,10 @@
-import type { ColorKey, ThemeMode, UserSettings } from '@scheduler/core';
+import {
+  effectiveAccent,
+  effectiveThemeId,
+  type Plan,
+  type ThemeMode,
+  type UserSettings,
+} from '@scheduler/core';
 import { createContext, useMemo, type ReactNode } from 'react';
 import { useColorScheme } from 'react-native';
 import type { Scheme } from './palette';
@@ -18,17 +24,19 @@ function resolveScheme(mode: ThemeMode, system: Scheme): Scheme {
 
 interface Props {
   settings: UserSettings;
+  plan: Plan;
   children: ReactNode;
 }
 
-export function ThemeProvider({ settings, children }: Props) {
+export function ThemeProvider({ settings, plan, children }: Props) {
   const systemScheme: Scheme = useColorScheme() === 'dark' ? 'dark' : 'light';
   const scheme = resolveScheme(settings.themeMode, systemScheme);
-  const accent: ColorKey = scheme === 'dark' ? settings.accentDark : settings.accentLight;
+  const accent = effectiveAccent(settings, scheme, plan);
+  const themeId = effectiveThemeId(settings.themeId, plan);
 
   const value = useMemo<ThemeContextValue>(
-    () => ({ theme: buildTheme(scheme, accent), mode: settings.themeMode, settings }),
-    [scheme, accent, settings],
+    () => ({ theme: buildTheme(scheme, accent, themeId), mode: settings.themeMode, settings }),
+    [scheme, accent, themeId, settings],
   );
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;

@@ -21,6 +21,9 @@ export function toSettings(row: UserSettingsRow): UserSettings {
       fromMinute: row.quietHoursFrom,
       toMinute: row.quietHoursTo,
     },
+    briefingMinute: row.briefingMinute,
+    reviewMinute: row.reviewMinute,
+    themeId: row.themeId,
     timeZone: deviceTimeZone(),
   };
 }
@@ -45,6 +48,9 @@ export async function ensureSettings() {
       quietHoursEnabled: DEFAULT_SETTINGS.quietHours.enabled,
       quietHoursFrom: DEFAULT_SETTINGS.quietHours.fromMinute,
       quietHoursTo: DEFAULT_SETTINGS.quietHours.toMinute,
+      briefingMinute: DEFAULT_SETTINGS.briefingMinute,
+      reviewMinute: DEFAULT_SETTINGS.reviewMinute,
+      themeId: DEFAULT_SETTINGS.themeId,
       onboardedAt: null,
     }),
   );

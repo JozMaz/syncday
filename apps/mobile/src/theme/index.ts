@@ -6,3 +6,4 @@ export { RADIUS, SPACING, TYPE, buildTheme, type Theme, type TypeVariant } from 
 export { useTheme, useThemeSettings, useThemedStyles } from './useTheme';
 export { contrastRatio, withAlpha } from './color/oklch';
 export { overriddenFontSize, scaledLineHeight } from './typeScale';
+export { THEMES, themeById, type ThemeDef } from './themes';

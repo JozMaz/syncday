@@ -162,7 +162,10 @@ export function ProfileScreen() {
                 disabled={busy}
                 onPress={account.emailVerified ? undefined : () => void confirmAddress()}
               />
-              <FormRow label={t('profile.plan')} detail={account.plan} />
+              <FormRow
+                label={t('profile.plan')}
+                detail={account.plan === 'pro' ? t('premium.pro') : t('premium.free')}
+              />
             </FormGroup>
           </Section>
 

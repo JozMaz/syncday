@@ -1,4 +1,4 @@
-import type { ColorKey } from '@scheduler/core';
+import type { AccountType, ColorKey } from '@scheduler/core';
 import { sql } from 'drizzle-orm';
 import { boolean, index, pgTable, text, timestamp, uniqueIndex } from 'drizzle-orm/pg-core';
 
@@ -27,6 +27,10 @@ export const users = pgTable(
      */
     onboardedAt: timestamp('onboarded_at', { withTimezone: true }),
     plan: text('plan').$type<'free' | 'pro'>().notNull().default('free'),
+    /** When the current Pro entitlement lapses; null for free or a lifetime purchase. */
+    planExpiresAt: timestamp('plan_expires_at', { withTimezone: true }),
+    /** How they said they will use the app; null until they have chosen. */
+    accountType: text('account_type').$type<AccountType>(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
   },

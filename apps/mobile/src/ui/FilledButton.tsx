@@ -9,10 +9,12 @@ interface Props {
   busy?: boolean;
   disabled?: boolean;
   onPress: () => void;
+  /** Fill colour; the accent by default. */
+  tint?: string;
 }
 
 /** The accent-filled action, sized to match the provider sign-in buttons. */
-export function FilledButton({ label, busy, disabled, onPress }: Props) {
+export function FilledButton({ label, busy, disabled, onPress, tint }: Props) {
   const theme = useTheme();
   const inactive = busy || disabled;
 
@@ -24,7 +26,7 @@ export function FilledButton({ label, busy, disabled, onPress }: Props) {
       style={{
         height: 50,
         borderRadius: theme.radius.md,
-        backgroundColor: theme.color.accent,
+        backgroundColor: tint ?? theme.color.accent,
         opacity: inactive ? 0.5 : 1,
       }}
     >

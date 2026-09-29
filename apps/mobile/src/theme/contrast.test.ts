@@ -2,6 +2,7 @@ import { COLOR_KEYS } from '@scheduler/core';
 import { describe, expect, it } from 'vitest';
 import { contrastRatio } from './color/oklch';
 import { rampFor } from './palette';
+import { THEMES } from './themes';
 
 const SURFACE = { light: '#FFFFFF', dark: '#141416' } as const;
 
@@ -43,4 +44,24 @@ describe('activity colours on a neutral card', () => {
       expect(weak).toEqual([]);
     }
   });
+});
+
+describe('every theme', () => {
+  for (const theme of THEMES) {
+    for (const scheme of ['light', 'dark'] as const) {
+      const n = theme.neutrals[scheme];
+
+      it(`${theme.name} ${scheme}: body text reads on every surface`, () => {
+        for (const surface of [n.bg, n.surface, n.bgElevated]) {
+          expect(contrastRatio(n.text, surface)).toBeGreaterThanOrEqual(7);
+          expect(contrastRatio(n.textSecondary, surface)).toBeGreaterThanOrEqual(4.5);
+        }
+      });
+
+      it(`${theme.name} ${scheme}: activity labels stay readable on its cards`, () => {
+        const weak = COLOR_KEYS.filter((key) => contrastRatio(rampFor(key, scheme).text, n.surface) < 4.5);
+        expect(weak).toEqual([]);
+      });
+    }
+  }
 });

@@ -1,0 +1,112 @@
+import { newId } from '@scheduler/core';
+import { eq } from 'drizzle-orm';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { createDb } from '../db/client';
+import { users } from '../db/schema';
+import { secretsMatch } from '../lib/revenuecat';
+import app from '../index';
+
+const DATABASE_URL =
+  process.env.TEST_DATABASE_URL ?? 'postgres://postgres@localhost:55432/scheduler_test';
+
+const env = {
+  DATABASE_URL,
+  JWT_SECRET: 'test-secret',
+  APPLE_CLIENT_ID: 'com.josh.scheduler',
+  GOOGLE_CLIENT_IDS: 'test-google',
+  REVENUECAT_WEBHOOK_AUTH: 'Bearer hook-secret',
+  REVENUECAT_SECRET_KEY: 'sk_test',
+};
+
+const db = createDb(DATABASE_URL);
+
+async function makeUser(plan: 'free' | 'pro' = 'free') {
+  const id = newId();
+  await db.insert(users).values({ id, email: `${id}@example.com`, plan });
+  return id;
+}
+
+const planOf = async (id: string) =>
+  (await db.select({ plan: users.plan }).from(users).where(eq(users.id, id)))[0]?.plan;
+
+/** Answers RevenueCat's subscriber lookup with the given expiry per account. */
+function stubRevenueCat(expiries: Record<string, string | null | undefined>) {
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async (url: string) => {
+      const id = decodeURIComponent(url.split('/').pop()!);
+      const expiry = expiries[id];
+      const entitlements = expiry === undefined ? {} : { pro: { expires_date: expiry } };
+      return new Response(JSON.stringify({ subscriber: { entitlements } }));
+    }),
+  );
+}
+
+const post = (event: Record<string, unknown>, auth = env.REVENUECAT_WEBHOOK_AUTH) =>
+  app.request(
+    '/v1/webhooks/revenuecat',
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: auth },
+      body: JSON.stringify({ event }),
+    },
+    env,
+  );
+
+const future = new Date(Date.now() + 30 * 86_400_000).toISOString();
+const past = new Date(Date.now() - 86_400_000).toISOString();
+
+afterEach(() => vi.unstubAllGlobals());
+
+describe('RevenueCat webhook', () => {
+  it('rejects a request without the shared secret', async () => {
+    stubRevenueCat({});
+    expect((await post({ app_user_id: 'x' }, 'Bearer wrong')).status).toBe(401);
+  });
+
+  it('upgrades an account with an active entitlement', async () => {
+    const id = await makeUser();
+    stubRevenueCat({ [id]: future });
+    expect((await post({ type: 'INITIAL_PURCHASE', app_user_id: id })).status).toBe(200);
+    expect(await planOf(id)).toBe('pro');
+  });
+
+  it('treats a lifetime entitlement as pro', async () => {
+    const id = await makeUser();
+    stubRevenueCat({ [id]: null });
+    await post({ type: 'NON_RENEWING_PURCHASE', app_user_id: id });
+    expect(await planOf(id)).toBe('pro');
+  });
+
+  it('downgrades once the entitlement has lapsed, whatever the event says', async () => {
+    const id = await makeUser('pro');
+    stubRevenueCat({ [id]: past });
+    await post({ type: 'RENEWAL', app_user_id: id });
+    expect(await planOf(id)).toBe('free');
+  });
+
+  it('acknowledges an account it does not know', async () => {
+    stubRevenueCat({});
+    const response = await post({ type: 'TEST', app_user_id: 'nobody' });
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({ updated: 0 });
+  });
+
+  it('moves the plan on a transfer', async () => {
+    const from = await makeUser('pro');
+    const to = await makeUser();
+    stubRevenueCat({ [to]: future });
+    await post({ type: 'TRANSFER', transferred_from: [from], transferred_to: [to] });
+    expect(await planOf(from)).toBe('free');
+    expect(await planOf(to)).toBe('pro');
+  });
+});
+
+describe('secretsMatch', () => {
+  it('matches only the exact secret', () => {
+    expect(secretsMatch('abc', 'abc')).toBe(true);
+    expect(secretsMatch('abd', 'abc')).toBe(false);
+    expect(secretsMatch('ab', 'abc')).toBe(false);
+    expect(secretsMatch(undefined, 'abc')).toBe(false);
+  });
+});

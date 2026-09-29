@@ -1,43 +1,9 @@
-import type { ColorKey } from '@scheduler/core';
+import type { ColorKey, ThemeId } from '@scheduler/core';
 import type { TextStyle } from 'react-native';
 import { rampFor, type Ramp, type Scheme } from './palette';
+import { themeById, type NeutralColors } from './themes';
 
-export interface NeutralColors {
-  bg: string;
-  bgElevated: string;
-  surface: string;
-  surfaceSunken: string;
-  separator: string;
-  text: string;
-  textSecondary: string;
-  textTertiary: string;
-  scrim: string;
-}
-
-const NEUTRAL: Record<Scheme, NeutralColors> = {
-  light: {
-    bg: '#F2F2F7',
-    bgElevated: '#FFFFFF',
-    surface: '#FFFFFF',
-    surfaceSunken: '#E9E9EF',
-    separator: '#D8D8DE',
-    text: '#12131A',
-    textSecondary: '#61616B',
-    textTertiary: '#9A9AA4',
-    scrim: 'rgba(0, 0, 0, 0.28)',
-  },
-  dark: {
-    bg: '#000000',
-    bgElevated: '#1C1C1F',
-    surface: '#141416',
-    surfaceSunken: '#0B0B0D',
-    separator: '#2C2C31',
-    text: '#F5F5F7',
-    textSecondary: '#9E9EA8',
-    textTertiary: '#6A6A74',
-    scrim: 'rgba(0, 0, 0, 0.5)',
-  },
-};
+export type { NeutralColors };
 
 export const SPACING = {
   xs: 4,
@@ -71,6 +37,7 @@ export type TypeVariant = keyof typeof TYPE;
 export interface Theme {
   scheme: Scheme;
   accentKey: ColorKey;
+  themeId: ThemeId;
   color: NeutralColors & {
     accent: string;
     accentSoft: string;
@@ -85,13 +52,14 @@ export interface Theme {
   type: typeof TYPE;
 }
 
-export function buildTheme(scheme: Scheme, accentKey: ColorKey): Theme {
+export function buildTheme(scheme: Scheme, accentKey: ColorKey, themeId: ThemeId = 'default'): Theme {
   const accent = rampFor(accentKey, scheme);
   return {
     scheme,
     accentKey,
+    themeId,
     color: {
-      ...NEUTRAL[scheme],
+      ...themeById(themeId).neutrals[scheme],
       accent: accent.base,
       accentSoft: accent.soft,
       accentBorder: accent.border,

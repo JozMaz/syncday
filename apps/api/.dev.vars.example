@@ -7,3 +7,7 @@ GOOGLE_CLIENT_IDS=
 # Optional: without a key, invitations are delivered by share link alone.
 RESEND_API_KEY=
 INVITE_FROM_EMAIL=
+
+# Optional: RevenueCat. Without them the webhook answers 503 and nobody upgrades.
+REVENUECAT_WEBHOOK_AUTH=
+REVENUECAT_SECRET_KEY=

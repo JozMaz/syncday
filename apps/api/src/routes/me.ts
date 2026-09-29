@@ -1,6 +1,6 @@
 import { eq } from 'drizzle-orm';
 import { Hono } from 'hono';
-import { COLOR_KEYS } from '@scheduler/core';
+import { ACCOUNT_TYPES, COLOR_KEYS, THEME_IDS } from '@scheduler/core';
 import { z } from 'zod';
 import { requireAuth } from '../auth/middleware';
 import { createDb } from '../db/client';
@@ -13,6 +13,7 @@ const profilePatch = z.object({
   firstName: z.string().trim().max(80).nullable().optional(),
   lastName: z.string().trim().max(80).nullable().optional(),
   color: z.enum(COLOR_KEYS).optional(),
+  accountType: z.enum(ACCOUNT_TYPES).optional(),
   /** Sent by the profile step to record that it has been through. */
   onboarded: z.literal(true).optional(),
 });
@@ -25,6 +26,9 @@ const settingsPatch = z.object({
   quietHoursEnabled: z.boolean().optional(),
   quietHoursFrom: z.number().int().min(0).max(1439).optional(),
   quietHoursTo: z.number().int().min(0).max(1439).optional(),
+  briefingMinute: z.number().int().min(0).max(1439).nullable().optional(),
+  reviewMinute: z.number().int().min(0).max(1439).nullable().optional(),
+  themeId: z.enum(THEME_IDS).optional(),
 });
 
 export const meRoutes = new Hono<AppBindings>()
