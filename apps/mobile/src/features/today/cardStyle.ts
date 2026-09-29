@@ -2,6 +2,12 @@ import type { MarkOutcome, Priority } from '@scheduler/core';
 import { withAlpha } from '@/theme/color/oklch';
 import type { Ramp } from '@/theme/palette';
 
+/**
+ * One width for every state: a stripe that widens with priority and narrows
+ * once done reads as the card changing shape rather than meaning.
+ */
+export const STRIPE_WIDTH = 4;
+
 export interface CardState {
   priority: Priority;
   mark: MarkOutcome | null;
@@ -12,7 +18,6 @@ export interface CardStyle {
   background: string;
   borderColor: string;
   borderWidth: number;
-  stripeWidth: number;
   /** Null for no glow; otherwise the shadow colour lifting the card off the page. */
   glow: string | null;
   opacity: number;
@@ -31,7 +36,6 @@ export function cardStyle(ramp: Ramp, { priority, mark, isNow }: CardState): Car
       background: ramp.soft,
       borderColor: ramp.border,
       borderWidth: 1,
-      stripeWidth: 4,
       glow: null,
       opacity: mark === 'done' ? 0.55 : 0.45,
       struck: true,
@@ -44,7 +48,6 @@ export function cardStyle(ramp: Ramp, { priority, mark, isNow }: CardState): Car
     background: high ? withAlpha(ramp.base, 0.2) : ramp.soft,
     borderColor: high || isNow ? ramp.base : ramp.border,
     borderWidth: high ? 1.5 : 1,
-    stripeWidth: high ? 6 : 4,
     glow: high || isNow ? ramp.base : null,
     opacity: 1,
     struck: false,

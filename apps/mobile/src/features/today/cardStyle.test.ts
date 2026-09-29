@@ -18,7 +18,6 @@ describe('cardStyle', () => {
   it('pushes a high-priority card forward', () => {
     const style = cardStyle(ramp, { priority: 'high', mark: null, isNow: false });
     expect(style.borderColor).toBe(ramp.base);
-    expect(style.stripeWidth).toBeGreaterThan(4);
     expect(style.glow).toBe(ramp.base);
     expect(style.badge).toBe('flag.fill');
   });

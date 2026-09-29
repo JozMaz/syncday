@@ -20,6 +20,12 @@ interface Props {
   tint?: string;
   /** Colour of the tick on the filled circle. */
   onTint?: string;
+  /**
+   * Outline and backing of the empty circle. Defaults to a hairline grey, which
+   * vanishes on a coloured card; pass the card's own colour there.
+   */
+  ring?: string;
+  hollow?: string;
   symbol?: string;
 }
 
@@ -33,6 +39,8 @@ export function AnimatedCheck({
   size = 24,
   tint,
   onTint,
+  ring,
+  hollow = 'transparent',
   symbol = 'checkmark',
 }: Props) {
   const theme = useTheme();
@@ -50,8 +58,8 @@ export function AnimatedCheck({
 
   const circle = useAnimatedStyle(() => ({
     transform: [{ scale: scale.value }],
-    backgroundColor: filled.value > 0.5 ? fill : 'transparent',
-    borderWidth: (1 - filled.value) * 1.5,
+    backgroundColor: filled.value > 0.5 ? fill : hollow,
+    borderWidth: (1 - filled.value) * (ring ? 2 : 1.5),
   }));
 
   const body = (
@@ -63,7 +71,7 @@ export function AnimatedCheck({
           borderRadius: size / 2,
           alignItems: 'center',
           justifyContent: 'center',
-          borderColor: theme.color.separator,
+          borderColor: ring ?? theme.color.separator,
         },
         circle,
       ]}

@@ -7,7 +7,7 @@ import {
   type MarkOutcome,
 } from '@scheduler/core';
 import { View } from 'react-native';
-import { glow, useTheme } from '@/theme';
+import { glow, useTheme, withAlpha } from '@/theme';
 import { t } from '@/i18n';
 import { AnimatedCheck, Column, Pressable, Row, Text } from '@/ui';
 import { RsvpTag } from '@/features/club';
@@ -15,7 +15,7 @@ import { SharedBadge } from '@/features/groups';
 import { AssigneeTag } from './AssigneeTag';
 import { CardChecklist } from './CardChecklist';
 import { CardTitleRow } from './CardTitleRow';
-import { cardStyle } from './cardStyle';
+import { cardStyle, STRIPE_WIDTH } from './cardStyle';
 import { ConflictNote } from './ConflictNote';
 import { cardHeightWithChecklist } from './layout';
 import { NowFill } from './NowFill';
@@ -89,7 +89,7 @@ export function EventCard({
           }}
         >
           {isNow && !mark ? <NowFill progress={nowProgress} tint={ramp.base} /> : null}
-          <View style={{ width: style.stripeWidth, backgroundColor: ramp.base }} />
+          <View style={{ width: STRIPE_WIDTH, backgroundColor: ramp.base }} />
 
           <Column gap="xs" justify="center" style={{ flex: 1, padding: theme.spacing.md }}>
             <CardTitleRow title={segment.title} activity={activity} ramp={ramp} style={style} />
@@ -125,6 +125,8 @@ export function EventCard({
                 onToggle={onToggleDone}
                 tint={ramp.base}
                 onTint={ramp.onBase}
+                ring={ramp.base}
+                hollow={withAlpha(theme.color.surface, 0.75)}
               />
             </View>
           ) : null}
