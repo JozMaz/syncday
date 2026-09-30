@@ -10,6 +10,7 @@ import { adoptLocalData } from '@/db';
 import { request } from './client';
 import { duringAccountSwitch } from './engine';
 import { resetCursor } from './cursor';
+import { forgetPushToken } from './pushTokens';
 import { clearAccount, writeAccount, type Account } from './session';
 import { clearTokens, readTokens, writeTokens } from './tokens';
 
@@ -97,6 +98,7 @@ export async function signInWithEmail(email: string, password: string): Promise<
 }
 
 export async function signOut() {
+  await forgetPushToken();
   const tokens = await readTokens();
   if (tokens) {
     await request('/v1/auth/logout', {

@@ -9,7 +9,7 @@ import { EntitlementProvider, useEntitlement } from '@/entitlements';
 import { useAnnouncementAlerts } from '@/features/club';
 import { AuthGate } from '@/features/onboarding';
 import { useSettings } from '@/hooks';
-import { useNotificationSync } from '@/notifications';
+import { useNotificationSync, usePushNotifications } from '@/notifications';
 import { SessionProvider, SyncProvider } from '@/sync';
 import { ActionMenuProvider } from '@/ui';
 import { useWidgetSync } from '@/widgets';
@@ -29,6 +29,7 @@ function ThemedShell({ children }: { children: ReactNode }) {
 
 function BackgroundWork() {
   useNotificationSync();
+  usePushNotifications();
   useWidgetSync();
   useAnnouncementAlerts();
   return null;

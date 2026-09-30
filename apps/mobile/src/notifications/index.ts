@@ -8,3 +8,4 @@ export {
   type SyncResult,
 } from './scheduler';
 export { useNotificationSync } from './useNotificationSync';
+export { registerForPush, usePushNotifications } from './push';

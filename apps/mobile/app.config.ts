@@ -98,6 +98,10 @@ const config: ExpoConfig = {
   experiments: {
     typedRoutes: true,
   },
+  // Push tokens are issued per EAS project; `eas init` prints the id to put here.
+  ...(process.env.EAS_PROJECT_ID
+    ? { extra: { eas: { projectId: process.env.EAS_PROJECT_ID } } }
+    : {}),
 };
 
 export default config;
