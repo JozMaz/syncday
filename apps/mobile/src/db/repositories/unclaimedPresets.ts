@@ -1,13 +1,13 @@
-import { and, inArray, isNull } from "drizzle-orm";
-import { db } from "../client";
+import { and, inArray, isNull } from 'drizzle-orm';
+import { db } from '../client';
 import {
   activities,
   focusSessions,
   occurrenceOverrides,
   scheduleRules,
   type ActivityRow,
-} from "../schema";
-import { pickUnclaimedPresets } from "./pickUnclaimedPresets";
+} from '../schema';
+import { pickUnclaimedPresets } from './pickUnclaimedPresets';
 
 async function referencedActivityIds(ids: string[]): Promise<Set<string>> {
   const [rules, overrides, sessions] = await Promise.all([
@@ -25,9 +25,7 @@ async function referencedActivityIds(ids: string[]): Promise<Set<string>> {
       .where(inArray(focusSessions.activityId, ids)),
   ]);
   return new Set(
-    [...rules, ...overrides, ...sessions]
-      .map((row) => row.id)
-      .filter(Boolean) as string[],
+    [...rules, ...overrides, ...sessions].map((row) => row.id).filter(Boolean) as string[],
   );
 }
 
@@ -48,7 +46,6 @@ export async function dropUnclaimedPresets(): Promise<number> {
 
   const inUse = await referencedActivityIds(candidates);
   const unused = candidates.filter((id) => !inUse.has(id));
-  if (unused.length > 0)
-    await db.delete(activities).where(inArray(activities.id, unused));
+  if (unused.length > 0) await db.delete(activities).where(inArray(activities.id, unused));
   return unused.length;
 }
