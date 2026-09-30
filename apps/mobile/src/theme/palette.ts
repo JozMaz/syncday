@@ -1,5 +1,5 @@
 import type { ColorKey } from '@scheduler/core';
-import { oklchToHex, pickReadable } from './color/oklch';
+import { contrastRatio, oklchToHex } from './color/oklch';
 
 export type Scheme = 'light' | 'dark';
 
@@ -41,7 +41,19 @@ const HUES: Record<ColorKey, Hue> = {
   graphite: { h: 260, c: 0.015 },
 };
 
-const READABLE = ['#FFFFFF', '#12131A'] as const;
+const ON_COLOR = { light: '#FFFFFF', dark: '#12131A' } as const;
+
+/**
+ * Enough for bold labels on a filled control (WCAG's large-text level). The
+ * stricter pick of whichever reads best puts black on mid blues and greens,
+ * where iOS itself keeps white; dark text is kept for the pale fills that
+ * genuinely need it, such as amber and lime.
+ */
+const WHITE_ON_FILL_MIN = 3;
+
+function onFill(base: string): string {
+  return contrastRatio(base, ON_COLOR.light) >= WHITE_ON_FILL_MIN ? ON_COLOR.light : ON_COLOR.dark;
+}
 
 const RECIPES: Record<Scheme, (hue: Hue) => Omit<Ramp, 'onBase'>> = {
   light: ({ h, c }) => ({
@@ -66,7 +78,7 @@ export function rampFor(key: ColorKey, scheme: Scheme): Ramp {
   if (cached) return cached;
 
   const partial = RECIPES[scheme](HUES[key]);
-  const ramp: Ramp = { ...partial, onBase: pickReadable(partial.base, READABLE) };
+  const ramp: Ramp = { ...partial, onBase: onFill(partial.base) };
   cache.set(cacheKey, ramp);
   return ramp;
 }
