@@ -16,6 +16,19 @@ async function pendingFor(name: SyncTableName): Promise<Row[]> {
   return rows as Row[];
 }
 
+export async function hasPendingChanges(): Promise<boolean> {
+  for (const name of SYNC_TABLE_NAMES) {
+    const table = SYNC_TABLES[name];
+    const [row] = await db
+      .select({ id: table.id })
+      .from(table)
+      .where(eq(table.syncStatus, 'pending'))
+      .limit(1);
+    if (row) return true;
+  }
+  return false;
+}
+
 /**
  * Matching on `updatedAt` as well as `id` is what keeps a row edited while the
  * push was in flight pending: its timestamp moved, so it is left alone and goes

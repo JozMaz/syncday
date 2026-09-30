@@ -1,11 +1,12 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { AppState } from 'react-native';
-// Reached directly rather than through the barrel: the hooks barrel pulls in
-// hooks that read the session from this module, which is a require cycle.
-import { useScheduleSource } from '@/hooks/useSchedule';
 import { sync, syncNow, type SyncOutcome } from './engine';
+import { hasPendingChanges } from './push';
+import { useLocalChanges } from './useLocalChanges';
 
 const DEBOUNCE_MS = 1500;
+/** Nothing reports the network coming back, so an offline round tries again. */
+const OFFLINE_RETRY_MS = 30_000;
 
 export interface SyncState {
   outcome: SyncOutcome | null;
@@ -20,7 +21,6 @@ const SyncContext = createContext<SyncState | null>(null);
  * timers and app-state listeners fighting over the same engine.
  */
 export function SyncProvider({ children }: { children: ReactNode }) {
-  const { rules, overrides } = useScheduleSource();
   const [outcome, setOutcome] = useState<SyncOutcome | null>(null);
   const [running, setRunning] = useState(false);
 
@@ -33,7 +33,22 @@ export function SyncProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const timer = setTimeout(() => void sync().then(setOutcome), DEBOUNCE_MS);
     return () => clearTimeout(timer);
-  }, [rules, overrides, runNow]);
+  }, []);
+
+  // Rows a pull just applied land here too; only a local edit leaves one pending.
+  useLocalChanges(() => {
+    void hasPendingChanges().then((pending) => {
+      if (pending) void syncNow().then(setOutcome);
+    });
+  }, DEBOUNCE_MS);
+
+  useEffect(() => {
+    if (outcome?.status !== 'failed' || outcome.reason !== 'offline') return;
+    const timer = setTimeout(() => {
+      if (AppState.currentState === 'active') void sync().then(setOutcome);
+    }, OFFLINE_RETRY_MS);
+    return () => clearTimeout(timer);
+  }, [outcome]);
 
   useEffect(() => {
     const subscription = AppState.addEventListener('change', (state) => {
