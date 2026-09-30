@@ -1,0 +1,15 @@
+{
+  "extends": "@scheduler/tsconfig/base.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    "noEmit": true,
+    "declaration": false,
+    "declarationMap": false,
+    "incremental": true,
+    "plugins": [{ "name": "next" }],
+    "paths": { "@/*": ["./*"] }
+  },
+  "include": ["next-env.d.ts", "app", "components", "lib", "next.config.ts", ".next/types/**/*.ts"],
+  "exclude": ["node_modules", "functions", "out"]
+}

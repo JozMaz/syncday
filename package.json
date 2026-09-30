@@ -12,6 +12,7 @@
     "android": "pnpm --filter @scheduler/mobile android",
     "prebuild": "pnpm --filter @scheduler/mobile prebuild",
     "api": "pnpm --filter @scheduler/api dev",
+    "admin": "pnpm --filter @scheduler/admin dev",
     "test": "pnpm -r test",
     "typecheck": "pnpm -r typecheck",
     "lint": "pnpm -r lint",
