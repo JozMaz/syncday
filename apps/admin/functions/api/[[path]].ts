@@ -2,8 +2,8 @@ interface Env {
   API: Fetcher;
 }
 
-/** Only what the admin needs is passed through; the rest of the API stays with the app. */
-const ALLOWED = [/^admin(\/|$)/, /^auth\/(login|refresh|logout)$/];
+/** Only the admin API is passed through; the rest of the API stays with the app. */
+const ALLOWED = [/^admin(\/|$)/];
 
 /**
  * Forwards `/api/*` to the API's `/v1/*`. Cloudflare Access has already let the
@@ -19,6 +19,7 @@ export const onRequest: PagesFunction<Env> = async ({ request, env, params }) =>
   const url = new URL(request.url);
   const headers = new Headers(request.headers);
   headers.delete('Cookie');
+  headers.delete('Authorization');
 
   return env.API.fetch(`https://api.internal/v1/${path}${url.search}`, {
     method: request.method,

@@ -6,7 +6,7 @@ export function QueryState({ loading, error }: { loading: boolean; error: unknow
   if (!error) return null;
   const message =
     error instanceof ApiError && error.status === 403
-      ? 'Tenhle účet nemá přístup do adminu.'
+      ? 'Tenhle e-mail nemá v Dayo účet s admin rolí.'
       : error instanceof Error
         ? error.message
         : 'Něco se nepovedlo';

@@ -1,14 +1,13 @@
 import { Hono } from 'hono';
 import { HTTPException } from 'hono/http-exception';
 import { z } from 'zod';
-import { requireAuth } from '../../auth/middleware';
 import { createDb } from '../../db/client';
 import { recordAdminAction } from '../../lib/audit';
 import type { AppBindings } from '../../lib/env';
 import { badRequest, notFound } from '../../lib/errors';
 import { syncPlanFromRevenueCat } from '../../lib/planSync';
 import { PROMO_DURATIONS, grantPromo, revokePromo } from '../../lib/revenuecatPromo';
-import { requireAccess, requireAdmin } from './guard';
+import { requireAdmin } from './guard';
 import { listPromos } from './promos';
 import { loadStats } from './stats';
 import { listUsers, userDetail } from './users';
@@ -21,7 +20,7 @@ function revenueCatKey(key: string | undefined): string {
 }
 
 export const adminRoutes = new Hono<AppBindings>()
-  .use('*', requireAccess, requireAuth, requireAdmin)
+  .use('*', requireAdmin)
 
   .get('/stats', async (c) => c.json(await loadStats(createDb(c.env.DATABASE_URL), c.env)))
 

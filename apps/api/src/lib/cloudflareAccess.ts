@@ -11,16 +11,23 @@ function keysFor(teamDomain: string) {
   return keys;
 }
 
-/** The token Cloudflare Access puts on every request it lets through. */
-export async function verifyAccessJwt(
-  token: string,
+/**
+ * Checks the token Cloudflare Access puts on every request it lets through and
+ * returns the email it verified, or null when the token is missing or forged.
+ */
+export async function accessEmail(
+  token: string | undefined,
   teamDomain: string,
   audience: string,
-): Promise<boolean> {
+): Promise<string | null> {
+  if (!token) return null;
   try {
-    await jwtVerify(token, keysFor(teamDomain), { issuer: `https://${teamDomain}`, audience });
-    return true;
+    const { payload } = await jwtVerify(token, keysFor(teamDomain), {
+      issuer: `https://${teamDomain}`,
+      audience,
+    });
+    return typeof payload.email === 'string' ? payload.email : null;
   } catch {
-    return false;
+    return null;
   }
 }

@@ -34,8 +34,8 @@ beforeAll(async () => {
   jwks = { keys: [{ ...(await exportJWK(pair.publicKey)), kid: 'k1', alg: 'RS256' }] };
 });
 
-const accessJwt = (audience = AUD) =>
-  new SignJWT({ email: 'josh@example.com' })
+const accessJwt = (email: string, audience = AUD) =>
+  new SignJWT({ email })
     .setProtectedHeader({ alg: 'RS256', kid: 'k1' })
     .setIssuer(`https://${TEAM}`)
     .setAudience(audience)
@@ -45,8 +45,9 @@ const accessJwt = (audience = AUD) =>
 
 async function makeUser(role: 'user' | 'admin' = 'user') {
   const id = newId();
-  await db.insert(users).values({ id, email: `${id}@example.com`, role });
-  return { id, token: await signAccessToken(env.JWT_SECRET, { sub: id, plan: 'free' }) };
+  const email = `${id}@Example.com`;
+  await db.insert(users).values({ id, email, role });
+  return { id, email };
 }
 
 /**
@@ -82,15 +83,15 @@ function stubServices() {
   return calls;
 }
 
-async function call(path: string, token: string, init: RequestInit = {}, jwt?: string | null) {
-  const assertion = jwt === undefined ? await accessJwt() : jwt;
+/** As a person Access let through; `jwt` overrides the token, null sends none. */
+async function call(path: string, email: string, init: RequestInit = {}, jwt?: string | null) {
+  const assertion = jwt === undefined ? await accessJwt(email.toLowerCase()) : jwt;
   return app.request(
     `/v1/admin${path}`,
     {
       ...init,
       headers: {
         'Content-Type': 'application/json',
-        Authorization: `Bearer ${token}`,
         ...(assertion ? { 'Cf-Access-Jwt-Assertion': assertion } : {}),
       },
     },
@@ -104,21 +105,22 @@ describe('admin access', () => {
   it('turns away a request that did not come through Access', async () => {
     stubServices();
     const admin = await makeUser('admin');
-    expect((await call('/stats', admin.token, {}, null)).status).toBe(403);
-    expect((await call('/stats', admin.token, {}, await accessJwt('other-app'))).status).toBe(403);
+    expect((await call('/stats', admin.email, {}, null)).status).toBe(403);
+    expect((await call('/stats', admin.email, {}, await accessJwt(admin.email, 'other-app'))).status).toBe(403);
   });
 
-  it('turns away a signed-in account that is not an admin', async () => {
+  it('turns away someone Access let in whose account is not an admin', async () => {
     stubServices();
     const user = await makeUser();
-    expect((await call('/stats', user.token)).status).toBe(403);
+    expect((await call('/stats', user.email)).status).toBe(403);
+    expect((await call('/stats', 'stranger@example.com')).status).toBe(403);
   });
 
   it('stays shut when Access is not configured', async () => {
     const admin = await makeUser('admin');
     const response = await app.request(
       '/v1/admin/stats',
-      { headers: { Authorization: `Bearer ${admin.token}` } },
+      { headers: { 'Cf-Access-Jwt-Assertion': await accessJwt(admin.email) } },
       { ...env, ACCESS_AUD: undefined },
     );
     expect(response.status).toBe(503);
@@ -129,7 +131,7 @@ describe('admin data', () => {
   it('reports the headline numbers', async () => {
     stubServices();
     const admin = await makeUser('admin');
-    const response = await call('/stats', admin.token);
+    const response = await call('/stats', admin.email);
     expect(response.status).toBe(200);
     const stats = (await response.json()) as { users: { total: number; active: object }; pro: object };
     expect(stats.users.total).toBeGreaterThan(0);
@@ -141,7 +143,7 @@ describe('admin data', () => {
     stubServices();
     const admin = await makeUser('admin');
     const person = await makeUser();
-    const response = await call(`/users?q=${person.id}`, admin.token);
+    const response = await call(`/users?q=${person.id}`, admin.email);
     const body = (await response.json()) as { users: { id: string; plan: string }[] };
     expect(body.users.map((u) => u.id)).toEqual([person.id]);
     expect(body.users[0]!.plan).toBe('free');
@@ -154,7 +156,7 @@ describe('free Pro from the admin', () => {
     const admin = await makeUser('admin');
     const person = await makeUser();
 
-    const granted = await call(`/users/${person.id}/promo`, admin.token, {
+    const granted = await call(`/users/${person.id}/promo`, admin.email, {
       method: 'POST',
       body: JSON.stringify({ duration: 'weekly' }),
     });
@@ -167,7 +169,7 @@ describe('free Pro from the admin', () => {
     const audit = await db.select().from(adminAudit).where(eq(adminAudit.targetUserId, person.id));
     expect(audit.map((a) => a.action)).toEqual(['promo.grant']);
 
-    expect((await call(`/users/${person.id}/promo`, admin.token, { method: 'DELETE' })).status).toBe(200);
+    expect((await call(`/users/${person.id}/promo`, admin.email, { method: 'DELETE' })).status).toBe(200);
     const [after] = await db.select().from(users).where(eq(users.id, person.id));
     expect(after).toMatchObject({ plan: 'free', planSource: null });
   });
@@ -176,7 +178,7 @@ describe('free Pro from the admin', () => {
     stubServices();
     const admin = await makeUser('admin');
     const person = await makeUser();
-    const response = await call(`/users/${person.id}/promo`, admin.token, {
+    const response = await call(`/users/${person.id}/promo`, admin.email, {
       method: 'POST',
       body: JSON.stringify({ duration: 'forever-ish' }),
     });
@@ -187,7 +189,8 @@ describe('free Pro from the admin', () => {
 describe('last seen', () => {
   it('is stamped by a pull', async () => {
     const person = await makeUser();
-    await app.request('/v1/sync/pull', { headers: { Authorization: `Bearer ${person.token}` } }, env);
+    const token = await signAccessToken(env.JWT_SECRET, { sub: person.id, plan: 'free' });
+    await app.request('/v1/sync/pull', { headers: { Authorization: `Bearer ${token}` } }, env);
     const [row] = await db.select({ seen: users.lastSeenAt }).from(users).where(eq(users.id, person.id));
     expect(row?.seen).toBeInstanceOf(Date);
   });

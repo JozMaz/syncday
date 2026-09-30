@@ -36,7 +36,7 @@ export function Shell({ children }: { children: ReactNode }) {
           );
         })}
         <div className="ml-auto md:mt-auto md:ml-0">
-          <Button onClick={() => void signOut()}>Odhlásit</Button>
+          <Button onClick={signOut}>Odhlásit</Button>
         </div>
       </nav>
       <main className="min-w-0 flex-1 px-4 pt-5 pb-12 md:px-8 md:pt-7">{children}</main>

@@ -21,6 +21,8 @@ ACCESS_TEAM_DOMAIN=
 ACCESS_AUD=
 # Local development only: 1 lets the admin API run without Access. Never set it in production.
 ACCESS_DEV_BYPASS=
+# With the bypass on, the admin API acts as this account (it needs the admin role).
+ACCESS_DEV_EMAIL=
 
 # Optional: RevenueCat API v2 key and project id, for MRR and trials in the admin.
 REVENUECAT_V2_KEY=

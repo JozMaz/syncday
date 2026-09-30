@@ -19,6 +19,8 @@ export interface Env {
   ACCESS_AUD?: string;
   /** Local development only: `1` lets the admin API run without Access in front. */
   ACCESS_DEV_BYPASS?: string;
+  /** Local development only: who the admin is while Access is bypassed. */
+  ACCESS_DEV_EMAIL?: string;
   /** Optional: RevenueCat API v2 key and project id, for revenue figures in the admin. */
   REVENUECAT_V2_KEY?: string;
   REVENUECAT_PROJECT_ID?: string;
