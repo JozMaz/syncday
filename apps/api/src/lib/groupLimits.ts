@@ -10,6 +10,7 @@ import { and, count, eq, gt, isNull, ne } from 'drizzle-orm';
 import type { Database } from '../db/client';
 import { groupInvites, groupMembers, groups, users, type GroupRow } from '../db/schema';
 import { limitReached } from './errors';
+import { effectivePlan } from './planSync';
 
 /** From the database, never the token: a token minted before a lapse still says pro. */
 export async function planOf(db: Database, userId: string): Promise<Plan> {
@@ -18,8 +19,7 @@ export async function planOf(db: Database, userId: string): Promise<Plan> {
     .from(users)
     .where(eq(users.id, userId))
     .limit(1);
-  if (user?.plan !== 'pro') return 'free';
-  return user.expiresAt && user.expiresAt.getTime() <= Date.now() ? 'free' : 'pro';
+  return user ? effectivePlan({ plan: user.plan, planExpiresAt: user.expiresAt }) : 'free';
 }
 
 export async function ownedGroupCount(db: Database, userId: string): Promise<number> {

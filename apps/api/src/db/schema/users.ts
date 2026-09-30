@@ -2,6 +2,8 @@ import type { AccountType, ColorKey } from '@scheduler/core';
 import { sql } from 'drizzle-orm';
 import { boolean, index, pgTable, text, timestamp, uniqueIndex } from 'drizzle-orm/pg-core';
 
+export type PlanSource = 'store' | 'trial' | 'promo';
+
 export const users = pgTable(
   'users',
   {
@@ -29,6 +31,12 @@ export const users = pgTable(
     plan: text('plan').$type<'free' | 'pro'>().notNull().default('free'),
     /** When the current Pro entitlement lapses; null for free or a lifetime purchase. */
     planExpiresAt: timestamp('plan_expires_at', { withTimezone: true }),
+    /** How Pro was got: bought, on a free trial, or granted from the admin. Null when free. */
+    planSource: text('plan_source').$type<PlanSource>(),
+    /** Only an admin reaches the admin API; nothing in the app reads it. */
+    role: text('role').$type<'user' | 'admin'>().notNull().default('user'),
+    /** Last sync, kept to the hour, for the active-user counts. */
+    lastSeenAt: timestamp('last_seen_at', { withTimezone: true }),
     /** How they said they will use the app; null until they have chosen. */
     accountType: text('account_type').$type<AccountType>(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),

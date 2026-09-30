@@ -1,11 +1,12 @@
-import { eq, inArray } from 'drizzle-orm';
+import { inArray } from 'drizzle-orm';
 import { Hono } from 'hono';
 import { HTTPException } from 'hono/http-exception';
 import { z } from 'zod';
 import { createDb } from '../db/client';
-import { groups, users } from '../db/schema';
+import { users } from '../db/schema';
 import type { AppBindings } from '../lib/env';
-import { fetchEntitlement, secretsMatch } from '../lib/revenuecat';
+import { syncPlanFromRevenueCat } from '../lib/planSync';
+import { secretsMatch } from '../lib/revenuecat';
 
 const eventSchema = z.object({
   event: z.object({
@@ -41,15 +42,7 @@ export const webhookRoutes = new Hono<AppBindings>().post('/revenuecat', async (
     ? await db.select({ id: users.id }).from(users).where(inArray(users.id, ids))
     : [];
 
-  for (const { id } of known) {
-    const entitlement = await fetchEntitlement(secret, id);
-    await db
-      .update(users)
-      .set({ plan: entitlement.plan, planExpiresAt: entitlement.expiresAt, updatedAt: new Date() })
-      .where(eq(users.id, id));
-    // Touched so members pull the group again and learn the owner's new plan.
-    await db.update(groups).set({ updatedAt: new Date() }).where(eq(groups.ownerId, id));
-  }
+  for (const { id } of known) await syncPlanFromRevenueCat(db, secret, id);
 
   // RevenueCat retries anything but a 200, so an unknown account is acknowledged too.
   return c.json({ updated: known.length });

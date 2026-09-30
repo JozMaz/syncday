@@ -4,6 +4,7 @@ import { logger } from 'hono/logger';
 import { HTTPException } from 'hono/http-exception';
 import type { AppBindings } from './lib/env';
 import { checkHealth } from './lib/health';
+import { adminRoutes } from './routes/admin';
 import { authRoutes } from './routes/auth';
 import { avatarRoutes } from './routes/avatars';
 import { emailRoutes } from './routes/emails';
@@ -45,6 +46,7 @@ app.route('/v1/invites', inviteRoutes);
 app.route('/v1', avatarRoutes);
 app.route('/v1', scheduleRoutes);
 app.route('/v1/webhooks', webhookRoutes);
+app.route('/v1/admin', adminRoutes);
 
 app.notFound((c) => c.json({ error: 'Not found' }, 404));
 

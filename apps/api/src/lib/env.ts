@@ -13,6 +13,15 @@ export interface Env {
   REVENUECAT_WEBHOOK_AUTH?: string;
   /** Secret API key, used to read a subscriber's entitlements back. */
   REVENUECAT_SECRET_KEY?: string;
+  /** Cloudflare Access team domain in front of the admin, e.g. `dayo.cloudflareaccess.com`. */
+  ACCESS_TEAM_DOMAIN?: string;
+  /** The Access application's AUD tag; the admin API refuses everything without it. */
+  ACCESS_AUD?: string;
+  /** Local development only: `1` lets the admin API run without Access in front. */
+  ACCESS_DEV_BYPASS?: string;
+  /** Optional: RevenueCat API v2 key and project id, for revenue figures in the admin. */
+  REVENUECAT_V2_KEY?: string;
+  REVENUECAT_PROJECT_ID?: string;
   /** Optional: only needed once enhanced push security is switched on in Expo. */
   EXPO_ACCESS_TOKEN?: string;
   /** Profile photos. Objects are keyed randomly, never by user id. */

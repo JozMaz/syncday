@@ -1,16 +1,32 @@
+import type { PlanSource } from '../db/schema';
+
 export const PRO_ENTITLEMENT = 'pro';
 
-const API = 'https://api.revenuecat.com/v1/subscribers';
+export const SUBSCRIBERS_API = 'https://api.revenuecat.com/v1/subscribers';
 
 export interface Entitlement {
   plan: 'free' | 'pro';
   expiresAt: Date | null;
+  source: PlanSource | null;
 }
 
 interface SubscriberResponse {
   subscriber?: {
-    entitlements?: Record<string, { expires_date: string | null } | undefined>;
+    entitlements?: Record<
+      string,
+      { expires_date: string | null; product_identifier?: string } | undefined
+    >;
+    subscriptions?: Record<string, { period_type?: string } | undefined>;
   };
+}
+
+const FREE: Entitlement = { plan: 'free', expiresAt: null, source: null };
+
+/** RevenueCat names a granted entitlement's product `rc_promo_…`; a trial shows in its period type. */
+function sourceOf(body: SubscriberResponse, productId: string | undefined): PlanSource {
+  if (productId?.startsWith('rc_promo')) return 'promo';
+  const period = productId ? body.subscriber?.subscriptions?.[productId]?.period_type : undefined;
+  return period === 'trial' ? 'trial' : 'store';
 }
 
 /**
@@ -22,18 +38,19 @@ export async function fetchEntitlement(
   appUserId: string,
   now = new Date(),
 ): Promise<Entitlement> {
-  const response = await fetch(`${API}/${encodeURIComponent(appUserId)}`, {
+  const response = await fetch(`${SUBSCRIBERS_API}/${encodeURIComponent(appUserId)}`, {
     headers: { Authorization: `Bearer ${secretKey}` },
   });
   if (!response.ok) throw new Error(`RevenueCat answered ${response.status}`);
 
   const body = (await response.json()) as SubscriberResponse;
   const entitlement = body.subscriber?.entitlements?.[PRO_ENTITLEMENT];
-  if (!entitlement) return { plan: 'free', expiresAt: null };
+  if (!entitlement) return FREE;
 
   const expiresAt = entitlement.expires_date ? new Date(entitlement.expires_date) : null;
   const active = expiresAt === null || expiresAt.getTime() > now.getTime();
-  return active ? { plan: 'pro', expiresAt } : { plan: 'free', expiresAt: null };
+  if (!active) return FREE;
+  return { plan: 'pro', expiresAt, source: sourceOf(body, entitlement.product_identifier) };
 }
 
 /** Compares without leaking, through timing, how much of the secret matched. */

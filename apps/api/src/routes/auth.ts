@@ -21,6 +21,7 @@ import { createDb, type Database } from '../db/client';
 import { sessions, users, type UserRow } from '../db/schema';
 import type { AppBindings } from '../lib/env';
 import { badRequest, conflict, unauthorized } from '../lib/errors';
+import { effectivePlan } from '../lib/planSync';
 import { sendVerification } from './emails';
 
 /**
@@ -69,7 +70,7 @@ export function toAccount(user: UserRow) {
     color: profileColour(user),
     emailVerified: user.emailVerified,
     onboarded: user.onboardedAt !== null,
-    plan: user.plan,
+    plan: effectivePlan(user),
     accountType: user.accountType,
   };
 }
@@ -121,7 +122,7 @@ async function upsertUser(db: Database, provider: Provider, identity: ProviderId
 async function issueSession(
   db: Database,
   secret: string,
-  user: { id: string; plan: 'free' | 'pro' },
+  user: { id: string; plan: 'free' | 'pro'; planExpiresAt: Date | null },
   deviceId: string | undefined,
   familyId = newId(),
 ) {
@@ -136,7 +137,7 @@ async function issueSession(
   });
 
   return {
-    accessToken: await signAccessToken(secret, { sub: user.id, plan: user.plan }),
+    accessToken: await signAccessToken(secret, { sub: user.id, plan: effectivePlan(user) }),
     refreshToken,
   };
 }

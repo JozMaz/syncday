@@ -15,3 +15,13 @@ REVENUECAT_SECRET_KEY=
 
 # Optional: Expo access token, only needed with enhanced push security enabled.
 EXPO_ACCESS_TOKEN=
+
+# Admin: Cloudflare Access in front of the admin site. Without both the admin API answers 503.
+ACCESS_TEAM_DOMAIN=
+ACCESS_AUD=
+# Local development only: 1 lets the admin API run without Access. Never set it in production.
+ACCESS_DEV_BYPASS=
+
+# Optional: RevenueCat API v2 key and project id, for MRR and trials in the admin.
+REVENUECAT_V2_KEY=
+REVENUECAT_PROJECT_ID=

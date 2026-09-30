@@ -4,6 +4,7 @@ import { Hono } from 'hono';
 import { z } from 'zod';
 import { requireAuth } from '../auth/middleware';
 import { createDb, type Database } from '../db/client';
+import { markSeen } from '../lib/lastSeen';
 import {
   activities,
   checklistItems,
@@ -353,6 +354,7 @@ export const syncRoutes = new Hono<AppBindings>()
     const userId = c.get('user').id;
     const now = new Date();
     const membership = await loadMembership(db, userId);
+    await markSeen(db, userId);
 
     const pages = await Promise.all(
       TABLE_NAMES.map((name) => pullTable(db, name, userId, membership.groupIds, since)),

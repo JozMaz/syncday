@@ -148,6 +148,20 @@
       "when": 1790746817228,
       "tag": "0020_push_tokens",
       "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1790752112011,
+      "tag": "0021_habit_weekdays",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1790753703558,
+      "tag": "0022_admin",
+      "breakpoints": true
     }
   ]
 }
