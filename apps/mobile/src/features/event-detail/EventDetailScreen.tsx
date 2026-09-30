@@ -6,10 +6,15 @@ import { RsvpSection } from '@/features/club';
 import { LiveChecklist, NoteField } from '@/features/details';
 import { SharedBadge } from '@/features/groups';
 import { useCanEdit, useChecklist } from '@/hooks';
+import { useTheme } from '@/theme';
 import { headerActions } from '@/navigation/headerActions';
 import { t } from '@/i18n';
 import { Column, FormGroup, FormRow, FormScreen, Icon, Section, Text } from '@/ui';
-import { EventSummary } from './EventSummary';
+import { EventHero } from './EventHero';
+import { HoldToComplete } from './HoldToComplete';
+import { MarkedState } from './MarkedState';
+import { RuleHistory } from './RuleHistory';
+import { useOccurrenceMark } from './useOccurrenceMark';
 import { OverlapSection } from './overlaps/OverlapSection';
 import { useEventDetail } from './useEventDetail';
 
@@ -22,12 +27,15 @@ const DATE_LABEL = new Intl.DateTimeFormat('en-US', {
 
 export function EventDetailScreen() {
   const router = useRouter();
+  const theme = useTheme();
   const { id, date } = useLocalSearchParams<{ id: string; date?: string }>();
   const detail = useEventDetail(id, date as LocalDate | undefined);
   const scope = detail?.scope ?? null;
   const checklist = useChecklist(id, scope);
   const canEdit = useCanEdit();
   const editable = detail ? canEdit(detail.rule) : true;
+  const occurrence = detail?.occurrence ?? null;
+  const { mark, complete, skip, undo } = useOccurrenceMark(occurrence);
 
   const saveNote = useCallback(
     (notes: string) => {
@@ -47,6 +55,8 @@ export function EventDetailScreen() {
       </FormScreen>
     );
   }
+
+  const ramp = theme.ramp(detail.activity?.color ?? 'graphite');
 
   return (
     <>
@@ -79,13 +89,15 @@ export function EventDetailScreen() {
 
       <FormScreen>
         <Column gap="xl">
-          <EventSummary
+          <EventHero
             title={detail.title}
             activity={detail.activity}
             range={detail.range}
             duration={detail.duration}
             repeat={detail.repeat}
             dateLabel={date ? DATE_LABEL.format(new Date(`${date}T00:00:00Z`)) : null}
+            occurrence={occurrence}
+            mark={mark}
             shared={
               <SharedBadge
                 groupId={detail.rule.groupId}
@@ -94,6 +106,14 @@ export function EventDetailScreen() {
               />
             }
           />
+
+          {occurrence ? (
+            mark ? (
+              <MarkedState ramp={ramp} done={mark === 'done'} onUndo={undo} />
+            ) : (
+              <HoldToComplete ramp={ramp} onComplete={complete} onSkip={skip} />
+            )
+          ) : null}
 
           {date ? <OverlapSection ruleId={id} date={date as LocalDate} /> : null}
 
@@ -117,6 +137,8 @@ export function EventDetailScreen() {
               <Icon name="timer" size={15} effect="bounce" />
             </FormRow>
           </FormGroup>
+
+          <RuleHistory rule={detail.rule} ramp={ramp} />
 
           <Section
             title={scope ? 'Note for this day' : 'Note'}

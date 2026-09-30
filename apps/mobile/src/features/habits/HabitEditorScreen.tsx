@@ -8,6 +8,7 @@ import { headerActions } from '@/navigation/headerActions';
 import { useTheme } from '@/theme';
 import { ColorSwatches, FormBlock, FormGroup, FormRow, FormScreen, Input, Section } from '@/ui';
 import { HabitAudienceField } from './HabitAudienceField';
+import { HabitDaysField } from './HabitDaysField';
 import { HabitGoalFields } from './HabitGoalFields';
 import { HabitPresetPicker } from './HabitPresetPicker';
 import { HabitReminderFields } from './HabitReminderFields';
@@ -75,6 +76,7 @@ export function HabitEditorScreen() {
 
         <HabitAudienceField value={form.audience} onChange={form.setAudience} />
         <HabitGoalFields draft={draft} onChange={patch} />
+        <HabitDaysField value={draft.byWeekday} onChange={(byWeekday) => patch({ byWeekday })} />
         <HabitReminderFields draft={draft} onChange={patch} />
 
         <Section title={t('habits.look')}>

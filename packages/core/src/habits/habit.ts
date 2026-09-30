@@ -21,6 +21,8 @@ export interface Habit extends SyncMeta {
   target: number;
   /** What one tap adds, e.g. a 250 ml glass. */
   step: number;
+  /** Days of the week it is set for, as a weekday mask; null means every day. */
+  byWeekday: number | null;
   /** Null for no reminders. */
   remindEveryMin: number | null;
   windowFrom: Minutes;

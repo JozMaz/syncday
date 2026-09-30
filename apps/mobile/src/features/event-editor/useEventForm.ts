@@ -1,7 +1,6 @@
 import {
   MINUTES_PER_DAY,
   todayIn,
-  weekdayOf,
   type Frequency,
   type LocalDate,
   type Priority,
@@ -129,19 +128,6 @@ export function useEventForm(options: Options) {
     [],
   );
 
-  const setFreq = useCallback(
-    (freq: Frequency) =>
-      setState((current) => ({
-        ...current,
-        freq,
-        byWeekday:
-          freq === 'weekly' && current.byWeekday === null
-            ? 1 << weekdayOf(current.startDate)
-            : current.byWeekday,
-      })),
-    [],
-  );
-
   const setEnd = useCallback(
     (endMinute: number) =>
       setState((current) => {
@@ -212,5 +198,5 @@ export function useEventForm(options: Options) {
   const isRecurring = state.freq !== 'none';
   const canSave = state.activityId !== '' && state.durationMin > 0;
 
-  return { state, patch, setFreq, setEnd, save, remove, loaded, isEditing, isRecurring, endMinute, canSave };
+  return { state, patch, setEnd, save, remove, loaded, isEditing, isRecurring, endMinute, canSave };
 }

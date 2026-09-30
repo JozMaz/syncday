@@ -4,6 +4,7 @@ import { addDays, toInstant, todayIn, type LocalDate } from '../time';
 import type { Habit, HabitLog } from './habit';
 import { formatAmount } from './format';
 import { dailyTotals, isGoalMet, lastLogMinute } from './progress';
+import { isHabitDue } from './schedule';
 
 export interface HabitReminderInput {
   habits: readonly Habit[];
@@ -62,6 +63,7 @@ export function planHabitReminders(input: HabitReminderInput): PlannedNotificati
 
     for (let offset = 0; offset < days; offset += 1) {
       const date: LocalDate = addDays(today, offset);
+      if (!isHabitDue(habit, date)) continue;
       const isToday = offset === 0;
       const total = totals.get(date) ?? 0;
       if (isToday && isGoalMet(habit, total)) continue;

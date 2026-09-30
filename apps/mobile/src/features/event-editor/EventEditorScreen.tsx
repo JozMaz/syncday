@@ -1,14 +1,16 @@
-import type { LocalDate } from '@scheduler/core';
+import { weekdayOf, type LocalDate } from '@scheduler/core';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback } from 'react';
 import { Alert } from 'react-native';
 import { useActivities, useCanEdit, useGroups, useScheduleSource, useSettings } from '@/hooks';
 import { t } from '@/i18n';
 import { headerActions } from '@/navigation/headerActions';
-import { DateField, FormGroup, FormRow, FormScreen, Section, TimeField } from '@/ui';
+import { DateField, FormBlock, FormGroup, FormRow, FormScreen, Section, TimeField } from '@/ui';
 import { ActivityGrid } from './ActivityGrid';
 import { AssigneeField } from './AssigneeField';
 import { DetailsFields } from './DetailsFields';
+import { DurationChips } from './DurationChips';
+import { EditorPreview } from './EditorPreview';
 import { PriorityField } from './PriorityField';
 import { ReminderField } from './ReminderField';
 import { SharedWithField } from './SharedWithField';
@@ -47,7 +49,7 @@ export function EventEditorScreen() {
     timeZone: settings.timeZone,
   });
 
-  const { state, patch, setFreq, setEnd, isEditing, isRecurring, endMinute, canSave } = form;
+  const { state, patch, setEnd, isEditing, isRecurring, endMinute, canSave } = form;
   const details = useEventDetails(params.id, params.date as LocalDate | undefined);
   const occurrenceDate = (params.date as LocalDate | undefined) ?? state.startDate;
   const clashes = useSlotConflicts(occurrenceDate, state.startMinute, state.durationMin, params.id);
@@ -110,6 +112,8 @@ export function EventEditorScreen() {
       />
 
       <FormScreen>
+        <EditorPreview state={state} />
+
         <SharedWithField
           value={state.groupId}
           onChange={(groupId) => patch({ groupId, assigneeId: null })}
@@ -143,6 +147,12 @@ export function EventEditorScreen() {
               onChange={(startMinute) => patch({ startMinute })}
             />
             <TimeField label="Ends" value={endMinute} onChange={setEnd} />
+            <FormBlock>
+              <DurationChips
+                value={state.durationMin}
+                onChange={(durationMin) => patch({ durationMin })}
+              />
+            </FormBlock>
             <DateField
               label="Date"
               value={state.startDate}
@@ -154,14 +164,12 @@ export function EventEditorScreen() {
         <ConflictNote conflicts={clashes} />
 
         <Section title="Repeat">
-          <FormGroup>
-            <RepeatField
-              freq={state.freq}
-              byWeekday={state.byWeekday}
-              onChangeFreq={setFreq}
-              onChangeWeekdays={(byWeekday) => patch({ byWeekday })}
-            />
-          </FormGroup>
+          <RepeatField
+            freq={state.freq}
+            byWeekday={state.byWeekday}
+            startWeekday={weekdayOf(state.startDate)}
+            onChange={patch}
+          />
         </Section>
 
         <Section

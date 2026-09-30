@@ -24,7 +24,7 @@ export function HabitsStrip({ today, timeZone }: Props) {
   const router = useRouter();
   const { can } = useEntitlement();
   const openPaywall = usePaywall();
-  const days = useHabitDay(today);
+  const days = useHabitDay(today).filter((day) => day.due);
   const { writable } = useGroups();
   // A Pro group lets its editors set shared goals even on a free account.
   const allowed = can('habits') || writable.some(({ group }) => group.ownerPlan === 'pro');

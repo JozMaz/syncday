@@ -4,7 +4,6 @@ import {
   expandDay,
   formatDuration,
   formatRange,
-  weekdaysInMask,
   type Activity,
   type LocalDate,
   type Occurrence,
@@ -12,8 +11,7 @@ import {
 } from '@scheduler/core';
 import { useMemo } from 'react';
 import { useActivities, useScheduleSource } from '@/hooks';
-
-const WEEKDAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+import { describeWeekdays } from '@/ui';
 
 export function describeRepeat(rule: ScheduleRule): string {
   const every = rule.interval > 1 ? `Every ${rule.interval} ` : 'Every ';
@@ -24,8 +22,8 @@ export function describeRepeat(rule: ScheduleRule): string {
     case 'daily':
       return rule.interval > 1 ? `${every}days` : 'Every day';
     case 'weekly': {
-      const days = weekdaysInMask(rule.byWeekday ?? 0).map((day) => WEEKDAY_NAMES[day]);
-      const suffix = days.length > 0 ? ` on ${days.join(', ')}` : '';
+      const mask = rule.byWeekday ?? 0;
+      const suffix = mask ? ` · ${describeWeekdays(mask)}` : '';
       return `${rule.interval > 1 ? `${every}weeks` : 'Every week'}${suffix}`;
     }
     case 'monthly':

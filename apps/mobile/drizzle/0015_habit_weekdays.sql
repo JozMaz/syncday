@@ -1,0 +1,1 @@
+ALTER TABLE `habits` ADD `by_weekday` integer;

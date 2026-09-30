@@ -1,9 +1,10 @@
 import type { Activity, ChecklistItem, DaySegment, MarkOutcome } from '@scheduler/core';
-import { useRef } from 'react';
-import { View } from 'react-native';
+import { t } from '@/i18n';
+import { useActionMenu } from '@/ui';
 import { EventCard } from './EventCard';
 import { useDoneToggle } from './useDoneToggle';
-import { useEventPreview, useMeasure } from './EventPreviewContext';
+import { buildContextMenu } from './eventActions';
+import { useEventActions } from './useEventActions';
 
 interface Props {
   segment: DaySegment;
@@ -20,10 +21,7 @@ interface Props {
   onPress: () => void;
 }
 
-/**
- * Holds the card and, on a long press, measures it so the overlay can lift an
- * identical copy into exactly the same place.
- */
+/** The card, with its actions in the system menu on a long press, the same as a habit tile. */
 export function EventPressable({
   segment,
   activity,
@@ -37,14 +35,26 @@ export function EventPressable({
   nowProgress,
   onPress,
 }: Props) {
-  const host = useRef<View>(null);
-  const measure = useMeasure();
-  const { open } = useEventPreview();
+  const showMenu = useActionMenu();
+  const runAction = useEventActions();
   const { ruleId, occurrenceDate } = segment;
 
   const done = useDoneToggle(segment, mark);
 
-  const card = (interactive: boolean) => (
+  const openMenu = () =>
+    showMenu({
+      title: segment.title ?? activity?.name,
+      cancelLabel: t('common.cancel'),
+      options: buildContextMenu(repeats, canEdit, markable ? done.mark : undefined).map(
+        (entry) => ({
+          label: entry.title,
+          destructive: entry.destructive,
+          onPress: () => runAction(entry.action, ruleId, occurrenceDate),
+        }),
+      ),
+    });
+
+  return (
     <EventCard
       segment={segment}
       activity={activity}
@@ -53,30 +63,9 @@ export function EventPressable({
       hideGroup={hideGroup}
       mark={done.mark}
       nowProgress={nowProgress}
-      onPress={interactive ? onPress : undefined}
-      onLongPress={interactive ? () => void lift() : undefined}
+      onPress={onPress}
+      onLongPress={openMenu}
       onToggleDone={markable ? done.toggle : undefined}
     />
-  );
-
-  const lift = async () => {
-    const rect = await measure(host.current);
-    if (!rect) return;
-
-    open({
-      ruleId,
-      date: occurrenceDate,
-      repeats,
-      canEdit,
-      mark: markable ? done.mark : undefined,
-      rect,
-      render: () => card(false),
-    });
-  };
-
-  return (
-    <View ref={host} collapsable={false}>
-      {card(true)}
-    </View>
   );
 }

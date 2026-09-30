@@ -4,6 +4,7 @@ import {
   dailyTotals,
   formatAmount,
   isFeatureAllowed,
+  isHabitDue,
   isMyHabit,
   logsBy,
   progressOf,
@@ -23,7 +24,7 @@ import { pushHabits } from './widgetSink';
 
 function itemsFor(habits: Habit[], logs: HabitLog[], date: LocalDate, fresh: boolean): HabitWidgetItem[] {
   return habits
-    .filter((habit) => !habit.isArchived)
+    .filter((habit) => !habit.isArchived && isHabitDue(habit, date))
     .map((habit) => {
       const totals = dailyTotals(logs, habit.id);
       const total = fresh ? 0 : (totals.get(date) ?? 0);

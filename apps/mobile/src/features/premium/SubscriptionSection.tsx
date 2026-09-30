@@ -3,6 +3,7 @@ import { purchasesEnabled, useEntitlement } from '@/entitlements';
 import { t } from '@/i18n';
 import { useTheme } from '@/theme';
 import { FormGroup, FormRow, Icon, ProBadge, Section } from '@/ui';
+import { redeemCode } from './redeemCode';
 import { usePaywall } from './usePaywall';
 import { usePurchase } from './usePurchase';
 
@@ -34,6 +35,7 @@ export function SubscriptionSection() {
         {store ? (
           <FormRow label={t('premium.restore')} disabled={busy} onPress={() => void restore()} />
         ) : null}
+        {store ? <FormRow label={t('premium.redeem')} onPress={() => void redeemCode()} /> : null}
       </FormGroup>
     </Section>
   );

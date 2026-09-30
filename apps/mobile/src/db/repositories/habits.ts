@@ -20,6 +20,7 @@ export function toHabit(row: HabitRow): Habit {
     unit: row.unit,
     target: row.target,
     step: row.step,
+    byWeekday: row.byWeekday,
     remindEveryMin: row.remindEveryMin,
     windowFrom: row.windowFrom,
     windowTo: row.windowTo,

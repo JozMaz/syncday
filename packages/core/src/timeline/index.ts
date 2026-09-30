@@ -7,3 +7,4 @@ export * from './completion';
 export * from './conflicts';
 export * from './scope';
 export * from './overlap';
+export * from './phase';

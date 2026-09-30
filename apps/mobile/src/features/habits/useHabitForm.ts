@@ -5,9 +5,9 @@ import { useHabits } from '@/hooks';
 import { syncNotifications } from '@/notifications';
 
 function toDraft(habit: HabitDraft): HabitDraft {
-  const { name, symbol, color, kind, unit, target, step, remindEveryMin, windowFrom, windowTo } =
-    habit;
-  return { name, symbol, color, kind, unit, target, step, remindEveryMin, windowFrom, windowTo };
+  const { name, symbol, color, kind, unit, target, step, byWeekday } = habit;
+  const { remindEveryMin, windowFrom, windowTo } = habit;
+  return { name, symbol, color, kind, unit, target, step, byWeekday, remindEveryMin, windowFrom, windowTo };
 }
 
 export function useHabitForm(id: string | undefined) {

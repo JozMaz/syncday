@@ -1,6 +1,5 @@
 import { Stack } from 'expo-router';
 import {
-  EventPreviewProvider,
   ScopeProvider,
   SelectedDateProvider,
   useNewEvent,
@@ -63,9 +62,7 @@ export default function TodayLayout() {
   return (
     <SelectedDateProvider>
       <ScopeProvider>
-        <EventPreviewProvider>
-          <TodayStack />
-        </EventPreviewProvider>
+        <TodayStack />
       </ScopeProvider>
     </SelectedDateProvider>
   );

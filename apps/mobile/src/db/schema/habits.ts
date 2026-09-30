@@ -11,6 +11,7 @@ export const habits = sqliteTable('habits', {
   unit: text('unit').$type<HabitUnit>().notNull(),
   target: integer('target').notNull(),
   step: integer('step').notNull(),
+  byWeekday: integer('by_weekday'),
   remindEveryMin: integer('remind_every_min'),
   windowFrom: integer('window_from').notNull(),
   windowTo: integer('window_to').notNull(),

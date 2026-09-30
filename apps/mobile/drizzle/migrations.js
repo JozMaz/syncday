@@ -16,6 +16,7 @@ import m0011 from './0011_shared_habits.sql';
 import m0012 from './0012_assignee.sql';
 import m0013 from './0013_team.sql';
 import m0014 from './0014_rsvp_notes.sql';
+import m0015 from './0015_habit_weekdays.sql';
 
   export default {
     journal,
@@ -34,7 +35,8 @@ m0010,
 m0011,
 m0012,
 m0013,
-m0014
+m0014,
+m0015
     }
   }
   

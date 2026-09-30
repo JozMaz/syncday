@@ -3,6 +3,7 @@ import {
   currentStreak,
   dailyTotals,
   isGoalMet,
+  isHabitDue,
   isMyHabit,
   logsBy,
   progressOf,
@@ -35,6 +36,8 @@ export interface HabitDay {
   progress: number;
   met: boolean;
   streak: number;
+  /** Whether today is one of the days it is set for. */
+  due: boolean;
   totals: ReadonlyMap<LocalDate, number>;
 }
 
@@ -57,6 +60,7 @@ export function useHabitDay(today: LocalDate): HabitDay[] {
           progress: progressOf(habit, total),
           met: isGoalMet(habit, total),
           streak: currentStreak(habit, totals, today),
+          due: isHabitDue(habit, today),
           totals,
         };
       });

@@ -34,3 +34,5 @@ export { Surface, type SurfaceProps } from './Surface';
 export { Text, type TextProps } from './Text';
 export { TileGrid } from './TileGrid';
 export { TimeField } from './TimeField';
+export { DayPicker } from './DayPicker';
+export { describeWeekdays, weekOrder } from './weekdayNames';

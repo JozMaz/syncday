@@ -15,8 +15,6 @@ import { NowCard } from './NowCard';
 import { useScope } from './ScopeContext';
 import { ScopeSwitcher } from './ScopeSwitcher';
 import { useSelectedDate } from './SelectedDateContext';
-import { EventPreviewOverlay } from './EventPreviewOverlay';
-import { useEventActions } from './useEventActions';
 import { useNewEvent } from './useNewEvent';
 import { WeekStrip } from './WeekStrip';
 
@@ -26,7 +24,6 @@ export function TodayScreen() {
   const settings = useSettings();
   const moment = useNow(settings.timeZone);
   const { date, today, isToday, setDate } = useSelectedDate();
-  const runAction = useEventActions();
   const newEvent = useNewEvent();
   const { can } = useEntitlement();
   const openPaywall = usePaywall();
@@ -85,7 +82,6 @@ export function TodayScreen() {
 
   return (
     <>
-      <EventPreviewOverlay onRunAction={runAction} />
       <DayList
         date={date}
         today={today}

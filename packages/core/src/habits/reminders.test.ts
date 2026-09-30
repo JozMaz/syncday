@@ -66,4 +66,12 @@ describe('planHabitReminders', () => {
     expect(first?.categoryId).toBe(habitCategoryId(makeHabit()));
     expect(first?.data).toEqual({ habitId: 'water', amount: '250' });
   });
+
+  it('stays quiet on days the habit is not set for', () => {
+    // 2026-09-29 is a Tuesday and 2026-09-30 a Wednesday.
+    const tuesdays = makeHabit({ byWeekday: 1 << 2 });
+    const planned = plan({ habits: [tuesdays] });
+    expect(minutes(planned, '2026-09-29').length).toBeGreaterThan(0);
+    expect(minutes(planned, '2026-09-30')).toEqual([]);
+  });
 });
