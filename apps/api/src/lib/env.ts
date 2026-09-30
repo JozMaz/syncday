@@ -13,6 +13,8 @@ export interface Env {
   REVENUECAT_WEBHOOK_AUTH?: string;
   /** Secret API key, used to read a subscriber's entitlements back. */
   REVENUECAT_SECRET_KEY?: string;
+  /** Optional: only needed once enhanced push security is switched on in Expo. */
+  EXPO_ACCESS_TOKEN?: string;
   /** Profile photos. Objects are keyed randomly, never by user id. */
   AVATARS: R2Bucket;
 }

@@ -6,11 +6,13 @@ import { requireAuth } from '../auth/middleware';
 import { createOpaqueToken, sha256Hex } from '../auth/tokens';
 import { createDb } from '../db/client';
 import { groupInvites, groupMembers, groups, users } from '../db/schema';
+import { inBackground } from '../lib/background';
 import { senderFor } from '../lib/email';
 import { badRequest, conflict, forbidden, notFound } from '../lib/errors';
 import type { AppBindings } from '../lib/env';
 import { loadMembership, requireMember, requireOwner } from '../lib/groupGuards';
 import { assertCanCreateGroup, assertCanInvite, withOwnerPlans } from '../lib/groupLimits';
+import { notifyInvitee } from '../lib/groupNotices';
 import { fullNameOf } from '../lib/profile';
 
 const createBody = z.object({ name: z.string().trim().min(1).max(60) });
@@ -230,7 +232,13 @@ export const groupRoutes = new Hono<AppBindings>()
       .returning();
 
     const [inviter] = await db.select().from(users).where(eq(users.id, userId)).limit(1);
+    const inviterName = inviter ? fullNameOf(inviter) : null;
     const link = inviteLink(token, c.env.INVITE_LINK_SCHEME ?? 'scheduler');
+
+    inBackground(
+      c,
+      notifyInvitee(db, c.env, { email, actorId: userId, groupName: group.name, inviterName }),
+    );
 
     // Delivery is best-effort: the app always gets the link back and can send it
     // through the share sheet, which is the only route when no key is set.
@@ -239,7 +247,7 @@ export const groupRoutes = new Hono<AppBindings>()
       await senderFor(c.env).sendInvite({
         to: email,
         groupName: group.name,
-        invitedBy: inviter ? fullNameOf(inviter) : null,
+        invitedBy: inviterName,
         link,
       });
       emailed = Boolean(c.env.RESEND_API_KEY);
@@ -253,7 +261,7 @@ export const groupRoutes = new Hono<AppBindings>()
         link,
         emailed,
         groupName: group.name,
-        invitedByName: inviter ? fullNameOf(inviter) : null,
+        invitedByName: inviterName,
       },
       201,
     );

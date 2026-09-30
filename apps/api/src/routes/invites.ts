@@ -6,9 +6,11 @@ import { requireAuth } from '../auth/middleware';
 import { sha256Hex } from '../auth/tokens';
 import { createDb, type Database } from '../db/client';
 import { groupInvites, groupMembers, groups, users, type GroupInviteRow } from '../db/schema';
+import { inBackground } from '../lib/background';
 import { badRequest, conflict, forbidden, notFound } from '../lib/errors';
 import type { AppBindings } from '../lib/env';
 import { assertCanJoin } from '../lib/groupLimits';
+import { notifyJoined } from '../lib/groupNotices';
 import { fullNameOf } from '../lib/profile';
 
 const acceptBody = z.object({ token: z.string().min(8) });
@@ -27,9 +29,10 @@ async function currentEmail(db: Database, userId: string): Promise<string | null
 
 /**
  * Joining is idempotent: a second acceptance re-uses the existing membership
- * rather than adding a duplicate row or failing on the unique index.
+ * rather than adding a duplicate row or failing on the unique index. Returns
+ * whether a seat was newly taken, so the owner only hears about real arrivals.
  */
-async function join(db: Database, invite: GroupInviteRow, userId: string) {
+async function join(db: Database, invite: GroupInviteRow, userId: string): Promise<boolean> {
   const [existing] = await db
     .select()
     .from(groupMembers)
@@ -39,7 +42,8 @@ async function join(db: Database, invite: GroupInviteRow, userId: string) {
   const now = new Date();
 
   // Anyone already in walks straight through; only a new seat is counted.
-  if (!existing || existing.deletedAt) {
+  const arriving = !existing || Boolean(existing.deletedAt);
+  if (arriving) {
     const [group] = await db.select().from(groups).where(eq(groups.id, invite.groupId)).limit(1);
     if (!group || group.deletedAt) throw notFound('That group no longer exists');
     await assertCanJoin(db, group);
@@ -63,6 +67,8 @@ async function join(db: Database, invite: GroupInviteRow, userId: string) {
     .update(groupInvites)
     .set({ status: 'accepted', acceptedBy: userId, updatedAt: now })
     .where(eq(groupInvites.id, invite.id));
+
+  return arriving;
 }
 
 async function describe(db: Database, invite: GroupInviteRow) {
@@ -127,7 +133,10 @@ export const inviteRoutes = new Hono<AppBindings>()
       throw conflict('That invitation has expired or was already used');
     }
 
-    await join(db, invite, c.get('user').id);
+    const userId = c.get('user').id;
+    if (await join(db, invite, userId)) {
+      inBackground(c, notifyJoined(db, c.env, invite.groupId, userId));
+    }
     return c.json(await describe(db, { ...invite, status: 'accepted' }));
   })
 
@@ -150,7 +159,9 @@ export const inviteRoutes = new Hono<AppBindings>()
       throw conflict('That invitation has expired or was already used');
     }
 
-    await join(db, invite, userId);
+    if (await join(db, invite, userId)) {
+      inBackground(c, notifyJoined(db, c.env, invite.groupId, userId));
+    }
     return c.json(await describe(db, { ...invite, status: 'accepted' }));
   })
 

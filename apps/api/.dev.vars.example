@@ -12,3 +12,6 @@ INVITE_FROM_EMAIL=
 # Optional: RevenueCat. Without them the webhook answers 503 and nobody upgrades.
 REVENUECAT_WEBHOOK_AUTH=
 REVENUECAT_SECRET_KEY=
+
+# Optional: Expo access token, only needed with enhanced push security enabled.
+EXPO_ACCESS_TOKEN=

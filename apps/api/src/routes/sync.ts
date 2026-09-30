@@ -21,12 +21,14 @@ import {
   userSettings,
   users,
 } from '../db/schema';
+import { inBackground } from '../lib/background';
 import type { AppBindings } from '../lib/env';
 import { badRequest } from '../lib/errors';
 import { withOwnerPlans } from '../lib/groupLimits';
 import { PULL_PAGE_SIZE, cutPage } from '../lib/pageCursor';
 import { loadMembership, type Membership } from '../lib/membership';
 import { toProfile } from '../lib/profile';
+import { notifyNewShared, type NewSharedRows } from '../lib/syncNotices';
 
 /** Tables whose rows can belong to a group and are therefore shared. */
 const SHARED_TABLES = {
@@ -239,6 +241,8 @@ interface PushOutcome {
   applied: number;
   /** Ids the caller was not allowed to write, so it can stop resending them. */
   rejected: string[];
+  /** Rows that did not exist before and now live in a group. */
+  created: Record<string, unknown>[];
 }
 
 /**
@@ -259,6 +263,7 @@ async function pushTable(
 
   let applied = 0;
   const rejected: string[] = [];
+  const created: Record<string, unknown>[] = [];
 
   for (const row of rows) {
     const id = row.id;
@@ -286,9 +291,10 @@ async function pushTable(
         where: lt(table.updatedAt, values.updatedAt as Date),
       });
     applied += 1;
+    if (!existing.has(id) && values.groupId && !values.deletedAt) created.push(values);
   }
 
-  return { applied, rejected };
+  return { applied, rejected, created };
 }
 
 /** Groups, membership and the people in them: pulled down, never pushed back. */
@@ -378,6 +384,7 @@ export const syncRoutes = new Hono<AppBindings>()
 
     const applied: Record<string, number> = {};
     const rejected: Record<string, string[]> = {};
+    const created: NewSharedRows = { scheduleRules: [], groupNotes: [] };
 
     for (const name of TABLE_NAMES) {
       const rows = body.data.changes[name];
@@ -386,7 +393,9 @@ export const syncRoutes = new Hono<AppBindings>()
       const outcome = await pushTable(db, name, userId, membership, rows);
       applied[name] = outcome.applied;
       if (outcome.rejected.length > 0) rejected[name] = outcome.rejected;
+      if (name === 'scheduleRules' || name === 'groupNotes') created[name] = outcome.created;
     }
 
+    inBackground(c, notifyNewShared(db, c.env, userId, created));
     return c.json({ cursor: new Date().toISOString(), applied, rejected });
   });
