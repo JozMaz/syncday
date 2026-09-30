@@ -2,6 +2,7 @@ import {
   currentStep,
   focusedMinutes,
   formatClock,
+  isContinuous,
   todayIn,
   deviceTimeZone,
 } from '@scheduler/core';
@@ -13,6 +14,7 @@ import type { FocusSession } from './focusStore';
 
 function stepLabel(session: FocusSession): string {
   const step = currentStep(session.state);
+  if (step.phase === 'focus' && isContinuous(session.state.config)) return 'FOCUS';
   if (step.phase === 'focus') return `FOCUS · ${step.round} OF ${session.state.config.rounds}`;
   return step.phase === 'longBreak' ? 'LONG BREAK' : 'BREAK';
 }

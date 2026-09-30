@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import {
   DEFAULT_FOCUS,
   advanceFocus,
+  continuousFocus,
+  isContinuous,
   currentStep,
   focusSteps,
   focusedMinutes,
@@ -64,6 +66,25 @@ describe('pomodoro', () => {
   });
 });
 
+describe('continuous focus', () => {
+  it('is one focus step with no breaks', () => {
+    expect(focusSteps(continuousFocus(90))).toEqual([{ phase: 'focus', minutes: 90, round: 1 }]);
+    expect(isContinuous(continuousFocus(90))).toBe(true);
+    expect(isContinuous(DEFAULT_FOCUS)).toBe(false);
+  });
+
+  it('runs to its end and finishes there', () => {
+    const state = startFocus(continuousFocus(45), 0);
+    expect(isFocusFinished(advanceFocus(state, 44 * MIN), 44 * MIN)).toBe(false);
+    expect(isFocusFinished(advanceFocus(state, 45 * MIN), 45 * MIN)).toBe(true);
+    expect(focusedMinutes(state, 30 * MIN)).toBe(30);
+  });
+
+  it('never asks for less than a minute', () => {
+    expect(continuousFocus(0.2).focusMin).toBe(1);
+  });
+});
+
 describe('planFocusNotifications', () => {
   it('announces the next two step changes', async () => {
     const { planFocusNotifications } = await import('./notify');
@@ -72,6 +93,12 @@ describe('planFocusNotifications', () => {
       ['Focus done', 25],
       ['Break over', 30],
     ]);
+  });
+
+  it('announces only the end of a continuous session', async () => {
+    const { planFocusNotifications } = await import('./notify');
+    const plan = planFocusNotifications(startFocus(continuousFocus(60), 0), 0);
+    expect(plan.map((item) => item.title)).toEqual(['Session complete']);
   });
 
   it('stays silent while paused', async () => {

@@ -5,12 +5,14 @@ import { headerActions } from '@/navigation/headerActions';
 import { FilledButton, FormScreen } from '@/ui';
 import { FocusRunning } from './FocusRunning';
 import { FocusStart } from './FocusStart';
+import { useFocusEndsAt } from './useFocusEndsAt';
 import { useFocusMeta } from './useFocusMeta';
 import { useFocusSession } from './useFocusSession';
 
 export function FocusScreen() {
   const router = useRouter();
   const meta = useFocusMeta();
+  const endsAt = useFocusEndsAt();
   const focus = useFocusSession();
   const openPaywall = usePaywall();
 
@@ -41,7 +43,7 @@ export function FocusScreen() {
               onTick={focus.catchUp}
             />
           ) : (
-            <FocusStart meta={meta} onStart={(config) => focus.start(meta, config)} />
+            <FocusStart meta={meta} endsAt={endsAt} onStart={(config) => focus.start(meta, config)} />
           )}
         </PremiumGate>
       </FormScreen>

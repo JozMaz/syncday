@@ -16,17 +16,23 @@ export interface FocusStep {
   round: number;
 }
 
-/** Focus, break, focus, … and a long break to finish. */
+/** One unbroken stretch of focus: no breaks, no rounds. */
+export function continuousFocus(minutes: number): FocusConfig {
+  return { focusMin: Math.max(1, Math.round(minutes)), breakMin: 0, longBreakMin: 0, rounds: 1 };
+}
+
+export function isContinuous(config: FocusConfig): boolean {
+  return config.rounds === 1 && config.breakMin === 0 && config.longBreakMin === 0;
+}
+
+/** Focus, break, focus, … and a long break to finish; a break of no length is left out. */
 export function focusSteps(config: FocusConfig): FocusStep[] {
   const steps: FocusStep[] = [];
   for (let round = 1; round <= config.rounds; round += 1) {
     steps.push({ phase: 'focus', minutes: config.focusMin, round });
     const last = round === config.rounds;
-    steps.push({
-      phase: last ? 'longBreak' : 'break',
-      minutes: last ? config.longBreakMin : config.breakMin,
-      round,
-    });
+    const minutes = last ? config.longBreakMin : config.breakMin;
+    if (minutes > 0) steps.push({ phase: last ? 'longBreak' : 'break', minutes, round });
   }
   return steps;
 }

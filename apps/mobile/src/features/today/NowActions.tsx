@@ -75,6 +75,7 @@ export function NowActions({ segment, activity, ramp, timeZone }: Props) {
         ruleId: segment.ruleId,
         activityId: segment.activityId,
         title: segment.title ?? activity?.name ?? '',
+        endsAt: String(toInstant(segment.date, segment.endMinute, timeZone).getTime()),
       },
     });
 

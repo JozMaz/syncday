@@ -1,4 +1,4 @@
-import { currentStep, formatClock, remainingMs } from '@scheduler/core';
+import { currentStep, formatClock, isContinuous, remainingMs } from '@scheduler/core';
 import { useEffect } from 'react';
 import { t } from '@/i18n';
 import { useTheme } from '@/theme';
@@ -34,12 +34,15 @@ export function FocusRunning({ session, onPause, onResume, onSkip, onStop, onTic
     if (ranOut) onTick();
   }, [ranOut, onTick]);
 
+  const continuous = isContinuous(state.config);
   const doneRounds = step.phase === 'focus' ? step.round - 1 : step.round;
   const label = onBreak
     ? step.phase === 'longBreak'
       ? t('focus.longBreak')
       : t('focus.break')
-    : t('focus.round', { round: step.round, rounds: state.config.rounds });
+    : continuous
+      ? t('focus.noBreaks')
+      : t('focus.round', { round: step.round, rounds: state.config.rounds });
 
   return (
     <Column gap="xl" align="center">
@@ -65,7 +68,9 @@ export function FocusRunning({ session, onPause, onResume, onSkip, onStop, onTic
         </Column>
       </Ring>
 
-      <RoundDots rounds={state.config.rounds} done={doneRounds} tint={ramp.base} track={ramp.soft} />
+      {continuous ? null : (
+        <RoundDots rounds={state.config.rounds} done={doneRounds} tint={ramp.base} track={ramp.soft} />
+      )}
 
       <FocusControls
         paused={paused}
