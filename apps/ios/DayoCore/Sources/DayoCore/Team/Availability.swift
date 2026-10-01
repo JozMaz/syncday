@@ -1,4 +1,4 @@
-public struct BusyBlock: TimeSpan, Hashable, Sendable {
+public struct BusyBlock: TimeSpan, Codable, Hashable, Sendable {
     public var startMinute: Minutes
     public var endMinute: Minutes
     /// Shown for group events; nil for someone's private time, which only reads as busy.
