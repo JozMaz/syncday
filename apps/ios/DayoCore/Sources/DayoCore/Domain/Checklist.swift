@@ -11,13 +11,16 @@ public struct ChecklistItem: Identifiable, SyncMeta, Codable, Hashable, Sendable
     /// up again on Tuesday.
     public var doneOn: LocalDate?
     public var sortOrder: Int
+    /// Set when the event belongs to a group, so the row is shared with it.
+    public var groupId: Id?
+    public var authorId: Id?
     public var createdAt: Timestamp
     public var updatedAt: Timestamp
     public var deletedAt: Timestamp?
 
     public init(
         id: Id, ruleId: Id, occurrenceDate: LocalDate? = nil, text: String, doneOn: LocalDate? = nil,
-        sortOrder: Int, createdAt: Timestamp, updatedAt: Timestamp, deletedAt: Timestamp? = nil
+        sortOrder: Int, groupId: Id? = nil, authorId: Id? = nil, createdAt: Timestamp, updatedAt: Timestamp, deletedAt: Timestamp? = nil
     ) {
         self.id = id
         self.ruleId = ruleId
@@ -25,6 +28,8 @@ public struct ChecklistItem: Identifiable, SyncMeta, Codable, Hashable, Sendable
         self.text = text
         self.doneOn = doneOn
         self.sortOrder = sortOrder
+        self.groupId = groupId
+        self.authorId = authorId
         self.createdAt = createdAt
         self.updatedAt = updatedAt
         self.deletedAt = deletedAt
@@ -44,6 +49,8 @@ public struct ChecklistItem: Identifiable, SyncMeta, Codable, Hashable, Sendable
         try container.encode(text, forKey: .text)
         try container.encode(doneOn, forKey: .doneOn)
         try container.encode(sortOrder, forKey: .sortOrder)
+        try container.encode(groupId, forKey: .groupId)
+        try container.encode(authorId, forKey: .authorId)
         try container.encode(createdAt, forKey: .createdAt)
         try container.encode(updatedAt, forKey: .updatedAt)
         try container.encode(deletedAt, forKey: .deletedAt)

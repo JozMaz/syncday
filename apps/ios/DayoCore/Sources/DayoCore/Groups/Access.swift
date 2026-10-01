@@ -48,6 +48,8 @@ public protocol SharedRow {
 
 extension Activity: SharedRow {}
 extension ScheduleRule: SharedRow {}
+extension OccurrenceOverride: SharedRow {}
+extension ChecklistItem: SharedRow {}
 
 /// The single edit decision, used by the app to hide controls and by the server
 /// to reject writes. Both sides asking the same function is what keeps the two

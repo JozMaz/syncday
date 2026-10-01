@@ -41,6 +41,25 @@ struct DomainWireFormatTests {
         try expectEveryFieldEncoded(UserSettings(timeZone: "Europe/Prague"))
     }
 
+    @Test func focusSession() throws {
+        try expectEveryFieldEncoded(FocusSession(id: "f", date: "2026-08-24", startedAt: "t", minutes: 25, createdAt: "t", updatedAt: "t"))
+    }
+
+    @Test func settingsRecord() throws {
+        try expectEveryFieldEncoded(
+            SettingsRecord(id: "u", settings: UserSettings(timeZone: "Europe/Prague"), createdAt: "t", updatedAt: "t")
+        )
+    }
+
+    @Test func settingsRecordRoundTripsTheDomainSettings() {
+        let settings = UserSettings(
+            quietHours: QuietHours(enabled: true, fromMinute: 1300, toMinute: 420), briefingMinute: 450,
+            timeZone: "Europe/Prague"
+        )
+        let record = SettingsRecord(id: "u", settings: settings, createdAt: "t", updatedAt: "t")
+        #expect(record.settings(timeZone: "Europe/Prague") == settings)
+    }
+
     @Test func clearedUntilDateTravelsAsNull() throws {
         let object = try JSONSerialization.jsonObject(with: JSONEncoder().encode(makeRule())) as! [String: Any]
         #expect(object["untilDate"] is NSNull)

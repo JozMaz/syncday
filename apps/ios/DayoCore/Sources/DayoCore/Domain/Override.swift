@@ -17,6 +17,9 @@ public struct OccurrenceOverride: Identifiable, SyncMeta, Codable, Hashable, Sen
     public var notes: String?
     /// Nil inherits the rule's priority.
     public var priority: Priority?
+    /// Set when the event belongs to a group, so the row is shared with it.
+    public var groupId: Id?
+    public var authorId: Id?
     public var createdAt: Timestamp
     public var updatedAt: Timestamp
     public var deletedAt: Timestamp?
@@ -24,7 +27,7 @@ public struct OccurrenceOverride: Identifiable, SyncMeta, Codable, Hashable, Sen
     public init(
         id: Id, ruleId: Id, occurrenceDate: LocalDate, status: OverrideStatus = .modified,
         startMinute: Minutes? = nil, durationMin: DurationMinutes? = nil, activityId: Id? = nil,
-        title: String? = nil, notes: String? = nil, priority: Priority? = nil,
+        title: String? = nil, notes: String? = nil, priority: Priority? = nil, groupId: Id? = nil, authorId: Id? = nil,
         createdAt: Timestamp, updatedAt: Timestamp, deletedAt: Timestamp? = nil
     ) {
         self.id = id
@@ -37,6 +40,8 @@ public struct OccurrenceOverride: Identifiable, SyncMeta, Codable, Hashable, Sen
         self.title = title
         self.notes = notes
         self.priority = priority
+        self.groupId = groupId
+        self.authorId = authorId
         self.createdAt = createdAt
         self.updatedAt = updatedAt
         self.deletedAt = deletedAt
@@ -56,6 +61,8 @@ public struct OccurrenceOverride: Identifiable, SyncMeta, Codable, Hashable, Sen
         try container.encode(title, forKey: .title)
         try container.encode(notes, forKey: .notes)
         try container.encode(priority, forKey: .priority)
+        try container.encode(groupId, forKey: .groupId)
+        try container.encode(authorId, forKey: .authorId)
         try container.encode(createdAt, forKey: .createdAt)
         try container.encode(updatedAt, forKey: .updatedAt)
         try container.encode(deletedAt, forKey: .deletedAt)
