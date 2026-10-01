@@ -1,17 +1,15 @@
-//
-//  DayoApp.swift
-//  Dayo
-//
-//  Created by Jozue Mazur on 01.10.2026.
-//
-
 import SwiftUI
 
 @main
 struct DayoApp: App {
+    @State private var environment = AppEnvironment.live()
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            RootView()
+                .environment(environment)
+                .environment(environment.session)
+                .environment(environment.sync)
         }
     }
 }
