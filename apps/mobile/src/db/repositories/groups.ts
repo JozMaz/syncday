@@ -176,3 +176,18 @@ export async function mirrorGroup(group: Group, member: GroupMember) {
       .onConflictDoUpdate({ target: groupMembers.id, set: member });
   });
 }
+
+/**
+ * Drops one group the account has just deleted or left, straight away. The
+ * next pull would do the same through `purgeLeftGroups`, but the screen should
+ * not have to wait on the network to show the group gone.
+ */
+export async function forgetGroup(groupId: string) {
+  await db.transaction(async (tx) => {
+    for (const table of SHARED_CONTENT) {
+      await tx.delete(table).where(eq(table.groupId, groupId));
+    }
+    await tx.delete(groupMembers).where(eq(groupMembers.groupId, groupId));
+    await tx.delete(groups).where(eq(groups.id, groupId));
+  });
+}

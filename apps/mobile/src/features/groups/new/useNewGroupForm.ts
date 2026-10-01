@@ -1,10 +1,10 @@
 import { groupLimits, isEmail, type EventPolicy } from '@scheduler/core';
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useEntitlement } from '@/entitlements';
 import { usePaywall } from '@/features/premium';
 import { isLimitError, useSession, useSyncState } from '@/sync';
-import { createGroupSetup, DEFAULT_POLICY, kindFor, type GroupKind } from './groupKinds';
+import { createGroupSetup, DEFAULT_POLICY, GROUP_KINDS, kindFor, type GroupKind } from './groupKinds';
 
 /** More than a handful of addresses is easier to send from the group once it exists. */
 const INLINE_INVITES = 5;
@@ -15,8 +15,11 @@ export function useNewGroupForm() {
   const { plan } = useEntitlement();
   const { runNow } = useSyncState();
   const openPaywall = usePaywall();
+  // A tile in Settings can ask for a kind; otherwise it follows how the app is used.
+  const { kind: asked } = useLocalSearchParams<{ kind?: string }>();
+  const initialKind = GROUP_KINDS.find((k) => k === asked) ?? kindFor(account?.accountType);
 
-  const [kind, setKindState] = useState<GroupKind>(kindFor(account?.accountType));
+  const [kind, setKindState] = useState<GroupKind>(initialKind);
   const [name, setName] = useState('');
   const [policy, setPolicy] = useState<EventPolicy>(DEFAULT_POLICY[kind]);
   const [emails, setEmails] = useState<string[]>(['']);

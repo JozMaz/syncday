@@ -4,6 +4,10 @@ import { Alert } from 'react-native';
 import { t } from '@/i18n';
 import { useTheme } from '@/theme';
 import { Column, FormBlock, FormGroup, FormRow, FormScreen, Input, Section, Text } from '@/ui';
+import { canWriteEvents } from '@scheduler/core';
+import { GroupActions } from './GroupActions';
+import { GroupHero } from './GroupHero';
+import { GroupToday } from './GroupToday';
 import { InviteField } from './InviteField';
 import { MemberRow } from './MemberRow';
 import { PolicyField } from './PolicyField';
@@ -11,6 +15,7 @@ import { TeamSection } from './TeamSection';
 import { GroupNotesSection } from '@/features/club';
 import { useGroupDetail } from './useGroupDetail';
 import { useGroupLimits } from './useGroupLimits';
+import { sendInvite } from './shareInvite';
 import { usePaywall } from '@/features/premium';
 
 function NameField({ value, editable, onCommit }: {
@@ -67,36 +72,37 @@ export function GroupScreen() {
   }
 
   const { group } = detail.summary;
+  const memberIds = detail.members.map((member) => member.userId);
 
-  const confirmDestructive = (title: string, body: string, action: () => Promise<unknown>) =>
+  const confirmDestructive = (title: string, body: string, action: () => Promise<string | null>) =>
     Alert.alert(title, body, [
       { text: t('common.cancel'), style: 'cancel' },
       {
         text: t('common.delete'),
         style: 'destructive',
-        onPress: () => void action().then(() => router.back()),
+        onPress: () =>
+          void action().then((failure) =>
+            failure ? Alert.alert(t('groups.actionFailed'), failure) : router.back(),
+          ),
       },
     ]);
 
   return (
     <>
-      <Stack.Screen options={{ title: group.name }} />
+      <Stack.Screen options={{ title: '' }} />
 
       <FormScreen>
         <Column gap="xl">
-          <Section title={t('groups.nameTitle')}>
-            <NameField value={group.name} editable={detail.isOwner} onCommit={detail.rename} />
-          </Section>
+          <GroupHero group={group} memberIds={memberIds} />
 
-          <PolicyField
-            value={group.eventPolicy}
-            editable={detail.isOwner}
-            onChange={detail.setPolicy}
+          <GroupActions
+            group={group}
+            canInvite={detail.isOwner}
+            canPlan={canWriteEvents(detail.summary.access)}
+            onInvite={(email) => void sendInvite(email, (address) => detail.invite(address, 'member'))}
           />
 
-          <GroupNotesSection group={group} />
-
-          <TeamSection group={group} isOwner={detail.isOwner} />
+          <GroupToday group={group} />
 
           <Section title={t('groups.membersTitle')}>
             <FormGroup>
@@ -125,6 +131,20 @@ export function GroupScreen() {
               onFull={() => openPaywall('largeGroups')}
             />
           ) : null}
+
+          <GroupNotesSection group={group} />
+
+          <Section title={t('groups.settingsTitle')}>
+            <NameField value={group.name} editable={detail.isOwner} onCommit={detail.rename} />
+          </Section>
+
+          <PolicyField
+            value={group.eventPolicy}
+            editable={detail.isOwner}
+            onChange={detail.setPolicy}
+          />
+
+          <TeamSection group={group} isOwner={detail.isOwner} />
 
           {detail.error ? (
             <Text variant="caption" tint={theme.color.danger}>

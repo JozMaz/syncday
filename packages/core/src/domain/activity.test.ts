@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { makeActivity } from '../testing/factories';
-import { findEquivalentActivity, mergeActivityChoices, sameActivityLook } from './activity';
+import { findActivityNamed, findEquivalentActivity, mergeActivityChoices, sameActivityLook } from './activity';
 
 describe('sameActivityLook', () => {
   const gym = makeActivity({ name: 'Gym', symbol: 'figure.run', color: 'red' });
@@ -45,5 +45,25 @@ describe('mergeActivityChoices', () => {
 describe('findEquivalentActivity', () => {
   it('finds nothing in an empty group', () => {
     expect(findEquivalentActivity([], makeActivity())).toBeUndefined();
+  });
+});
+
+describe('findActivityNamed', () => {
+  const work = makeActivity({ id: 'work', name: 'Work' });
+  const groupWork = makeActivity({ id: 'group-work', name: 'Work', groupId: 'team' });
+
+  it('matches regardless of case and stray spaces', () => {
+    expect(findActivityNamed([work], '  work ', null)?.id).toBe('work');
+    expect(findActivityNamed([work], 'Deep  work', null)).toBeUndefined();
+  });
+
+  it('keeps personal and group libraries apart', () => {
+    expect(findActivityNamed([groupWork], 'Work', null)).toBeUndefined();
+    expect(findActivityNamed([work, groupWork], 'Work', 'team')?.id).toBe('group-work');
+  });
+
+  it('ignores the activity being renamed and an empty name', () => {
+    expect(findActivityNamed([work], 'Work', null, 'work')).toBeUndefined();
+    expect(findActivityNamed([work], '  ', null)).toBeUndefined();
   });
 });

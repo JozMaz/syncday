@@ -1,9 +1,10 @@
-import { COLOR_KEYS, formatDuration, type ColorKey } from '@scheduler/core';
+import { COLOR_KEYS, findActivityNamed, formatDuration, type ColorKey } from '@scheduler/core';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Switch, View } from 'react-native';
-import { createActivity, deleteActivity, setActivityArchived, updateActivity } from '@/db';
-import { useActivity } from '@/hooks';
+import { createActivity, setActivityArchived, updateActivity } from '@/db';
+import { useConfirmDeleteActivity } from '@/features/activities';
+import { useActivities, useActivity } from '@/hooks';
 import { t } from '@/i18n';
 import { headerActions } from '@/navigation/headerActions';
 import { useTheme } from '@/theme';
@@ -19,6 +20,7 @@ export function ActivityEditorScreen() {
   const { id } = useLocalSearchParams<{ id?: string }>();
   const isNew = !id || id === 'new';
   const activity = useActivity(isNew ? undefined : id);
+  const { list } = useActivities();
 
   const [name, setName] = useState('');
   const [symbol, setSymbol] = useState<string>(DEFAULT_SYMBOL);
@@ -33,6 +35,8 @@ export function ActivityEditorScreen() {
 
   const ramp = theme.ramp(color);
   const finish = () => router.back();
+  const duplicate = findActivityNamed(list, name, activity?.groupId ?? null, activity?.id);
+  const canSave = name.trim().length > 0 && !duplicate;
 
   const save = async () => {
     const trimmed = name.trim();
@@ -49,10 +53,9 @@ export function ActivityEditorScreen() {
     finish();
   };
 
-  const remove = async () => {
-    if (isNew) return;
-    await deleteActivity(id);
-    finish();
+  const confirmDelete = useConfirmDeleteActivity();
+  const remove = () => {
+    if (activity) void confirmDelete(activity, { onDeleted: finish });
   };
 
   return (
@@ -68,7 +71,7 @@ export function ActivityEditorScreen() {
                 sf: 'checkmark',
                 variant: 'prominent',
                 standalone: false,
-                disabled: name.trim().length === 0,
+                disabled: !canSave,
                 onPress: () => void save(),
               },
             ],
@@ -92,7 +95,16 @@ export function ActivityEditorScreen() {
           </View>
         </View>
 
-        <Section title="Name">
+        <Section
+          title="Name"
+          footer={
+            duplicate
+              ? t(duplicate.isArchived ? 'activities.duplicateHidden' : 'activities.duplicate', {
+                  name: duplicate.name,
+                })
+              : undefined
+          }
+        >
           <FormGroup>
             <FormRow>
               <Input
@@ -105,6 +117,15 @@ export function ActivityEditorScreen() {
                 style={{ ...theme.type.body, color: theme.color.text, flex: 1, minWidth: 200 }}
               />
             </FormRow>
+            {duplicate ? (
+              <FormRow
+                label={t('activities.openExisting', { name: duplicate.name })}
+                showChevron
+                onPress={() =>
+                  router.replace({ pathname: '/activity/[id]', params: { id: duplicate.id } })
+                }
+              />
+            ) : null}
             <FormRow
               label="Default length"
               detail={formatDuration(activity?.defaultDurationMin ?? DEFAULT_DURATION_MIN)}
@@ -131,7 +152,7 @@ export function ActivityEditorScreen() {
 
         {isNew ? null : (
           <FormGroup>
-            <FormRow label="Delete activity" destructive onPress={() => void remove()} />
+            <FormRow label="Delete activity" destructive onPress={remove} />
           </FormGroup>
         )}
       </FormScreen>

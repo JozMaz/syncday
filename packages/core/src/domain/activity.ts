@@ -52,6 +52,30 @@ export function sameActivityLook(
   );
 }
 
+const normaliseName = (name: string) => name.trim().replace(/\s+/g, ' ').toLocaleLowerCase();
+
+/**
+ * Another activity in the same library already going by this name. Names are
+ * how people tell activities apart, so two called "Work" side by side is only
+ * ever a mistake; case and stray spaces do not make them different.
+ */
+export function findActivityNamed(
+  candidates: readonly Activity[],
+  name: string,
+  groupId: Id | null,
+  exceptId?: Id,
+): Activity | undefined {
+  const wanted = normaliseName(name);
+  if (!wanted) return undefined;
+  return candidates.find(
+    (candidate) =>
+      candidate.id !== exceptId &&
+      !candidate.deletedAt &&
+      (candidate.groupId ?? null) === groupId &&
+      normaliseName(candidate.name) === wanted,
+  );
+}
+
 export function findEquivalentActivity(
   candidates: readonly Activity[],
   template: Pick<Activity, 'name' | 'symbol' | 'color'>,

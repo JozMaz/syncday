@@ -1,8 +1,8 @@
 import { ACTIVITY_PRESETS, findEquivalentActivity, type Activity } from '@scheduler/core';
-import { and, asc, eq, isNull } from 'drizzle-orm';
+import { and, asc, count, eq, inArray, isNotNull, isNull } from 'drizzle-orm';
 import { db } from '../client';
 import { created, tombstoned, touched } from '../mutation';
-import { activities, type ActivityRow } from '../schema';
+import { activities, occurrenceOverrides, scheduleRules, type ActivityRow } from '../schema';
 
 export const activeActivitiesQuery = db
   .select()
@@ -55,8 +55,41 @@ export async function setActivityArchived(id: string, isArchived: boolean) {
   await db.update(activities).set(touched({ isArchived })).where(eq(activities.id, id));
 }
 
+/** How many plans are built on the activity, i.e. what deleting it would take with it. */
+export async function activityUsage(id: string): Promise<number> {
+  const [row] = await db
+    .select({ n: count() })
+    .from(scheduleRules)
+    .where(and(eq(scheduleRules.activityId, id), isNull(scheduleRules.deletedAt)));
+  return row?.n ?? 0;
+}
+
+/**
+ * An activity never goes alone: every plan built on it goes with it, on every
+ * day it repeats, so nothing is left behind as an event without an activity.
+ * A single day moved onto it from another plan falls back to that plan's own.
+ */
 export async function deleteActivity(id: string) {
-  await db.update(activities).set(tombstoned()).where(eq(activities.id, id));
+  await db.transaction(async (tx) => {
+    const rules = await tx
+      .select({ id: scheduleRules.id })
+      .from(scheduleRules)
+      .where(and(eq(scheduleRules.activityId, id), isNull(scheduleRules.deletedAt)));
+    const ruleIds = rules.map((rule) => rule.id);
+
+    if (ruleIds.length > 0) {
+      await tx.update(scheduleRules).set(tombstoned()).where(inArray(scheduleRules.id, ruleIds));
+      await tx
+        .update(occurrenceOverrides)
+        .set(tombstoned())
+        .where(inArray(occurrenceOverrides.ruleId, ruleIds));
+    }
+    await tx
+      .update(occurrenceOverrides)
+      .set(touched({ activityId: null }))
+      .where(and(eq(occurrenceOverrides.activityId, id), isNull(occurrenceOverrides.deletedAt)));
+    await tx.update(activities).set(tombstoned()).where(eq(activities.id, id));
+  });
 }
 
 export async function reorderActivities(orderedIds: string[]) {
@@ -111,4 +144,23 @@ export async function ensureActivityInGroup(
   });
 
   return copy?.id ?? activityId;
+}
+
+/**
+ * Personal plans left behind by an activity deleted before deleting took its
+ * plans along. Only an activity this device holds as deleted counts, so a plan
+ * whose activity simply has not been pulled yet is never touched.
+ */
+export async function dropOrphanedPlans() {
+  const gone = db.select({ id: activities.id }).from(activities).where(isNotNull(activities.deletedAt));
+  await db
+    .update(scheduleRules)
+    .set(tombstoned())
+    .where(
+      and(
+        isNull(scheduleRules.deletedAt),
+        isNull(scheduleRules.groupId),
+        inArray(scheduleRules.activityId, gone),
+      ),
+    );
 }

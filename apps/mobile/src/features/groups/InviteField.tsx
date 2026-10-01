@@ -1,10 +1,11 @@
-import { inviteMessage, isEmail, type GroupInvite } from '@scheduler/core';
+import { isEmail, type GroupInvite } from '@scheduler/core';
 import { useState } from 'react';
-import { Alert, Share } from 'react-native';
+import { Alert } from 'react-native';
 import { t } from '@/i18n';
 import { ROW_HEIGHT, useTheme } from '@/theme';
 import { FormGroup, FormRow, Icon, Input, ProBadge, Row, ROW_INSET, Section } from '@/ui';
 import type { CreatedInvite } from '@/sync';
+import { sendInvite } from './shareInvite';
 
 interface Props {
   groupName: string;
@@ -55,20 +56,8 @@ function AddRow({ busy, onSubmit }: { busy: boolean; onSubmit: (email: string) =
   );
 }
 
-/**
- * Creating the invitation and handing the link to the share sheet are one step:
- * with no mail provider configured the link is the only way it reaches anyone,
- * so it must never be created and then left sitting on the server.
- */
 export function InviteField({ groupName, invites, busy, onInvite, onCancel, seats, onFull }: Props) {
-  const send = async (email: string) => {
-    const created = await onInvite(email);
-    if (!created) return;
-
-    await Share.share({
-      message: inviteMessage(created.groupName, created.link, created.invitedByName),
-    }).catch(() => undefined);
-  };
+  const send = (email: string) => sendInvite(email, onInvite);
 
   const confirmCancel = (invite: GroupInvite) =>
     Alert.alert(t('groups.cancelInviteTitle', { email: invite.email }), undefined, [

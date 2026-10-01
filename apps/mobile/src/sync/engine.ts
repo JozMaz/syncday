@@ -1,4 +1,4 @@
-import { dropUnclaimedPresets } from '@/db';
+import { dropOrphanedPlans, dropUnclaimedPresets } from '@/db';
 import { ApiError } from './client';
 import { SYNC_ENABLED } from './config';
 import { readCursor } from './cursor';
@@ -57,6 +57,7 @@ async function runSync(): Promise<SyncOutcome> {
     await claimAccount();
     const pushed = await pushChanges();
     const pulled = await pullChanges();
+    await dropOrphanedPlans();
     return {
       status: 'ok',
       pushed: pushed.sent,

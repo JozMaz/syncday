@@ -2,10 +2,12 @@ import { Host, HStack, Image, List, Spacer, Text } from '@expo/ui/swift-ui';
 import {
   background,
   clipShape,
+  contentShape,
   font,
   frame,
   listRowInsets,
   onTapGesture,
+  shapes,
 } from '@expo/ui/swift-ui/modifiers';
 import { useTheme } from '@/theme';
 import type { ActivityListProps } from './ActivityList.types';
@@ -43,6 +45,8 @@ export function ActivityList({ activities, onMove, onDelete, onSelect }: Activit
                 spacing={12}
                 modifiers={[
                   listRowInsets({ top: 6, bottom: 6, leading: 16, trailing: 16 }),
+                  // The whole row opens the editor, not only the icon and the name.
+                  contentShape(shapes.rectangle()),
                   onTapGesture(() => onSelect(activity)),
                 ]}
               >
@@ -60,6 +64,8 @@ export function ActivityList({ activities, onMove, onDelete, onSelect }: Activit
                 <Text modifiers={[font({ size: 15, weight: 'medium' })]}>{activity.name}</Text>
 
                 <Spacer />
+
+                <Image systemName="chevron.right" size={13} color={theme.color.textTertiary} />
               </HStack>
             );
           })}

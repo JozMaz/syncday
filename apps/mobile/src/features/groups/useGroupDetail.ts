@@ -1,6 +1,7 @@
 import { EVENT_POLICIES, type EventPolicy, type GroupInvite } from '@scheduler/core';
 import { useCallback, useEffect, useState } from 'react';
 import { usePaywall } from '@/features/premium';
+import { forgetGroup } from '@/db';
 import { useGroups, useProfiles } from '@/hooks';
 import {
   deleteGroup,
@@ -68,6 +69,29 @@ export function useGroupDetail(groupId: string) {
     [runNow, openPaywall],
   );
 
+  /**
+   * Deleting or leaving ends with the group gone from this device at once;
+   * the sync round that confirms it runs behind. Resolves to an error message
+   * for the caller to show, or null when it worked.
+   */
+  const exit = useCallback(
+    async (action: () => Promise<unknown>): Promise<string | null> => {
+      setBusy(true);
+      setError(null);
+      try {
+        await action();
+        await forgetGroup(groupId);
+        void runNow();
+        return null;
+      } catch (cause) {
+        return cause instanceof Error ? cause.message : String(cause);
+      } finally {
+        setBusy(false);
+      }
+    },
+    [groupId, runNow],
+  );
+
   return {
     summary,
     isOwner,
@@ -84,8 +108,8 @@ export function useGroupDetail(groupId: string) {
     promote: (userId: string, role: 'editor' | 'member') =>
       run(() => setMemberRole(groupId, userId, role)),
     remove: (userId: string) => run(() => removeMember(groupId, userId)),
-    leave: () => run(() => leaveGroup(groupId)),
-    destroy: () => run(() => deleteGroup(groupId)),
+    leave: () => exit(() => leaveGroup(groupId)),
+    destroy: () => exit(() => deleteGroup(groupId)),
     invite: (email: string, role: 'editor' | 'member'): Promise<CreatedInvite | null> =>
       run(async () => {
         const created = await inviteToGroup(groupId, email, role);
