@@ -60,7 +60,6 @@ export default function CodesPage() {
           </li>
           <li>Uplatnění uvidíš v RevenueCat a tady v přehledu jako „Zaplaceno“ nebo „Trial“.</li>
         </ol>
-        <p className="mt-3 text-zinc-500">Android: promo kódy v Google Play Console → Monetize → Promo codes.</p>
       </Card>
 
       <SectionTitle>Historie</SectionTitle>

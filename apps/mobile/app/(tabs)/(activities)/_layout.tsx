@@ -21,7 +21,6 @@ export default function ActivitiesLayout() {
               sf: 'plus',
               variant: 'prominent',
               standalone: false,
-              floating: true,
               onPress: () => router.push('/activity/new'),
             },
           ],

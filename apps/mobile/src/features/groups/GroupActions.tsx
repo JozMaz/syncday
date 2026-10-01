@@ -1,6 +1,6 @@
 import { groupColour, todayIn, type Group } from '@scheduler/core';
 import { useRouter } from 'expo-router';
-import { Alert, Platform, View } from 'react-native';
+import { Alert, View } from 'react-native';
 import { usePaywall } from '@/features/premium';
 import { useSettings } from '@/hooks';
 import { t } from '@/i18n';
@@ -70,8 +70,7 @@ export function GroupActions({ group, canInvite, canPlan, onInvite }: Props) {
     );
 
   const actions: Action[] = [
-    // The prompt is iOS-only; on Android the invite field further down does it.
-    ...(canInvite && Platform.OS === 'ios'
+    ...(canInvite
       ? [{ key: 'invite', symbol: 'person.badge.plus', label: t('groups.actionInvite'), onPress: askEmail }]
       : []),
     ...(canPlan

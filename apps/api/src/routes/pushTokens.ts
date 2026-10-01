@@ -14,7 +14,7 @@ const expoToken = z
   .max(200)
   .regex(/^Expo(nent)?PushToken\[.+\]$/);
 
-const putBody = z.object({ token: expoToken, platform: z.enum(['ios', 'android']) });
+const putBody = z.object({ token: expoToken, platform: z.enum(['ios']) });
 const deleteBody = z.object({ token: expoToken });
 
 export const pushTokenRoutes = new Hono<AppBindings>()

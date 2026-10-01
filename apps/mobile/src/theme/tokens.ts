@@ -38,8 +38,6 @@ export interface Theme {
     accentText: string;
     onAccent: string;
     danger: string;
-    /** Touch feedback on Android, drawn over whatever the row sits on. */
-    ripple: string;
   };
   ramp: (key: ColorKey) => Ramp;
   spacing: typeof SPACING;
@@ -62,7 +60,6 @@ export function buildTheme(scheme: Scheme, accentKey: ColorKey, themeId: ThemeId
       accentText: accent.text,
       onAccent: accent.onBase,
       danger: rampFor('red', scheme).base,
-      ripple: withAlpha(neutrals.text, scheme === 'dark' ? 0.14 : 0.08),
     },
     ramp: (key) => rampFor(key, scheme),
     spacing: SPACING,

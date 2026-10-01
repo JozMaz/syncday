@@ -9,7 +9,7 @@ import { SIGN_IN_LABEL, SOURCE_LABEL } from '@/lib/api/format';
 import { useStats } from '@/lib/api/queries';
 
 const ACCOUNT_LABEL = { personal: 'Osobní', family: 'Rodina', business: 'Tým', group: 'Skupina', unknown: 'Nevybráno' };
-const PLATFORM_LABEL = { ios: 'iOS', android: 'Android' };
+const PLATFORM_LABEL = { ios: 'iOS' };
 
 export default function OverviewPage() {
   const { data, isLoading, error } = useStats();

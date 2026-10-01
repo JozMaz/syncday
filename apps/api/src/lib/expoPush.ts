@@ -22,16 +22,12 @@ export interface ExpoMessage {
   body: string;
   data?: Record<string, unknown>;
   sound: 'default';
-  channelId?: string;
 }
 
 interface ExpoTicket {
   status: 'ok' | 'error';
   details?: { error?: string };
 }
-
-/** Android drops a notification aimed at a channel the app never created. */
-const ANDROID_CHANNEL = 'announcements';
 
 export function buildMessages(targets: PushTarget[], message: PushMessage): ExpoMessage[] {
   return targets.map((target) => ({
@@ -40,7 +36,6 @@ export function buildMessages(targets: PushTarget[], message: PushMessage): Expo
     body: message.body,
     ...(message.data ? { data: message.data } : {}),
     sound: 'default',
-    ...(target.platform === 'android' ? { channelId: ANDROID_CHANNEL } : {}),
   }));
 }
 

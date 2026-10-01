@@ -1,5 +1,4 @@
 import { type ReactNode, useState } from 'react';
-import { Platform } from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { CONTENT_BOTTOM, GUTTER, useTheme } from '@/theme';
@@ -7,8 +6,6 @@ import { BleedProvider } from './Bleed';
 import { ContentWidthProvider } from './ContentWidth';
 import { Column } from './Stack';
 
-/** Android lists sit in full-width bands with a narrow grey gap between them. */
-const SECTION_GAP = Platform.OS === 'android' ? 'md' : 'xl';
 
 interface Props {
   children: ReactNode;
@@ -35,7 +32,7 @@ export function FormScreen({ children }: Props) {
     >
       <ContentWidthProvider value={contentWidth}>
         <BleedProvider value={GUTTER}>
-          <Column gap={SECTION_GAP} style={contentWidth ? { width: contentWidth } : undefined}>
+          <Column gap="xl" style={contentWidth ? { width: contentWidth } : undefined}>
             {children}
           </Column>
         </BleedProvider>

@@ -83,8 +83,8 @@ describe('registering a push token', () => {
 
   it('moves a token to whoever signed in on that device last', async () => {
     const token = expoToken();
-    await send('PUT', alice, { token, platform: 'android' });
-    await send('PUT', bob, { token, platform: 'android' });
+    await send('PUT', alice, { token, platform: 'ios' });
+    await send('PUT', bob, { token, platform: 'ios' });
 
     expect(await tokensOf(alice.id)).toHaveLength(0);
     expect(await tokensOf(bob.id)).toMatchObject([{ token }]);
@@ -93,6 +93,7 @@ describe('registering a push token', () => {
   it('rejects something that is not an Expo token', async () => {
     expect((await send('PUT', alice, { token: 'nope', platform: 'ios' })).status).toBe(400);
     expect((await send('PUT', alice, { token: expoToken(), platform: 'web' })).status).toBe(400);
+    expect((await send('PUT', alice, { token: expoToken(), platform: 'android' })).status).toBe(400);
   });
 
   it('requires a signed-in caller', async () => {
@@ -122,25 +123,15 @@ describe('dropping a push token', () => {
 });
 
 describe('building Expo messages', () => {
-  it('adds the sound, and the channel only on Android', () => {
-    const messages = buildMessages(
-      [
-        { token: 'ios-token', platform: 'ios' },
-        { token: 'android-token', platform: 'android' },
-      ],
-      { title: 'Family', body: 'Hi', data: { type: 'note' } },
-    );
+  it('adds the sound', () => {
+    const messages = buildMessages([{ token: 'ios-token', platform: 'ios' }], {
+      title: 'Family',
+      body: 'Hi',
+      data: { type: 'note' },
+    });
 
     expect(messages).toEqual([
       { to: 'ios-token', title: 'Family', body: 'Hi', data: { type: 'note' }, sound: 'default' },
-      {
-        to: 'android-token',
-        title: 'Family',
-        body: 'Hi',
-        data: { type: 'note' },
-        sound: 'default',
-        channelId: 'announcements',
-      },
     ]);
   });
 
@@ -185,7 +176,7 @@ describe('notifying users', () => {
     const live = expoToken();
     await db.insert(pushTokens).values([
       { id: newId(), userId: alice.id, token: dead, platform: 'ios' },
-      { id: newId(), userId: alice.id, token: live, platform: 'android' },
+      { id: newId(), userId: alice.id, token: live, platform: 'ios' },
     ]);
 
     const fetcher = expo((to) =>

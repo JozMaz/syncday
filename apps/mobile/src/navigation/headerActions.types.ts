@@ -7,8 +7,6 @@ export interface HeaderAction {
   disabled?: boolean;
   /** `false` groups neighbouring buttons into one shared glass pill on iOS. */
   standalone?: boolean;
-  /** Android shows this as the screen's floating action button instead. */
-  floating?: boolean;
 }
 
 export interface HeaderActionSets {

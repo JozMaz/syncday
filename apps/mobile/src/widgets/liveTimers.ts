@@ -1,11 +1,10 @@
 import { createLiveActivity, type LiveActivity } from 'expo-widgets';
-import { Platform } from 'react-native';
 import { TimerActivity } from './TimerActivityLayout';
 import type { TimerActivityProps, TimerSlot } from './timerActivityTypes';
 
 export const TIMER_ACTIVITY = 'TimerActivity';
 
-const factory = Platform.OS === 'ios' ? createLiveActivity(TIMER_ACTIVITY, TimerActivity) : null;
+const factory = createLiveActivity(TIMER_ACTIVITY, TimerActivity);
 
 export type { TimerSlot };
 

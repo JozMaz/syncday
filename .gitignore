@@ -9,11 +9,6 @@ coverage/
 .expo/
 .expo-shared/
 ios/
-android/
-
-# Local native modules are source, not prebuild output.
-!apps/mobile/modules/*/android/
-apps/mobile/modules/*/android/build/
 
 # Wrangler's local dev cache and miniflare state.
 .wrangler/

@@ -48,7 +48,6 @@ function TodayStack() {
               sf: 'plus',
               variant: 'prominent',
               standalone: false,
-              floating: true,
               onPress: newEvent,
             },
           ],

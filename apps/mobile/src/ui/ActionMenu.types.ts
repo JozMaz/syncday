@@ -9,7 +9,7 @@ export interface ActionMenuOption {
 export interface ActionMenuRequest {
   title?: string;
   options: ActionMenuOption[];
-  /** Only iOS lists a cancel row; Android dismisses by back or a tap outside. */
+  /** The sheet's own cancel row. */
   cancelLabel: string;
 }
 

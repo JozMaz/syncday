@@ -2,7 +2,7 @@
 DATABASE_URL=postgres://postgres@localhost:55432/scheduler_dev
 JWT_SECRET=change-me
 APPLE_CLIENT_ID=com.josh.scheduler
-# Comma-separated: the iOS client id, and the web client id Android sign-in issues tokens for.
+# The iOS OAuth client id Google sign-in issues tokens for (comma-separated if more than one).
 GOOGLE_CLIENT_IDS=
 
 # Optional: without a key, invitations are delivered by share link alone.

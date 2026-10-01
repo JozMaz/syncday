@@ -9,7 +9,6 @@
   "scripts": {
     "start": "pnpm --filter @scheduler/mobile start",
     "ios": "pnpm --filter @scheduler/mobile ios",
-    "android": "pnpm --filter @scheduler/mobile android",
     "prebuild": "pnpm --filter @scheduler/mobile prebuild",
     "api": "pnpm --filter @scheduler/api dev",
     "admin": "pnpm --filter @scheduler/admin dev",

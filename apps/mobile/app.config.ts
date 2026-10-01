@@ -5,6 +5,8 @@ const BUNDLE_ID = 'com.josh.scheduler';
 const config: ExpoConfig = {
   name: 'Dayo',
   slug: 'scheduler',
+  // iOS only: there is no Android build, so prebuild never generates one.
+  platforms: ['ios'],
   version: '0.1.0',
   scheme: 'scheduler',
   orientation: 'portrait',
@@ -18,18 +20,6 @@ const config: ExpoConfig = {
     infoPlist: {
       ITSAppUsesNonExemptEncryption: false,
     },
-  },
-  android: {
-    package: BUNDLE_ID,
-    adaptiveIcon: {
-      backgroundColor: '#4A86E4',
-      foregroundImage: './assets/android-icon-foreground.png',
-      backgroundImage: './assets/android-icon-background.png',
-      monochromeImage: './assets/android-icon-monochrome.png',
-    },
-    versionCode: 1,
-    predictiveBackGestureEnabled: true,
-    permissions: ['android.permission.POST_NOTIFICATIONS', 'android.permission.SCHEDULE_EXACT_ALARM'],
   },
   plugins: [
     'expo-router',

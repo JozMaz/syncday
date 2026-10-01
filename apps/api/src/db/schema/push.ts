@@ -1,7 +1,7 @@
 import { index, pgTable, text, timestamp, uniqueIndex } from 'drizzle-orm/pg-core';
 import { users } from './users';
 
-export type PushPlatform = 'ios' | 'android';
+export type PushPlatform = 'ios';
 
 /**
  * Expo push tokens, one per installed app. A token names a device rather than

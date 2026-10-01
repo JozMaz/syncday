@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Modal, Platform, ScrollView, View } from 'react-native';
+import { Modal, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { SFSymbol } from 'sf-symbols-typescript';
 import { t } from '@/i18n';
@@ -38,8 +38,7 @@ export function SymbolSheet({ visible, value, tint, onPick, onClose }: Props) {
           justify="space-between"
           style={{
             paddingHorizontal: GUTTER,
-            // A page sheet sits below the status bar on iOS; Android draws edge to edge.
-            paddingTop: theme.spacing.lg + (Platform.OS === 'android' ? insets.top : 0),
+            paddingTop: theme.spacing.lg,
             paddingBottom: theme.spacing.md,
           }}
         >
