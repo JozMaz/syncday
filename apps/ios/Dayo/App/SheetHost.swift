@@ -33,7 +33,7 @@ private struct SheetContent: View {
         case .fillGap(let seed): FillGapScreen(seed: seed)
         case .focus(let seed): FocusScreen(seed: seed)
         case .team(let id): TeamScreen(teamId: id)
-        case .accountType: AccountTypeScreen()
+        case .accountType: AccountTypeSettingScreen()
         case .invite(let token): InviteScreen(token: token)
         case .resetPassword(let token): ResetPasswordScreen(token: token)
         case .verifyEmail(let token): VerifyEmailScreen(token: token)
