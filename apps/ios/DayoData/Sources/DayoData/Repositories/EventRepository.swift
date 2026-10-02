@@ -30,6 +30,7 @@ public struct EventRepository: Sendable {
             let dayNotes = overrides.first { $0.occurrenceDate == date }?.notes
 
             return EventEdit(
+                rule: rule,
                 draft: EventDraft(rule, occurrence: occurrence, reminders: reminders),
                 details: EventDetailsDraft(
                     scope: rule.detailScope,

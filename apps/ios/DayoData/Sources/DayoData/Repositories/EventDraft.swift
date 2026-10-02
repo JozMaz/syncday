@@ -119,6 +119,8 @@ public enum EditScope: Hashable, Sendable {
 
 /// An existing event, loaded for the editor.
 public struct EventEdit: Hashable, Sendable {
+    /// As stored, for the permission check.
+    public var rule: ScheduleRule
     public var draft: EventDraft
     public var details: EventDetailsDraft
 }

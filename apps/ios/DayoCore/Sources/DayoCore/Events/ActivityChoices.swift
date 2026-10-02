@@ -12,13 +12,3 @@ public func activityChoices(_ activities: [Activity], groupId: Id?) -> [Activity
     let inGroup = activities.filter { $0.groupId == groupId && !$0.isArchived && !$0.isDeleted }
     return mergeActivityChoices(inGroup, personal)
 }
-
-/// The newest activity created after `handledAfter`, or nil when there is none.
-///
-/// Creating an activity opens a separate screen, so the one it made has to be
-/// recognised by its timestamp rather than handed back as a return value.
-public func pickCreatedActivity(_ activities: [Activity], after handledAfter: Timestamp) -> Activity? {
-    activities
-        .filter { $0.createdAt > handledAfter }
-        .max { $0.createdAt < $1.createdAt }
-}
