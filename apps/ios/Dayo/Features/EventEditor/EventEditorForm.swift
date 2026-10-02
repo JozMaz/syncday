@@ -120,6 +120,7 @@ struct EventEditorForm: View {
             do {
                 try await model.save(events, scope: scope)
                 saves += 1
+                if !model.draft.reminders.isEmpty { Task { await environment.notifications.refresh(asking: true) } }
                 dismiss()
             } catch {
                 errorMessage = error.userMessage

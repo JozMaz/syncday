@@ -34,11 +34,17 @@ extension View {
 }
 
 private struct GroupDestinations: ViewModifier {
+    @Environment(Router.self) private var router
     @State private var pushed: GroupRoute?
 
     func body(content: Content) -> some View {
         content
             .environment(\.showGroupRoute, ShowGroupRoute { pushed = $0 })
+            .onChange(of: router.openGroup, initial: true) { _, groupId in
+                guard let groupId else { return }
+                pushed = .group(groupId)
+                router.openGroup = nil
+            }
             .navigationDestination(item: $pushed, destination: screen)
             .navigationDestination(for: GroupRoute.self, destination: screen)
     }

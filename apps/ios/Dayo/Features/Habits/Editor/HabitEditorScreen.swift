@@ -74,6 +74,7 @@ struct HabitEditorScreen: View {
         Task {
             try? await form.save(environment.database)
             saved = true
+            if form.draft.remindEveryMin != nil { Task { await environment.notifications.refresh(asking: true) } }
             dismiss()
         }
     }

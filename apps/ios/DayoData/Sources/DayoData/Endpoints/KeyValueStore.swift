@@ -37,11 +37,11 @@ public final class MemoryKeyValueStore: KeyValueStore, @unchecked Sendable {
 }
 
 extension KeyValueStore {
-    func string(forKey key: String) -> String? {
+    public func string(forKey key: String) -> String? {
         data(forKey: key).flatMap { String(data: $0, encoding: .utf8) }
     }
 
-    func set(_ string: String?, forKey key: String) {
+    public func set(_ string: String?, forKey key: String) {
         set(string.map { Data($0.utf8) }, forKey: key)
     }
 }

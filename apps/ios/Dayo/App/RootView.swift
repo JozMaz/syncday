@@ -6,12 +6,16 @@ import SwiftUI
 struct RootView: View {
     @Environment(Session.self) private var session
     @Environment(Router.self) private var router
+    @Environment(AppEnvironment.self) private var environment
 
     var body: some View {
         ThemedRoot {
             screen
                 .sheetHost(router)
                 .onOpenURL(perform: router.handle)
+        }
+        .onChange(of: session.account?.id) { _, id in
+            if id == nil { Task { await environment.notifications.clear() } }
         }
         .animation(.default, value: session.account?.id)
         .animation(.default, value: session.account?.onboarded)

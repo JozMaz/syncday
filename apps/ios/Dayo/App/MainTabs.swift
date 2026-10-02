@@ -7,10 +7,10 @@ struct MainTabs: View {
     @Environment(Session.self) private var session
     @State private var people = PeopleSnapshot()
     @Environment(\.scenePhase) private var scenePhase
-    @State private var selection = AppTab.today
 
     var body: some View {
-        TabView(selection: $selection) {
+        @Bindable var router = environment.router
+        TabView(selection: $router.tab) {
             Tab(value: .today) { TodayScreen() } label: { label(.today) }
             Tab(value: .activities) { ActivitiesScreen() } label: { label(.activities) }
             Tab(value: .insights) { InsightsScreen() } label: { label(.insights) }
@@ -18,6 +18,7 @@ struct MainTabs: View {
         }
         .tabBarMinimizeBehavior(.onScrollDown)
         .pendingPaywall()
+        .notificationSync()
         .task { await sync.run() }
         .live($people, PeopleSnapshot.fetch)
         .onChange(of: people, initial: true) { _, next in
@@ -34,7 +35,7 @@ struct MainTabs: View {
     /// The tab bar fills every symbol by default; asking for no variant keeps
     /// the outline on the tabs not chosen.
     private func label(_ tab: AppTab) -> some View {
-        Label(tab.title, systemImage: tab.symbol(selected: selection == tab))
+        Label(tab.title, systemImage: tab.symbol(selected: environment.router.tab == tab))
             .environment(\.symbolVariants, .none)
     }
 }

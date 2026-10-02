@@ -2,9 +2,12 @@ import SwiftUI
 
 @main
 struct DayoApp: App {
-    @State private var environment = AppEnvironment.live()
+    /// Owns the environment, so a notification action handled in the
+    /// background reaches the same services as the UI.
+    @UIApplicationDelegateAdaptor private var appDelegate: AppDelegate
 
     var body: some Scene {
+        let environment = appDelegate.environment
         WindowGroup {
             RootView()
                 .environment(environment)

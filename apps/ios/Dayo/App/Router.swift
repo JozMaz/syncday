@@ -50,6 +50,9 @@ struct FocusSeed: Hashable {
 @Observable
 final class Router {
     var sheet: Sheet?
+    var tab = AppTab.today
+    /// A group a notification asked to open; the Settings tab pushes it.
+    var openGroup: Id?
 
     func present(_ sheet: Sheet) {
         self.sheet = sheet
@@ -58,6 +61,21 @@ final class Router {
     /// Paid features either open or explain themselves on the paywall.
     func gated(_ feature: PremiumFeature, _ entitlements: Entitlements, open: () -> Void) {
         if entitlements.can(feature) { open() } else { present(.paywall(feature)) }
+    }
+
+    /// Lands where a tapped notification points.
+    func open(_ route: PushRoute, today: LocalDate) {
+        sheet = nil
+        switch route {
+        case .settings: tab = .settings
+        case .today: tab = .today
+        case .event(let ruleId):
+            tab = .today
+            present(.event(ruleId: ruleId, date: today))
+        case .group(let id):
+            tab = .settings
+            openGroup = id
+        }
     }
 
     func handle(_ url: URL) {

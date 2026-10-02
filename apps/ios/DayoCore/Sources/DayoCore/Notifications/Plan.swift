@@ -72,6 +72,7 @@ public func planNotifications(_ input: PlanInput) -> [PlannedNotification] {
                 body: "\(describe(spec.offsetMin, spec.anchor)) · \(formatMinutes(occurrence.startMinute))",
                 data: [
                     "ruleId": occurrence.ruleId,
+                    "date": occurrence.date.description,
                     "occurrenceKey": occurrence.key,
                     "activityId": occurrence.activityId,
                 ]

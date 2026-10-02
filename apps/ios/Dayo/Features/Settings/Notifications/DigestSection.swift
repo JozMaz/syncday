@@ -4,6 +4,7 @@ import UserNotifications
 
 /// The morning briefing and evening review, a Pro feature.
 struct DigestSection: View {
+    @Environment(AppEnvironment.self) private var environment
     private static let briefingDefault: Minutes = 450
     private static let reviewDefault: Minutes = 1260
 
@@ -31,6 +32,6 @@ struct DigestSection: View {
 
     /// A recap is a notification, so turning one on is the moment to ask.
     private func askForNotifications() {
-        Task { _ = try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge]) }
+        Task { await environment.notifications.refresh(asking: true) }
     }
 }
