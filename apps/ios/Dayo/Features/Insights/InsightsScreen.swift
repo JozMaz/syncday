@@ -4,7 +4,7 @@ import SwiftUI
 
 struct InsightsScreen: View {
     @Environment(\.theme) private var theme
-    @State private var period = InsightsPeriod.week
+    @State private var period = InsightsPeriod.launch
 
     var body: some View {
         NavigationStack {

@@ -20,7 +20,9 @@ enum DemoSheet {
         case "habit" where target == "new": return .newHabit(groupId: nil)
         case "habit": return try await habit(target, database).map(Sheet.habit)
         case "paywall": return .paywall(PremiumFeature(rawValue: target))
-        case "focus": return .focus(nil)
+        case "focus":
+            DemoFocus.prepare()
+            return try await .focus(DemoFocus.seed(target, database))
         case "team": return try await group(SampleGroup(rawValue: target) ?? .team, database).map(Sheet.team)
         case "fillGap": return .fillGap(FillGapSeed(date: date, startMinute: 1020, endMinute: 1080))
         case "accountType": return .accountType

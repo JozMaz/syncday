@@ -10,7 +10,7 @@ struct FocusStart: View {
     let meta: FocusMeta
     let start: (FocusConfig) -> Void
     private let endMinute: Minutes?
-    @State private var rhythm = FocusRhythm.options[0]
+    @State private var rhythm = FocusRhythm.launch
     @State private var length: FocusLength
 
     init(meta: FocusMeta, start: @escaping (FocusConfig) -> Void) {
