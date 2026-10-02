@@ -7,7 +7,11 @@ struct ConflictNote: View {
 
     var body: some View {
         if let text {
-            Label(text, systemImage: "exclamationmark.triangle.fill")
+            Label {
+                Text(text)
+            } icon: {
+                Image(systemName: "exclamationmark.triangle.fill").symbolMotion(.bounce)
+            }
                 .labelStyle(.compact)
                 .textVariant(.caption)
                 .foregroundStyle(theme.danger)

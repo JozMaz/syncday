@@ -14,7 +14,7 @@ struct MarkedState: View {
                 .labelStyle(.compact)
                 .textVariant(.headline)
                 .foregroundStyle(Color(done ? ramp.onBase : ramp.text))
-                .symbolEffect(.bounce, options: .nonRepeating)
+                .symbolMotion(.bounce)
                 .frame(maxWidth: .infinity, minHeight: MarkingMetrics.height)
                 .background(done ? Color(ramp.base) : .clear, in: .capsule)
                 .overlay(Capsule().strokeBorder(Color(done ? ramp.base : ramp.border)))

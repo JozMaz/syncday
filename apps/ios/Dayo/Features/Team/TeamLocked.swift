@@ -13,7 +13,7 @@ struct TeamLocked: View {
                 Image(systemName: "person.3.sequence.fill")
                     .font(.system(size: 40))
                     .foregroundStyle(theme.accent)
-                    .symbolEffect(.bounce, options: .nonRepeating)
+                    .symbolMotion(.bounce)
                 Text("Team availability comes with Pro for the group owner.")
                     .textVariant(.body)
                     .foregroundStyle(theme.textSecondary)

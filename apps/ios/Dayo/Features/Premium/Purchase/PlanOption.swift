@@ -7,6 +7,8 @@ struct PlanOption: View {
     let offer: PlanOffer
     let isSelected: Bool
     let saving: Int?
+    /// What the same year costs month by month, shown struck through.
+    let fullPrice: String?
     /// Set when this person can still take the plan's free trial.
     let trial: TrialLength?
     let select: () -> Void
@@ -26,10 +28,10 @@ struct PlanOption: View {
                 VStack(alignment: .leading, spacing: Spacing.xs) {
                     HStack(spacing: Spacing.sm) {
                         Text(offer.title).textVariant(.headline).foregroundStyle(theme.text)
-                        if let trial {
-                            PlanBadge(text: String(localized: "\(trial.length) free trial"))
-                        } else if let saving {
+                        if let saving {
                             PlanBadge(text: String(localized: "Save \(saving)%"))
+                        } else if let trial {
+                            PlanBadge(text: String(localized: "\(trial.length) free trial"))
                         }
                     }
                     if let detail {
@@ -37,7 +39,16 @@ struct PlanOption: View {
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                Text(offer.priceString).textVariant(.headline).foregroundStyle(theme.text)
+                VStack(alignment: .trailing, spacing: 2) {
+                    Text(offer.priceString).textVariant(.headline).foregroundStyle(theme.text)
+                    if let fullPrice {
+                        Text(fullPrice)
+                            .textVariant(.caption)
+                            .strikethrough()
+                            .foregroundStyle(theme.textTertiary)
+                            .accessibilityLabel(Text("Instead of \(fullPrice)"))
+                    }
+                }
             }
             .padding(Spacing.lg)
             .background(isSelected ? theme.accentSoft : theme.surface, in: .rect(cornerRadius: Radius.lg))

@@ -22,7 +22,7 @@ struct EventHero: View {
                 Image(systemName: symbol)
                     .font(.system(size: 15))
                     .foregroundStyle(Color(ramp.onBase))
-                    .symbolEffect(.bounce, options: .nonRepeating)
+                    .symbolMotion(.bounce)
                     .frame(width: Self.badge, height: Self.badge)
                     .background(Color(ramp.base), in: .rect(cornerRadius: Radius.sm))
                 Text((detail.activity?.name ?? "").uppercased())

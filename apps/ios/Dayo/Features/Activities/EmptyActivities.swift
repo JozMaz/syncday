@@ -10,7 +10,7 @@ struct EmptyActivities: View {
             Image(systemName: "square.grid.2x2")
                 .font(.system(size: 38))
                 .foregroundStyle(theme.textTertiary)
-                .symbolEffect(.bounce, options: .nonRepeating)
+                .symbolMotion(.bounce)
             VStack(spacing: Spacing.xs) {
                 Text("No activities yet").textVariant(.headline).foregroundStyle(theme.textSecondary)
                 Text("Activities are the building blocks of your day.")

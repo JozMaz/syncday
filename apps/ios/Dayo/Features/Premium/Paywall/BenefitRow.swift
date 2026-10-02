@@ -13,7 +13,7 @@ struct BenefitRow: View {
             Image(systemName: copy.symbol)
                 .font(.system(size: 20, weight: .semibold))
                 .foregroundStyle(Color(ramp.text))
-                .symbolEffect(.bounce, options: .nonRepeating)
+                .symbolMotion(.bounce)
                 .frame(width: 44, height: 44)
                 .background(Color(ramp.soft), in: .rect(cornerRadius: Radius.md))
                 .overlay(RoundedRectangle(cornerRadius: Radius.md).strokeBorder(Color(ramp.border)))

@@ -12,7 +12,7 @@ struct NowIdle: View {
                 Image(systemName: "checkmark.seal.fill")
                     .font(.system(size: 34))
                     .foregroundStyle(theme.accent)
-                    .symbolEffect(.bounce, options: .nonRepeating)
+                    .symbolMotion(.bounce)
                 VStack(alignment: .leading, spacing: Spacing.xs) {
                     Text("All done for today").textVariant(.title)
                     Text("Every plan is settled. Enjoy the rest of it.")

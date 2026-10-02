@@ -35,7 +35,7 @@ struct HabitTile: View {
                 .font(.system(size: 22, weight: .bold))
                 .foregroundStyle(Color(day.met ? ramp.base : ramp.text))
                 .contentTransition(.symbolEffect(.replace))
-                .symbolEffect(.bounce, value: day.total)
+                .symbolMotion(day.met ? .pop : .bounce, trigger: day.total)
         }
         .frame(width: TileLayout.ring, height: TileLayout.ring)
         .overlay(alignment: .bottomTrailing) { FromMark(habit: habit) }

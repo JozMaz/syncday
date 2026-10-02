@@ -22,7 +22,7 @@ struct RolloverBanner: View {
                     Image(systemName: "arrow.uturn.forward.circle.fill")
                         .font(.system(size: 20))
                         .foregroundStyle(theme.accent)
-                        .symbolEffect(.bounce, options: .nonRepeating)
+                        .symbolMotion(.bounce)
                     Text("\(unfinished.count) unfinished from yesterday")
                         .textVariant(.headline)
                         .foregroundStyle(theme.text)

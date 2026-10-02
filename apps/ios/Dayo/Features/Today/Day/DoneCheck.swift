@@ -16,6 +16,7 @@ struct DoneCheck: View {
                 .foregroundStyle(done ? Color(ramp.onBase) : Color(ramp.base), done ? Color(ramp.base) : theme.surface.opacity(0.75))
                 .symbolRenderingMode(.palette)
                 .contentTransition(.symbolEffect(.replace))
+                .symbolMotion(.pop, trigger: done)
                 .frame(minWidth: 44, minHeight: 44)
         }
         .buttonStyle(.plain)

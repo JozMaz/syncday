@@ -16,7 +16,7 @@ struct SuggestionCard: View {
                 Image(systemName: activity.symbol)
                     .font(.system(size: 18))
                     .foregroundStyle(Color(ramp.onBase))
-                    .symbolEffect(.bounce, options: .nonRepeating)
+                    .symbolMotion(.bounce)
                     .frame(width: 40, height: 40)
                     .background(Color(ramp.base), in: .circle)
                 VStack(alignment: .leading, spacing: Spacing.xs) {

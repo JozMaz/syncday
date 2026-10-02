@@ -11,6 +11,7 @@ struct DoneButton: View {
             Label("Done", systemImage: done ? "checkmark.circle.fill" : "checkmark")
                 .labelStyle(.compact)
                 .contentTransition(.symbolEffect(.replace))
+                .symbolMotion(.bounce, trigger: done)
                 .textVariant(.callout)
                 .foregroundStyle(Color(done ? ramp.text : ramp.onBase))
                 .padding(.horizontal, 14)

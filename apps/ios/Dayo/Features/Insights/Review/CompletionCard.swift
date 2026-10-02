@@ -42,7 +42,7 @@ struct CompletionCard: View {
             Image(systemName: symbol)
                 .font(.system(size: 12))
                 .foregroundStyle(Color(theme.ramp(tint).base))
-                .symbolEffect(.bounce, options: .nonRepeating, isActive: bounce)
+                .symbolMotion(.bounce, isActive: bounce)
             Text(text).textVariant(.caption).foregroundStyle(theme.textSecondary)
         }
     }

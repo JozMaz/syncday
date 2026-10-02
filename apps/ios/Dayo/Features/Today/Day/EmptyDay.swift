@@ -9,7 +9,7 @@ struct EmptyDay: View {
             Image(systemName: "calendar.badge.plus")
                 .font(.system(size: 38))
                 .foregroundStyle(theme.textTertiary)
-                .symbolEffect(.bounce, options: .nonRepeating)
+                .symbolMotion(.bounce)
             VStack(spacing: Spacing.xs) {
                 Text("Nothing planned").textVariant(.headline).foregroundStyle(theme.textSecondary)
                 Text("Tap + to block out your first activity.")

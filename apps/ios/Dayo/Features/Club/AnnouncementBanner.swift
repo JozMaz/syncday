@@ -16,7 +16,7 @@ struct AnnouncementBanner: View {
                 Image(systemName: "megaphone.fill")
                     .font(.system(size: 20))
                     .foregroundStyle(theme.accent)
-                    .symbolEffect(.bounce, options: .nonRepeating)
+                    .symbolMotion(.bounce)
                 VStack(alignment: .leading, spacing: Spacing.xs) {
                     Text(latest.text).textVariant(.body).foregroundStyle(theme.text)
                     Text("From \(directory.name(of: latest.authorId)) · \(directory.group(latest.groupId)?.group.name ?? "")")

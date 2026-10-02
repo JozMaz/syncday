@@ -27,7 +27,7 @@ struct TeamSection: View {
                     Image(systemName: "person.3.sequence.fill")
                         .font(.system(size: 15))
                         .foregroundStyle(theme.accent)
-                        .symbolEffect(.bounce, options: .nonRepeating)
+                        .symbolMotion(.bounce)
                 } else {
                     ProBadge()
                 }

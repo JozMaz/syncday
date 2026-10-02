@@ -12,6 +12,7 @@ extension PlanOffer {
             storeTitle: product.localizedTitle,
             price: product.price,
             priceString: product.localizedPriceString,
+            currencyCode: product.currencyCode,
             pricePerMonthString: product.localizedPricePerMonth,
             freeTrial: intro.map { BillingPeriod($0.subscriptionPeriod) }
         )

@@ -57,7 +57,7 @@ struct InviteJoin: View {
             Image(systemName: "person.2.badge.plus")
                 .font(.system(size: 56))
                 .foregroundStyle(theme.accent)
-                .symbolEffect(.bounce, options: .nonRepeating)
+                .symbolMotion(.bounce)
         case .failed:
             Image(systemName: "exclamationmark.triangle.fill")
                 .font(.system(size: 56))

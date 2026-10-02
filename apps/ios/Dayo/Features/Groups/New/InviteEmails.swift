@@ -45,6 +45,7 @@ private struct EmailLine: View {
                 .font(.system(size: 18))
                 .foregroundStyle(email.isValid ? Color(theme.ramp(.green).base) : theme.accent)
                 .contentTransition(.symbolEffect(.replace))
+                .symbolMotion(.pop, trigger: email.isValid)
                 .frame(width: 24)
             TextField("name@example.com", text: $email.text)
                 .keyboardType(.emailAddress)

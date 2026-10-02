@@ -20,7 +20,7 @@ struct PaywallHero: View {
             Image(systemName: "crown.fill")
                 .font(.system(size: 38))
                 .foregroundStyle(theme.onAccent)
-                .symbolEffect(.bounce, options: .nonRepeating)
+                .symbolMotion(.bounce)
                 .frame(width: 84, height: 84)
                 .background(theme.accent, in: .circle)
                 .glow(theme.accent, opacity: 0.45, radius: 18, y: 8)

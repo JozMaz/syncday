@@ -23,7 +23,7 @@ struct SubscriptionSection: View {
                     Image(systemName: "crown.fill")
                         .font(.system(size: 15))
                         .foregroundStyle(theme.accent)
-                        .symbolEffect(.bounce, options: .nonRepeating)
+                        .symbolMotion(.bounce)
                 }
             }
             if entitlements.store.isEnabled {

@@ -13,7 +13,7 @@ struct FocusHeader: View {
             Image(systemName: meta.symbol)
                 .font(.system(size: 40))
                 .foregroundStyle(Color(ramp.text))
-                .symbolEffect(.bounce, options: .nonRepeating)
+                .symbolMotion(.bounce)
                 .frame(width: 96, height: 96)
                 .background(Color(ramp.soft), in: .circle)
                 .overlay(Circle().strokeBorder(Color(ramp.border)))

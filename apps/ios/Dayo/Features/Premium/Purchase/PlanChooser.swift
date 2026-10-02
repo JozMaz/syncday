@@ -29,7 +29,7 @@ struct PlanChooser: View {
             ForEach(offers) { offer in
                 PlanOption(
                     offer: offer, isSelected: offer.id == chosen.id, saving: offer.kind == .annual ? saving : nil,
-                    trial: self.trial(offer)
+                    fullPrice: offer.kind == .annual ? offers.twelveMonthsString : nil, trial: self.trial(offer)
                 ) {
                     withAnimation(.snappy) { selection = offer.id }
                 }
