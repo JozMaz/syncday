@@ -13,6 +13,14 @@ final class Entitlements {
     private let session: Session
     private let cache: PlanCache
     private let cachedPlan: Plan?
+    #if DEBUG
+    private static let forceProKey = "debug.forcePro"
+    private let storage: any KeyValueStore
+    /// Development builds only: Pro without a purchase, kept across launches.
+    var forcesPro: Bool {
+        didSet { storage.set(forcesPro ? "1" : nil, forKey: Self.forceProKey) }
+    }
+    #endif
 
     init(session: Session, storage: any KeyValueStore, store: PurchaseStore = PurchaseStore()) {
         self.session = session
@@ -20,6 +28,11 @@ final class Entitlements {
         pendingPaywall = PendingPaywall(storage)
         cache = PlanCache(storage)
         cachedPlan = cache.read()
+        #if DEBUG
+        self.storage = storage
+        forcesPro = storage.string(forKey: Self.forceProKey) == "1"
+            || ProcessInfo.processInfo.environment["DAYO_FORCE_PRO"] == "1"
+        #endif
         follow()
     }
 
@@ -28,7 +41,7 @@ final class Entitlements {
 
     var plan: Plan {
         #if DEBUG
-        if ProcessInfo.processInfo.environment["DAYO_FORCE_PRO"] == "1" { return .pro }
+        if forcesPro { return .pro }
         #endif
         return known ?? cachedPlan ?? .free
     }
@@ -49,8 +62,9 @@ final class Entitlements {
             for await viewerId in Observations({ session.viewerId }) { await store.identify(viewerId) }
         }
         Task { [session, cache] in
-            for await (known, storePlan, accountPlan) in Observations({ (self.known, self.storePlan, session.account?.plan) }) {
-                if let known { cache.write(known) }
+            for await (plan, storePlan, accountPlan) in Observations({ (self.plan, self.storePlan, session.account?.plan) }) {
+                // The widgets read the plan from here, so they follow it too.
+                cache.write(plan)
                 // The store has the purchase but the account has not caught up.
                 if storePlan == .pro && accountPlan == .free { await session.refresh() }
             }
