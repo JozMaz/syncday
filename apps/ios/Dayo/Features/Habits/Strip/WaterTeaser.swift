@@ -14,7 +14,7 @@ struct WaterTeaser: View {
                 Image(systemName: "drop.fill")
                     .font(.system(size: 22, weight: .bold))
                     .foregroundStyle(Color(ramp.text))
-                    .symbolEffect(.breathe)
+                    .symbolMotion(.wave)
             }
             .frame(width: TileLayout.ring, height: TileLayout.ring)
             .overlay(alignment: .bottomTrailing) {

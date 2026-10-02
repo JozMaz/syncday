@@ -18,7 +18,7 @@ struct AudienceChip<Label: View>: View {
                 .background(selected ? theme.accentSoft : theme.surface, in: .capsule)
                 .overlay(Capsule().strokeBorder(selected ? theme.accent : theme.separator))
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.pressable)
         .sensoryFeedback(.selection, trigger: selected) { _, now in now }
         .accessibilityAddTraits(selected ? .isSelected : [])
     }

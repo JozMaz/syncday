@@ -16,7 +16,7 @@ struct MemberRing: View {
                 PersonAvatar(userId: person.userId, size: 38)
             }
             .frame(width: 52, height: 52)
-            Text(directory.name(of: person.userId))
+            Text(shortName)
                 .font(.system(size: 11, weight: .medium))
                 .foregroundStyle(theme.text)
             Text(formatAmount(person.total, habit.unit))
@@ -26,9 +26,14 @@ struct MemberRing: View {
                 .contentTransition(.numericText(value: Double(person.total)))
         }
         .lineLimit(1)
-        .minimumScaleFactor(0.8)
         .frame(width: 64)
         .animation(.smooth, value: person)
         .accessibilityElement(children: .combine)
+    }
+
+    /// A full name would not fit under a ring; the face above already says who.
+    private var shortName: String {
+        let first = directory.profiles[person.userId]?.firstName ?? ""
+        return first.isEmpty ? directory.name(of: person.userId) : first
     }
 }

@@ -10,5 +10,6 @@ struct HabitLookFields: View {
             ColorSwatches($draft.color).padding(.vertical, Spacing.xs)
             SymbolField(symbol: $draft.symbol, color: draft.color)
         }
+        .themedRows()
     }
 }

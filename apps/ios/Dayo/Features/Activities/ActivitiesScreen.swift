@@ -12,6 +12,7 @@ struct ActivitiesScreen: View {
     /// Nil until the first read, so the empty state never flashes past.
     @State private var activities: [Activity]?
     @State private var deleting: Activity?
+    @State private var editMode = EditMode.inactive
 
     var body: some View {
         NavigationStack {
@@ -36,9 +37,12 @@ struct ActivitiesScreen: View {
             List {
                 ForEach(shelves) { shelf in
                     ActivityShelfSection(shelf: shelf, showsHeader: shelves.count > 1) { deleting = $0 }
+                        .id(shelf.id == shelves.last?.id ? "end" : shelf.id)
                 }
             }
             .scrollContentBackground(.hidden)
+            .environment(\.editMode, $editMode)
+            .demoScroll()
             .animation(.default, value: activities)
         }
     }
@@ -46,7 +50,13 @@ struct ActivitiesScreen: View {
     @ToolbarContentBuilder
     private var toolbar: some ToolbarContent {
         if activities?.isEmpty == false {
-            ToolbarItem(placement: .topBarLeading) { EditButton() }
+            // Not EditButton: its glass ignores the in-app dark theme.
+            ToolbarItem(placement: .topBarLeading) {
+                Button(editMode.isEditing ? "Done" : "Edit") {
+                    withAnimation { editMode = editMode.isEditing ? .inactive : .active }
+                }
+                .fontWeight(editMode.isEditing ? .semibold : .regular)
+            }
         }
         ToolbarItem(placement: .topBarTrailing) {
             Button("New activity", systemImage: "plus", action: create)

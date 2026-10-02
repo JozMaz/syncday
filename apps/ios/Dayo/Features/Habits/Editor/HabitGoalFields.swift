@@ -19,12 +19,14 @@ struct HabitGoalFields: View {
                 SegmentedRow(title: "Daily goal", selection: $draft.target, options: Self.waterTargets) { formatAmount($0, .ml) }
                 SegmentedRow(title: "Glass size", selection: $draft.step, options: Self.glassSizes) { formatAmount($0, .ml) }
             }
+            .themedRows()
         case .counter:
             Section("Goal") {
                 SegmentedRow(title: "Unit", selection: $draft.unit, options: Self.counterUnits, label: \.title)
                 NumberRow(label: "Daily goal", value: $draft.target)
                 NumberRow(label: "Per tap", value: $draft.step)
             }
+            .themedRows()
         }
     }
 }

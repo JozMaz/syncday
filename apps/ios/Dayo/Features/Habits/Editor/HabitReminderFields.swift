@@ -27,6 +27,7 @@ struct HabitReminderFields: View {
         } footer: {
             Text("Reminders count from your last log and stop once the goal is met.")
         }
+        .themedRows()
     }
 
     private var reminding: Binding<Bool> {

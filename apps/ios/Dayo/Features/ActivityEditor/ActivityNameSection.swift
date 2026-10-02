@@ -7,7 +7,6 @@ import SwiftUI
 /// same library already has it, plus the length and picker settings.
 struct ActivityNameSection: View {
     @Environment(AppEnvironment.self) private var environment
-    @Environment(\.theme) private var theme
     @SwiftUI.FocusState private var focused: Bool
     @Binding var name: String
     let isNew: Bool
@@ -38,7 +37,7 @@ struct ActivityNameSection: View {
         } footer: {
             if let duplicate { Text(warning(duplicate)) }
         }
-        .listRowBackground(theme.surface)
+        .themedRows()
         .animation(.default, value: duplicate?.id)
     }
 

@@ -30,17 +30,22 @@ struct HabitEditorScreen: View {
                 Section("Name") {
                     TextField("e.g. Water", text: $form.draft.name).submitLabel(.done)
                 }
+                .themedRows()
                 HabitAudienceField(audience: $form.audience)
                 HabitGoalFields(draft: $form.draft)
-                HabitDaysField(byWeekday: $form.draft.byWeekday, weekStart: settings.weekStart)
+                HabitDaysField(byWeekday: $form.draft.byWeekday, weekStart: settings.weekStart).id("middle")
                 HabitReminderFields(draft: $form.draft)
-                HabitLookFields(draft: $form.draft)
+                HabitLookFields(draft: $form.draft).id("end")
                 if !form.isNew {
                     Section {
                         Button("Delete habit", role: .destructive) { confirmingDelete = true }
                     }
+                    .themedRows()
                 }
             }
+            .themedForm()
+            .scrollDismissesKeyboard(.interactively)
+            .demoScroll()
             .animation(.smooth, value: form.draft.kind)
             .navigationTitle(form.isNew ? "New habit" : "Edit habit")
             .navigationBarTitleDisplayMode(.inline)

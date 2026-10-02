@@ -9,7 +9,6 @@ struct ActivityEditorScreen: View {
     @Environment(AppEnvironment.self) private var environment
     @Environment(Directory.self) private var directory
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.theme) private var theme
     /// Starts as the activity asked for; "Open {name}" moves it to the duplicate.
     @State private var editingId: Id?
     @State private var activities: [Activity] = []
@@ -39,8 +38,11 @@ struct ActivityEditorScreen: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section { ActivityPreview(symbol: form.symbol, color: form.color) }
-                    .listRowBackground(Color.clear)
+                Section {
+                } header: {
+                    ActivityPreview(symbol: form.symbol, color: form.color).textCase(nil)
+                }
+                .listSectionSpacing(0)
                 if let activity, let groupId = activity.groupId {
                     ActivityGroupSection(groupId: groupId, authorId: activity.authorId)
                 }
@@ -52,11 +54,11 @@ struct ActivityEditorScreen: View {
                     Section {
                         Button("Delete activity", role: .destructive) { deleting = activity }
                     }
-                    .listRowBackground(theme.surface)
+                    .themedRows()
                 }
             }
-            .scrollContentBackground(.hidden)
-            .background(theme.bg)
+            .themedForm()
+            .scrollDismissesKeyboard(.interactively)
             .navigationTitle(editingId == nil ? "New activity" : "Activity")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { toolbar }

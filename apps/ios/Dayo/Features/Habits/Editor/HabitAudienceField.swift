@@ -13,7 +13,7 @@ struct HabitAudienceField: View {
         if !groups.isEmpty {
             Section {
                 VStack(alignment: .leading, spacing: Spacing.md) {
-                    row {
+                    ChipRow {
                         AudienceChip(selected: chosen(nil, nil), action: { choose(nil, nil) }) {
                             Image(systemName: "person.fill").font(.system(size: 12))
                             Text("Just me")
@@ -26,7 +26,7 @@ struct HabitAudienceField: View {
                         }
                     }
                     if let groupId = audience.groupId {
-                        row {
+                        ChipRow {
                             ForEach(directory.members(of: groupId)) { member in
                                 AudienceChip(selected: chosen(groupId, member.userId), action: { choose(groupId, member.userId) }) {
                                     PersonAvatar(userId: member.userId, size: 18)
@@ -37,23 +37,14 @@ struct HabitAudienceField: View {
                         .transition(.opacity.combined(with: .move(edge: .top)))
                     }
                 }
-                .padding(.vertical, Spacing.sm)
                 .animation(.snappy, value: audience)
-                .listRowInsets(EdgeInsets())
+                .bareRow()
             } header: {
                 Text("For whom")
             } footer: {
                 Text("A shared goal reminds each person on their own phone. Everyone tracks their own amount.")
             }
         }
-    }
-
-    private func row(@ViewBuilder _ content: () -> some View) -> some View {
-        ScrollView(.horizontal) {
-            HStack(spacing: Spacing.sm) { content() }
-        }
-        .scrollIndicators(.hidden)
-        .contentMargins(.horizontal, Spacing.gutter, for: .scrollContent)
     }
 
     private func chosen(_ groupId: Id?, _ assigneeId: Id?) -> Bool {

@@ -3,7 +3,6 @@ import DayoUI
 import SwiftUI
 
 struct ActivityLookSection: View {
-    @Environment(\.theme) private var theme
     @Binding var form: ActivityForm
     let editable: Bool
 
@@ -13,7 +12,7 @@ struct ActivityLookSection: View {
                 .padding(.vertical, Spacing.sm)
             SymbolField(symbol: $form.symbol, color: form.color)
         }
-        .listRowBackground(theme.surface)
+        .themedRows()
         .disabled(!editable)
     }
 }

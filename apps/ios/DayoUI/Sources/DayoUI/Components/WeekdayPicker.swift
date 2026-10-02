@@ -20,7 +20,12 @@ public struct WeekdayPicker: View {
         VStack(alignment: .leading, spacing: Spacing.md) {
             VStack(alignment: .leading, spacing: Spacing.xs) {
                 Text(mask.describe(from: start)).textVariant(.headline).contentTransition(.numericText())
-                if let hint { Text(hint).textVariant(.callout).foregroundStyle(theme.textSecondary) }
+                if let hint {
+                    Text(hint)
+                        .textVariant(.callout)
+                        .foregroundStyle(theme.textSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
             }
             HStack(spacing: Spacing.xs) {
                 ForEach(Weekday.ordered(from: start), id: \.self) { day in

@@ -16,5 +16,6 @@ struct HabitDaysField: View {
             )
             .padding(.vertical, Spacing.xs)
         }
+        .themedRows()
     }
 }

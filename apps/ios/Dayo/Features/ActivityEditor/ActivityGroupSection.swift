@@ -6,7 +6,6 @@ import SwiftUI
 /// viewer may change it, since the form turns read-only when they may not.
 struct ActivityGroupSection: View {
     @Environment(Directory.self) private var directory
-    @Environment(\.theme) private var theme
     let groupId: Id
     let authorId: Id?
 
@@ -16,6 +15,6 @@ struct ActivityGroupSection: View {
         } footer: {
             Text(describeAccess(directory.group(groupId)?.access).summary)
         }
-        .listRowBackground(theme.surface)
+        .themedRows()
     }
 }

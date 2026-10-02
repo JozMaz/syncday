@@ -10,8 +10,8 @@ struct StreakFlame: View {
     var body: some View {
         if streak >= 2 {
             let tint = Color(theme.ramp(.orange).base)
-            HStack(spacing: 2) {
-                Image(systemName: "flame.fill").symbolEffect(.pulse, isActive: streak >= 3)
+            HStack(spacing: Spacing.xs) {
+                Image(systemName: "flame.fill").symbolMotion(.pulse, isActive: streak >= 3)
                 Text(streak, format: .number).contentTransition(.numericText(value: Double(streak)))
             }
             .font(.system(size: 11, weight: .semibold))
