@@ -33,6 +33,7 @@ struct GroupNotesSection: View {
             } footer: {
                 if canPost { Text("Everyone in the group gets it as a notification.") }
             }
+            .themedRows()
         }
     }
 

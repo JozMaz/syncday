@@ -21,6 +21,7 @@ struct PendingInvites: View {
                 if invite.id == model.invites.first?.id { Text("Invitations") }
             }
             .disabled(model.busy == invite.id)
+            .themedRows()
         }
     }
 

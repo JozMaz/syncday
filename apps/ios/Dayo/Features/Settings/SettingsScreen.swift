@@ -25,6 +25,7 @@ struct SettingsScreen: View {
             }
             .themedForm()
             .navigationTitle("Settings")
+            .groupDestinations()
         }
         .live($settings, SettingsRepository.fetch)
     }

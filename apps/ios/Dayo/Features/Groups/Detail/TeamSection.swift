@@ -36,12 +36,12 @@ struct TeamSection: View {
             if isOwner {
                 Toggle("Working hours", isOn: Binding(get: { hours }, set: { setKeepsHours($0) }))
                 if hours {
-                    MinutePicker(title: "From", minutes: group.workFrom ?? Self.defaultHours.from) { from in
+                    TimeOfDayPicker(title: "From", minute: Binding(get: { group.workFrom ?? Self.defaultHours.from }, set: { from in
                         Task { await model.setWorkHours(from: .set(from), to: .unchanged) }
-                    }
-                    MinutePicker(title: "Until", minutes: group.workTo ?? Self.defaultHours.to) { to in
+                    }))
+                    TimeOfDayPicker(title: "Until", minute: Binding(get: { group.workTo ?? Self.defaultHours.to }, set: { to in
                         Task { await model.setWorkHours(from: .unchanged, to: .set(to)) }
-                    }
+                    }))
                 }
             }
         } header: {
@@ -49,6 +49,7 @@ struct TeamSection: View {
         } footer: {
             Text("The group sees that you are busy, never what you are doing.")
         }
+        .themedRows()
     }
 
     private func setShareBusy(_ on: Bool) {

@@ -58,7 +58,7 @@ private struct NewGroupFormView: View {
     var body: some View {
         let maxPeople = groupLimits(entitlements.plan).maxMembers
         Form {
-            Section { GroupPreviewCard(kind: form.kind, name: form.trimmedName, emails: form.valid).appear() }.cardRow()
+            Section { GroupPreviewCard(kind: form.kind, name: form.trimmedName, emails: form.valid).appear() }.bareRow()
             GroupKindPicker(kind: form.kind, onChange: form.setKind)
             Section("Name") {
                 TextField(form.kind.namePlaceholder, text: $form.name)
@@ -66,6 +66,7 @@ private struct NewGroupFormView: View {
                     .submitLabel(.done)
                     .onChange(of: form.name) { _, next in if next.count > 60 { form.name = String(next.prefix(60)) } }
             }
+            .themedRows()
             PolicyChoice(policy: $form.policy)
             if form.kind == .group {
                 Section {
@@ -73,15 +74,15 @@ private struct NewGroupFormView: View {
                 } footer: {
                     Text("Creates a repeating event for the whole group; edit or delete it any time.")
                 }
+                .themedRows()
             }
             InviteEmails(emails: $form.emails, seats: form.seats(maxPeople: maxPeople), maxPeople: maxPeople)
             if let error = form.error {
-                Section { Text(error).textVariant(.caption).foregroundStyle(theme.danger) }
+                Section { Text(error).textVariant(.caption).foregroundStyle(theme.danger) }.themedRows()
             }
-            Section { createButton }.cardRow()
+            Section { createButton }.bareRow()
         }
-        .scrollContentBackground(.hidden)
-        .background(theme.bg)
+        .themedForm()
         .scrollDismissesKeyboard(.interactively)
         .navigationTitle("New group")
         .toolbar {

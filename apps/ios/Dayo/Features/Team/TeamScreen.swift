@@ -28,8 +28,9 @@ struct TeamScreen: View {
                     } footer: {
                         Text("Coloured blocks are group events. Grey is private time, shown only by people who share it.")
                     }
+                    .themedRows()
                     if let error = model.error {
-                        Section { Text(error).textVariant(.caption).foregroundStyle(theme.danger) }
+                        Section { Text(error).textVariant(.caption).foregroundStyle(theme.danger) }.themedRows()
                     }
                     if !model.loading, !model.members.isEmpty {
                         FindTime(groupId: teamId, date: date, members: model.members)
@@ -37,8 +38,7 @@ struct TeamScreen: View {
                     }
                 }
             }
-            .scrollContentBackground(.hidden)
-            .background(theme.bg)
+            .themedForm()
             .navigationTitle(summary?.group.name ?? String(localized: "Team"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { toolbar }

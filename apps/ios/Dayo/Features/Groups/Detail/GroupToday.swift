@@ -24,6 +24,7 @@ struct GroupToday: View {
                 .tint(theme.text)
             }
         }
+        .themedRows()
     }
 }
 

@@ -22,5 +22,6 @@ struct TeamLocked: View {
             }
             .padding(.vertical, Spacing.lg)
         }
+        .themedRows()
     }
 }

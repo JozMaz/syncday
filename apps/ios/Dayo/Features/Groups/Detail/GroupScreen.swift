@@ -36,7 +36,7 @@ private struct GroupDetail: View {
                     .navigationTitle("Groups")
             }
         }
-        .background(theme.bg)
+        .themedForm()
         .live($day, id: GroupDayKey(groupId: groupId, date: date)) { db in
             try GroupDay.fetch(db, groupId: groupId, on: date)
         }
@@ -55,7 +55,7 @@ private struct GroupDetail: View {
                     Task { await model.invite(email) }
                 }
             }
-            .cardRow()
+            .bareRow()
 
             GroupToday(day: day)
             MembersSection(members: members, canManage: isOwner, model: model)
@@ -66,12 +66,11 @@ private struct GroupDetail: View {
             TeamSection(group: group, isOwner: isOwner, model: model)
 
             if let error = model.error {
-                Section { Text(error).textVariant(.caption).foregroundStyle(theme.danger) }
+                Section { Text(error).textVariant(.caption).foregroundStyle(theme.danger) }.themedRows()
             }
 
             ExitGroupSection(group: group, isOwner: isOwner, model: model)
         }
-        .scrollContentBackground(.hidden)
         .navigationTitle("")
         .navigationBarTitleDisplayMode(.inline)
         .animation(.default, value: model.invites)

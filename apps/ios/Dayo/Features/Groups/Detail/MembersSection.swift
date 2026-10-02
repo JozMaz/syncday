@@ -19,6 +19,7 @@ struct MembersSection: View {
                 )
             }
         }
+        .themedRows()
     }
 }
 

@@ -22,12 +22,13 @@ struct GroupsSection: View {
                     GroupCard(summary: summary, memberIds: directory.members(of: summary.id).map(\.userId))
                         .appear(index: index)
                 }
-                .cardRow()
+                .padding(.vertical, Spacing.xs)
+                .bareRow()
             }
         }
 
         Section {
-            StartGroupTiles(canCreate: quota.canCreate).cardRow().pendingInvites(invites)
+            StartGroupTiles(canCreate: quota.canCreate).bareRow().pendingInvites(invites)
         } header: {
             Text(groups.isEmpty ? "Groups" : "Start a group")
         } footer: {
@@ -37,14 +38,5 @@ struct GroupsSection: View {
                 Text("Free includes one group of up to 3 people. Pro lifts the limit.")
             }
         }
-    }
-}
-
-extension View {
-    /// A List row that draws its own card: no row background or insets.
-    func cardRow() -> some View {
-        listRowInsets(EdgeInsets(top: Spacing.xs, leading: 0, bottom: Spacing.xs, trailing: 0))
-            .listRowBackground(Color.clear)
-            .listRowSeparator(.hidden)
     }
 }

@@ -24,6 +24,7 @@ struct ExitGroupSection: View {
                 }
                 .sensoryFeedback(.warning, trigger: confirming) { _, open in open }
         }
+        .themedRows()
     }
 
     private var title: String {

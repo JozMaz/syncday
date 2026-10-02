@@ -20,6 +20,7 @@ struct NameField: View {
                 .onChange(of: focused) { _, isFocused in if !isFocused { commit() } }
                 .onChange(of: name, initial: true) { _, next in draft = next }
         }
+        .themedRows()
     }
 
     private func commit() {

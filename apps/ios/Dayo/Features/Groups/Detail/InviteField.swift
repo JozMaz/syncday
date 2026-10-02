@@ -27,6 +27,7 @@ struct InviteField: View {
         } footer: {
             Text("\(String(localized: "\(seats.used) of \(seats.max) people")) · \(String(localized: "Type an address and send the invitation however you like."))")
         }
+        .themedRows()
     }
 }
 

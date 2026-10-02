@@ -26,6 +26,7 @@ struct PolicyField: View {
         } footer: {
             Text(policySummary(policy)).contentTransition(.opacity)
         }
+        .themedRows()
     }
 
     private func choose(_ next: EventPolicy) {

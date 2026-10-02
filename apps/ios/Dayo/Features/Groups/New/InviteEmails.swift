@@ -30,6 +30,7 @@ struct InviteEmails: View {
         } footer: {
             Text("Each invitation opens the share sheet with a link. Up to \(maxPeople) people with your plan.")
         }
+        .themedRows()
     }
 }
 

@@ -17,7 +17,7 @@ struct GroupKindPicker: View {
                 }
             }
             .sensoryFeedback(.selection, trigger: kind)
-            .cardRow()
+            .bareRow()
         }
     }
 

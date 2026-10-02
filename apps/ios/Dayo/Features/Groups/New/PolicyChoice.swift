@@ -22,6 +22,7 @@ struct PolicyChoice: View {
         } footer: {
             Text("You can change this later in the group.")
         }
+        .themedRows()
     }
 
     private func row(_ option: EventPolicy) -> some View {

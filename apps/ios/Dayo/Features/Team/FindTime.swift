@@ -45,6 +45,7 @@ struct FindTime: View {
         } footer: {
             Text("Times everyone picked is free, within working hours. Tap one to plan it.")
         }
+        .themedRows()
     }
 
     private var people: some View {
