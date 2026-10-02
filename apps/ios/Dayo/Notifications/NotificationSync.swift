@@ -18,7 +18,6 @@ private struct NotificationSync: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .environment(\.focusReminders, SchedulerFocusReminders(scheduler: environment.notifications))
             .task { await watchChanges() }
             .task(id: entitlements.plan) { await refresh() }
             .onChange(of: scenePhase) { _, phase in
@@ -50,7 +49,8 @@ private struct NotificationSync: ViewModifier {
     }
 }
 
-private struct SchedulerFocusReminders: FocusReminders {
+/// Re-plans the focus step notifications whenever the session changes.
+struct SchedulerFocusReminders: FocusReminders {
     let scheduler: NotificationScheduler
 
     func reschedule(for focus: RunningFocus?) async {

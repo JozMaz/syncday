@@ -10,9 +10,13 @@ struct RootView: View {
 
     var body: some View {
         ThemedRoot {
+            // Set outside the sheet host, so sheets such as Focus see them too.
             screen
                 .sheetHost(router)
                 .onOpenURL(perform: router.handle)
+                .environment(\.focusLiveActivity, LiveTimers())
+                .environment(\.lockScreenTimers, LiveTimers())
+                .environment(\.focusReminders, SchedulerFocusReminders(scheduler: environment.notifications))
         }
         .onChange(of: session.account?.id) { _, id in
             if id == nil { Task { await environment.notifications.clear() } }

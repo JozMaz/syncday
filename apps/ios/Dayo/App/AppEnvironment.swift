@@ -6,7 +6,7 @@ import Observation
 /// SwiftUI environment.
 @Observable
 final class AppEnvironment {
-    static let appGroup = "group.com.josh.Dayo"
+    static let appGroup = AppGroup.id
 
     let database: AppDatabase
     let storage: any KeyValueStore
@@ -64,16 +64,14 @@ final class AppEnvironment {
         #if DEBUG
         if DemoMode.isOn { return demo() }
         #endif
-        let container = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroup)
-            ?? URL.applicationSupportDirectory
         let database: AppDatabase
         do {
-            database = try AppDatabase.onDisk(at: container.appending(path: "Database/dayo.sqlite"))
+            database = try AppDatabase.onDisk(at: AppGroup.databaseURL)
         } catch {
             fatalError("Could not open the database: \(error)")
         }
         return AppEnvironment(
-            database: database, baseURL: apiURL, tokens: KeychainTokenStore(), storage: UserDefaultsStore(suiteName: appGroup)
+            database: database, baseURL: apiURL, tokens: KeychainTokenStore(), storage: AppGroup.storage
         )
     }
 
