@@ -3,7 +3,7 @@ import Foundation
 
 /// Demo mode can open Today on another day (`DAYO_DEMO_DAY`, days from today),
 /// pin the clock (`DAYO_DEMO_MINUTE`, minutes past midnight), and start the
-/// list scrolled to its end (`DAYO_DEMO_SCROLL=end`). Release builds ignore all three.
+/// list or a form scrolled to its end or middle (`DAYO_DEMO_SCROLL=end|middle`). Release builds ignore all three.
 enum DemoToday {
     static var selection: LocalDate? {
         days.map { today(in: .current).adding(days: $0) }
@@ -15,6 +15,9 @@ enum DemoToday {
     }
 
     static var scrollsToEnd: Bool { value("DAYO_DEMO_SCROLL") == "end" }
+
+    /// The row a form scrolls to once open: `middle` or `end`.
+    static var scrollTarget: String? { value("DAYO_DEMO_SCROLL") }
 
     private static var days: Int? { value("DAYO_DEMO_DAY").flatMap(Int.init) }
 

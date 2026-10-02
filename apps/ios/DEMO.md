@@ -20,9 +20,9 @@ All are environment variables (or `-KEY value` launch arguments, except `DAYO_FO
 | `DAYO_DEMO_TAB` | `today`, `activities`, `insights`, `settings` |
 | `DAYO_DEMO_GROUP` | `family`, `team`, `club`: pushes that group's screen (use with `DAYO_DEMO_TAB=settings`) |
 | `DAYO_DEMO_SHEET` | a sheet to open on launch, below |
-| `DAYO_DEMO_DAY` | days from today for the Today tab to open on, e.g. `-1`, `2`, `-60` (empty) |
-| `DAYO_DEMO_MINUTE` | pins Today's clock to this minute past midnight, e.g. `1350` (nothing on now) |
-| `DAYO_DEMO_SCROLL` | `end` starts the Today list scrolled to the bottom |
+| `DAYO_DEMO_DAY` | days from today for the Today tab to open on, e.g. `-1`, `2`, `-60` (empty); event sheets look for their event from that day |
+| `DAYO_DEMO_MINUTE` | pins the clock of Today and the event detail to this minute past midnight, e.g. `1350` (nothing on now) |
+| `DAYO_DEMO_SCROLL` | `end` starts the Today list scrolled to the bottom; `middle` or `end` scrolls the event editor and event detail to the rows tagged with that id |
 
 Sheets: `newEvent`, `event:first` (next event today), `event:<title or activity>`
 (e.g. `event:Long run`), `editEvent:first`, `editEvent:<title>`, `activity:new`,

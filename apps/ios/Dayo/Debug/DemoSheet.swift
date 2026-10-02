@@ -10,7 +10,7 @@ enum DemoSheet {
     static func resolve(_ name: String, _ database: AppDatabase) async throws -> Sheet? {
         let parts = name.split(separator: ":", maxSplits: 1).map(String.init)
         let target = parts.count > 1 ? parts[1] : "first"
-        let date = today(in: .current)
+        let date = DemoToday.selection ?? today(in: .current)
         switch parts.first {
         case "newEvent": return .newEvent(NewEventSeed(date: date))
         case "event": return try await occurrence(target, database, from: date).map { .event(ruleId: $0.0, date: $0.1) }
