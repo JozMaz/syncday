@@ -41,4 +41,14 @@ struct ClubRepositoryTests {
         #expect(notes.map(\.text) == ["New", "Old"])
         #expect(notes[0].groupId == "g1")
     }
+
+    @Test func groupNotesKeepToThatGroupNewestFirst() async throws {
+        try await club.post("g1", text: "First")
+        try await club.post("g2", text: "Elsewhere")
+        try await database.writer.write { db in
+            _ = try db.savePending(GroupNote(id: "late", groupId: "g1", text: "Latest", createdAt: "2099-01-01T00:00:00.000Z", updatedAt: "t"))
+        }
+        let notes = try await database.reader.read { try ClubRepository.notes($0, in: "g1", limit: 1) }
+        #expect(notes.map(\.text) == ["Latest"])
+    }
 }

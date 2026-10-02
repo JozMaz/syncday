@@ -73,3 +73,11 @@ struct InviteMessageTests {
         #expect(inviteMessage("Family", "link", from: nil).contains("You are invited"))
     }
 }
+
+struct ParseInstantTests {
+    @Test func readsTimestampsWithAndWithoutFractionalSeconds() {
+        #expect(parseInstant("2026-10-02T09:30:00.250Z") == Date(timeIntervalSince1970: 1_790_933_400.25))
+        #expect(parseInstant("2026-10-02T09:30:00Z") == Date(timeIntervalSince1970: 1_790_933_400))
+        #expect(parseInstant("not a time") == nil)
+    }
+}

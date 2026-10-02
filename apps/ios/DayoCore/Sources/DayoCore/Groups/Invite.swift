@@ -41,7 +41,7 @@ public func inviteMessage(_ groupName: String, _ link: String, from: String?) ->
 }
 
 /// ISO-8601 with or without fractional seconds, as the server and JS both write it.
-private func parseInstant(_ value: Timestamp) -> Date? {
+public func parseInstant(_ value: Timestamp) -> Date? {
     (try? Date(value, strategy: Date.ISO8601FormatStyle(includingFractionalSeconds: true)))
         ?? (try? Date(value, strategy: Date.ISO8601FormatStyle()))
 }
