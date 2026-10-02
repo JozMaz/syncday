@@ -27,6 +27,13 @@ public struct HabitRepository: Sendable {
         }
     }
 
+    /// A new habit goes after the ones already there.
+    @discardableResult
+    public func append(_ draft: HabitDraft, audience: HabitAudience) async throws -> Habit {
+        let sortOrder = try await database.reader.read { db in try Self.active().fetchCount(db) }
+        return try await create(draft, audience: audience, sortOrder: sortOrder)
+    }
+
     public func update(_ id: Id, _ change: @Sendable @escaping (inout Habit) -> Void) async throws {
         try await database.writer.write { db in _ = try db.edit(Habit.self, id, change) }
     }
