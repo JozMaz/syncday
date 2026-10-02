@@ -39,7 +39,7 @@ async function tally<K extends string>(
 
 export async function loadStats(db: Database, env: Env) {
   const [[total], [pro], [groupCount], [habitStats], [focus], platforms] = await Promise.all([
-    db.select({ n: count() }).from(users),
+    db.select({ n: count() }).from(users).where(isNull(users.deletedAt)),
     db.select({ n: count() }).from(users).where(activePro),
     db.select({ n: count() }).from(groups).where(isNull(groups.deletedAt)),
     db

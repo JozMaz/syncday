@@ -6,6 +6,7 @@ import { requireAuth } from '../auth/middleware';
 import { createDb } from '../db/client';
 import { userSettings, users } from '../db/schema';
 import type { AppBindings } from '../lib/env';
+import { deleteAccount } from '../lib/deleteAccount';
 import { badRequest, notFound } from '../lib/errors';
 import { toAccount } from './auth';
 
@@ -60,6 +61,14 @@ export const meRoutes = new Hono<AppBindings>()
 
     if (!updated) throw notFound('User not found');
     return c.json(toAccount(updated));
+  })
+
+  /** Irreversible. The app asks for confirmation; the server takes the request as meant. */
+  .delete('/', async (c) => {
+    const db = createDb(c.env.DATABASE_URL);
+    const deleted = await deleteAccount(db, c.get('user').id, c.env.AVATARS);
+    if (!deleted) throw notFound('User not found');
+    return c.body(null, 204);
   })
 
   .patch('/settings', async (c) => {

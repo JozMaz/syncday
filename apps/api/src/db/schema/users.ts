@@ -39,6 +39,12 @@ export const users = pgTable(
     lastSeenAt: timestamp('last_seen_at', { withTimezone: true }),
     /** How they said they will use the app; null until they have chosen. */
     accountType: text('account_type').$type<AccountType>(),
+    /**
+     * Set when the person deleted their account. The row stays, stripped of
+     * everything that identifies them, so rows they once shared still resolve
+     * to "Someone" and other members' devices learn what went with them.
+     */
+    deletedAt: timestamp('deleted_at', { withTimezone: true }),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
   },

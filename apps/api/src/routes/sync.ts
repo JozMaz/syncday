@@ -4,24 +4,9 @@ import { Hono } from 'hono';
 import { z } from 'zod';
 import { requireAuth } from '../auth/middleware';
 import { createDb, type Database } from '../db/client';
+import { PRIVATE_TABLES, SHARED_TABLES } from '../db/syncTables';
 import { markSeen } from '../lib/lastSeen';
-import {
-  activities,
-  checklistItems,
-  eventResponses,
-  focusSessions,
-  groupMembers,
-  groupNotes,
-  groups,
-  habitLogs,
-  habits,
-  occurrenceMarks,
-  occurrenceOverrides,
-  reminders,
-  scheduleRules,
-  userSettings,
-  users,
-} from '../db/schema';
+import { groupMembers, groups, habits, users } from '../db/schema';
 import { inBackground } from '../lib/background';
 import type { AppBindings } from '../lib/env';
 import { badRequest } from '../lib/errors';
@@ -30,27 +15,6 @@ import { PULL_PAGE_SIZE, cutPage } from '../lib/pageCursor';
 import { loadMembership, type Membership } from '../lib/membership';
 import { toProfile } from '../lib/profile';
 import { notifyNewShared, type NewSharedRows } from '../lib/syncNotices';
-
-/** Tables whose rows can belong to a group and are therefore shared. */
-const SHARED_TABLES = {
-  activities,
-  scheduleRules,
-  occurrenceOverrides,
-  checklistItems,
-  habits,
-  habitLogs,
-  eventResponses,
-  groupNotes,
-} as const;
-
-/** Tables that stay private to one account, reminders above all: a shared event
- * still notifies each member on their own schedule. */
-const PRIVATE_TABLES = {
-  reminders,
-  userSettings,
-  occurrenceMarks,
-  focusSessions,
-} as const;
 
 const TABLES = { ...SHARED_TABLES, ...PRIVATE_TABLES };
 

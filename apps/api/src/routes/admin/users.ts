@@ -65,7 +65,7 @@ export async function listUsers(db: Database, query: string | undefined, cursor:
   const rows = await db
     .select({ user: users, groups: groupCountOf })
     .from(users)
-    .where(and(search, parseCursor(cursor)))
+    .where(and(search, parseCursor(cursor), isNull(users.deletedAt)))
     .orderBy(desc(users.createdAt), desc(users.id))
     .limit(USERS_PAGE + 1);
 
