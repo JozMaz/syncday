@@ -12,6 +12,11 @@ extension View {
     func themedRows() -> some View {
         modifier(ThemedRows())
     }
+
+    /// A row that draws its own card, so the Form adds no background or inset.
+    func bareRow() -> some View {
+        listRowInsets(EdgeInsets()).listRowBackground(Color.clear).listRowSeparator(.hidden)
+    }
 }
 
 private struct ThemedForm: ViewModifier {

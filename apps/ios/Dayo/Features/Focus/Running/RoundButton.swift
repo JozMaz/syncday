@@ -23,16 +23,9 @@ struct RoundButton: View {
                 .frame(width: size, height: size)
                 .background(fill, in: .circle)
         }
-        .buttonStyle(PressScale())
+        .buttonStyle(.pressable)
         .accessibilityLabel(title)
         .sensoryFeedback(.impact(weight: .medium), trigger: taps)
     }
 }
 
-private struct PressScale: ButtonStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .scaleEffect(configuration.isPressed ? 0.92 : 1)
-            .animation(.snappy(duration: 0.2), value: configuration.isPressed)
-    }
-}
