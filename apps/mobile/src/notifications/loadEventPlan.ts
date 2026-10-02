@@ -10,7 +10,7 @@ import {
   type Id,
   type PlannedNotification,
   type UserSettings,
-} from '@scheduler/core';
+} from '@dayo/core';
 import {
   activeActivitiesQuery,
   activeGroupsQuery,

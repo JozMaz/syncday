@@ -3,7 +3,7 @@ import {
   normaliseEmail,
   toRegistrationPayload,
   type RegistrationInput,
-} from '@scheduler/core';
+} from '@dayo/core';
 import * as AppleAuthentication from 'expo-apple-authentication';
 import Storage from 'expo-sqlite/kv-store';
 import { adoptLocalData } from '@/db';

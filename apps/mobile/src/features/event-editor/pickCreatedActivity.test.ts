@@ -1,4 +1,4 @@
-import type { Activity } from '@scheduler/core';
+import type { Activity } from '@dayo/core';
 import { describe, expect, it } from 'vitest';
 import { pickCreatedActivity } from './pickCreatedActivity';
 

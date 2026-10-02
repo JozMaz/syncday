@@ -5,4 +5,4 @@ compatibility_date = "2026-09-01"
 # The admin talks to the API over a service binding, never the public internet.
 [[services]]
 binding = "API"
-service = "scheduler-api"
+service = "dayo-api"

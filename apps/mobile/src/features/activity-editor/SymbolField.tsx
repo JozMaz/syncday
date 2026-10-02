@@ -1,4 +1,4 @@
-import type { ColorKey } from '@scheduler/core';
+import type { ColorKey } from '@dayo/core';
 import { useState } from 'react';
 import { View } from 'react-native';
 import type { SFSymbol } from 'sf-symbols-typescript';

@@ -1,4 +1,4 @@
-import type { ColorKey } from '@scheduler/core';
+import type { ColorKey } from '@dayo/core';
 import { contrastRatio, oklchToHex } from './color/oklch';
 
 export type Scheme = 'light' | 'dark';

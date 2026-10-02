@@ -1,5 +1,5 @@
-import type { Activity, DaySegment, LocalDate } from '@scheduler/core';
-import { toInstant } from '@scheduler/core';
+import type { Activity, DaySegment, LocalDate } from '@dayo/core';
+import { toInstant } from '@dayo/core';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useEntitlement } from '@/entitlements';

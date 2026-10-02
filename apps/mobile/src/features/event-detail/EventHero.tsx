@@ -1,4 +1,4 @@
-import type { Activity, MarkOutcome, Occurrence } from '@scheduler/core';
+import type { Activity, MarkOutcome, Occurrence } from '@dayo/core';
 import type { ReactNode } from 'react';
 import { View } from 'react-native';
 import { useTheme, withAlpha } from '@/theme';

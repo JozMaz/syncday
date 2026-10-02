@@ -1,4 +1,4 @@
-import { newId } from '@scheduler/core';
+import { newId } from '@dayo/core';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { hashPassword, verifyPassword } from '../auth/password';
 import { createDb } from '../db/client';
@@ -6,12 +6,12 @@ import { users } from '../db/schema';
 import app from '../index';
 
 const DATABASE_URL =
-  process.env.TEST_DATABASE_URL ?? 'postgres://postgres@localhost:55432/scheduler_test';
+  process.env.TEST_DATABASE_URL ?? 'postgres://postgres@localhost:55432/dayo_test';
 
 const env = {
   DATABASE_URL,
   JWT_SECRET: 'test-secret',
-  APPLE_CLIENT_ID: 'com.josh.scheduler',
+  APPLE_CLIENT_ID: 'com.josh.Dayo',
   GOOGLE_CLIENT_IDS: 'test-google',
 };
 

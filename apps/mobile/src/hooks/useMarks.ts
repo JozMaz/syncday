@@ -1,4 +1,4 @@
-import { indexMarks, type MarkIndex } from '@scheduler/core';
+import { indexMarks, type MarkIndex } from '@dayo/core';
 import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { useMemo } from 'react';
 import { activeMarksQuery, toMark } from '@/db';

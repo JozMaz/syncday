@@ -1,4 +1,4 @@
-import type { ThemeId } from '@scheduler/core';
+import type { ThemeId } from '@dayo/core';
 import { DEFAULT_THEME } from './default';
 import { FOREST_THEME } from './forest';
 import { MIDNIGHT_THEME } from './midnight';

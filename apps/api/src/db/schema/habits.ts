@@ -1,5 +1,5 @@
 import { boolean, index, integer, pgTable, text } from 'drizzle-orm/pg-core';
-import type { ColorKey, HabitKind, HabitUnit } from '@scheduler/core';
+import type { ColorKey, HabitKind, HabitUnit } from '@dayo/core';
 import { syncColumns } from './columns';
 import { groups } from './groups';
 import { users } from './users';

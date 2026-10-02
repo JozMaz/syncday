@@ -13,7 +13,7 @@ import {
   type Habit,
   type HabitLog,
   type LocalDate,
-} from '@scheduler/core';
+} from '@dayo/core';
 import { activeHabitsQuery, habitLogsSinceQuery, settingsQuery, toHabit, toHabitLog, toSettings, FALLBACK_SETTINGS } from '@/db';
 import { currentPlan } from '@/entitlements/currentPlan';
 import { readAccount } from '@/sync/session';

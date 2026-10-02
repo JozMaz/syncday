@@ -1,4 +1,4 @@
-import type { PremiumFeature } from '@scheduler/core';
+import type { PremiumFeature } from '@dayo/core';
 import { useRouter } from 'expo-router';
 import { useCallback } from 'react';
 

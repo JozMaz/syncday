@@ -3,7 +3,7 @@ import {
   type LocalDate,
   type OccurrenceOverride,
   type ScheduleRule,
-} from '@scheduler/core';
+} from '@dayo/core';
 import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { useMemo } from 'react';
 import { activeOverridesQuery, activeRulesQuery, toOverride, toRule } from '@/db';

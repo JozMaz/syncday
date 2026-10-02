@@ -31,7 +31,7 @@ extension GroupInvite {
 /// The link a share sheet sends. A custom scheme rather than a web URL because
 /// the app has no domain yet; swapping in a universal link later only changes
 /// this one function.
-public func inviteLink(_ token: String, scheme: String = "scheduler") -> String {
+public func inviteLink(_ token: String, scheme: String = "dayo") -> String {
     "\(scheme)://invite/\(token)"
 }
 

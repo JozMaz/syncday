@@ -1,5 +1,5 @@
 import { integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
-import type { ColorKey, ThemeId, ThemeMode, Weekday } from '@scheduler/core';
+import type { ColorKey, ThemeId, ThemeMode, Weekday } from '@dayo/core';
 import { boolean, syncColumns } from './columns';
 
 export const SETTINGS_ROW_ID = 'local';

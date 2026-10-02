@@ -1,4 +1,4 @@
-import type { HabitLog, LocalDate } from '@scheduler/core';
+import type { HabitLog, LocalDate } from '@dayo/core';
 import { and, desc, eq, gte, isNull, or } from 'drizzle-orm';
 import { db } from '../client';
 import { created, tombstoned } from '../mutation';

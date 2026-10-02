@@ -1,4 +1,4 @@
-import type { Frequency, Priority, Weekday } from '@scheduler/core';
+import type { Frequency, Priority, Weekday } from '@dayo/core';
 
 export interface SampleEvent {
   activity: string;

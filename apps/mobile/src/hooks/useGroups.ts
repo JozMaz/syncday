@@ -5,7 +5,7 @@ import {
   type Group,
   type GroupAccess,
   type GroupMember,
-} from '@scheduler/core';
+} from '@dayo/core';
 import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { useMemo } from 'react';
 import {

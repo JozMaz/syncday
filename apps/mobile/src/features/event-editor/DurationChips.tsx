@@ -1,4 +1,4 @@
-import { formatDuration } from '@scheduler/core';
+import { formatDuration } from '@dayo/core';
 import { ScrollView } from 'react-native';
 import { useTheme } from '@/theme';
 import { Pressable, Text } from '@/ui';

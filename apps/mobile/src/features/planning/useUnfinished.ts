@@ -1,4 +1,4 @@
-import { addDays, segmentsForDay, unfinishedOn, type LocalDate } from '@scheduler/core';
+import { addDays, segmentsForDay, unfinishedOn, type LocalDate } from '@dayo/core';
 import { useMemo } from 'react';
 import { useMarks, useOccurrences } from '@/hooks';
 

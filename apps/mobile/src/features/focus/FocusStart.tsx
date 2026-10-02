@@ -1,4 +1,4 @@
-import { continuousFocus, type FocusConfig } from '@scheduler/core';
+import { continuousFocus, type FocusConfig } from '@dayo/core';
 import { useState } from 'react';
 import { View } from 'react-native';
 import { t } from '@/i18n';

@@ -1,4 +1,4 @@
-import { COLOR_KEYS, type ColorKey } from '@scheduler/core';
+import { COLOR_KEYS, type ColorKey } from '@dayo/core';
 import { View } from 'react-native';
 import { rampFor, useTheme, type Scheme } from '@/theme';
 import { Icon } from './Icon';

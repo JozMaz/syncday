@@ -1,4 +1,4 @@
-# Scheduler
+# Dayo
 
 Day planner for iOS. Local-first SQLite, Hono API on Cloudflare Workers, Neon Postgres.
 
@@ -26,7 +26,7 @@ edits silently never reach the device.
 
 ## Backend
 
-Deployed at `https://scheduler-api.joz-maz-work.workers.dev` on Cloudflare
+Deployed at `https://dayo-api.joz-maz-work.workers.dev` on Cloudflare
 Workers. `wrangler deploy` from `apps/api` ships it.
 
 Secrets live on the Worker, never in the repo. `apps/api/.dev.vars.example`
@@ -64,10 +64,10 @@ local development and tests run against plain Postgres:
 
 ```bash
 cd apps/api
-pnpm db:setup      # once: initdb + create scheduler_dev and scheduler_test
+pnpm db:setup      # once: initdb + create dayo_dev and dayo_test
 pnpm db:start      # afterwards
 pnpm db:generate   # after changing the schema
-psql -h /tmp -p 55432 -U postgres -d scheduler_dev -f drizzle/0000_*.sql
+psql -h /tmp -p 55432 -U postgres -d dayo_dev -f drizzle/0000_*.sql
 ```
 
 Point the app at it with `EXPO_PUBLIC_API_URL=http://localhost:8787`.
@@ -79,9 +79,9 @@ pnpm test        # core domain, API sync protocol, symbol catalogue
 pnpm typecheck   # all three packages
 ```
 
-The API tests hit a real Postgres (`scheduler_test`) through Hono's
+The API tests hit a real Postgres (`dayo_test`) through Hono's
 `app.request`, so they exercise the sync protocol end to end without a server.
-Start the database first with `pnpm --filter @scheduler/api db:start`.
+Start the database first with `pnpm --filter @dayo/api db:start`.
 
 ## Layout
 

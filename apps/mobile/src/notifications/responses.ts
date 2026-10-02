@@ -1,4 +1,4 @@
-import { addDays, minuteOfDayIn, todayIn } from '@scheduler/core';
+import { addDays, minuteOfDayIn, todayIn } from '@dayo/core';
 import * as Notifications from 'expo-notifications';
 import { kv } from '@/storage/kv';
 import { findHabit, logHabit } from '@/db';

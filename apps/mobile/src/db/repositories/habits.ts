@@ -1,4 +1,4 @@
-import type { Habit, HabitAudience, HabitDraft } from '@scheduler/core';
+import type { Habit, HabitAudience, HabitDraft } from '@dayo/core';
 import { asc, eq, isNull } from 'drizzle-orm';
 import { db } from '../client';
 import { created, tombstoned, touched } from '../mutation';

@@ -1,4 +1,4 @@
-import { ACCOUNT_PROFILES, ACCOUNT_TYPES, type AccountType } from '@scheduler/core';
+import { ACCOUNT_PROFILES, ACCOUNT_TYPES, type AccountType } from '@dayo/core';
 import { t } from '@/i18n';
 import { useTheme } from '@/theme';
 import { Appear, Column, FilledButton } from '@/ui';

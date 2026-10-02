@@ -1,4 +1,4 @@
-import { hasErrors } from '@scheduler/core';
+import { hasErrors } from '@dayo/core';
 import { useCallback, useState } from 'react';
 import { ApiError, useSession, type Account } from '@/sync';
 

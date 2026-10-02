@@ -1,11 +1,11 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "scheduler-api",
+  "name": "dayo-api",
   "main": "src/index.ts",
   "compatibility_date": "2026-08-01",
   "compatibility_flags": ["nodejs_compat"],
   "r2_buckets": [
-    { "binding": "AVATARS", "bucket_name": "scheduler-avatars" }
+    { "binding": "AVATARS", "bucket_name": "dayo-avatars" }
   ],
   "observability": {
     "enabled": true

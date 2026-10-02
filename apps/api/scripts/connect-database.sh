@@ -10,7 +10,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-REPO=JozMaz/scheduler
+REPO=JozMaz/dayo
 
 printf 'Paste the Neon connection string and press Enter.\n'
 printf 'Use the direct string, not the one with -pooler in the host.\n\n> '
@@ -67,4 +67,4 @@ fi
 
 echo
 echo "Done. Check it with:"
-echo "  curl -s https://scheduler-api.joz-maz-work.workers.dev/v1/health"
+echo "  curl -s https://dayo-api.joz-maz-work.workers.dev/v1/health"

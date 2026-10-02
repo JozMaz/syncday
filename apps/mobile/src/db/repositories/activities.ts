@@ -1,4 +1,4 @@
-import { ACTIVITY_PRESETS, findEquivalentActivity, type Activity } from '@scheduler/core';
+import { ACTIVITY_PRESETS, findEquivalentActivity, type Activity } from '@dayo/core';
 import { and, asc, count, eq, inArray, isNotNull, isNull } from 'drizzle-orm';
 import { db } from '../client';
 import { created, tombstoned, touched } from '../mutation';

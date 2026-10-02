@@ -1,4 +1,4 @@
-import type { DetailScope } from '@scheduler/core';
+import type { DetailScope } from '@dayo/core';
 import { FormBlock, FormGroup, Section, Segmented } from '@/ui';
 
 interface Props {

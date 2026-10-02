@@ -1,4 +1,4 @@
-import { canManageGroup, canWriteEvents, type GroupAccess } from '@scheduler/core';
+import { canManageGroup, canWriteEvents, type GroupAccess } from '@dayo/core';
 import { and, eq, isNull } from 'drizzle-orm';
 import type { Database } from '../db/client';
 import { groupMembers, groups, type GroupRow } from '../db/schema';

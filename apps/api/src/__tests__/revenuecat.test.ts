@@ -1,4 +1,4 @@
-import { newId } from '@scheduler/core';
+import { newId } from '@dayo/core';
 import { eq } from 'drizzle-orm';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createDb } from '../db/client';
@@ -7,12 +7,12 @@ import { secretsMatch } from '../lib/revenuecat';
 import app from '../index';
 
 const DATABASE_URL =
-  process.env.TEST_DATABASE_URL ?? 'postgres://postgres@localhost:55432/scheduler_test';
+  process.env.TEST_DATABASE_URL ?? 'postgres://postgres@localhost:55432/dayo_test';
 
 const env = {
   DATABASE_URL,
   JWT_SECRET: 'test-secret',
-  APPLE_CLIENT_ID: 'com.josh.scheduler',
+  APPLE_CLIENT_ID: 'com.josh.Dayo',
   GOOGLE_CLIENT_IDS: 'test-google',
   REVENUECAT_WEBHOOK_AUTH: 'Bearer hook-secret',
   REVENUECAT_SECRET_KEY: 'sk_test',

@@ -3,7 +3,7 @@ import {
   isChecklistItemDone,
   type ChecklistItem,
   type LocalDate,
-} from '@scheduler/core';
+} from '@dayo/core';
 import {
   addChecklistItem,
   removeChecklistItem,

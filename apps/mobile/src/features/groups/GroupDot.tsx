@@ -1,4 +1,4 @@
-import { groupColour } from '@scheduler/core';
+import { groupColour } from '@dayo/core';
 import { View } from 'react-native';
 import { useTheme } from '@/theme';
 

@@ -1,4 +1,4 @@
-import { fullName, profileColour } from '@scheduler/core';
+import { fullName, profileColour } from '@dayo/core';
 import type { UserRow } from '../db/schema';
 
 export function fullNameOf(user: Pick<UserRow, 'firstName' | 'lastName'>): string | null {

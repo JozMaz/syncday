@@ -1,4 +1,4 @@
-import type { DetailScope, Frequency } from '@scheduler/core';
+import type { DetailScope, Frequency } from '@dayo/core';
 import { DetailScopePicker, DraftChecklist, NoteField } from '@/features/details';
 import { Section } from '@/ui';
 import type { DetailsLayer, EventDetailsState } from './useEventDetails';

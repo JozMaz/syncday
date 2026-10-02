@@ -1,4 +1,4 @@
-import { describeAccess, groupColour } from '@scheduler/core';
+import { describeAccess, groupColour } from '@dayo/core';
 import { useRouter } from 'expo-router';
 import { View } from 'react-native';
 import type { GroupSummary } from '@/hooks';

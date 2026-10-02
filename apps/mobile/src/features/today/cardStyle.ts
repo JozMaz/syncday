@@ -1,4 +1,4 @@
-import type { MarkOutcome, Priority } from '@scheduler/core';
+import type { MarkOutcome, Priority } from '@dayo/core';
 import { withAlpha } from '@/theme/color/oklch';
 import type { Ramp } from '@/theme/palette';
 

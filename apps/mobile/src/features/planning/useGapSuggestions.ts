@@ -1,4 +1,4 @@
-import { addDays, suggestForGap, type Gap, type LocalDate } from '@scheduler/core';
+import { addDays, suggestForGap, type Gap, type LocalDate } from '@dayo/core';
 import { useMemo } from 'react';
 import { useActivities, useOccurrences } from '@/hooks';
 

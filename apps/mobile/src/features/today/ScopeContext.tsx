@@ -1,4 +1,4 @@
-import { resolveScope, scopeTarget, type Scope } from '@scheduler/core';
+import { resolveScope, scopeTarget, type Scope } from '@dayo/core';
 import { kv } from '@/storage/kv';
 import { createContext, useContext, useMemo, useState, type ReactNode } from 'react';
 import { useGroups } from '@/hooks';

@@ -1,4 +1,4 @@
-import { displayName, initials, profileColour } from '@scheduler/core';
+import { displayName, initials, profileColour } from '@dayo/core';
 import { useRouter } from 'expo-router';
 import { t } from '@/i18n';
 import { accountProfile, avatarSource, useSession } from '@/sync';

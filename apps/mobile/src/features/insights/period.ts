@@ -1,4 +1,4 @@
-import { addDays, diffDays, startOfIsoWeek, type LocalDate } from '@scheduler/core';
+import { addDays, diffDays, startOfIsoWeek, type LocalDate } from '@dayo/core';
 
 export type Period = 'day' | 'week' | 'month';
 

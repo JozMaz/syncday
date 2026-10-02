@@ -59,16 +59,16 @@ describe('inviteExpiry', () => {
 
 describe('inviteLink', () => {
   it('builds a deep link the app can open', () => {
-    expect(inviteLink('abc123')).toBe('scheduler://invite/abc123');
+    expect(inviteLink('abc123')).toBe('dayo://invite/abc123');
   });
 });
 
 describe('inviteMessage', () => {
   it('names who is inviting when it knows', () => {
-    const text = inviteMessage('Family', 'scheduler://invite/x', 'Josh');
+    const text = inviteMessage('Family', 'dayo://invite/x', 'Josh');
     expect(text).toContain('Josh invited you');
     expect(text).toContain('Family');
-    expect(text).toContain('scheduler://invite/x');
+    expect(text).toContain('dayo://invite/x');
   });
 
   it('stays sensible when the inviter has no name yet', () => {

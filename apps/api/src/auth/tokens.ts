@@ -1,4 +1,4 @@
-import { newId } from '@scheduler/core';
+import { newId } from '@dayo/core';
 import { SignJWT, jwtVerify } from 'jose';
 
 const ACCESS_TTL_SECONDS = 15 * 60;

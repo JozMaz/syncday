@@ -1,4 +1,4 @@
-import { addDays, parseLocalDate, type LocalDate } from '@scheduler/core';
+import { addDays, parseLocalDate, type LocalDate } from '@dayo/core';
 import { useMemo } from 'react';
 import { View } from 'react-native';
 import Animated, {

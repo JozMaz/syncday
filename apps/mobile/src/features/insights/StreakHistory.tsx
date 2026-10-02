@@ -1,4 +1,4 @@
-import { addDays, progressOf, startOfIsoWeek, type LocalDate } from '@scheduler/core';
+import { addDays, progressOf, startOfIsoWeek, type LocalDate } from '@dayo/core';
 import { View } from 'react-native';
 import type { HabitDay } from '@/hooks';
 import { useTheme, withAlpha } from '@/theme';

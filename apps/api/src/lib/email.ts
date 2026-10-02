@@ -87,5 +87,5 @@ export function senderFor(env: {
   INVITE_FROM_EMAIL?: string;
 }): EmailSender {
   if (!env.RESEND_API_KEY) return noopSender;
-  return resendSender(env.RESEND_API_KEY, env.INVITE_FROM_EMAIL ?? 'invites@scheduler.app');
+  return resendSender(env.RESEND_API_KEY, env.INVITE_FROM_EMAIL ?? 'invites@dayo.app');
 }

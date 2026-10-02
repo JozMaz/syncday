@@ -1,4 +1,4 @@
-import type { MarkOutcome } from '@scheduler/core';
+import type { MarkOutcome } from '@dayo/core';
 
 export type EventAction =
   | 'done'

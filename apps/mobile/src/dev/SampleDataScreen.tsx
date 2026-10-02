@@ -7,7 +7,7 @@ import { Column, Text } from '@/ui';
 import { hasSampleData, removeSampleData, seedSampleData } from './seedSampleData';
 
 /**
- * `scheduler://dev/sample-data` loads the sample data in a development build,
+ * `dayo://dev/sample-data` loads the sample data in a development build,
  * so it can be triggered on a connected phone from the command line;
  * `?reset=1` replaces sample data loaded earlier.
  */

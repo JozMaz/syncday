@@ -1,4 +1,4 @@
-import { weekdayOf, type LocalDate } from '@scheduler/core';
+import { weekdayOf, type LocalDate } from '@dayo/core';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback } from 'react';
 import { Alert } from 'react-native';

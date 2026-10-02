@@ -4,7 +4,7 @@ import {
   profileColour,
   type ColorKey,
   type Profile,
-} from '@scheduler/core';
+} from '@dayo/core';
 import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { useMemo } from 'react';
 import { profilesQuery, toProfile } from '@/db';

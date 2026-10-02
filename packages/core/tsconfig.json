@@ -1,5 +1,5 @@
 {
-  "extends": "@scheduler/tsconfig/base.json",
+  "extends": "@dayo/tsconfig/base.json",
   "compilerOptions": {
     "outDir": "dist",
     "rootDir": "src"

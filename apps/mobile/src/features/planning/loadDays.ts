@@ -5,7 +5,7 @@ import {
   segmentsForDay,
   type DaySegment,
   type LocalDate,
-} from '@scheduler/core';
+} from '@dayo/core';
 import {
   activeMarksQuery,
   activeOverridesQuery,

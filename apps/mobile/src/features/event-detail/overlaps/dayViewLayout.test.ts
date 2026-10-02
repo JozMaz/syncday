@@ -1,4 +1,4 @@
-import type { DaySegment } from '@scheduler/core';
+import type { DaySegment } from '@dayo/core';
 import { describe, expect, it } from 'vitest';
 import { dayViewLayout } from './dayViewLayout';
 

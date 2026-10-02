@@ -1,4 +1,4 @@
-import { formatAmount, type LocalDate } from '@scheduler/core';
+import { formatAmount, type LocalDate } from '@dayo/core';
 import { ScrollView } from 'react-native';
 import { useSharedGoals } from '@/hooks';
 import { t } from '@/i18n';

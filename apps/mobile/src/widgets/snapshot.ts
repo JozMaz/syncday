@@ -11,7 +11,7 @@ import {
   type DaySegment,
   type Id,
   type Moment,
-} from '@scheduler/core';
+} from '@dayo/core';
 import {
   activeActivitiesQuery,
   activeOverridesQuery,

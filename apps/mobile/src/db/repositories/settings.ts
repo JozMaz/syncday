@@ -1,4 +1,4 @@
-import { DEFAULT_SETTINGS, deviceTimeZone, type UserSettings } from '@scheduler/core';
+import { DEFAULT_SETTINGS, deviceTimeZone, type UserSettings } from '@dayo/core';
 import { eq } from 'drizzle-orm';
 import { db } from '../client';
 import { created, touched } from '../mutation';

@@ -1,5 +1,5 @@
 {
-  "extends": "@scheduler/tsconfig/base.json",
+  "extends": "@dayo/tsconfig/base.json",
   "compilerOptions": {
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "jsx": "react-jsx",

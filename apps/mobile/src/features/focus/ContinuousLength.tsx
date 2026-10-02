@@ -1,4 +1,4 @@
-import { formatMinutes } from '@scheduler/core';
+import { formatMinutes } from '@dayo/core';
 import { t } from '@/i18n';
 import { FormBlock, Segmented } from '@/ui';
 

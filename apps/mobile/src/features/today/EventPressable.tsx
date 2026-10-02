@@ -1,4 +1,4 @@
-import type { Activity, ChecklistItem, DaySegment, MarkOutcome } from '@scheduler/core';
+import type { Activity, ChecklistItem, DaySegment, MarkOutcome } from '@dayo/core';
 import { t } from '@/i18n';
 import { useActionMenu } from '@/ui';
 import { EventCard } from './EventCard';

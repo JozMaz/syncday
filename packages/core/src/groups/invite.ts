@@ -33,7 +33,7 @@ export function isInviteUsable(
  * the app has no domain yet; swapping in a universal link later only changes
  * this one function.
  */
-export function inviteLink(token: string, scheme = 'scheduler'): string {
+export function inviteLink(token: string, scheme = 'dayo'): string {
   return `${scheme}://invite/${token}`;
 }
 

@@ -1,4 +1,4 @@
-import type { OccurrenceOverride, ScheduleRule } from '@scheduler/core';
+import type { OccurrenceOverride, ScheduleRule } from '@dayo/core';
 import type { occurrenceOverrides, scheduleRules } from '../db/schema';
 
 type Stamped = { createdAt: Date; updatedAt: Date; deletedAt: Date | null };

@@ -1,4 +1,4 @@
-import type { Group } from '@scheduler/core';
+import type { Group } from '@dayo/core';
 import { useRouter } from 'expo-router';
 import { Switch } from 'react-native';
 import { useGroups } from '@/hooks';

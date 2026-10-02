@@ -4,7 +4,7 @@ import {
   type Plan,
   type ThemeMode,
   type UserSettings,
-} from '@scheduler/core';
+} from '@dayo/core';
 import { createContext, useLayoutEffect, useMemo, type ReactNode } from 'react';
 import { Appearance, useColorScheme } from 'react-native';
 import type { Scheme } from './palette';

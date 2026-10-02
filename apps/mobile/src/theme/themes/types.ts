@@ -1,4 +1,4 @@
-import type { AccentKey, ThemeId } from '@scheduler/core';
+import type { AccentKey, ThemeId } from '@dayo/core';
 import type { Scheme } from '../palette';
 
 export interface NeutralColors {

@@ -1,4 +1,4 @@
-import { newId } from '@scheduler/core';
+import { newId } from '@dayo/core';
 
 export const nowIso = () => new Date().toISOString();
 

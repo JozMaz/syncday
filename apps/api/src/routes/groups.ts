@@ -1,4 +1,4 @@
-import { inviteExpiry, inviteLink, isEmail, newId, normaliseEmail } from '@scheduler/core';
+import { inviteExpiry, inviteLink, isEmail, newId, normaliseEmail } from '@dayo/core';
 import { and, eq, isNull } from 'drizzle-orm';
 import { Hono } from 'hono';
 import { z } from 'zod';
@@ -233,7 +233,7 @@ export const groupRoutes = new Hono<AppBindings>()
 
     const [inviter] = await db.select().from(users).where(eq(users.id, userId)).limit(1);
     const inviterName = inviter ? fullNameOf(inviter) : null;
-    const link = inviteLink(token, c.env.INVITE_LINK_SCHEME ?? 'scheduler');
+    const link = inviteLink(token, c.env.INVITE_LINK_SCHEME ?? 'dayo');
 
     inBackground(
       c,

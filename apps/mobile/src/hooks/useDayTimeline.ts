@@ -8,7 +8,7 @@ import {
   type LocalDate,
   type Moment,
   type Scope,
-} from '@scheduler/core';
+} from '@dayo/core';
 import { useMemo } from 'react';
 import { useOccurrences } from './useSchedule';
 

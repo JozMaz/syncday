@@ -57,16 +57,16 @@ struct InviteExpiryTests {
 
 struct InviteLinkTests {
     @Test func buildsADeepLinkTheAppCanOpen() {
-        #expect(inviteLink("abc123") == "scheduler://invite/abc123")
+        #expect(inviteLink("abc123") == "dayo://invite/abc123")
     }
 }
 
 struct InviteMessageTests {
     @Test func namesWhoIsInvitingWhenItKnows() {
-        let text = inviteMessage("Family", "scheduler://invite/x", from: "Josh")
+        let text = inviteMessage("Family", "dayo://invite/x", from: "Josh")
         #expect(text.contains("Josh invited you"))
         #expect(text.contains("Family"))
-        #expect(text.contains("scheduler://invite/x"))
+        #expect(text.contains("dayo://invite/x"))
     }
 
     @Test func staysSensibleWhenTheInviterHasNoNameYet() {

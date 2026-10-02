@@ -4,7 +4,7 @@ import { Alert } from 'react-native';
 import { t } from '@/i18n';
 import { useTheme } from '@/theme';
 import { Column, FormBlock, FormGroup, FormRow, FormScreen, Input, Section, Text } from '@/ui';
-import { canWriteEvents } from '@scheduler/core';
+import { canWriteEvents } from '@dayo/core';
 import { GroupActions } from './GroupActions';
 import { GroupHero } from './GroupHero';
 import { GroupToday } from './GroupToday';

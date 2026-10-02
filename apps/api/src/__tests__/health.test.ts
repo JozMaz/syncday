@@ -3,11 +3,11 @@ import app from '../index';
 import { rowsOf } from '../lib/health';
 
 const DATABASE_URL =
-  process.env.TEST_DATABASE_URL ?? 'postgres://postgres@localhost:55432/scheduler_test';
+  process.env.TEST_DATABASE_URL ?? 'postgres://postgres@localhost:55432/dayo_test';
 
 const base = {
   JWT_SECRET: 'test-secret',
-  APPLE_CLIENT_ID: 'com.josh.scheduler',
+  APPLE_CLIENT_ID: 'com.josh.Dayo',
   GOOGLE_CLIENT_IDS: 'test-google',
 };
 

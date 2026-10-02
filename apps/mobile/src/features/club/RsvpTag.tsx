@@ -1,4 +1,4 @@
-import type { LocalDate } from '@scheduler/core';
+import type { LocalDate } from '@dayo/core';
 import { useRsvpLookup } from '@/hooks';
 import { t } from '@/i18n';
 import { useTheme } from '@/theme';

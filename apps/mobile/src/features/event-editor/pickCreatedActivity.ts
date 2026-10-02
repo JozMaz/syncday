@@ -1,4 +1,4 @@
-import type { Activity } from '@scheduler/core';
+import type { Activity } from '@dayo/core';
 
 /**
  * The newest activity created after `handledAfter`, or null when there is none.

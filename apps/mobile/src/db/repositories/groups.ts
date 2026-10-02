@@ -1,4 +1,4 @@
-import type { Group, GroupMember, Profile } from '@scheduler/core';
+import type { Group, GroupMember, Profile } from '@dayo/core';
 import { and, eq, inArray, isNotNull, isNull, notInArray } from 'drizzle-orm';
 import { db } from '../client';
 import {

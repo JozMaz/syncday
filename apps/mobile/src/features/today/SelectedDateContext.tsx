@@ -1,4 +1,4 @@
-import { addDays, todayIn, type LocalDate } from '@scheduler/core';
+import { addDays, todayIn, type LocalDate } from '@dayo/core';
 import { createContext, useContext, useMemo, useState, type ReactNode } from 'react';
 import { useSettings } from '@/hooks';
 

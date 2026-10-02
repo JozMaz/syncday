@@ -4,7 +4,7 @@ import {
   occurrenceHistory,
   type OccurrenceHistory,
   type ScheduleRule,
-} from '@scheduler/core';
+} from '@dayo/core';
 import { useMemo } from 'react';
 import { useMarks, useNow, useScheduleSource, useSettings } from '@/hooks';
 

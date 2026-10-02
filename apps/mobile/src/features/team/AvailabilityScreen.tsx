@@ -1,4 +1,4 @@
-import { addDays, todayIn, type LocalDate } from '@scheduler/core';
+import { addDays, todayIn, type LocalDate } from '@dayo/core';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { ActivityIndicator } from 'react-native';

@@ -1,4 +1,4 @@
-import { formatDuration, type Activity, type ActivityTotal } from '@scheduler/core';
+import { formatDuration, type Activity, type ActivityTotal } from '@dayo/core';
 import { View } from 'react-native';
 import { useTheme } from '@/theme';
 import { Column, Icon, Row, ROW_INSET, Text } from '@/ui';

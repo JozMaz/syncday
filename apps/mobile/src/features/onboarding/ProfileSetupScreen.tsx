@@ -3,7 +3,7 @@ import {
   profileColour,
   validateProfile,
   type ProfileInput,
-} from '@scheduler/core';
+} from '@dayo/core';
 import { useRef, useState } from 'react';
 import type { TextInput } from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';

@@ -1,4 +1,4 @@
-import { formatDuration, formatRange, markOf, type NowSnapshot } from '@scheduler/core';
+import { formatDuration, formatRange, markOf, type NowSnapshot } from '@dayo/core';
 import { useActivities, useMarks, useSettings } from '@/hooks';
 import { useTheme } from '@/theme';
 import { t } from '@/i18n';

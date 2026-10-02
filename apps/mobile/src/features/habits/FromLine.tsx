@@ -1,4 +1,4 @@
-import type { Habit } from '@scheduler/core';
+import type { Habit } from '@dayo/core';
 import { useProfiles } from '@/hooks';
 import { t } from '@/i18n';
 import { useViewerId } from '@/sync';

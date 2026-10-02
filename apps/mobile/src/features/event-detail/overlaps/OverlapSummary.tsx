@@ -1,4 +1,4 @@
-import { formatDuration, mergeSpans } from '@scheduler/core';
+import { formatDuration, mergeSpans } from '@dayo/core';
 import { t } from '@/i18n';
 import { useTheme } from '@/theme';
 import { Text } from '@/ui';

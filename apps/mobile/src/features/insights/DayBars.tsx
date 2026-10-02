@@ -1,4 +1,4 @@
-import type { DayReview } from '@scheduler/core';
+import type { DayReview } from '@dayo/core';
 import { View } from 'react-native';
 import { useTheme } from '@/theme';
 import { Column, Row, Surface, Text } from '@/ui';

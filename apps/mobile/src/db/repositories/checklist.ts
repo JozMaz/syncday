@@ -5,7 +5,7 @@ import {
   type ChecklistDraft,
   type ChecklistItem,
   type LocalDate,
-} from '@scheduler/core';
+} from '@dayo/core';
 import { eq, inArray, isNull } from 'drizzle-orm';
 import { db } from '../client';
 import { created, tombstoned, touched } from '../mutation';

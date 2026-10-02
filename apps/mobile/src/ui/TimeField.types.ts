@@ -1,4 +1,4 @@
-import type { Minutes } from '@scheduler/core';
+import type { Minutes } from '@dayo/core';
 
 export interface TimeFieldProps {
   label: string;

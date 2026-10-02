@@ -1,4 +1,4 @@
-import type { GroupInvite } from '@scheduler/core';
+import type { GroupInvite } from '@dayo/core';
 import { useCallback, useEffect, useState } from 'react';
 import { Alert } from 'react-native';
 import { acceptInvite, declineInvite, isLimitError, pendingInvites, useSyncState } from '@/sync';

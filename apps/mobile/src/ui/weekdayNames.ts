@@ -3,7 +3,7 @@ import {
   WEEKDAY_MASK_WEEKDAYS,
   WEEKDAY_MASK_WEEKEND,
   type Weekday,
-} from '@scheduler/core';
+} from '@dayo/core';
 import { t } from '@/i18n';
 
 export const SHORT_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];

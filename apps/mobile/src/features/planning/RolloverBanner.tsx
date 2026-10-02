@@ -1,4 +1,4 @@
-import type { LocalDate } from '@scheduler/core';
+import type { LocalDate } from '@dayo/core';
 import { kv } from '@/storage/kv';
 import { useState } from 'react';
 import { useEntitlement } from '@/entitlements';

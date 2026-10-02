@@ -1,4 +1,4 @@
-import type { LocalDate, OccurrenceOverride, ScheduleRule } from '@scheduler/core';
+import type { LocalDate, OccurrenceOverride, ScheduleRule } from '@dayo/core';
 import { eq, isNull } from 'drizzle-orm';
 import { db } from '../client';
 import { created, tombstoned, touched } from '../mutation';

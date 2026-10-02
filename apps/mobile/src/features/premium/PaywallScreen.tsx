@@ -1,4 +1,4 @@
-import type { PremiumFeature } from '@scheduler/core';
+import type { PremiumFeature } from '@dayo/core';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useEntitlement } from '@/entitlements';
 import { useSession } from '@/sync';

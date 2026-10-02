@@ -1,4 +1,4 @@
-import { MINUTES_PER_DAY, type DaySegment } from '@scheduler/core';
+import { MINUTES_PER_DAY, type DaySegment } from '@dayo/core';
 import { View } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
 import { EventCard } from '@/features/today';

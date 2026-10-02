@@ -1,4 +1,4 @@
-import { commonFreeSlots, formatRange, type LocalDate } from '@scheduler/core';
+import { commonFreeSlots, formatRange, type LocalDate } from '@dayo/core';
 import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { ScrollView } from 'react-native';

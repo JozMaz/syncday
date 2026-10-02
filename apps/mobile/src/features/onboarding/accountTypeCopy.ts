@@ -1,4 +1,4 @@
-import type { AccountType } from '@scheduler/core';
+import type { AccountType } from '@dayo/core';
 import type { TranslationKey } from '@/i18n';
 
 export interface TypeFeature {

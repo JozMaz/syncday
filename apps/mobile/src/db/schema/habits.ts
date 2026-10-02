@@ -1,5 +1,5 @@
 import { index, integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
-import type { ColorKey, HabitKind, HabitUnit } from '@scheduler/core';
+import type { ColorKey, HabitKind, HabitUnit } from '@dayo/core';
 import { boolean, sharedColumns, syncColumns } from './columns';
 
 export const habits = sqliteTable('habits', {

@@ -1,4 +1,4 @@
-import type { Activity } from '@scheduler/core';
+import type { Activity } from '@dayo/core';
 import { useCallback } from 'react';
 import { Alert } from 'react-native';
 import { activityUsage, deleteActivity } from '@/db';

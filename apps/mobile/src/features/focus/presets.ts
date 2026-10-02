@@ -1,4 +1,4 @@
-import type { FocusConfig } from '@scheduler/core';
+import type { FocusConfig } from '@dayo/core';
 
 export const FOCUS_PRESETS: readonly { id: string; label: string; config: FocusConfig }[] = [
   { id: 'classic', label: '25 / 5', config: { focusMin: 25, breakMin: 5, longBreakMin: 15, rounds: 4 } },

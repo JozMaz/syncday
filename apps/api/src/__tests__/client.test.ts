@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createDb, isNeonUrl, shouldReuseClient } from '../db/client';
 
-const LOCAL = 'postgres://postgres@localhost:55432/scheduler_test';
+const LOCAL = 'postgres://postgres@localhost:55432/dayo_test';
 const NEON = 'postgres://user:pw@ep-cool-name-123.eu-central-1.aws.neon.tech/main';
 
 describe('isNeonUrl', () => {

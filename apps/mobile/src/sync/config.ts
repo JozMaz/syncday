@@ -1,7 +1,7 @@
 import { NativeModules } from 'react-native';
 
 const API_PORT = 8787;
-const DEPLOYED_API_URL = 'https://scheduler-api.joz-maz-work.workers.dev';
+const DEPLOYED_API_URL = 'https://dayo-api.joz-maz-work.workers.dev';
 
 /**
  * In development the API runs on the machine serving the bundle, so a phone

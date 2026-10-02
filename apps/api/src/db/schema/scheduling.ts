@@ -10,7 +10,7 @@ import type {
   RsvpAnswer,
   ThemeId,
   ThemeMode,
-} from '@scheduler/core';
+} from '@dayo/core';
 import { syncColumns } from './columns';
 import { groups } from './groups';
 import { users } from './users';

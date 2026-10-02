@@ -1,4 +1,4 @@
-import { overlapWindow, type Activity, type DaySegment, type LocalDate, type OverlapWindow } from '@scheduler/core';
+import { overlapWindow, type Activity, type DaySegment, type LocalDate, type OverlapWindow } from '@dayo/core';
 import { useMemo } from 'react';
 import { useActivities, useDayTimeline } from '@/hooks';
 import { t } from '@/i18n';

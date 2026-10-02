@@ -1,4 +1,4 @@
-import type { ColorKey, ThemeId } from '@scheduler/core';
+import type { ColorKey, ThemeId } from '@dayo/core';
 import { withAlpha } from './color/oklch';
 import { rampFor, type Ramp, type Scheme } from './palette';
 import { themeById, type NeutralColors } from './themes';

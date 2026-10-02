@@ -1,4 +1,4 @@
-import { isChecklistItemDone, type ChecklistItem, type LocalDate } from '@scheduler/core';
+import { isChecklistItemDone, type ChecklistItem, type LocalDate } from '@dayo/core';
 import { View } from 'react-native';
 import { useTheme } from '@/theme';
 import { Column, Icon, Row, Text } from '@/ui';

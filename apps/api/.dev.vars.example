@@ -1,5 +1,5 @@
 # Copy to .dev.vars and fill in. Never committed.
-DATABASE_URL=postgres://postgres@localhost:55432/scheduler_dev
+DATABASE_URL=postgres://postgres@localhost:55432/dayo_dev
 JWT_SECRET=change-me
 # The bundle id Sign in with Apple tokens are issued for (comma-separated if more than one).
 APPLE_CLIENT_ID=com.josh.Dayo

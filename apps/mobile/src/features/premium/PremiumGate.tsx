@@ -1,4 +1,4 @@
-import type { PremiumFeature } from '@scheduler/core';
+import type { PremiumFeature } from '@dayo/core';
 import type { ReactNode } from 'react';
 import { useEntitlement } from '@/entitlements';
 import { LockedRow } from './LockedRow';

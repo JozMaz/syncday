@@ -1,4 +1,4 @@
-import { addDays, weekdayOf, type LocalDate } from '@scheduler/core';
+import { addDays, weekdayOf, type LocalDate } from '@dayo/core';
 import type { SampleEvent } from './sampleWeek';
 
 /** A stable coin flip per key, so reseeding draws the same history. */

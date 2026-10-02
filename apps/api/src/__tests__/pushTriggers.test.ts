@@ -1,4 +1,4 @@
-import { newId } from '@scheduler/core';
+import { newId } from '@dayo/core';
 import { exportPKCS8, generateKeyPair } from 'jose';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { signAccessToken } from '../auth/tokens';
@@ -16,7 +16,7 @@ import {
 import app from '../index';
 
 const DATABASE_URL =
-  process.env.TEST_DATABASE_URL ?? 'postgres://postgres@localhost:55432/scheduler_test';
+  process.env.TEST_DATABASE_URL ?? 'postgres://postgres@localhost:55432/dayo_test';
 
 const env: Record<string, string> = {
   DATABASE_URL,

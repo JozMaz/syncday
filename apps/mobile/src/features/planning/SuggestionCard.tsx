@@ -1,4 +1,4 @@
-import { formatRange, type Activity, type GapSuggestion } from '@scheduler/core';
+import { formatRange, type Activity, type GapSuggestion } from '@dayo/core';
 import { View } from 'react-native';
 import { t } from '@/i18n';
 import { useTheme } from '@/theme';

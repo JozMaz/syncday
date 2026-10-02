@@ -1,4 +1,4 @@
-import type { ScheduleRule } from '@scheduler/core';
+import type { ScheduleRule } from '@dayo/core';
 import { minutesOf } from './sampleDays';
 import { SAMPLE_GROUPS } from './sampleGroups';
 import { SAMPLE_WEEK } from './sampleWeek';

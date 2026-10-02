@@ -1,4 +1,4 @@
-import type { DaySegment } from '@scheduler/core';
+import type { DaySegment } from '@dayo/core';
 import { useActivities, useGroups } from '@/hooks';
 import { t } from '@/i18n';
 import { conflictLabel } from './conflictLabel';

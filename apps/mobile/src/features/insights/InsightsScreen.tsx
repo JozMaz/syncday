@@ -1,7 +1,7 @@
-import { dailyAverage, formatDuration, summariseByActivity } from '@scheduler/core';
+import { dailyAverage, formatDuration, summariseByActivity } from '@dayo/core';
 import { useMemo, useState } from 'react';
 import { useActivities, useOccurrences, useSettings } from '@/hooks';
-import { todayIn } from '@scheduler/core';
+import { todayIn } from '@dayo/core';
 import { useTheme } from '@/theme';
 import { Column, FormGroup, FormRow, FormScreen, ROW_INSET, Section, Segmented, Text } from '@/ui';
 import { ActivityBar } from './ActivityBar';

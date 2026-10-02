@@ -1,4 +1,4 @@
-import type { AccountType } from '@scheduler/core';
+import type { AccountType } from '@dayo/core';
 import { Stack, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { t } from '@/i18n';

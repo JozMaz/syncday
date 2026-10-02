@@ -1,4 +1,4 @@
-import { formatMinutes } from '@scheduler/core';
+import { formatMinutes } from '@dayo/core';
 import { View } from 'react-native';
 import { useTheme } from '@/theme';
 import { Text } from '@/ui';

@@ -1,4 +1,4 @@
-import type { LocalDate } from '@scheduler/core';
+import type { LocalDate } from '@dayo/core';
 import { and, gte, isNull } from 'drizzle-orm';
 import { db } from '../client';
 import { created } from '../mutation';

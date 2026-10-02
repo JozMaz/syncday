@@ -1,4 +1,4 @@
-import { normaliseEmail } from '@scheduler/core';
+import { normaliseEmail } from '@dayo/core';
 import { authedRequest, request } from './client';
 import type { Account } from './session';
 

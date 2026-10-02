@@ -1,4 +1,4 @@
-import { formatRange, mergeSpans } from '@scheduler/core';
+import { formatRange, mergeSpans } from '@dayo/core';
 import { View } from 'react-native';
 import { useTheme } from '@/theme';
 import { Pressable, Text } from '@/ui';

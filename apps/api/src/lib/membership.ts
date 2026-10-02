@@ -1,4 +1,4 @@
-import { accessLookup, type AccessLookup, type GroupAccess } from '@scheduler/core';
+import { accessLookup, type AccessLookup, type GroupAccess } from '@dayo/core';
 import { and, eq, isNull } from 'drizzle-orm';
 import type { Database } from '../db/client';
 import { groupMembers, groups } from '../db/schema';

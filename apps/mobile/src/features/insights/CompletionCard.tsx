@@ -1,4 +1,4 @@
-import { formatDuration, type PeriodReview } from '@scheduler/core';
+import { formatDuration, type PeriodReview } from '@dayo/core';
 import { t } from '@/i18n';
 import { useTheme } from '@/theme';
 import { Column, Icon, Ring, Row, Surface, Text } from '@/ui';

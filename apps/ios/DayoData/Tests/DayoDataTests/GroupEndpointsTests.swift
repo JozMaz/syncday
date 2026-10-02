@@ -93,7 +93,7 @@ struct GroupEndpointsTests {
             if request.method == "POST" {
                 return (201, [
                     "invite": ["id": "i1", "email": "bo@example.com", "role": "member", "expiresAt": "2026-10-15T10:00:00.000Z"],
-                    "link": "scheduler://invite/tok", "emailed": false, "groupName": "Club", "invitedByName": NSNull(),
+                    "link": "dayo://invite/tok", "emailed": false, "groupName": "Club", "invitedByName": NSNull(),
                 ])
             }
             return (200, ["invites": [[
@@ -108,7 +108,7 @@ struct GroupEndpointsTests {
         #expect(call(server.requests[0]) == "POST /v1/groups/g1/invites")
         #expect(server.requests[0].body?["email"] as? String == "bo@example.com")
         #expect(server.requests[0].body?["role"] as? String == "member")
-        #expect(created.link == "scheduler://invite/tok")
+        #expect(created.link == "dayo://invite/tok")
         #expect(created.invitedByName == nil)
         #expect(!created.emailed)
         #expect(call(server.requests[1]) == "GET /v1/groups/g1/invites")

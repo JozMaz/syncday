@@ -5,7 +5,7 @@ import {
   validateProfile,
   type ColorKey,
   type ProfileInput,
-} from '@scheduler/core';
+} from '@dayo/core';
 import { Stack } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import type { TextInput } from 'react-native';

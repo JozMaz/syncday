@@ -1,4 +1,4 @@
-import { COLOR_KEYS, findActivityNamed, formatDuration, type ColorKey } from '@scheduler/core';
+import { COLOR_KEYS, findActivityNamed, formatDuration, type ColorKey } from '@dayo/core';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Switch, View } from 'react-native';

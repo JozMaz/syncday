@@ -1,4 +1,4 @@
-import { ACCOUNT_PROFILES } from '@scheduler/core';
+import { ACCOUNT_PROFILES } from '@dayo/core';
 import { useRouter } from 'expo-router';
 import { View } from 'react-native';
 import { TYPE_COPY } from '@/features/onboarding/accountTypeCopy';

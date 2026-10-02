@@ -5,7 +5,7 @@ import {
   type ChecklistItem,
   type DaySegment,
   type MarkOutcome,
-} from '@scheduler/core';
+} from '@dayo/core';
 import { View } from 'react-native';
 import { glow, useTheme, withAlpha } from '@/theme';
 import { t } from '@/i18n';

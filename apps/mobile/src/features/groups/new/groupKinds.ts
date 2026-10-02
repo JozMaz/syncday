@@ -1,4 +1,4 @@
-import type { AccountType, EventPolicy } from '@scheduler/core';
+import type { AccountType, EventPolicy } from '@dayo/core';
 
 export { createGroupSetup } from '../createGroupSetup';
 

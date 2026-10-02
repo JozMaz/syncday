@@ -1,4 +1,4 @@
-import type { HistoryState, ScheduleRule } from '@scheduler/core';
+import type { HistoryState, ScheduleRule } from '@dayo/core';
 import { View } from 'react-native';
 import { t } from '@/i18n';
 import { useTheme, type Ramp } from '@/theme';

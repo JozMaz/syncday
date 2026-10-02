@@ -1,4 +1,4 @@
-import { formatRange, type GapSuggestion, type LocalDate } from '@scheduler/core';
+import { formatRange, type GapSuggestion, type LocalDate } from '@dayo/core';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { createRule } from '@/db';
 import { t } from '@/i18n';

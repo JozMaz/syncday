@@ -1,4 +1,4 @@
-import type { Plan } from '@scheduler/core';
+import type { Plan } from '@dayo/core';
 import Purchases, { type CustomerInfo } from 'react-native-purchases';
 
 const API_KEY = process.env.EXPO_PUBLIC_REVENUECAT_IOS_KEY;

@@ -1,4 +1,4 @@
-import { ACCOUNT_PROFILES, type AccountType } from '@scheduler/core';
+import { ACCOUNT_PROFILES, type AccountType } from '@dayo/core';
 import { kv } from '@/storage/kv';
 import { useState } from 'react';
 import { createGroupSetup, DEFAULT_POLICY } from '@/features/groups/new/groupKinds';

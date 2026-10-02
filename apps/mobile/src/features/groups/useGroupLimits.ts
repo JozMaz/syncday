@@ -1,4 +1,4 @@
-import { canCreateGroup, groupLimits } from '@scheduler/core';
+import { canCreateGroup, groupLimits } from '@dayo/core';
 import { useEntitlement } from '@/entitlements';
 import { useGroups } from '@/hooks';
 

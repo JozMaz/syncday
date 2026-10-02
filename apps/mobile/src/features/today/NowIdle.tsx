@@ -1,4 +1,4 @@
-import type { NowSnapshot } from '@scheduler/core';
+import type { NowSnapshot } from '@dayo/core';
 import { t } from '@/i18n';
 import { useTheme } from '@/theme';
 import { Column, Icon, Row, Text } from '@/ui';

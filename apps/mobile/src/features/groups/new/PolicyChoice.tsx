@@ -1,4 +1,4 @@
-import { EVENT_POLICIES, type EventPolicy } from '@scheduler/core';
+import { EVENT_POLICIES, type EventPolicy } from '@dayo/core';
 import type { TranslationKey } from '@/i18n';
 import { t } from '@/i18n';
 import { useTheme } from '@/theme';

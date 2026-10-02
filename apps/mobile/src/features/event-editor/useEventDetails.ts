@@ -4,7 +4,7 @@ import {
   type DetailScope,
   type Frequency,
   type LocalDate,
-} from '@scheduler/core';
+} from '@dayo/core';
 import { useCallback, useEffect, useState } from 'react';
 import {
   getOverrideNotes,

@@ -1,4 +1,4 @@
-import { isEmail } from '@scheduler/core';
+import { isEmail } from '@dayo/core';
 import { useState } from 'react';
 import { t } from '@/i18n';
 import { forgotPassword } from '@/sync';

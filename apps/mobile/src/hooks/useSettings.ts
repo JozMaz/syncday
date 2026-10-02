@@ -1,4 +1,4 @@
-import type { UserSettings } from '@scheduler/core';
+import type { UserSettings } from '@dayo/core';
 import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { useMemo } from 'react';
 import { FALLBACK_SETTINGS, settingsQuery, toSettings } from '@/db';

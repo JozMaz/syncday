@@ -1,4 +1,4 @@
-import type { Activity } from '@scheduler/core';
+import type { Activity } from '@dayo/core';
 
 export interface ActivityListProps {
   activities: readonly Activity[];

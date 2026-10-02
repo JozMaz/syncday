@@ -1,4 +1,4 @@
-import { HABIT_PRESETS, type HabitDraft } from '@scheduler/core';
+import { HABIT_PRESETS, type HabitDraft } from '@dayo/core';
 import { ScrollView } from 'react-native';
 import { useTheme } from '@/theme';
 import { Icon, Pressable, Row, Text } from '@/ui';

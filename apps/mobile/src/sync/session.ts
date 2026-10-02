@@ -1,4 +1,4 @@
-import type { AccountType, ColorKey, Profile } from '@scheduler/core';
+import type { AccountType, ColorKey, Profile } from '@dayo/core';
 import Storage from 'expo-sqlite/kv-store';
 
 export interface Account {

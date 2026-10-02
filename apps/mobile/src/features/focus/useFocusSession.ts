@@ -6,7 +6,7 @@ import {
   skipFocus,
   startFocus,
   type FocusConfig,
-} from '@scheduler/core';
+} from '@dayo/core';
 import { useCallback, useEffect, useSyncExternalStore } from 'react';
 import { AppState } from 'react-native';
 import { mirrorFocus, recordFocus } from './focusEffects';

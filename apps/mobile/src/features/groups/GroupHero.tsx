@@ -1,4 +1,4 @@
-import { groupColour, type Group } from '@scheduler/core';
+import { groupColour, type Group } from '@dayo/core';
 import { View } from 'react-native';
 import { useProfiles } from '@/hooks';
 import { t } from '@/i18n';

@@ -1,4 +1,4 @@
-import type { HabitAudience } from '@scheduler/core';
+import type { HabitAudience } from '@dayo/core';
 import { ScrollView } from 'react-native';
 import { useGroups, useProfiles } from '@/hooks';
 import { t } from '@/i18n';

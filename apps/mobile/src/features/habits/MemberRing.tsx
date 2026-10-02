@@ -1,4 +1,4 @@
-import { formatAmount, type Habit, type MemberProgress } from '@scheduler/core';
+import { formatAmount, type Habit, type MemberProgress } from '@dayo/core';
 import { useProfiles } from '@/hooks';
 import { useTheme } from '@/theme';
 import { Avatar, Column, Ring, Text } from '@/ui';
