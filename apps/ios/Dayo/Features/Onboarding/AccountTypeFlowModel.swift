@@ -1,0 +1,61 @@
+import DayoCore
+import DayoData
+import Foundation
+import Observation
+
+/// The type is saved on the server as soon as it is chosen, but the account is
+/// only handed to the session at the very end, so the gate stays up until the
+/// last step is through.
+@Observable
+final class AccountTypeFlowModel {
+    enum Step { case type, group, pro }
+
+    var type: AccountType
+    private(set) var step = Step.type
+    private(set) var isBusy = false
+    private(set) var error: String?
+    private var saved: Account?
+
+    init(type: AccountType?) {
+        self.type = type ?? .personal
+    }
+
+    func chooseType(_ environment: AppEnvironment) async {
+        await attempt {
+            saved = try await environment.accountEndpoints.updateProfile(ProfilePatch(accountType: type))
+            step = type.profile.createsGroup ? .group : .pro
+        }
+    }
+
+    func createGroup(_ setup: GroupSetup, _ environment: AppEnvironment) async {
+        let service = GroupSetupService(groups: environment.groupEndpoints, database: environment.database)
+        await attempt {
+            try await service.create(setup, startDate: today(in: .current)) { invite in
+                await ShareSheet.present(inviteMessage(invite.groupName, invite.link, from: invite.invitedByName))
+            }
+            step = .pro
+        }
+    }
+
+    func skipGroup() {
+        error = nil
+        step = .pro
+    }
+
+    func finish(_ session: Session) {
+        if let saved { session.adopt(saved) }
+    }
+
+    private func attempt(_ action: () async throws -> Void) async {
+        isBusy = true
+        error = nil
+        defer { isBusy = false }
+        do {
+            try await action()
+        } catch let failure as APIError where failure.limitCode != nil {
+            error = String(localized: "Free includes one group of up to 3 people. Pro lifts the limit.")
+        } catch {
+            self.error = error.userMessage
+        }
+    }
+}
