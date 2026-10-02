@@ -38,12 +38,20 @@ struct AccountTypeCard: View {
                             FeatureLine(feature.text, symbol: feature.symbol, tint: Color(ramp.text), pro: feature.isPro)
                         }
                     }
-                    .transition(.opacity.animation(.easeOut(duration: 0.22).delay(0.08)))
+                    .transition(
+                        .asymmetric(
+                            insertion: .opacity.animation(.easeOut(duration: 0.2).delay(0.18)),
+                            removal: .opacity.animation(.easeIn(duration: 0.1))
+                        )
+                    )
                 }
             }
             .multilineTextAlignment(.leading)
             .padding(Spacing.lg)
             .background(isSelected ? Color(ramp.soft) : theme.surface, in: .rect(cornerRadius: Radius.xl))
+            // Clipped to the card, so lines added as it opens never show past
+            // an edge that is still growing.
+            .clipShape(.rect(cornerRadius: Radius.xl))
             .overlay {
                 RoundedRectangle(cornerRadius: Radius.xl)
                     .strokeBorder(isSelected ? Color(ramp.base) : theme.separator, lineWidth: isSelected ? 2 : 1)

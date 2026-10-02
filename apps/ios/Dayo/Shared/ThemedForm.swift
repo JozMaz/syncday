@@ -8,7 +8,8 @@ extension View {
     }
 
     /// The rows of a Form section on the theme's surface, so themes such as
-    /// Paper read the same inside a Form as on a card.
+    /// Paper read the same inside a Form as on a card. Separators stay the
+    /// system's translucent hairline, which sits lightly on any surface.
     func themedRows() -> some View {
         modifier(ThemedRows())
     }
@@ -31,6 +32,6 @@ private struct ThemedRows: ViewModifier {
     @Environment(\.theme) private var theme
 
     func body(content: Content) -> some View {
-        content.listRowBackground(theme.surface).listRowSeparatorTint(theme.separator)
+        content.listRowBackground(theme.surface)
     }
 }

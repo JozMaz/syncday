@@ -1,5 +1,6 @@
 import DayoCore
 import DayoData
+import DayoUI
 import SwiftUI
 
 /// The editor's sections, in the order the old app laid them out: the card as
@@ -17,10 +18,14 @@ struct EventEditorFields: View {
     var body: some View {
         let draft = model.draft
         Form {
+            // A header rather than a row: rows are clipped to the section's
+            // rounded corners, which cut into the time rail and the card.
             Section {
+            } header: {
                 EditorPreview(draft: draft, activity: activities.first { $0.id == draft.activityId })
+                    .textCase(nil)
+                    .padding(.vertical, Spacing.sm)
             }
-            .bareRow()
 
             SharedWithField(groupId: draft.groupId, select: model.setGroup)
             if let groupId = draft.groupId {
