@@ -1,10 +1,18 @@
+import DayoCore
+import DayoUI
 import SwiftUI
 
 struct InsightsScreen: View {
+    @Environment(\.theme) private var theme
+    @State private var period = InsightsPeriod.week
+
     var body: some View {
         NavigationStack {
-            ContentUnavailableView("Insights are on their way", systemImage: "chart.bar")
-                .navigationTitle("Insights")
+            TimelineView(.everyMinute) { context in
+                InsightsList(period: $period, today: today(in: .current, now: context.date))
+            }
+            .background(theme.bg)
+            .navigationTitle("Insights")
         }
     }
 }

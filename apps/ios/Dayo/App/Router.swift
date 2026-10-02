@@ -38,12 +38,13 @@ struct FillGapSeed: Hashable {
     var groupId: Id?
 }
 
-/// A focus round started from what is on now.
+/// A focus round started from an event: what is on now, or one opened from its
+/// detail, which has no end to run up to.
 struct FocusSeed: Hashable {
     var ruleId: Id
-    var activityId: Id
+    var activityId: Id?
     var title: String
-    var endsAt: Date
+    var endsAt: Date?
 }
 
 @Observable
