@@ -8,7 +8,7 @@ struct AuthHeader: View {
     var body: some View {
         VStack(spacing: Spacing.lg) {
             Image(systemName: "calendar.day.timeline.left")
-                .font(.system(size: 30, weight: .semibold))
+                .font(.system(size: 32, weight: .semibold))
                 .foregroundStyle(theme.accentText)
                 .frame(width: 64, height: 64)
                 .background(theme.accentSoft, in: .rect(cornerRadius: Radius.lg))

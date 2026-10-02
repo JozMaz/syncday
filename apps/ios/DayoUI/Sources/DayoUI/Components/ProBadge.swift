@@ -7,7 +7,7 @@ public struct ProBadge: View {
 
     public var body: some View {
         HStack(spacing: 3) {
-            Image(systemName: "crown.fill").font(.system(size: 10))
+            Image(systemName: "crown.fill").font(.system(size: 10, weight: .semibold))
             Text("PRO").font(.caption2.weight(.bold))
         }
         .foregroundStyle(theme.accentText)

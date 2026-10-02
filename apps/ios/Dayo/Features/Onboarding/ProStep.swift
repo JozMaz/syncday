@@ -22,7 +22,9 @@ struct ProStep: View {
                         .appear(index: index, stagger: 0.08)
                 }
             }
-            .glassCard()
+            .padding(Spacing.lg)
+            .background(theme.surface, in: .rect(cornerRadius: Radius.xl))
+            .environment(\.theme, theme.accented(type.profile.color))
         } footer: {
             FilledButton("See Pro plans", action: onTryPro)
                 .environment(\.theme, theme.accented(type.profile.color))

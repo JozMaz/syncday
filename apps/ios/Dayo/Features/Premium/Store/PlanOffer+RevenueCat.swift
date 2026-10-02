@@ -1,4 +1,5 @@
 import DayoCore
+import Foundation
 import RevenueCat
 
 extension PlanOffer {
@@ -13,7 +14,7 @@ extension PlanOffer {
             price: product.price,
             priceString: product.localizedPriceString,
             currencyCode: product.currencyCode,
-            pricePerMonthString: product.localizedPricePerMonth,
+            priceLocale: product.priceFormatter?.locale ?? .current,
             freeTrial: intro.map { BillingPeriod($0.subscriptionPeriod) }
         )
     }

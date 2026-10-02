@@ -18,7 +18,7 @@ struct PaywallHero: View {
     var body: some View {
         VStack(spacing: Spacing.sm) {
             Image(systemName: "crown.fill")
-                .font(.system(size: 38))
+                .font(.system(size: 38, weight: .semibold))
                 .foregroundStyle(theme.onAccent)
                 .symbolMotion(.bounce)
                 .frame(width: 84, height: 84)

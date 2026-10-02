@@ -18,6 +18,7 @@ struct OnboardingCard<Content: View>: View {
                         .textVariant(.body)
                         .foregroundStyle(theme.text)
                         .padding(.horizontal, Spacing.lg)
+                        .padding(.vertical, Spacing.sm)
                         .frame(minHeight: 48)
                 }
             }

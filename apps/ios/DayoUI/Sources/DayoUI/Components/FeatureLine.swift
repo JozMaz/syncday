@@ -17,7 +17,7 @@ public struct FeatureLine: View {
 
     public var body: some View {
         HStack(spacing: Spacing.sm) {
-            Image(systemName: symbol).font(.system(size: 14)).foregroundStyle(tint).frame(width: 20)
+            Image(systemName: symbol).font(.system(size: 14, weight: .semibold)).foregroundStyle(tint).frame(width: 20)
             Text(text).textVariant(.callout).foregroundStyle(theme.text).frame(maxWidth: .infinity, alignment: .leading)
             if pro { ProBadge() }
         }

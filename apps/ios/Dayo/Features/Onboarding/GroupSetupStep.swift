@@ -49,7 +49,6 @@ struct GroupSetupStep: View {
             if type == .group {
                 OnboardingCard {
                     Toggle("Add practice every Tue and Thu at 18:00", isOn: $practice)
-                        .tint(Color(theme.ramp(type.profile.color).base))
                 }
             }
             InviteFields(emails: $emails)
@@ -61,6 +60,7 @@ struct GroupSetupStep: View {
             TextLink("Skip for now", emphasis: .quiet, action: onSkip)
                 .disabled(isBusy)
         }
+        .tint(Color(theme.ramp(type.profile.color).base))
         .animation(.snappy, value: error)
         .onAppear { isNameFocused = true }
     }

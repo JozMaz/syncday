@@ -21,7 +21,7 @@ struct PurchaseSection: View {
 
     var body: some View {
         Group {
-            if !entitlements.store.isEnabled {
+            if !entitlements.store.isEnabled && demoOffers == nil {
                 FilledButton("Coming soon") {}.disabled(true)
             } else {
                 switch phase {
@@ -33,6 +33,7 @@ struct PurchaseSection: View {
                         PurchaseLinks(actions: actions)
                     }
                     .transition(.opacity)
+                    .id("end")
                 case .unavailable(let message):
                     Text(message ?? String(localized: "Plans are unavailable right now. Try again later."))
                         .textVariant(.caption)
@@ -46,7 +47,21 @@ struct PurchaseSection: View {
         .task { await load() }
     }
 
+    private var demoOffers: [PlanOffer]? {
+        #if DEBUG
+        DemoPlans.offers
+        #else
+        nil
+        #endif
+    }
+
     private func load() async {
+        #if DEBUG
+        if let demoOffers {
+            phase = .loaded(demoOffers, eligible: DemoPlans.eligible)
+            return
+        }
+        #endif
         guard entitlements.store.isEnabled else { return }
         do {
             let offers = try await entitlements.store.offers()

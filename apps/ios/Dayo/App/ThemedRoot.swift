@@ -29,6 +29,7 @@ struct ThemedRoot<Content: View>: View {
         content
             .environment(\.theme, theme)
             .tint(theme.accent)
+            .background(WindowTint(color: theme.accent))
             .preferredColorScheme(settings.themeMode == .system ? nil : (scheme == .dark ? .dark : .light))
             .task(id: session.account?.id) {
                 do {

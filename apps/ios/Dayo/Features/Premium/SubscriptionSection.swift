@@ -21,7 +21,7 @@ struct SubscriptionSection: View {
             if !entitlements.isPro {
                 ActionRow("Upgrade to Pro") { router.present(.paywall(nil)) } trailing: {
                     Image(systemName: "crown.fill")
-                        .font(.system(size: 15))
+                        .font(.system(size: 15, weight: .semibold))
                         .foregroundStyle(theme.accent)
                         .symbolMotion(.bounce)
                 }
@@ -30,11 +30,11 @@ struct SubscriptionSection: View {
                 if entitlements.isPro {
                     ActionRow("Manage subscription") { isManaging = true }
                 }
-                Button("Restore purchases") {
+                ActionRow("Restore purchases", showsChevron: false) {
                     Task { _ = await actions.restore(store: entitlements.store, session: session) }
                 }
                 .disabled(actions.isBusy)
-                RedeemCodeButton()
+                RedeemCodeButton(asRow: true)
             }
         }
         .themedRows()

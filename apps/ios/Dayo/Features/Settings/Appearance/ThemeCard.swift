@@ -33,7 +33,7 @@ struct ThemeCard: View {
                 .overlay(alignment: .topTrailing) {
                     if isLocked {
                         Image(systemName: "lock.fill")
-                            .font(.system(size: 11))
+                            .font(.system(size: 11, weight: .semibold))
                             .foregroundStyle(Color(neutrals.textSecondary))
                             .padding(6)
                     }

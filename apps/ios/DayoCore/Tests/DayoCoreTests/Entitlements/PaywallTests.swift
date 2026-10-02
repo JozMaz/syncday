@@ -30,6 +30,14 @@ struct PricingTests {
         #expect(yearlySaving(yearly: 10, monthly: 0) == nil)
     }
 
+    @Test func writesAmountsTheWayTheStoreWritesItsPrice() {
+        let czech = Locale(identifier: "cs_CZ")
+        #expect(storePrice(Decimal(999) / 12, beside: 999, currencyCode: "CZK", locale: czech) == "83\u{a0}Kč")
+        #expect(storePrice(1428, beside: 119, currencyCode: "CZK", locale: czech) == "1\u{a0}428\u{a0}Kč")
+        let yearly = Decimal(string: "29.99")!
+        #expect(storePrice(yearly / 12, beside: yearly, currencyCode: "EUR", locale: Locale(identifier: "en_IE")) == "€2.50")
+    }
+
     @Test func tellsTrialsInDaysOrMonths() {
         #expect(BillingPeriod(value: 1, unit: .week).trialLength == .days(7))
         #expect(BillingPeriod(value: 3, unit: .day).trialLength == .days(3))

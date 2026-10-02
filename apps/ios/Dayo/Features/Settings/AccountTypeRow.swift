@@ -24,7 +24,7 @@ struct AccountTypeRow: View {
             ActionRow("Account type") { router.present(.accountType) } trailing: {
                 HStack(spacing: Spacing.sm) {
                     Image(systemName: type.profile.symbol)
-                        .font(.system(size: 15))
+                        .font(.system(size: 15, weight: .semibold))
                         .foregroundStyle(Color(theme.ramp(type.profile.color).base))
                     Text(title)
                 }

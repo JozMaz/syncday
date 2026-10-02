@@ -22,16 +22,16 @@ struct PlanOption: View {
         Button(action: select) {
             HStack(spacing: Spacing.md) {
                 Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
-                    .font(.system(size: 22))
+                    .font(.system(size: 22, weight: .semibold))
                     .foregroundStyle(isSelected ? theme.accent : theme.textTertiary)
                     .contentTransition(.symbolEffect(.replace))
                 VStack(alignment: .leading, spacing: Spacing.xs) {
                     HStack(spacing: Spacing.sm) {
                         Text(offer.title).textVariant(.headline).foregroundStyle(theme.text)
-                        if let saving {
-                            PlanBadge(text: String(localized: "Save \(saving)%"))
-                        } else if let trial {
+                        if let trial {
                             PlanBadge(text: String(localized: "\(trial.length) free trial"))
+                        } else if let saving {
+                            PlanBadge(text: String(localized: "Save \(saving)%"))
                         }
                     }
                     if let detail {

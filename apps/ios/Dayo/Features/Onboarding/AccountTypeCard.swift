@@ -17,7 +17,7 @@ struct AccountTypeCard: View {
                     Image(systemName: type.profile.symbol)
                         .font(.system(size: 20, weight: .semibold))
                         .foregroundStyle(Color(isSelected ? ramp.onBase : ramp.text))
-                        .symbolEffect(.bounce, value: isSelected)
+                        .symbolMotion(.bounce, trigger: isSelected)
                         .frame(width: 44, height: 44)
                         .background(Color(isSelected ? ramp.base : ramp.soft), in: .circle)
                     VStack(alignment: .leading, spacing: Spacing.xs) {
@@ -27,8 +27,9 @@ struct AccountTypeCard: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     if isSelected {
                         Image(systemName: "checkmark.circle.fill")
-                            .font(.system(size: 22))
+                            .font(.system(size: 22, weight: .semibold))
                             .foregroundStyle(Color(ramp.base))
+                            .symbolMotion(.pop)
                             .transition(.symbolEffect(.appear))
                     }
                 }

@@ -14,7 +14,7 @@ extension PlanOffer {
     /// The line under the title when there is no trial to describe.
     var detail: String? {
         switch kind {
-        case .annual: pricePerMonthString.map { String(localized: "Just \($0) a month") }
+        case .annual: perMonthString.map { String(localized: "Just \($0) a month") }
         case .lifetime: String(localized: "Pay once, keep it forever")
         case .monthly, .other: nil
         }

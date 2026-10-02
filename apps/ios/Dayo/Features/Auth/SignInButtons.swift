@@ -1,4 +1,5 @@
 import AuthenticationServices
+import DayoCore
 import DayoData
 import DayoUI
 import SwiftUI
@@ -9,7 +10,7 @@ import SwiftUI
 struct SignInButtons: View {
     @Environment(AppEnvironment.self) private var environment
     @Environment(Session.self) private var session
-    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.theme) private var theme
     @State private var error: String?
     @State private var isBusy = false
 
@@ -20,7 +21,8 @@ struct SignInButtons: View {
             } onCompletion: { result in
                 Task { await complete(result) }
             }
-            .signInWithAppleButtonStyle(colorScheme == .dark ? .white : .black)
+            .signInWithAppleButtonStyle(theme.scheme == .dark ? .white : .black)
+            .id(theme.scheme)
             .frame(height: 50)
             .clipShape(.rect(cornerRadius: Radius.md))
             .disabled(isBusy)

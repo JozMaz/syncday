@@ -17,7 +17,7 @@ struct OnboardingHero: View {
                 .font(.system(size: 42, weight: .semibold))
                 .foregroundStyle(Color(ramp.onBase))
                 .contentTransition(.symbolEffect(.replace))
-                .symbolEffect(.bounce, value: symbol)
+                .symbolMotion(.pop, trigger: symbol)
                 .frame(width: 96, height: 96)
                 .background(Color(ramp.base), in: .circle)
                 .glow(Color(ramp.base), opacity: 0.45, radius: 20, y: 10)

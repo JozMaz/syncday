@@ -9,7 +9,7 @@ struct AppearanceSection: View {
     var body: some View {
         Section("Appearance") {
             VStack(alignment: .leading, spacing: Spacing.sm) {
-                Text("Theme").textVariant(.caption).foregroundStyle(theme.textSecondary)
+                Text("Theme").textVariant(.callout).foregroundStyle(theme.textSecondary)
                 Picker("Theme", selection: $settings.themeMode) {
                     Text("System").tag(ThemeMode.system)
                     Text("Light").tag(ThemeMode.light)
@@ -21,7 +21,7 @@ struct AppearanceSection: View {
             }
             .padding(.vertical, Spacing.xs)
             VStack(alignment: .leading, spacing: Spacing.sm) {
-                Text("Look").textVariant(.caption).foregroundStyle(theme.textSecondary)
+                Text("Look").textVariant(.callout).foregroundStyle(theme.textSecondary)
                 ThemePicker(settings: $settings)
             }
             .padding(.vertical, Spacing.xs)

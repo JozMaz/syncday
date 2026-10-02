@@ -11,8 +11,8 @@ struct PurchaseLinks: View {
     let actions: PurchaseActions
 
     var body: some View {
-        VStack(spacing: Spacing.md) {
-            Button("Restore purchases") {
+        VStack(spacing: Spacing.xs) {
+            TextLink("Restore purchases") {
                 Task {
                     if await actions.restore(store: entitlements.store, session: session) { dismiss() }
                 }
@@ -22,9 +22,8 @@ struct PurchaseLinks: View {
                 .textVariant(.caption)
                 .foregroundStyle(theme.textTertiary)
                 .multilineTextAlignment(.center)
+                .padding(.top, Spacing.sm)
         }
-        .textVariant(.callout)
-        .tint(theme.accent)
         .disabled(actions.isBusy)
     }
 }

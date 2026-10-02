@@ -8,14 +8,22 @@ struct RedeemCodeButton: View {
     @Environment(Entitlements.self) private var entitlements
     @Environment(Session.self) private var session
     @State private var isPresented = false
+    /// A plain Settings row rather than a line of accent text.
+    var asRow = false
 
     var body: some View {
-        Button("Redeem a code") { isPresented = true }
-            .offerCodeRedemption(isPresented: $isPresented) { _ in
-                Task {
-                    await entitlements.store.refresh()
-                    await session.refresh()
-                }
+        Group {
+            if asRow {
+                ActionRow("Redeem a code", showsChevron: false) { isPresented = true }
+            } else {
+                TextLink("Redeem a code") { isPresented = true }
             }
+        }
+        .offerCodeRedemption(isPresented: $isPresented) { _ in
+            Task {
+                await entitlements.store.refresh()
+                await session.refresh()
+            }
+        }
     }
 }

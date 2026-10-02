@@ -16,17 +16,19 @@ struct SettingsScreen: View {
                 AccountTypeRow()
                 SubscriptionSection()
                 GroupsSection()
-                AppearanceSection(settings: saved)
+                AppearanceSection(settings: saved).id("middle")
                 AccentSection(scheme: .light, settings: saved)
                 AccentSection(scheme: .dark, settings: saved)
                 DigestSection(settings: saved)
                 QuietHoursSection(settings: saved)
-                AccountSection()
+                AccountSection().id("end")
                 #if DEBUG
                 DeveloperSection()
                 #endif
             }
             .demoGroupPush()
+            .demoProfilePush()
+            .demoScroll()
             .themedForm()
             .navigationTitle("Settings")
             .groupDestinations()

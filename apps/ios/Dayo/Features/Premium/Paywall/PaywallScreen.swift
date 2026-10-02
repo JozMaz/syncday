@@ -34,6 +34,7 @@ struct PaywallScreen: View {
                 .padding(.horizontal, Spacing.gutter)
                 .padding(.vertical, Spacing.lg)
             }
+            .demoScroll()
             .background(theme.bg)
             .animation(.spring, value: entitlements.isPro)
             .sensoryFeedback(.success, trigger: entitlements.isPro) { wasPro, isPro in !wasPro && isPro }

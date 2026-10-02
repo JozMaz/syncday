@@ -16,12 +16,24 @@ struct PlanOffer: Identifiable, Hashable {
     let storeTitle: String
     let price: Decimal
     let priceString: String
-    /// The store's currency, so sums of this price read the way the store writes it.
+    /// The store's currency and locale, so sums of this price read the way
+    /// the store writes it.
     let currencyCode: String?
-    let pricePerMonthString: String?
+    let priceLocale: Locale
     /// A free introductory period on the product, whether or not this person
     /// can still take it.
     let freeTrial: BillingPeriod?
+}
+
+extension PlanOffer {
+    /// What a year comes to each month, for "Just 83 Kč a month".
+    var perMonthString: String? {
+        kind == .annual ? amount(price / 12) : nil
+    }
+
+    func amount(_ value: Decimal) -> String? {
+        currencyCode.map { storePrice(value, beside: price, currencyCode: $0, locale: priceLocale) }
+    }
 }
 
 extension [PlanOffer] {
@@ -36,9 +48,7 @@ extension [PlanOffer] {
     /// Twelve monthly payments, struck through beside the yearly price so the
     /// saving reads at a glance.
     var twelveMonthsString: String? {
-        guard yearlySavingPercent != nil, let monthly = first(where: { $0.kind == .monthly }),
-              let code = monthly.currencyCode
-        else { return nil }
-        return (monthly.price * 12).formatted(.currency(code: code).precision(.fractionLength(0...2)))
+        guard yearlySavingPercent != nil, let monthly = first(where: { $0.kind == .monthly }) else { return nil }
+        return monthly.amount(monthly.price * 12)
     }
 }

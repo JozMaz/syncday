@@ -35,3 +35,14 @@ public func yearlySaving(yearly: Decimal, monthly: Decimal) -> Int? {
     let saving = 1 - NSDecimalNumber(decimal: yearly / (monthly * 12)).doubleValue
     return saving > 0.05 ? Int((saving * 100).rounded()) : nil
 }
+
+/// An amount in the store's currency, written the way the store writes its
+/// prices: in whole units beside a whole price ("83 Kč" next to "999 Kč"),
+/// to the cent beside one with cents ("€2.50" next to "€29.99").
+public func storePrice(_ amount: Decimal, beside price: Decimal, currencyCode: String, locale: Locale) -> String {
+    var source = price
+    var whole = Decimal()
+    NSDecimalRound(&whole, &source, 0, .plain)
+    let digits = whole == price ? 0 : 2
+    return amount.formatted(.currency(code: currencyCode).locale(locale).precision(.fractionLength(digits)))
+}
