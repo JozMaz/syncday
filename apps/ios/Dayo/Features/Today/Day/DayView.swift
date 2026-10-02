@@ -28,8 +28,7 @@ struct DayView: View {
                         AnnouncementBanner()
                         RolloverBanner(today: moment.date)
                         nowCard
-                        HabitsStrip(today: moment.date)
-                        SharedGoalsCard(today: moment.date)
+                        HabitsSection(today: moment.date)
                     }
                 }
                 .padding(.bottom, Spacing.md)
