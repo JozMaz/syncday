@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		5C0FFEE1A1B2C3D4E5F60001 /* RevenueCat in Frameworks */ = {isa = PBXBuildFile; productRef = 5C0FFEE1A1B2C3D4E5F60002 /* RevenueCat */; };
 		03209962306F0CD000FC936B /* DayoCore in Frameworks */ = {isa = PBXBuildFile; productRef = 03209961306F0CD000FC936B /* DayoCore */; };
 		AEC6A59700E7ED3DA57A8366 /* DayoData in Frameworks */ = {isa = PBXBuildFile; productRef = F053660FAE4819276699584F /* DayoData */; };
 		DAAD7597DE8642348D685389 /* DayoUI in Frameworks */ = {isa = PBXBuildFile; productRef = A37DE299F59BC13B4EF46026 /* DayoUI */; };
@@ -61,6 +62,7 @@
 				DAAD7597DE8642348D685389 /* DayoUI in Frameworks */,
 				AEC6A59700E7ED3DA57A8366 /* DayoData in Frameworks */,
 				03209962306F0CD000FC936B /* DayoCore in Frameworks */,
+				5C0FFEE1A1B2C3D4E5F60001 /* RevenueCat in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -124,6 +126,7 @@
 				A37DE299F59BC13B4EF46026 /* DayoUI */,
 				F053660FAE4819276699584F /* DayoData */,
 				03209961306F0CD000FC936B /* DayoCore */,
+				5C0FFEE1A1B2C3D4E5F60002 /* RevenueCat */,
 			);
 			productName = Dayo;
 			productReference = 03DFDCD1306EFFBA008B16E8 /* Dayo.app */;
@@ -211,6 +214,7 @@
 				2B1A782960E0E7EF32956392 /* XCLocalSwiftPackageReference "DayoUI" */,
 				314543E335F728F58CD8EB79 /* XCLocalSwiftPackageReference "DayoData" */,
 				03209960306F0CD000FC936B /* XCLocalSwiftPackageReference "DayoCore" */,
+				5C0FFEE1A1B2C3D4E5F60003 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 03DFDCD2306EFFBA008B16E8 /* Products */;
@@ -417,6 +421,7 @@
 				DEVELOPMENT_TEAM = N55SYW5XMC;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Dayo-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = Dayo;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -431,6 +436,7 @@
 				CODE_SIGN_ENTITLEMENTS = Dayo.entitlements;
 				PRODUCT_BUNDLE_IDENTIFIER = com.josh.Dayo;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				REVENUECAT_IOS_KEY = "";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
@@ -451,6 +457,7 @@
 				DEVELOPMENT_TEAM = N55SYW5XMC;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Dayo-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = Dayo;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -465,6 +472,7 @@
 				CODE_SIGN_ENTITLEMENTS = Dayo.entitlements;
 				PRODUCT_BUNDLE_IDENTIFIER = com.josh.Dayo;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				REVENUECAT_IOS_KEY = "";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
@@ -615,6 +623,17 @@
 		};
 /* End XCLocalSwiftPackageReference section */
 
+/* Begin XCRemoteSwiftPackageReference section */
+		5C0FFEE1A1B2C3D4E5F60003 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/RevenueCat/purchases-ios-spm";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.92.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
 /* Begin XCSwiftPackageProductDependency section */
 		03209961306F0CD000FC936B /* DayoCore */ = {
 			isa = XCSwiftPackageProductDependency;
@@ -627,6 +646,11 @@
 		A37DE299F59BC13B4EF46026 /* DayoUI */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = DayoUI;
+		};
+		5C0FFEE1A1B2C3D4E5F60002 /* RevenueCat */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5C0FFEE1A1B2C3D4E5F60003 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */;
+			productName = RevenueCat;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

@@ -24,6 +24,7 @@ struct MainTabs: View {
             }
         }
         .tabBarMinimizeBehavior(.onScrollDown)
+        .pendingPaywall()
         .task { await sync.run() }
         .live($people, PeopleSnapshot.fetch)
         .onChange(of: people, initial: true) { _, next in

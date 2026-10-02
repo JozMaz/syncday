@@ -40,7 +40,7 @@ final class AppEnvironment {
         self.auth = auth
         self.accountEndpoints = accountEndpoints
         self.groupEndpoints = GroupEndpoints(api: api, database: database)
-        self.entitlements = Entitlements(session: session)
+        self.entitlements = Entitlements(session: session, storage: storage)
 
         Task { [session] in
             for await _ in signedOut { session.sessionEnded() }
