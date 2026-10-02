@@ -22,6 +22,14 @@ struct HabitRepositoryTests {
         #expect(try await habits.find(habit.id) == habit)
     }
 
+    @Test func appendsAfterTheHabitsAlreadyThere() async throws {
+        let first = try await habits.append(waterDraft(), audience: HabitAudience())
+        let second = try await habits.append(waterDraft(), audience: HabitAudience(groupId: "g1"))
+        #expect(first.sortOrder == 0)
+        #expect(second.sortOrder == 1)
+        #expect(second.groupId == "g1")
+    }
+
     @Test func listsInOrderAndHidesDeleted() async throws {
         let second = try await habits.create(waterDraft(), audience: HabitAudience(), sortOrder: 1)
         let first = try await habits.create(waterDraft(), audience: HabitAudience(), sortOrder: 0)

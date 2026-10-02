@@ -22,8 +22,7 @@ struct DayHeader: View {
                 AnnouncementBanner(notes: notes)
                 RolloverBanner(today: moment.date, unfinished: unfinished)
                 nowCard
-                HabitsStrip(today: moment.date)
-                SharedGoalsCard(today: moment.date)
+                HabitsSection(today: moment.date)
             }
         }
         .animation(.smooth, value: notes)
