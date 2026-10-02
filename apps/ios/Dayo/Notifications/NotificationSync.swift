@@ -1,11 +1,13 @@
 import DayoCore
 import DayoData
 import SwiftUI
+import WidgetKit
 
 extension View {
-    /// Re-plans the device's notifications whenever what they depend on moves:
-    /// a local or synced change, the plan, the running focus session, or the
-    /// app coming back to the foreground. Unchanged plans cost one fingerprint.
+    /// Re-plans the device's notifications, and redraws the widgets, whenever
+    /// what they depend on moves: a local or synced change, the plan, the
+    /// running focus session, or the app coming back to the foreground.
+    /// Unchanged plans cost one fingerprint.
     func notificationSync() -> some View {
         modifier(NotificationSync())
     }
@@ -30,6 +32,7 @@ private struct NotificationSync: ViewModifier {
     }
 
     private func refresh() async {
+        WidgetCenter.shared.reloadAllTimelines()
         await environment.notifications.refresh()
         if await UNUserNotificationCenter.current().notificationSettings().authorizationStatus == .authorized {
             UIApplication.shared.registerForRemoteNotifications()
