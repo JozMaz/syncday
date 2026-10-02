@@ -32,7 +32,8 @@ extension View {
         #endif
     }
 
-    /// Demo mode pushes the group named in `DAYO_DEMO_GROUP`. Attach inside
+    /// Demo mode pushes the group named in `DAYO_DEMO_GROUP`, or the new group
+    /// form for `DAYO_DEMO_PUSH=newGroup[:kind]`. Attach inside
     /// the stack's `.groupDestinations()`.
     func demoGroupPush() -> some View {
         #if DEBUG
@@ -65,6 +66,10 @@ private struct DemoGroupPush: ViewModifier {
 
     func body(content: Content) -> some View {
         content.onChange(of: directory.groups.map(\.id), initial: true) {
+            if DemoMode.isOn, !pushed, let push = DemoMode.push, push.hasPrefix("newGroup") {
+                pushed = true
+                return showGroupRoute(.newGroup(GroupKind(rawValue: String(push.dropFirst("newGroup:".count)))))
+            }
             guard DemoMode.isOn, !pushed, let wanted = DemoMode.group,
                   let summary = directory.groups.first(where: { $0.group.name == wanted.name }) else { return }
             pushed = true

@@ -15,6 +15,7 @@ nonisolated struct DemoResponder: Sendable {
     let viewer: Account
 
     func reply(to request: URLRequest) -> DemoReply? {
+        if request.httpMethod == "POST", request.url?.path.hasPrefix("/v1/invites/") == true { return try? answer(request) }
         guard request.httpMethod == "GET", let url = request.url,
               let components = URLComponents(url: url, resolvingAgainstBaseURL: false) else { return nil }
         let path = components.path.split(separator: "/").map(String.init)
@@ -24,7 +25,7 @@ nonisolated struct DemoResponder: Sendable {
             case ["v1", "me"]:
                 return try ok(viewer)
             case ["v1", "invites", "pending"]:
-                return try ok(["invites": [GroupInvite]()])
+                return try ok(["invites": pendingInvites()])
             case _ where path.count == 4 && path[0] == "v1" && path[1] == "groups":
                 return try group(path[2], path[3], query)
             default:

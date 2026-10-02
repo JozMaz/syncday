@@ -24,6 +24,7 @@ enum DemoSheet {
         case "team": return try await group(SampleGroup(rawValue: target) ?? .team, database).map(Sheet.team)
         case "fillGap": return .fillGap(FillGapSeed(date: date, startMinute: 1020, endMinute: 1080))
         case "accountType": return .accountType
+        case "invite": return .invite(token: target)
         default: return nil
         }
     }
