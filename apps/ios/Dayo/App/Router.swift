@@ -50,7 +50,7 @@ struct FocusSeed: Hashable {
 @Observable
 final class Router {
     var sheet: Sheet?
-    var tab = AppTab.today
+    var tab = AppTab.launch
     /// A group a notification asked to open; the Settings tab pushes it.
     var openGroup: Id?
 

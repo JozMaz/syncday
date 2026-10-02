@@ -9,6 +9,7 @@ final class AppEnvironment {
     static let appGroup = "group.com.josh.Dayo"
 
     let database: AppDatabase
+    let storage: any KeyValueStore
     let api: APIClient
     let syncEngine: SyncEngine
     let session: Session
@@ -22,9 +23,12 @@ final class AppEnvironment {
     let router = Router()
     let directory = Directory()
 
-    init(database: AppDatabase, baseURL: URL, tokens: any TokenStore, storage: any KeyValueStore) {
+    init(
+        database: AppDatabase, baseURL: URL, tokens: any TokenStore, storage: any KeyValueStore,
+        urlSession: URLSession = .shared, syncs: Bool = true
+    ) {
         let (signedOut, signal) = AsyncStream.makeStream(of: Void.self)
-        let api = APIClient(baseURL: baseURL, tokens: tokens) { signal.yield() }
+        let api = APIClient(baseURL: baseURL, session: urlSession, tokens: tokens) { signal.yield() }
         let syncEngine = SyncEngine(database: database, api: api)
         let accounts = AccountStore(storage)
         let accountEndpoints = AccountEndpoints(api: api)
@@ -36,10 +40,11 @@ final class AppEnvironment {
         let session = Session(accounts: accounts, endpoints: accountEndpoints, auth: auth)
 
         self.database = database
+        self.storage = storage
         self.api = api
         self.syncEngine = syncEngine
         self.session = session
-        self.sync = SyncCoordinator(engine: syncEngine, database: database)
+        self.sync = SyncCoordinator(engine: syncEngine, database: database, isEnabled: syncs)
         self.auth = auth
         self.accountEndpoints = accountEndpoints
         self.groupEndpoints = GroupEndpoints(api: api, database: database)
@@ -56,6 +61,9 @@ final class AppEnvironment {
     }
 
     static func live() -> AppEnvironment {
+        #if DEBUG
+        if DemoMode.isOn { return demo() }
+        #endif
         let container = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroup)
             ?? URL.applicationSupportDirectory
         let database: AppDatabase

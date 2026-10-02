@@ -22,7 +22,11 @@ struct SettingsScreen: View {
                 DigestSection(settings: saved)
                 QuietHoursSection(settings: saved)
                 AccountSection()
+                #if DEBUG
+                DeveloperSection()
+                #endif
             }
+            .demoGroupPush()
             .themedForm()
             .navigationTitle("Settings")
             .groupDestinations()

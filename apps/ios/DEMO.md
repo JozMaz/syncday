@@ -1,0 +1,60 @@
+# Demo mode (Debug builds only)
+
+Runs the app signed in as a fake account ("Alex Novák", family account type) on an
+in-memory database filled with the sample fortnight: the sample week, three groups
+(Novák family, Product team, Riverside runners) with other members, notes, RSVPs,
+shared goals, marks, habits and focus time. Sync is off and nothing reaches the
+network: the few server reads the screens make (team availability, team progress,
+sent invites) are answered on the device by `DemoServer`; anything else fails as offline.
+Every launch starts fresh.
+
+## Settings
+
+All are environment variables (or `-KEY value` launch arguments, except `DAYO_FORCE_PRO`).
+
+| Variable | Values |
+| --- | --- |
+| `DAYO_DEMO` | `1` turns demo mode on |
+| `DAYO_FORCE_PRO` | `1` makes the account and its groups Pro |
+| `DAYO_DEMO_SCHEME` | `light`, `dark` or `system` (the in-app theme setting) |
+| `DAYO_DEMO_TAB` | `today`, `activities`, `insights`, `settings` |
+| `DAYO_DEMO_GROUP` | `family`, `team`, `club`: pushes that group's screen (use with `DAYO_DEMO_TAB=settings`) |
+| `DAYO_DEMO_SHEET` | a sheet to open on launch, below |
+
+Sheets: `newEvent`, `event:first` (next event today), `event:<title or activity>`
+(e.g. `event:Long run`), `editEvent:first`, `editEvent:<title>`, `activity:new`,
+`activity:first`, `activity:<name>`, `habit:new`, `habit:first`, `habit:<name>`,
+`paywall`, `paywall:<PremiumFeature>`, `focus`, `team:family|team|club`, `fillGap`,
+`accountType`.
+
+## From the command line
+
+```sh
+cd apps/ios
+xcodebuild -project Dayo.xcodeproj -scheme Dayo -destination 'platform=iOS Simulator,name=iPhone 17' \
+  -derivedDataPath /tmp/dd-demo -quiet build
+xcrun simctl install booted /tmp/dd-demo/Build/Products/Debug-iphonesimulator/Dayo.app
+
+SIMCTL_CHILD_DAYO_DEMO=1 SIMCTL_CHILD_DAYO_FORCE_PRO=1 SIMCTL_CHILD_DAYO_DEMO_SCHEME=dark \
+SIMCTL_CHILD_DAYO_DEMO_TAB=settings SIMCTL_CHILD_DAYO_DEMO_GROUP=team \
+  xcrun simctl launch --terminate-running-process booted com.josh.Dayo
+
+SIMCTL_CHILD_DAYO_DEMO=1 SIMCTL_CHILD_DAYO_DEMO_SHEET='event:Quarterly review' \
+  xcrun simctl launch --terminate-running-process booted com.josh.Dayo
+
+sleep 4; xcrun simctl io booted screenshot today.png
+```
+
+`simctl launch` passes `SIMCTL_CHILD_`-prefixed variables to the app without the prefix.
+Give the app a few seconds before a screenshot; a sheet opens about half a second
+after the tabs appear.
+
+## In Xcode
+
+Edit Scheme → Run → Arguments → Environment Variables, add `DAYO_DEMO = 1` and any of the above.
+
+## On a real account
+
+Settings → Developer → Load sample data does the same seeding against the signed-in
+account: the three groups are created on the server (a group limit skips that group),
+everything else is written locally and synced. Remove sample data takes it back out.

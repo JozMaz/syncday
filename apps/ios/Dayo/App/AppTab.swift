@@ -2,7 +2,7 @@ import SwiftUI
 
 /// The four tabs, with the outline symbol shown at rest and the filled one
 /// once chosen, as the old app's tab bar drew them.
-enum AppTab: Hashable, CaseIterable {
+enum AppTab: String, Hashable, CaseIterable {
     case today, activities, insights, settings
 
     var title: LocalizedStringKey {
