@@ -20,7 +20,7 @@ struct EventHero: View {
         VStack(alignment: .leading, spacing: Spacing.md) {
             HStack(spacing: Spacing.sm) {
                 Image(systemName: symbol)
-                    .font(.system(size: 15))
+                    .font(.system(size: 15, weight: .semibold))
                     .foregroundStyle(Color(ramp.onBase))
                     .symbolMotion(.bounce)
                     .frame(width: Self.badge, height: Self.badge)

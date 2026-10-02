@@ -40,8 +40,9 @@ struct RuleHistorySection: View {
                     Text("\(history.streak) in a row").foregroundStyle(Color(orange.text))
                 } icon: {
                     Image(systemName: "flame.fill")
+                        .font(.system(size: 14, weight: .semibold))
                         .foregroundStyle(Color(orange.base))
-                        .symbolEffect(.bounce, value: history.streak)
+                        .symbolMotion(.bounce, trigger: history.streak)
                 }
                 .labelStyle(.compact)
             }

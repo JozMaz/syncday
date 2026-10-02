@@ -29,17 +29,20 @@ struct RsvpSection: View {
     @ViewBuilder
     private func answers(_ groupId: Id) -> some View {
         let (summary, mine) = event.rsvp(on: date, viewerId: session.viewerId)
-        HStack(spacing: Spacing.sm) {
-            ForEach(RsvpAnswer.allCases, id: \.self) { answer in
-                RsvpButton(answer: answer, selected: mine == answer, count: summary[answer].count) {
-                    respond(answer, groupId: groupId)
+        VStack(alignment: .leading, spacing: Spacing.md) {
+            HStack(spacing: Spacing.sm) {
+                ForEach(RsvpAnswer.allCases, id: \.self) { answer in
+                    RsvpButton(answer: answer, selected: mine == answer, count: summary[answer].count) {
+                        respond(answer, groupId: groupId)
+                    }
                 }
+            }
+            if !summary.going.isEmpty || !summary.maybe.isEmpty {
+                RsvpAttendees(summary: summary).transition(.opacity)
             }
         }
         .padding(.vertical, Spacing.xs)
-        if !summary.going.isEmpty || !summary.maybe.isEmpty {
-            RsvpAttendees(summary: summary)
-        }
+        .animation(.smooth, value: summary)
     }
 
     private func respond(_ answer: RsvpAnswer, groupId: Id) {

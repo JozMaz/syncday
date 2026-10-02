@@ -13,9 +13,10 @@ struct PriorityField: View {
                 Text("High priority")
             } icon: {
                 Image(systemName: high ? "flag.fill" : "flag")
+                    .fontWeight(.semibold)
                     .foregroundStyle(high ? theme.accent : theme.textSecondary)
                     .contentTransition(.symbolEffect(.replace))
-                    .symbolEffect(.bounce, value: high)
+                    .symbolMotion(.bounce, trigger: high)
             }
         }
         .sensoryFeedback(.selection, trigger: priority)

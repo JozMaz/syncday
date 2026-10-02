@@ -15,7 +15,7 @@ struct HeroStatus: View {
                 .labelStyle(.compact)
                 .textVariant(.callout)
                 .foregroundStyle(Color(ramp.text))
-                .symbolEffect(.bounce, value: mark)
+                .symbolMotion(.bounce, trigger: mark)
         } else {
             let phase = phaseOf(occurrence, now)
             VStack(alignment: .leading, spacing: Spacing.sm) {
@@ -35,19 +35,21 @@ struct HeroStatus: View {
     private func icon(_ phase: OccurrencePhase) -> some View {
         switch phase {
         case .upcoming(let minutes):
-            Image(systemName: minutes < minutesPerDay ? "clock" : "calendar").font(.system(size: 14))
+            Image(systemName: minutes < minutesPerDay ? "clock" : "calendar").font(.system(size: 14, weight: .semibold))
         case .running:
-            Image(systemName: "circle.fill").font(.system(size: 9)).symbolEffect(.pulse)
+            Image(systemName: "circle.fill").font(.system(size: 9)).symbolMotion(.pulse)
         case .ended(let minutes):
-            Image(systemName: minutes >= minutesPerDay ? "circle.dashed" : "clock.arrow.circlepath").font(.system(size: 14))
+            Image(systemName: minutes >= minutesPerDay ? "circle.dashed" : "clock.arrow.circlepath")
+                .font(.system(size: 14, weight: .semibold))
         }
     }
 
     private func label(_ phase: OccurrencePhase) -> String {
         switch phase {
         case .upcoming(let minutes):
-            let days = minutes / minutesPerDay
-            if days == 0 { return String(localized: "Starts in \(formatDuration(minutes))") }
+            if minutes < minutesPerDay { return String(localized: "Starts in \(formatDuration(minutes))") }
+            // Calendar days: Sunday morning is two days off on Friday afternoon, though under 48 hours.
+            let days = now.date.days(to: occurrence.date)
             return days == 1 ? String(localized: "Tomorrow") : String(localized: "In \(days) days")
         case .running(let minutesLeft, _):
             return String(localized: "\(formatDuration(minutesLeft)) left")

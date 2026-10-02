@@ -43,7 +43,7 @@ struct RsvpButton: View {
             action()
         } label: {
             HStack(spacing: Spacing.xs) {
-                Image(systemName: answer.symbol).font(.system(size: 15)).symbolEffect(.bounce, value: selected)
+                Image(systemName: answer.symbol).font(.system(size: 15, weight: .semibold)).symbolMotion(.bounce, trigger: selected)
                 Text(answer.title)
                 if count > 0 { Text("\(count)").contentTransition(.numericText()) }
             }

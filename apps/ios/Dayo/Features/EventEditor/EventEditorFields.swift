@@ -26,6 +26,7 @@ struct EventEditorFields: View {
                     .textCase(nil)
                     .padding(.vertical, Spacing.sm)
             }
+            .listSectionSpacing(0)
 
             SharedWithField(groupId: draft.groupId, select: model.setGroup)
             if let groupId = draft.groupId {
@@ -47,9 +48,9 @@ struct EventEditorFields: View {
             }
             .themedRows()
 
-            WhenSection(draft: $model.draft, conflictText: conflictText)
+            WhenSection(draft: $model.draft, conflictText: conflictText).id("middle")
             RepeatField(choice: $model.draft.repeatChoice, startDate: draft.startDate, weekStart: weekStart)
-            ReminderField(reminders: $model.draft.reminders)
+            ReminderField(reminders: $model.draft.reminders).id("end")
             DetailsFields(details: $model.details, freq: draft.freq, date: model.occurrenceDate)
 
             if model.isEditing, editable {
@@ -60,6 +61,8 @@ struct EventEditorFields: View {
             }
         }
         .themedForm()
+        .scrollDismissesKeyboard(.interactively)
+        .demoScroll()
         .animation(.smooth, value: draft.groupId)
         .animation(.smooth, value: draft.freq)
     }

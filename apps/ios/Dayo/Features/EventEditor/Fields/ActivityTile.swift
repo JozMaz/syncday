@@ -26,7 +26,7 @@ struct ActivityTile: View {
                     .fill(Color(ramp.soft))
                     .overlay {
                         Image(systemName: activity.symbol)
-                            .font(.title3)
+                            .font(.title3.weight(.semibold))
                             .foregroundStyle(Color(ramp.text))
                             .symbolEffect(.bounce, value: selected)
                     }
@@ -69,7 +69,7 @@ struct CreateActivityTile: View {
                             .strokeBorder(theme.separator, style: StrokeStyle(lineWidth: 1, dash: [4, 3]))
                     }
                     .overlay {
-                        Image(systemName: "plus").font(.title3).foregroundStyle(theme.textSecondary)
+                        Image(systemName: "plus").font(.title3.weight(.semibold)).foregroundStyle(theme.textSecondary)
                     }
                     .aspectRatio(1, contentMode: .fit)
                 Text("New")

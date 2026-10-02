@@ -27,8 +27,8 @@ struct ChoiceChip<Label: View>: View {
             HStack(spacing: Spacing.xs) { label }
                 .textVariant(look == .soft ? .caption : .callout)
                 .foregroundStyle(foreground)
-                .padding(.horizontal, look == .soft ? Spacing.md : 14)
-                .padding(.vertical, 7)
+                .padding(.horizontal, horizontalPadding)
+                .padding(.vertical, look == .soft ? 6 : 7)
                 .background(background, in: .capsule)
                 .overlay(Capsule().strokeBorder(border))
         }
@@ -36,6 +36,13 @@ struct ChoiceChip<Label: View>: View {
         .sensoryFeedback(.selection, trigger: taps)
         .animation(.snappy, value: selected)
         .accessibilityAddTraits(selected ? .isSelected : [])
+    }
+
+    private var horizontalPadding: CGFloat {
+        switch look {
+        case .filled: 14
+        case .soft, .outlined: Spacing.md
+        }
     }
 
     private var foreground: Color {

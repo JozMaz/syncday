@@ -19,7 +19,7 @@ struct OverlapPill: View {
                 Text("Overlaps \(formatRange(window.startMinute, window.endMinute)) · \(duration)")
             }
         } icon: {
-            Image(systemName: "exclamationmark.triangle.fill").font(.system(size: 10))
+            Image(systemName: "exclamationmark.triangle.fill").font(.system(size: 10, weight: .semibold))
         }
         .labelStyle(.compact)
         .textVariant(.caption)

@@ -19,6 +19,7 @@ struct DraftChecklist: View {
             ChecklistAddRow { items.append(ChecklistDraft(text: $0)) }
         }
         .themedRows()
+        .animation(.smooth, value: items)
         .sensoryFeedback(.impact(weight: .light), trigger: items.count) { old, new in new < old }
     }
 }

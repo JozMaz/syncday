@@ -17,7 +17,7 @@ struct FocusRow: View {
                 Label {
                     Text("Focus").foregroundStyle(theme.text)
                 } icon: {
-                    Image(systemName: "timer").symbolMotion(.bounce)
+                    Image(systemName: "timer").fontWeight(.semibold).symbolMotion(.bounce)
                 }
                 Spacer()
                 Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(theme.textTertiary)

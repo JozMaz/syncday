@@ -10,7 +10,7 @@ struct SharedWithField: View {
 
     var body: some View {
         if !directory.writable.isEmpty {
-            Section("Shared with") {
+            Section {
                 Picker("Shared with", selection: Binding(get: { groupId }, set: { select($0) })) {
                     Text("Only me").tag(Id?.none)
                     ForEach(directory.writable) { summary in

@@ -13,7 +13,7 @@ struct AssigneeField: View {
             ScrollView(.horizontal) {
                 HStack(spacing: Spacing.sm) {
                     ChoiceChip(selected: assigneeId == nil, look: .outlined) { assigneeId = nil } label: {
-                        Image(systemName: "person.3.fill").font(.system(size: 12))
+                        Image(systemName: "person.3.fill").font(.system(size: 12, weight: .semibold))
                         Text("Everyone")
                     }
                     ForEach(directory.members(of: groupId)) { member in

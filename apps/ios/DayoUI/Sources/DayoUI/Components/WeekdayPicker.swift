@@ -41,16 +41,28 @@ public struct WeekdayPicker: View {
             if selected { next.remove(WeekdayMask(day)) } else { next.insert(WeekdayMask(day)) }
             if !next.isEmpty { mask = next }
         } label: {
-            Text(day.letter)
-                .textVariant(.headline)
-                .foregroundStyle(selected ? theme.onAccent : theme.text)
-                .frame(maxWidth: 46)
+            Circle()
+                .fill(selected ? theme.accent : theme.surfaceSunken)
                 .aspectRatio(1, contentMode: .fit)
-                .background(selected ? theme.accent : theme.surfaceSunken, in: .circle)
+                .frame(maxWidth: 46)
+                .overlay {
+                    Text(day.letter)
+                        .textVariant(.headline)
+                        .foregroundStyle(selected ? theme.onAccent : theme.text)
+                }
         }
-        .buttonStyle(.plain)
+        .buttonStyle(DayButtonStyle())
         .frame(maxWidth: .infinity)
         .accessibilityLabel(day.longName)
         .accessibilityAddTraits(selected ? .isSelected : [])
+    }
+}
+
+/// Gives under the finger, like the app's other chips.
+private struct DayButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .scaleEffect(configuration.isPressed ? 0.92 : 1)
+            .animation(.spring(duration: 0.25, bounce: 0.3), value: configuration.isPressed)
     }
 }

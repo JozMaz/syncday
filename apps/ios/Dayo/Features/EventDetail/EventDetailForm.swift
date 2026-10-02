@@ -17,8 +17,8 @@ struct EventDetailForm: View {
     var body: some View {
         let ramp = theme.ramp(detail.color)
         TimelineView(.everyMinute) { context in
-            let now = Moment(
-                date: today(in: .current, now: context.date), minute: minuteOfDay(in: .current, now: context.date)
+            let now = DemoToday.moment(
+                Moment(date: today(in: .current, now: context.date), minute: minuteOfDay(in: .current, now: context.date))
             )
             Form {
                 Section {
@@ -31,7 +31,7 @@ struct EventDetailForm: View {
                 }
                 .bareRow()
 
-                OverlapSection(overlaps: overlaps, open: open)
+                OverlapSection(overlaps: overlaps, open: open).id("middle")
                 RsvpSection(rule: detail.rule, date: detail.date, event: event)
 
                 Section {
@@ -49,6 +49,7 @@ struct EventDetailForm: View {
                     if !editable { Text("You can only view events in this group.") }
                 }
                 .themedRows()
+                .id("end")
 
                 LiveChecklist(
                     ruleId: detail.rule.id, scope: detail.scope, date: detail.date,
@@ -56,6 +57,8 @@ struct EventDetailForm: View {
                 )
             }
             .themedForm()
+            .scrollDismissesKeyboard(.interactively)
+            .demoScroll()
         }
     }
 

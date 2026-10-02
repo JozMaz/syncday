@@ -18,7 +18,7 @@ struct OverlapRow: View {
 
         HStack(spacing: Spacing.md) {
             Image(systemName: entry.item.activity?.symbol ?? "calendar")
-                .font(.system(size: 17))
+                .font(.system(size: 17, weight: .semibold))
                 .foregroundStyle(Color(ramp.text))
                 .frame(width: Self.tile, height: Self.tile)
                 .background(Color(ramp.soft), in: .circle)

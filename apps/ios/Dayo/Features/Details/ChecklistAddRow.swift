@@ -12,7 +12,7 @@ struct ChecklistAddRow: View {
     var body: some View {
         HStack(spacing: Spacing.md) {
             Image(systemName: "plus.circle")
-                .font(.system(size: 22))
+                .font(.system(size: 22, weight: .semibold))
                 .foregroundStyle(theme.accent)
                 .frame(minWidth: 30, minHeight: 30)
             TextField("Add item", text: $draft)

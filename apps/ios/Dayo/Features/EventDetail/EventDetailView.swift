@@ -37,6 +37,7 @@ struct EventDetailView: View {
             if let detail, editable {
                 ToolbarItem(placement: .primaryAction) {
                     Button("Edit", systemImage: "pencil") { open(.edit(ruleId: ruleId, date: detail.date)) }
+                        .buttonStyle(.glassProminent)
                 }
             }
         }
