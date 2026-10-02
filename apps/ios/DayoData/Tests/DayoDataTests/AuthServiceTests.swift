@@ -138,6 +138,39 @@ struct AuthServiceTests {
         #expect(try await harness.database.reader.read(AccountData.owner) == "u1")
     }
 
+    @Test func deletingTheAccountAsksTheServerThenLeavesNothingBehind() async throws {
+        let harness = Harness { request in
+            request.path.hasPrefix("/v1/auth/login") ? (200, EndpointFixtures.session()) : (204, nil)
+        }
+        _ = try await harness.auth.login(email: "eva@example.com", password: "secret123")
+        try await harness.database.writer.write { try activity(id: "mine").insert($0) }
+
+        try await harness.auth.deleteAccount()
+
+        #expect(harness.server.requests.last.map { "\($0.method) \($0.path)" } == "DELETE /v1/me")
+        #expect(harness.tokens.read() == nil)
+        #expect(harness.accounts.read() == nil)
+        #expect(try harness.activityIds().isEmpty)
+        #expect(try await harness.database.reader.read(AccountData.owner) == nil)
+    }
+
+    @Test func aRefusedDeletionKeepsTheAccountHere() async throws {
+        let harness = Harness { request in
+            switch (request.method, request.path) {
+            case ("POST", "/v1/auth/login"): (200, EndpointFixtures.session())
+            case ("DELETE", "/v1/me"): (500, ["error": "boom"])
+            default: (204, nil)
+            }
+        }
+        _ = try await harness.auth.login(email: "eva@example.com", password: "secret123")
+        try await harness.database.writer.write { try activity(id: "mine").insert($0) }
+
+        await #expect(throws: (any Error).self) { try await harness.auth.deleteAccount() }
+
+        #expect(harness.accounts.read() != nil)
+        #expect(try harness.activityIds() == ["mine"])
+    }
+
     @Test func aFailedLogoutStillEndsTheSession() async throws {
         let harness = Harness { request in
             switch (request.method, request.path) {

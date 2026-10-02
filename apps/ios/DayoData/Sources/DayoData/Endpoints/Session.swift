@@ -38,6 +38,11 @@ public final class Session {
         account = nil
     }
 
+    public func deleteAccount() async throws {
+        try await auth.deleteAccount()
+        account = nil
+    }
+
     /// For `APIClient`'s `onSignedOut`: the server refused the refresh token.
     public func sessionEnded() {
         accounts.clear()

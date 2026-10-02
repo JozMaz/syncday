@@ -23,6 +23,7 @@ struct AccountSection: View {
                 } message: {
                     Text("Your schedule stays on this device until another account signs in.")
                 }
+            DeleteAccountButton()
         }
         .themedRows()
     }

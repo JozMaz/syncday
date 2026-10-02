@@ -55,6 +55,16 @@ public struct AuthService: Sendable {
         accounts.clear()
     }
 
+    /// Irreversible. The server removes the account first; only once it has
+    /// does anything of it leave this device, so a failed request changes nothing.
+    public func deleteAccount() async throws {
+        await pushTokens.forget()
+        try await api.send(.delete, "/v1/me")
+        await api.forgetSession()
+        accounts.clear()
+        try await database.writer.write { try AccountData.wipe($0) }
+    }
+
     private func establish(_ path: String, _ body: some Encodable & Sendable) async throws -> Account {
         let session = try await api.send(.post, path, body: body, authenticated: false, as: SessionResponse.self)
         return try await syncEngine.duringAccountSwitch { [api, accounts, database] in
