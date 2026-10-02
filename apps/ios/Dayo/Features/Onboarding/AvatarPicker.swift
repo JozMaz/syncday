@@ -23,7 +23,7 @@ struct AvatarPicker: View {
         let face = AvatarFace(initials: initials, imageURL: imageURL, colour: colour, isBusy: isBusy)
         VStack(spacing: Spacing.sm) {
             PhotosPicker(selection: $item, matching: .images, preferredItemEncoding: .compatible) { face }
-                .buttonStyle(PressScaleButtonStyle())
+                .buttonStyle(.pressable)
                 .disabled(isBusy)
                 .accessibilityLabel("Profile picture")
             if let hint {

@@ -19,7 +19,7 @@ struct ProStep: View {
             VStack(alignment: .leading, spacing: Spacing.md) {
                 ForEach(Array(type.copy.features.enumerated()), id: \.element.id) { index, feature in
                     FeatureLine(feature.text, symbol: feature.symbol, tint: Color(ramp.text), pro: feature.isPro)
-                        .staggeredAppear(index: index, step: 0.08)
+                        .appear(index: index, stagger: 0.08)
                 }
             }
             .glassCard()

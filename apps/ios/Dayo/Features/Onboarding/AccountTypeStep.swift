@@ -20,7 +20,7 @@ struct AccountTypeStep: View {
             VStack(spacing: Spacing.md) {
                 ForEach(Array(AccountType.allCases.enumerated()), id: \.element) { index, type in
                     AccountTypeCard(type: type, isSelected: type == selection) { selection = type }
-                        .staggeredAppear(index: index)
+                        .appear(index: index, stagger: 0.07)
                 }
             }
             FormError(message: error)

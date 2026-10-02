@@ -50,7 +50,7 @@ struct AccountTypeCard: View {
             }
             .glow(isSelected ? Color(ramp.base) : nil, opacity: 0.3, radius: 14, y: 6)
         }
-        .buttonStyle(PressScaleButtonStyle())
+        .buttonStyle(.pressable)
         .sensoryFeedback(.selection, trigger: isSelected) { _, selected in selected }
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
