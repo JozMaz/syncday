@@ -1,7 +1,8 @@
 # Copy to .dev.vars and fill in. Never committed.
 DATABASE_URL=postgres://postgres@localhost:55432/scheduler_dev
 JWT_SECRET=change-me
-APPLE_CLIENT_ID=com.josh.scheduler
+# The bundle id Sign in with Apple tokens are issued for (comma-separated if more than one).
+APPLE_CLIENT_ID=com.josh.Dayo
 # The iOS OAuth client id Google sign-in issues tokens for (comma-separated if more than one).
 GOOGLE_CLIENT_IDS=
 
@@ -13,8 +14,12 @@ INVITE_FROM_EMAIL=
 REVENUECAT_WEBHOOK_AUTH=
 REVENUECAT_SECRET_KEY=
 
-# Optional: Expo access token, only needed with enhanced push security enabled.
-EXPO_ACCESS_TOKEN=
+# Optional: APNs. Without the key and both ids, push notifications are off.
+# The key is the whole .p8 file, newlines included.
+APNS_KEY=
+APNS_KEY_ID=
+APNS_TEAM_ID=N55SYW5XMC
+APNS_TOPIC=com.josh.Dayo
 
 # Admin: Cloudflare Access in front of the admin site. Without both the admin API answers 503.
 ACCESS_TEAM_DOMAIN=

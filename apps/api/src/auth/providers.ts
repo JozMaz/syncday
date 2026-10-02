@@ -16,12 +16,12 @@ const asString = (value: unknown): string | null =>
 
 export async function verifyAppleToken(
   identityToken: string,
-  clientId: string,
+  clientIds: string[],
 ): Promise<ProviderIdentity | null> {
   try {
     const { payload } = await jwtVerify(identityToken, APPLE_JWKS, {
       issuer: 'https://appleid.apple.com',
-      audience: clientId,
+      audience: clientIds,
     });
     if (!payload.sub) return null;
     // Apple never puts a name in the token; it hands one to the client on the

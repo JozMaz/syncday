@@ -147,7 +147,8 @@ export const authRoutes = new Hono<AppBindings>()
     const body = appleBody.safeParse(await c.req.json().catch(() => null));
     if (!body.success) throw badRequest('identityToken is required');
 
-    const verified = await verifyAppleToken(body.data.identityToken, c.env.APPLE_CLIENT_ID);
+    const clientIds = c.env.APPLE_CLIENT_ID.split(',').map((id) => id.trim()).filter(Boolean);
+    const verified = await verifyAppleToken(body.data.identityToken, clientIds);
     if (!verified) throw unauthorized('Apple token rejected');
 
     const identity = {

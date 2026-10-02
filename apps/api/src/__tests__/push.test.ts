@@ -4,7 +4,8 @@ import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { signAccessToken } from '../auth/tokens';
 import { createDb } from '../db/client';
 import { pushTokens, users } from '../db/schema';
-import { buildMessages, EXPO_PUSH_URL, sendBatch } from '../lib/expoPush';
+import { exportPKCS8, generateKeyPair, decodeProtectedHeader, decodeJwt } from 'jose';
+import { APNS_PRODUCTION, APNS_SANDBOX, buildPayload } from '../lib/apns';
 import { notifyUsers } from '../lib/push';
 import app from '../index';
 
@@ -31,7 +32,8 @@ async function makeActor(): Promise<Actor> {
   return { id, token: await signAccessToken(env.JWT_SECRET, { sub: id, plan: 'free' }) };
 }
 
-const expoToken = () => `ExponentPushToken[${newId()}]`;
+/** A plausible APNs device token: 64 hex characters. */
+const deviceToken = () => (newId() + newId()).replace(/-/g, '').slice(0, 64);
 
 const send = (method: 'PUT' | 'DELETE', actor: Actor, body: unknown) =>
   app.request(
@@ -69,20 +71,20 @@ beforeEach(async () => {
 
 describe('registering a push token', () => {
   it('stores the token against the caller', async () => {
-    const token = expoToken();
+    const token = deviceToken();
     expect((await send('PUT', alice, { token, platform: 'ios' })).status).toBe(204);
     expect(await tokensOf(alice.id)).toMatchObject([{ token, platform: 'ios' }]);
   });
 
   it('is idempotent for the same device', async () => {
-    const token = expoToken();
+    const token = deviceToken();
     await send('PUT', alice, { token, platform: 'ios' });
     await send('PUT', alice, { token, platform: 'ios' });
     expect(await tokensOf(alice.id)).toHaveLength(1);
   });
 
   it('moves a token to whoever signed in on that device last', async () => {
-    const token = expoToken();
+    const token = deviceToken();
     await send('PUT', alice, { token, platform: 'ios' });
     await send('PUT', bob, { token, platform: 'ios' });
 
@@ -90,16 +92,23 @@ describe('registering a push token', () => {
     expect(await tokensOf(bob.id)).toMatchObject([{ token }]);
   });
 
-  it('rejects something that is not an Expo token', async () => {
+  it('stores the token lower-cased, as APNs hands it out in either case', async () => {
+    const token = deviceToken();
+    await send('PUT', alice, { token: token.toUpperCase(), platform: 'ios' });
+    expect(await tokensOf(alice.id)).toMatchObject([{ token }]);
+  });
+
+  it('rejects something that is not an APNs device token', async () => {
     expect((await send('PUT', alice, { token: 'nope', platform: 'ios' })).status).toBe(400);
-    expect((await send('PUT', alice, { token: expoToken(), platform: 'web' })).status).toBe(400);
-    expect((await send('PUT', alice, { token: expoToken(), platform: 'android' })).status).toBe(400);
+    expect((await send('PUT', alice, { token: `ExponentPushToken[${newId()}]`, platform: 'ios' })).status).toBe(400);
+    expect((await send('PUT', alice, { token: deviceToken(), platform: 'web' })).status).toBe(400);
+    expect((await send('PUT', alice, { token: deviceToken(), platform: 'android' })).status).toBe(400);
   });
 
   it('requires a signed-in caller', async () => {
     const response = await app.request(
       '/v1/me/push-token',
-      { method: 'PUT', body: JSON.stringify({ token: expoToken(), platform: 'ios' }) },
+      { method: 'PUT', body: JSON.stringify({ token: deviceToken(), platform: 'ios' }) },
       env,
     );
     expect(response.status).toBe(401);
@@ -108,116 +117,141 @@ describe('registering a push token', () => {
 
 describe('dropping a push token', () => {
   it('removes a token the caller registered', async () => {
-    const token = expoToken();
+    const token = deviceToken();
     await send('PUT', alice, { token, platform: 'ios' });
     expect((await send('DELETE', alice, { token })).status).toBe(204);
     expect(await tokensOf(alice.id)).toHaveLength(0);
   });
 
   it('leaves a token registered by someone else', async () => {
-    const token = expoToken();
+    const token = deviceToken();
     await send('PUT', alice, { token, platform: 'ios' });
     expect((await send('DELETE', bob, { token })).status).toBe(204);
     expect(await tokensOf(alice.id)).toHaveLength(1);
   });
 });
 
-describe('building Expo messages', () => {
-  it('adds the sound', () => {
-    const messages = buildMessages([{ token: 'ios-token', platform: 'ios' }], {
-      title: 'Family',
-      body: 'Hi',
-      data: { type: 'note' },
-    });
+let apnsEnv: { APNS_KEY: string; APNS_KEY_ID: string; APNS_TEAM_ID: string };
 
-    expect(messages).toEqual([
-      { to: 'ios-token', title: 'Family', body: 'Hi', data: { type: 'note' }, sound: 'default' },
-    ]);
+beforeAll(async () => {
+  const { privateKey } = await generateKeyPair('ES256', { extractable: true });
+  apnsEnv = { APNS_KEY: await exportPKCS8(privateKey), APNS_KEY_ID: 'KEY123', APNS_TEAM_ID: 'TEAM456' };
+});
+
+interface ApnsCall {
+  host: string;
+  token: string;
+  headers: Record<string, string>;
+  payload: Record<string, unknown>;
+}
+
+/** A stand-in for APNs that answers each device by token and host. */
+function apns(answer: (token: string, host: string) => { status: number; reason?: string } = () => ({ status: 200 })) {
+  const calls: ApnsCall[] = [];
+  const fetcher = vi.fn(async (url: unknown, init?: RequestInit) => {
+    const { origin, pathname } = new URL(String(url));
+    const token = pathname.split('/').pop()!;
+    calls.push({
+      host: origin,
+      token,
+      headers: init!.headers as Record<string, string>,
+      payload: JSON.parse(init!.body as string),
+    });
+    const { status, reason } = answer(token, origin);
+    return status === 200 ? new Response(null, { status }) : Response.json({ reason }, { status });
   });
+  return { fetcher, calls };
+}
 
-  it('sends the access token only when one is configured', async () => {
-    const fetcher = expo();
-    const messages = buildMessages([{ token: 't', platform: 'ios' }], { title: 'a', body: 'b' });
+async function register(...tokens: string[]) {
+  await db.insert(pushTokens).values(tokens.map((token) => ({ id: newId(), userId: alice.id, token, platform: 'ios' as const })));
+}
 
-    await sendBatch(messages, undefined, fetcher);
-    await sendBatch(messages, 'secret', fetcher);
-
-    const [url, bare] = fetcher.mock.calls[0]!;
-    const authed = fetcher.mock.calls[1]![1]!;
-    expect(url).toBe(EXPO_PUSH_URL);
-    expect(bare!.headers).toEqual({
-      Accept: 'application/json',
-      'Content-Type': 'application/json',
+describe('building the APNs payload', () => {
+  it('puts the routing data next to the alert', () => {
+    expect(JSON.parse(buildPayload({ title: 'Family', body: 'Hi', data: { type: 'note', groupId: 'g1' } }))).toEqual({
+      type: 'note',
+      groupId: 'g1',
+      aps: { alert: { title: 'Family', body: 'Hi' }, sound: 'default' },
     });
-    expect(authed.headers).toMatchObject({ Authorization: 'Bearer secret' });
   });
 });
 
 describe('notifying users', () => {
-  it('sends in batches of at most a hundred', async () => {
-    await db.insert(pushTokens).values(
-      Array.from({ length: 250 }, () => ({
-        id: newId(),
-        userId: alice.id,
-        token: expoToken(),
-        platform: 'ios' as const,
-      })),
-    );
-    const fetcher = expo();
+  it('signs each request for the app with the configured key', async () => {
+    const token = deviceToken();
+    await register(token);
+    const { fetcher, calls } = apns();
 
-    await notifyUsers(db, {}, [alice.id], { title: 'a', body: 'b' }, fetcher);
+    await notifyUsers(db, apnsEnv, [alice.id], { title: 'a', body: 'b' }, fetcher);
 
-    const sizes = fetcher.mock.calls.map(([, init]) => JSON.parse(init!.body as string).length);
-    expect(sizes).toEqual([100, 100, 50]);
+    expect(calls).toHaveLength(1);
+    expect(calls[0]).toMatchObject({ host: APNS_PRODUCTION, token });
+    expect(calls[0]!.headers).toMatchObject({ 'apns-topic': 'com.josh.Dayo', 'apns-push-type': 'alert' });
+    const jwt = calls[0]!.headers.authorization!.replace('bearer ', '');
+    expect(decodeProtectedHeader(jwt)).toMatchObject({ alg: 'ES256', kid: 'KEY123' });
+    expect(decodeJwt(jwt)).toMatchObject({ iss: 'TEAM456' });
   });
 
-  it('forgets a token Expo says is no longer registered', async () => {
-    const dead = expoToken();
-    const live = expoToken();
-    await db.insert(pushTokens).values([
-      { id: newId(), userId: alice.id, token: dead, platform: 'ios' },
-      { id: newId(), userId: alice.id, token: live, platform: 'ios' },
-    ]);
-
-    const fetcher = expo((to) =>
-      to === dead
-        ? { status: 'error', message: 'gone', details: { error: 'DeviceNotRegistered' } }
-        : { status: 'ok', id: newId() },
+  it('retries a development build’s token against the sandbox', async () => {
+    const token = deviceToken();
+    await register(token);
+    const { fetcher, calls } = apns((_, host) =>
+      host === APNS_PRODUCTION ? { status: 400, reason: 'BadDeviceToken' } : { status: 200 },
     );
-    await notifyUsers(db, {}, [alice.id], { title: 'a', body: 'b' }, fetcher);
+
+    await notifyUsers(db, apnsEnv, [alice.id], { title: 'a', body: 'b' }, fetcher);
+
+    expect(calls.map((call) => call.host)).toEqual([APNS_PRODUCTION, APNS_SANDBOX]);
+    expect(await tokensOf(alice.id)).toHaveLength(1);
+  });
+
+  it('forgets a token APNs says is gone', async () => {
+    const dead = deviceToken();
+    const unknown = deviceToken();
+    const live = deviceToken();
+    await register(dead, unknown, live);
+    const { fetcher } = apns((token) =>
+      token === dead
+        ? { status: 410, reason: 'Unregistered' }
+        : token === unknown
+          ? { status: 400, reason: 'BadDeviceToken' }
+          : { status: 200 },
+    );
+
+    await notifyUsers(db, apnsEnv, [alice.id], { title: 'a', body: 'b' }, fetcher);
 
     expect((await tokensOf(alice.id)).map((row) => row.token)).toEqual([live]);
   });
 
   it('keeps a token after any other kind of error', async () => {
-    const token = expoToken();
-    await db.insert(pushTokens).values({ id: newId(), userId: alice.id, token, platform: 'ios' });
+    await register(deviceToken());
+    const quiet = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const { fetcher } = apns(() => ({ status: 429, reason: 'TooManyRequests' }));
 
-    const fetcher = expo(() => ({ status: 'error', details: { error: 'MessageRateExceeded' } }));
-    await notifyUsers(db, {}, [alice.id], { title: 'a', body: 'b' }, fetcher);
+    await notifyUsers(db, apnsEnv, [alice.id], { title: 'a', body: 'b' }, fetcher);
 
     expect(await tokensOf(alice.id)).toHaveLength(1);
+    quiet.mockRestore();
   });
 
-  it('never throws when Expo is down', async () => {
-    await db
-      .insert(pushTokens)
-      .values({ id: newId(), userId: alice.id, token: expoToken(), platform: 'ios' });
+  it('never throws when APNs is unreachable', async () => {
+    await register(deviceToken());
     const quiet = vi.spyOn(console, 'error').mockImplementation(() => {});
     const fetcher = vi.fn(async () => {
       throw new Error('offline');
     });
 
-    await expect(
-      notifyUsers(db, {}, [alice.id], { title: 'a', body: 'b' }, fetcher),
-    ).resolves.toBeUndefined();
+    await expect(notifyUsers(db, apnsEnv, [alice.id], { title: 'a', body: 'b' }, fetcher)).resolves.toBeUndefined();
     expect(quiet).toHaveBeenCalled();
     quiet.mockRestore();
   });
 
-  it('does not call Expo for someone with no devices', async () => {
-    const fetcher = expo();
-    await notifyUsers(db, {}, [bob.id], { title: 'a', body: 'b' }, fetcher);
+  it('stays off without APNs credentials, and for someone with no devices', async () => {
+    await register(deviceToken());
+    const { fetcher } = apns();
+    await notifyUsers(db, {}, [alice.id], { title: 'a', body: 'b' }, fetcher);
+    await notifyUsers(db, apnsEnv, [bob.id], { title: 'a', body: 'b' }, fetcher);
     expect(fetcher).not.toHaveBeenCalled();
   });
 });

@@ -1,4 +1,5 @@
 import { newId } from '@scheduler/core';
+import { exportPKCS8, generateKeyPair } from 'jose';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { signAccessToken } from '../auth/tokens';
 import { createDb } from '../db/client';
@@ -17,11 +18,13 @@ import app from '../index';
 const DATABASE_URL =
   process.env.TEST_DATABASE_URL ?? 'postgres://postgres@localhost:55432/scheduler_test';
 
-const env = {
+const env: Record<string, string> = {
   DATABASE_URL,
   JWT_SECRET: 'test-secret',
-  APPLE_CLIENT_ID: 'com.josh.scheduler',
+  APPLE_CLIENT_ID: 'com.josh.Dayo',
   GOOGLE_CLIENT_IDS: 'test-google',
+  APNS_KEY_ID: 'KEY123',
+  APNS_TEAM_ID: 'TEAM456',
 };
 
 const db = createDb(DATABASE_URL);
@@ -36,10 +39,10 @@ interface Actor {
 async function makeActor(firstName: string): Promise<Actor> {
   const id = newId();
   const email = `${id}@example.com`;
-  const device = `ExponentPushToken[${id}]`;
+  const device = (id + newId()).replace(/-/g, '').slice(0, 64);
   await db.insert(users).values({ id, email, firstName, emailVerified: true });
   await db.insert(pushTokens).values({ id: newId(), userId: id, token: device, platform: 'ios' });
-  const token = await signAccessToken(env.JWT_SECRET, { sub: id, plan: 'free' });
+  const token = await signAccessToken('test-secret', { sub: id, plan: 'free' });
   return { id, email, device, token };
 }
 
@@ -126,6 +129,8 @@ let owner: Actor;
 let member: Actor;
 
 beforeAll(async () => {
+  const { privateKey } = await generateKeyPair('ES256', { extractable: true });
+  env.APNS_KEY = await exportPKCS8(privateKey);
   owner = await makeActor('Owner');
   member = await makeActor('Member');
 });
@@ -140,10 +145,16 @@ beforeEach(async () => {
   await db.delete(groupMembers);
   await db.delete(groups);
 
-  vi.spyOn(globalThis, 'fetch').mockImplementation(async (_url, init) => {
-    const messages = JSON.parse(init!.body as string) as Sent[];
-    sent.push(...messages);
-    return Response.json({ data: messages.map(() => ({ status: 'ok', id: newId() })) });
+  vi.spyOn(globalThis, 'fetch').mockImplementation(async (url, init) => {
+    const { aps, ...data } = JSON.parse(init!.body as string) as {
+      aps: { alert: { title: string; body: string } };
+    } & Record<string, unknown>;
+    sent.push({
+      to: new URL(String(url)).pathname.split('/').pop()!,
+      ...aps.alert,
+      ...(Object.keys(data).length > 0 ? { data } : {}),
+    });
+    return new Response(null, { status: 200 });
   });
 });
 

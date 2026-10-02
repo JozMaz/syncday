@@ -8,14 +8,15 @@ import { pushTokens } from '../db/schema';
 import type { AppBindings } from '../lib/env';
 import { badRequest } from '../lib/errors';
 
-const expoToken = z
+/** An APNs device token as hex. Apple says not to assume a length, only an upper bound. */
+const deviceToken = z
   .string()
   .trim()
-  .max(200)
-  .regex(/^Expo(nent)?PushToken\[.+\]$/);
+  .toLowerCase()
+  .regex(/^[0-9a-f]{64,200}$/);
 
-const putBody = z.object({ token: expoToken, platform: z.enum(['ios']) });
-const deleteBody = z.object({ token: expoToken });
+const putBody = z.object({ token: deviceToken, platform: z.enum(['ios']) });
+const deleteBody = z.object({ token: deviceToken });
 
 export const pushTokenRoutes = new Hono<AppBindings>()
   .use('*', requireAuth)

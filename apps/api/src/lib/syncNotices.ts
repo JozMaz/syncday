@@ -1,9 +1,8 @@
 import { and, inArray, isNull } from 'drizzle-orm';
 import type { Database } from '../db/client';
 import { activities, groupMembers, groups, users } from '../db/schema';
-import type { Env } from './env';
 import { fullNameOf } from './profile';
-import { notifyUsers, type PushMessage } from './push';
+import { notifyUsers, type PushEnv, type PushMessage } from './push';
 
 type Row = Record<string, unknown>;
 
@@ -32,7 +31,7 @@ function clip(value: string): string {
  */
 export async function notifyNewShared(
   db: Database,
-  env: Pick<Env, 'EXPO_ACCESS_TOKEN'>,
+  env: PushEnv,
   authorId: string,
   rows: NewSharedRows,
 ): Promise<void> {

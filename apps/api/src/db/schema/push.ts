@@ -4,7 +4,7 @@ import { users } from './users';
 export type PushPlatform = 'ios';
 
 /**
- * Expo push tokens, one per installed app. A token names a device rather than
+ * APNs device tokens, one per installed app. A token names a device rather than
  * a person, so it is unique on its own and moves when another account signs in.
  */
 export const pushTokens = pgTable(

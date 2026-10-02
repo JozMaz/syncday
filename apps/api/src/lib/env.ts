@@ -1,6 +1,7 @@
 export interface Env {
   DATABASE_URL: string;
   JWT_SECRET: string;
+  /** Bundle ids Sign in with Apple tokens may be issued for, comma-separated. */
   APPLE_CLIENT_ID: string;
   GOOGLE_CLIENT_IDS: string;
   /** Optional: without it invitations are delivered by share link alone. */
@@ -24,8 +25,14 @@ export interface Env {
   /** Optional: RevenueCat API v2 key and project id, for revenue figures in the admin. */
   REVENUECAT_V2_KEY?: string;
   REVENUECAT_PROJECT_ID?: string;
-  /** Optional: only needed once enhanced push security is switched on in Expo. */
-  EXPO_ACCESS_TOKEN?: string;
+  /** Optional: an APNs auth key (.p8 contents). Without it, and the two ids, push is off. */
+  APNS_KEY?: string;
+  /** The key's id, shown next to it in the Apple Developer account. */
+  APNS_KEY_ID?: string;
+  /** The Apple Developer team id. */
+  APNS_TEAM_ID?: string;
+  /** The app's bundle id; defaults to com.josh.Dayo. */
+  APNS_TOPIC?: string;
   /** Profile photos. Objects are keyed randomly, never by user id. */
   AVATARS: R2Bucket;
 }

@@ -2,11 +2,9 @@ import { normaliseEmail } from '@scheduler/core';
 import { and, eq, sql } from 'drizzle-orm';
 import type { Database } from '../db/client';
 import { groups, users } from '../db/schema';
-import type { Env } from './env';
 import { fullNameOf } from './profile';
-import { notifyUsers } from './push';
+import { notifyUsers, type PushEnv } from './push';
 
-type PushEnv = Pick<Env, 'EXPO_ACCESS_TOKEN'>;
 
 interface InviteNotice {
   email: string;
