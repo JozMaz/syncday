@@ -3,84 +3,67 @@ import DayoData
 import DayoUI
 import SwiftUI
 
-/// One day, live from the local store, with the week above it and, on today,
-/// what is happening now.
+/// One day as the chosen scope sees it, live from the local store, with the
+/// week above it and, on today, what is happening now.
 struct DayView: View {
-    @Environment(AppEnvironment.self) private var environment
+    @Environment(Router.self) private var router
+    @Environment(Entitlements.self) private var entitlements
+    @Environment(Session.self) private var session
     @State private var day = DaySnapshot()
+    @State private var responses: [EventResponse] = []
     let date: LocalDate
     let moment: Moment
+    let scope: TodayScope
     let select: (LocalDate) -> Void
 
-    private var isToday: Bool { date == moment.date }
-
     var body: some View {
-        let items = buildDayTimeline(day.segments)
+        let visible = day.segments.filter(scope.includes)
+        let items = buildDayTimeline(visible)
         // Worked out against everything, so a personal block still warns about
         // the meeting it clashes with at work.
         let conflicts = conflictsFor(day.segments)
 
         ScrollView {
             LazyVStack(spacing: Spacing.sm) {
-                VStack(spacing: Spacing.lg) {
-                    WeekStrip(date: date, today: moment.date, select: select)
-                    if isToday {
-                        AnnouncementBanner()
-                        RolloverBanner(today: moment.date)
-                        nowCard
-                        HabitsStrip(today: moment.date)
-                        SharedGoalsCard(today: moment.date)
-                    }
-                }
-                .padding(.bottom, Spacing.md)
+                DayHeader(date: date, moment: moment, day: day, scope: scope, select: select)
+                    .padding(.bottom, Spacing.md)
 
                 if items.isEmpty { EmptyDay() }
-                ForEach(items) { item in
-                    switch item {
-                    case .segment(let segment, _, _):
-                        EventRow(
-                            segment: segment, day: day, conflicts: conflicts[segment.key],
-                            today: moment.date, nowMinute: moment.minute
-                        )
-                    case .gap(let gap):
-                        GapRow(gap: gap)
-                    }
+                ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
+                    row(item, conflicts: conflicts).appear(index: index)
                 }
             }
             .padding(.horizontal, Spacing.lg)
             .padding(.bottom, Spacing.xxl * 3)
             .animation(.smooth, value: items)
         }
-        .task(id: date) {
-            let date = date
-            do {
-                for try await next in environment.database.values({ db in try DaySnapshot.fetch(db, on: date) }) {
-                    day = next
-                }
-            } catch {}
-        }
+        .live($day, id: date) { [date] db in try DaySnapshot.fetch(db, on: date) }
+        .live($responses, id: date) { [date] db in try ClubQuery.responses(db, from: date.adding(days: -1), through: date) }
     }
 
-    private var nowCard: some View {
-        let completion = completionOf(day.segments, day.marks)
-        return NowCard(
-            snapshot: buildNowSnapshot(day.segments + day.nextDay, moment),
-            day: day,
-            dayComplete: isDayComplete(completion),
-            toggleDone: toggleDone
-        )
-    }
-
-    private func toggleDone(_ segment: DaySegment) {
-        let marks = MarkRepository(environment.database)
-        let done = day.mark(of: segment) == .done
-        let (ruleId, date) = (segment.ruleId, segment.occurrenceDate)
-        Task {
-            if done {
-                try? await marks.clear(ruleId, on: date)
-            } else {
-                try? await marks.mark(ruleId, on: date, .done)
+    @ViewBuilder
+    private func row(_ item: TimelineItem, conflicts: [String: [DaySegment]]) -> some View {
+        switch item {
+        case .segment(let segment, _, _):
+            EventRow(
+                segment: segment, day: day, conflicts: conflicts[segment.key], today: moment.date, nowMinute: moment.minute,
+                going: going(segment), hidesGroup: scope.hidesGroup
+            )
+        case .gap(let gap):
+            GapRow(gap: gap, fill: fill(gap)) {
+                router.present(.newEvent(NewEventSeed(date: date, startMinute: gap.startMinute, groupId: scope.target)))
             }
         }
+    }
+
+    private func going(_ segment: DaySegment) -> Int {
+        guard segment.groupId != nil else { return 0 }
+        return summarizeRsvp(responses, ruleId: segment.ruleId, date: segment.occurrenceDate, viewerId: session.viewerId)
+            .summary.going.count
+    }
+
+    private func fill(_ gap: Gap) -> (() -> Void)? {
+        guard let seed = FillGapSeed(gap: gap, on: date, at: moment, groupId: scope.target) else { return nil }
+        return { router.gated(.smartPlanning, entitlements) { router.present(.fillGap(seed)) } }
     }
 }

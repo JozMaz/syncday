@@ -1,0 +1,22 @@
+import DayoCore
+import DayoUI
+import SwiftUI
+
+/// How long, whether this day was changed from the series, and what it clashes with.
+struct CardMeta: View {
+    @Environment(\.theme) private var theme
+    let duration: Int
+    let edited: Bool
+    let conflictText: String?
+    let ramp: Ramp
+
+    var body: some View {
+        HStack(spacing: Spacing.sm) {
+            Text(formatDuration(duration)).textVariant(.caption).foregroundStyle(theme.textSecondary)
+            if edited {
+                Text("Edited").textVariant(.caption).foregroundStyle(Color(ramp.text))
+            }
+            ConflictNote(text: conflictText)
+        }
+    }
+}
