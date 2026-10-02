@@ -11,24 +11,29 @@ final class SyncCoordinator {
 
     private let engine: SyncEngine
     private let database: AppDatabase
+    private let isEnabled: Bool
     private var retry: Task<Void, Never>?
 
     static let settleDelay: Duration = .milliseconds(1500)
     static let offlineRetryDelay: Duration = .seconds(30)
 
-    init(engine: SyncEngine, database: AppDatabase) {
+    /// A disabled coordinator never syncs, for demo data that must stay on the device.
+    init(engine: SyncEngine, database: AppDatabase, isEnabled: Bool = true) {
         self.engine = engine
         self.database = database
+        self.isEnabled = isEnabled
     }
 
     /// Runs for as long as the signed-in UI is on screen.
     func run() async {
+        guard isEnabled else { return }
         try? await Task.sleep(for: Self.settleDelay)
         await syncNow()
         await watchLocalEdits()
     }
 
     func syncNow() async {
+        guard isEnabled else { return }
         retry?.cancel()
         isRunning = true
         let result = await engine.syncNow()
