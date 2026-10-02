@@ -24,7 +24,13 @@ struct DayView: View {
             LazyVStack(spacing: Spacing.sm) {
                 VStack(spacing: Spacing.lg) {
                     WeekStrip(date: date, today: moment.date, select: select)
-                    if isToday { nowCard }
+                    if isToday {
+                        AnnouncementBanner()
+                        RolloverBanner(today: moment.date)
+                        nowCard
+                        HabitsStrip(today: moment.date)
+                        SharedGoalsCard(today: moment.date)
+                    }
                 }
                 .padding(.bottom, Spacing.md)
 

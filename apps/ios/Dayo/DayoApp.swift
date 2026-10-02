@@ -10,6 +10,8 @@ struct DayoApp: App {
                 .environment(environment)
                 .environment(environment.session)
                 .environment(environment.sync)
+                .environment(environment.router)
+                .environment(environment.entitlements)
         }
     }
 }

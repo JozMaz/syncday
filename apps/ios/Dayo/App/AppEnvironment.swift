@@ -16,6 +16,8 @@ final class AppEnvironment {
     let auth: AuthService
     let accountEndpoints: AccountEndpoints
     let groupEndpoints: GroupEndpoints
+    let entitlements: Entitlements
+    let router = Router()
 
     init(database: AppDatabase, baseURL: URL, tokens: any TokenStore, storage: any KeyValueStore) {
         let (signedOut, signal) = AsyncStream.makeStream(of: Void.self)
@@ -37,6 +39,7 @@ final class AppEnvironment {
         self.auth = auth
         self.accountEndpoints = accountEndpoints
         self.groupEndpoints = GroupEndpoints(api: api, database: database)
+        self.entitlements = Entitlements(session: session)
 
         Task { [session] in
             for await _ in signedOut { session.sessionEnded() }

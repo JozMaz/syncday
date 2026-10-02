@@ -5,22 +5,30 @@ import SwiftUI
 /// app proper only appears once the account is complete.
 struct RootView: View {
     @Environment(Session.self) private var session
+    @Environment(Router.self) private var router
 
     var body: some View {
         ThemedRoot {
-            switch session.account {
-            case nil:
-                AuthScreen()
-            case let account? where !account.onboarded:
-                ProfileSetupScreen()
-            case let account? where account.accountType == nil:
-                AccountTypeScreen()
-            case .some:
-                MainTabs()
-            }
+            screen
+                .sheetHost(router)
+                .onOpenURL(perform: router.handle)
         }
         .animation(.default, value: session.account?.id)
         .animation(.default, value: session.account?.onboarded)
         .animation(.default, value: session.account?.accountType)
+    }
+
+    @ViewBuilder
+    private var screen: some View {
+        switch session.account {
+        case nil:
+            AuthScreen()
+        case let account? where !account.onboarded:
+            ProfileSetupScreen()
+        case let account? where account.accountType == nil:
+            AccountTypeScreen()
+        case .some:
+            MainTabs()
+        }
     }
 }
