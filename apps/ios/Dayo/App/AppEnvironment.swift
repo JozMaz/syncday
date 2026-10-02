@@ -18,6 +18,7 @@ final class AppEnvironment {
     let groupEndpoints: GroupEndpoints
     let entitlements: Entitlements
     let router = Router()
+    let directory = Directory()
 
     init(database: AppDatabase, baseURL: URL, tokens: any TokenStore, storage: any KeyValueStore) {
         let (signedOut, signal) = AsyncStream.makeStream(of: Void.self)

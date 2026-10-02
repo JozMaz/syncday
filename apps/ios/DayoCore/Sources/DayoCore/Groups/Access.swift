@@ -99,3 +99,5 @@ public func describeAccess(_ access: GroupAccess?) -> AccessDescription {
         summary: canWrite ? "You can add and edit events" : "You can view events"
     )
 }
+
+extension DaySegment: SharedRow {}

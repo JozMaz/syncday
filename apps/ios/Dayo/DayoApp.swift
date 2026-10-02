@@ -12,6 +12,7 @@ struct DayoApp: App {
                 .environment(environment.sync)
                 .environment(environment.router)
                 .environment(environment.entitlements)
+                .environment(environment.directory)
         }
     }
 }
