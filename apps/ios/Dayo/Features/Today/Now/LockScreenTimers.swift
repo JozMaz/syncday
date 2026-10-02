@@ -24,7 +24,7 @@ protocol LockScreenTimers: Sendable {
     func show(_ kind: LockScreenTimerKind, _ timer: LockScreenTimer?) async
 }
 
-/// Stands in until the ActivityKit service arrives with the widget extension.
+/// Shows nothing; the default until the app injects `LiveTimers`, and in previews.
 struct PlaceholderLockScreenTimers: LockScreenTimers {
     func isShowing(_ kind: LockScreenTimerKind) -> Bool { false }
     func show(_ kind: LockScreenTimerKind, _ timer: LockScreenTimer?) async {}

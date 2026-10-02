@@ -20,7 +20,7 @@ struct DoneCheck: View {
                 .frame(minWidth: 44, minHeight: 44)
         }
         .buttonStyle(.plain)
-        .sensoryFeedback(.success, trigger: done) { _, now in now }
+        .sensoryFeedback(trigger: done) { _, now in now ? .success : .selection }
         .accessibilityLabel(done ? "Done" : "Mark done")
     }
 }

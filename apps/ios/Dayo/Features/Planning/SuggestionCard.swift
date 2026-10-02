@@ -14,7 +14,7 @@ struct SuggestionCard: View {
         Button(action: pick) {
             HStack(spacing: Spacing.md) {
                 Image(systemName: activity.symbol)
-                    .font(.system(size: 18))
+                    .font(.system(size: 18, weight: .semibold))
                     .foregroundStyle(Color(ramp.onBase))
                     .symbolMotion(.bounce)
                     .frame(width: 40, height: 40)
@@ -24,7 +24,7 @@ struct SuggestionCard: View {
                     Text(detail).textVariant(.caption).foregroundStyle(theme.textSecondary)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                Image(systemName: "plus.circle.fill").font(.system(size: 22)).foregroundStyle(Color(ramp.base))
+                Image(systemName: "plus.circle.fill").font(.system(size: 22, weight: .semibold)).foregroundStyle(Color(ramp.base))
             }
             .padding(Spacing.lg)
             .background(Color(ramp.soft), in: .rect(cornerRadius: Radius.lg))

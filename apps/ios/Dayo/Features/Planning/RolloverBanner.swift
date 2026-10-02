@@ -20,7 +20,7 @@ struct RolloverBanner: View {
             VStack(alignment: .leading, spacing: Spacing.md) {
                 HStack(spacing: Spacing.sm) {
                     Image(systemName: "arrow.uturn.forward.circle.fill")
-                        .font(.system(size: 20))
+                        .font(.system(size: 20, weight: .semibold))
                         .foregroundStyle(theme.accent)
                         .symbolMotion(.bounce)
                     Text("\(unfinished.count) unfinished from yesterday")
@@ -53,7 +53,7 @@ struct RolloverBanner: View {
             .buttonStyle(.pressable(feedback: .impact(weight: .medium)))
             .disabled(busy)
 
-            Button("Not now") { dismissedDay = yesterday.description }
+            Button("Not now") { withAnimation(.smooth) { dismissedDay = yesterday.description } }
                 .textVariant(.callout)
                 .foregroundStyle(theme.textSecondary)
                 .buttonStyle(.plain)

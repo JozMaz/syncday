@@ -10,7 +10,7 @@ struct RsvpTag: View {
     var body: some View {
         if going > 0 {
             HStack(spacing: Spacing.xs) {
-                Image(systemName: "checkmark.circle.fill").font(.system(size: 10))
+                Image(systemName: "checkmark.circle.fill").font(.system(size: 10, weight: .semibold))
                 Text("\(going) going").font(.caption2.weight(.medium))
             }
             .foregroundStyle(Color(theme.ramp(.green).text))

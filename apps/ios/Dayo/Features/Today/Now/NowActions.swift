@@ -7,6 +7,7 @@ struct NowActions: View {
     @Environment(Router.self) private var router
     @Environment(Entitlements.self) private var entitlements
     @Environment(\.lockScreenTimers) private var timers
+    @Environment(\.scenePhase) private var scenePhase
     @State private var pinned = false
     let segment: DaySegment
     let activity: Activity?
@@ -25,6 +26,9 @@ struct NowActions: View {
             }
         }
         .task(id: segment.key) { pinned = timers.isShowing(.event) }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { pinned = timers.isShowing(.event) }
+        }
     }
 
     private func pin() async {
@@ -33,7 +37,7 @@ struct NowActions: View {
             color: activity?.color ?? .graphite, startsAt: instant(segment.startMinute), endsAt: instant(segment.endMinute)
         )
         await timers.show(.event, pinned ? nil : timer)
-        pinned.toggle()
+        pinned = timers.isShowing(.event)
     }
 
     private func instant(_ minute: Minutes) -> Date {

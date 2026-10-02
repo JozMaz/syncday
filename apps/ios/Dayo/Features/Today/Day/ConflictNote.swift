@@ -7,15 +7,13 @@ struct ConflictNote: View {
 
     var body: some View {
         if let text {
-            Label {
-                Text(text)
-            } icon: {
-                Image(systemName: "exclamationmark.triangle.fill").symbolMotion(.bounce)
+            HStack(spacing: Spacing.xs) {
+                Image(systemName: "exclamationmark.triangle.fill")
+                    .font(.system(size: 11, weight: .semibold))
+                    .symbolMotion(.bounce)
+                Text(text).textVariant(.caption).lineLimit(1)
             }
-                .labelStyle(.compact)
-                .textVariant(.caption)
-                .foregroundStyle(theme.danger)
-                .lineLimit(1)
+            .foregroundStyle(theme.danger)
         }
     }
 }

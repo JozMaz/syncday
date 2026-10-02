@@ -12,9 +12,9 @@ struct CardMeta: View {
 
     var body: some View {
         HStack(spacing: Spacing.sm) {
-            Text(formatDuration(duration)).textVariant(.caption).foregroundStyle(theme.textSecondary)
+            Text(formatDuration(duration)).textVariant(.caption).foregroundStyle(theme.textSecondary).fixedSize()
             if edited {
-                Text("Edited").textVariant(.caption).foregroundStyle(Color(ramp.text))
+                Text("Edited").textVariant(.caption).foregroundStyle(Color(ramp.text)).fixedSize()
             }
             ConflictNote(text: conflictText)
         }

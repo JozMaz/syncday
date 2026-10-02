@@ -12,7 +12,7 @@ struct CardTitleRow: View {
     var body: some View {
         HStack(spacing: Spacing.sm) {
             if let activity {
-                Image(systemName: activity.symbol).font(.subheadline).foregroundStyle(Color(ramp.text))
+                Image(systemName: activity.symbol).font(.system(size: 16, weight: .semibold)).foregroundStyle(Color(ramp.text))
             }
             Text(title ?? activity?.name ?? String(localized: "Untitled"))
                 .textVariant(.headline)
@@ -22,9 +22,9 @@ struct CardTitleRow: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             if let badge = style.badge {
                 Image(systemName: badge)
-                    .font(.caption)
+                    .font(.system(size: 14, weight: .semibold))
                     .foregroundStyle(Color(ramp.base))
-                    .symbolEffect(.bounce, value: badge)
+                    .symbolMotion(.bounce, trigger: badge)
             }
         }
     }

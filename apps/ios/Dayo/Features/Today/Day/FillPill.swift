@@ -14,7 +14,7 @@ struct FillPill: View {
             fill()
         } label: {
             HStack(spacing: Spacing.xs) {
-                Image(systemName: "sparkles").font(.system(size: 10)).symbolEffect(.pulse)
+                Image(systemName: "sparkles").font(.system(size: 10, weight: .semibold)).symbolMotion(.pulse)
                 Text("Fill").font(.system(size: 11, weight: .medium))
             }
             .foregroundStyle(theme.accentText)

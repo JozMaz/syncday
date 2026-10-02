@@ -14,7 +14,7 @@ struct AnnouncementBanner: View {
         if let latest = notes.first(where: { !directory.isViewer($0.authorId) }), latest.createdAt > seenUntil {
             HStack(alignment: .top, spacing: Spacing.md) {
                 Image(systemName: "megaphone.fill")
-                    .font(.system(size: 20))
+                    .font(.system(size: 20, weight: .semibold))
                     .foregroundStyle(theme.accent)
                     .symbolMotion(.bounce)
                 VStack(alignment: .leading, spacing: Spacing.xs) {
@@ -24,12 +24,14 @@ struct AnnouncementBanner: View {
                         .foregroundStyle(theme.textTertiary)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                Button("Dismiss", systemImage: "xmark") { seenUntil = latest.createdAt }
+                Button("Dismiss", systemImage: "xmark") { withAnimation(.smooth) { seenUntil = latest.createdAt } }
                     .labelStyle(.iconOnly)
                     .font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(theme.textTertiary)
                     .frame(width: 28, height: 28)
+                    .padding(Spacing.sm)
                     .contentShape(.rect)
+                    .padding(-Spacing.sm)
                     .buttonStyle(.plain)
             }
             .glassCard()

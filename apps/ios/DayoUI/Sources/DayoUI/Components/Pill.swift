@@ -20,7 +20,7 @@ public struct Pill: View {
         Button(action: action) {
             HStack(spacing: Spacing.xs) {
                 if let symbol {
-                    Image(systemName: symbol).font(.system(size: 13)).symbolEffect(.bounce, value: active)
+                    Image(systemName: symbol).font(.system(size: 13, weight: .semibold)).symbolMotion(.bounce, trigger: active)
                 }
                 Text(title).textVariant(.caption)
             }
@@ -30,7 +30,16 @@ public struct Pill: View {
             .background(Color(active ? ramp.base : ramp.soft), in: .capsule)
             .overlay(Capsule().strokeBorder(Color(active ? ramp.base : ramp.border)))
         }
-        .buttonStyle(.plain)
-        .sensoryFeedback(.impact(weight: .light), trigger: active)
+        .buttonStyle(PillPress())
+    }
+}
+
+/// Gives under the finger with a light tap, the way the old chips did.
+private struct PillPress: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .scaleEffect(configuration.isPressed ? 0.97 : 1)
+            .animation(.spring(duration: 0.25, bounce: 0.3), value: configuration.isPressed)
+            .sensoryFeedback(trigger: configuration.isPressed) { _, pressed in pressed ? .impact(weight: .light) : nil }
     }
 }

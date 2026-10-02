@@ -8,14 +8,14 @@ struct TodayScreen: View {
     @Environment(Directory.self) private var directory
     @AppStorage(TodayScope.storageKey) private var storedScope = ""
     /// Nil follows today, so the screen rolls over at midnight on its own.
-    @State private var selection: LocalDate?
+    @State private var selection = DemoToday.selection
 
     var body: some View {
         NavigationStack {
             TimelineView(.everyMinute) { context in
-                let moment = Moment(
+                let moment = DemoToday.moment(Moment(
                     date: today(in: .current, now: context.date), minute: minuteOfDay(in: .current, now: context.date)
-                )
+                ))
                 let date = selection ?? moment.date
                 let scope = TodayScope(stored: storedScope, directory: directory)
 
@@ -39,7 +39,10 @@ struct TodayScreen: View {
         selection = date == today ? nil : date
     }
 
+    /// "Thursday, Oct 1". Formatted for the language alone, since some regions
+    /// (English in Czechia, say) would turn the month into a number.
     private func title(of date: LocalDate) -> String {
-        toInstant(date, 0, in: .current).formatted(.dateTime.weekday(.wide).day().month())
+        let language = Locale(identifier: Locale.current.language.languageCode?.identifier ?? "en")
+        return toInstant(date, 0, in: .current).formatted(.dateTime.weekday(.wide).month(.abbreviated).day().locale(language))
     }
 }

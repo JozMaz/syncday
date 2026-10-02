@@ -25,7 +25,7 @@ struct ScopeChip: View {
             HStack(spacing: Spacing.xs) {
                 if let groupId { GroupDot(groupId: groupId) }
                 if let symbol {
-                    Image(systemName: symbol).font(.system(size: 12)).symbolEffect(.bounce, value: selected)
+                    Image(systemName: symbol).font(.system(size: 12, weight: .semibold)).symbolMotion(.bounce, trigger: selected)
                 }
                 label.textVariant(.callout).lineLimit(1)
             }

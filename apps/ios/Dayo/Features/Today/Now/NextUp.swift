@@ -11,11 +11,11 @@ struct NextUp: View {
     var body: some View {
         if let next = snapshot.next {
             let title = day.title(of: next) ?? String(localized: "Untitled")
-            Label("\(title) in \(formatDuration(snapshot.untilNextMin ?? 0))", systemImage: "arrow.down")
-                .labelStyle(.compact)
-                .textVariant(.caption)
-                .foregroundStyle(theme.textSecondary)
-                .lineLimit(1)
+            HStack(spacing: Spacing.sm) {
+                Image(systemName: "arrow.down").font(.system(size: 12, weight: .semibold))
+                Text("\(title) in \(formatDuration(snapshot.untilNextMin ?? 0))").textVariant(.caption).lineLimit(1)
+            }
+            .foregroundStyle(theme.textSecondary)
         }
     }
 }

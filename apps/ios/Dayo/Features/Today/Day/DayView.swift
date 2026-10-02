@@ -24,7 +24,7 @@ struct DayView: View {
         let conflicts = conflictsFor(day.segments)
 
         ScrollView {
-            LazyVStack(spacing: Spacing.sm) {
+            LazyVStack(spacing: Spacing.sm + 2) {
                 DayHeader(date: date, moment: moment, day: day, scope: scope, select: select)
                     .padding(.bottom, Spacing.md)
 
@@ -37,6 +37,7 @@ struct DayView: View {
             .padding(.bottom, Spacing.xxl * 3)
             .animation(.smooth, value: items)
         }
+        .defaultScrollAnchor(DemoToday.scrollsToEnd ? .bottom : nil)
         .live($day, id: date) { [date] db in try DaySnapshot.fetch(db, on: date) }
         .live($responses, id: date) { [date] db in try ClubQuery.responses(db, from: date.adding(days: -1), through: date) }
     }

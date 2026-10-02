@@ -7,7 +7,7 @@ struct EmptyDay: View {
     var body: some View {
         VStack(spacing: Spacing.md) {
             Image(systemName: "calendar.badge.plus")
-                .font(.system(size: 38))
+                .font(.system(size: 38, weight: .semibold))
                 .foregroundStyle(theme.textTertiary)
                 .symbolMotion(.bounce)
             VStack(spacing: Spacing.xs) {

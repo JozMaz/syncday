@@ -22,7 +22,7 @@ struct NowRunning: View {
                 Image(systemName: "circle.fill")
                     .font(.system(size: 9))
                     .foregroundStyle(Color(ramp.base))
-                    .symbolEffect(.pulse, isActive: !done)
+                    .symbolMotion(.pulse, isActive: !done)
                 Text("NOW").textVariant(.caption).foregroundStyle(theme.textTertiary)
             }
 
@@ -30,9 +30,9 @@ struct NowRunning: View {
                 HStack(spacing: Spacing.sm) {
                     if let activity {
                         Image(systemName: activity.symbol)
-                            .font(.title3)
+                            .font(.system(size: 20, weight: .semibold))
                             .foregroundStyle(Color(ramp.text))
-                            .symbolEffect(.bounce, value: current.key)
+                            .symbolMotion(.bounce, trigger: current.key)
                     }
                     Text(title).textVariant(.display).foregroundStyle(theme.text).lineLimit(1)
                 }
