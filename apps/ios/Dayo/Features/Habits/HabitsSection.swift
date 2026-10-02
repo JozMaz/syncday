@@ -25,5 +25,6 @@ struct HabitsSection: View {
             )
         }
         .live($snapshot, id: today) { [today] db in try HabitSnapshot.fetch(db, on: today) }
+        .id("habits")
     }
 }

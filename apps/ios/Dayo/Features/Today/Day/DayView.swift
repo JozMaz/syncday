@@ -38,6 +38,7 @@ struct DayView: View {
             .animation(.smooth, value: items)
         }
         .defaultScrollAnchor(DemoToday.scrollsToEnd ? .bottom : nil)
+        .demoScroll()
         .live($day, id: date) { [date] db in try DaySnapshot.fetch(db, on: date) }
         .live($responses, id: date) { [date] db in try ClubQuery.responses(db, from: date.adding(days: -1), through: date) }
     }

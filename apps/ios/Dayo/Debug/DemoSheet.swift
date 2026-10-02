@@ -48,8 +48,15 @@ enum DemoSheet {
         }
     }
 
+    /// `family`, `team` or `club` opens that group's first activity.
     private static func activity(_ target: String, _ database: AppDatabase) async throws -> Id? {
-        try await database.reader.read { db in
+        if let sample = SampleGroup(rawValue: target) {
+            guard let groupId = try await group(sample, database) else { return nil }
+            return try await database.reader.read { db in
+                try ActivityRepository.active().filter(Column("groupId") == groupId).fetchOne(db)?.id
+            }
+        }
+        return try await database.reader.read { db in
             let activities = try ActivityRepository.active().filter(Column("groupId") == nil).fetchAll(db)
             return (target == "first" ? activities.first : activities.first { $0.name.localizedCaseInsensitiveCompare(target) == .orderedSame })?.id
         }

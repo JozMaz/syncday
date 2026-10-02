@@ -14,6 +14,7 @@ extension AppEnvironment {
         do {
             database = try AppDatabase.inMemory()
             try SampleData(database: database, storage: storage).loadDemo(viewer: viewer, themeMode: DemoMode.themeMode)
+            try DemoEmpty.clear(database)
         } catch {
             fatalError("Could not set up demo mode: \(error)")
         }
