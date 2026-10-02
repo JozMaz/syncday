@@ -1,0 +1,47 @@
+import DayoCore
+import DayoData
+import DayoUI
+import SwiftUI
+
+struct PaywallScreen: View {
+    @Environment(Entitlements.self) private var entitlements
+    @Environment(Session.self) private var session
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.theme) private var theme
+    /// The gated feature that sent the person here; its benefit leads.
+    let feature: PremiumFeature?
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(spacing: Spacing.xxl) {
+                    PaywallHero(accountType: session.account?.accountType).appearing()
+                    VStack(spacing: Spacing.lg) {
+                        let benefits = paywallBenefits(for: session.account?.accountType, leading: feature)
+                        ForEach(Array(benefits.enumerated()), id: \.element) { index, benefit in
+                            BenefitRow(feature: benefit).appearing(order: index + 2)
+                        }
+                    }
+                    if entitlements.isPro {
+                        Text("You have Pro. Thank you!")
+                            .textVariant(.headline)
+                            .foregroundStyle(theme.accent)
+                            .transition(.scale.combined(with: .opacity))
+                    } else {
+                        PurchaseSection()
+                    }
+                }
+                .padding(.horizontal, Spacing.gutter)
+                .padding(.vertical, Spacing.lg)
+            }
+            .background(theme.bg)
+            .animation(.spring, value: entitlements.isPro)
+            .sensoryFeedback(.success, trigger: entitlements.isPro) { wasPro, isPro in !wasPro && isPro }
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Close", systemImage: "xmark") { dismiss() }
+                }
+            }
+        }
+    }
+}
