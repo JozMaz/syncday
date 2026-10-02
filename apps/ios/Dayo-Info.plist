@@ -11,6 +11,8 @@
 		<string>fetch</string>
 		<string>remote-notification</string>
 	</array>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 	<key>RevenueCatAPIKey</key>
 	<string>$(REVENUECAT_IOS_KEY)</string>
 </dict>
