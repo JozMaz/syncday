@@ -23,7 +23,6 @@ struct InviteEmails: View {
                 } label: {
                     Label("Add someone", systemImage: "plus.circle.fill").foregroundStyle(theme.accent)
                 }
-                .sensoryFeedback(.selection, trigger: emails.count)
             }
         } header: {
             Text("Invite people")
@@ -47,7 +46,8 @@ private struct EmailLine: View {
                 .contentTransition(.symbolEffect(.replace))
                 .symbolMotion(.pop, trigger: email.isValid)
                 .frame(width: 24)
-            TextField("name@example.com", text: $email.text)
+            TextField("Email", text: $email.text, prompt: Text(verbatim: "name@example.com").foregroundStyle(theme.textTertiary))
+                .foregroundStyle(theme.text)
                 .keyboardType(.emailAddress)
                 .textContentType(.emailAddress)
                 .textInputAutocapitalization(.never)

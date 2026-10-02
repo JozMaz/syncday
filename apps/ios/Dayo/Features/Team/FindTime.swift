@@ -99,9 +99,14 @@ struct FindTime: View {
             options.dayStart = from
             options.dayEnd = to
         }
-        if date == today(in: .current) { options.notBefore = minuteOfDay(in: .current) }
+        if date == today(in: .current) { options.notBefore = Self.nextQuarter(after: minuteOfDay(in: .current)) }
         let busy = members.filter { picked.contains($0.userId) }.map { $0.busy as [any TimeSpan] }
         return Array(commonFreeSlots(busy, options).prefix(Self.shownSlots))
+    }
+
+    /// Today's first slot starts on a round time, not at this very minute.
+    private static func nextQuarter(after minute: Minutes) -> Minutes {
+        (minute + 14) / 15 * 15
     }
 
     private func toggle(_ userId: Id) {

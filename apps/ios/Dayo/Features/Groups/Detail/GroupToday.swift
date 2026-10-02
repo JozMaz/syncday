@@ -12,10 +12,10 @@ struct GroupToday: View {
     var body: some View {
         Section("Today in the group") {
             if day.plans.isEmpty {
-                Label("Nothing planned for today.", systemImage: "sun.max")
-                    .textVariant(.callout)
-                    .foregroundStyle(theme.textSecondary)
-                    .symbolRenderingMode(.hierarchical)
+                HStack(spacing: Spacing.sm) {
+                    Image(systemName: "sun.max").font(.system(size: 16)).foregroundStyle(theme.textTertiary)
+                    Text("Nothing planned for today.").textVariant(.callout).foregroundStyle(theme.textSecondary)
+                }
             }
             ForEach(day.plans, id: \.key) { plan in
                 Button { router.present(.event(ruleId: plan.ruleId, date: plan.date)) } label: {

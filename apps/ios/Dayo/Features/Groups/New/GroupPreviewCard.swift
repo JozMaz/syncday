@@ -18,7 +18,7 @@ struct GroupPreviewCard: View {
                 .font(.system(size: 32))
                 .foregroundStyle(Color(ramp.onBase))
                 .contentTransition(.symbolEffect(.replace))
-                .symbolEffect(.bounce, value: kind)
+                .symbolMotion(.pop, trigger: kind)
                 .frame(width: 72, height: 72)
                 .background(Color(ramp.base), in: .circle)
             VStack(spacing: Spacing.xs) {
@@ -38,8 +38,12 @@ struct GroupPreviewCard: View {
         }
         .frame(maxWidth: .infinity)
         .padding(Spacing.xl)
-        .background(Color(ramp.soft), in: .rect(cornerRadius: Radius.xl))
-        .overlay(RoundedRectangle(cornerRadius: Radius.xl).strokeBorder(Color(ramp.border)))
+        .background {
+            RoundedRectangle(cornerRadius: Radius.xl)
+                .fill(Color(ramp.soft))
+                .strokeBorder(Color(ramp.border))
+                .glow(Color(ramp.base), opacity: 0.25, radius: 12, y: 8)
+        }
         .animation(.snappy, value: emails)
         .animation(.snappy, value: kind)
     }

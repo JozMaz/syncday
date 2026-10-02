@@ -16,7 +16,12 @@ struct MemberTimeline: View {
         HStack(spacing: Spacing.sm) {
             HStack(spacing: Spacing.xs) {
                 PersonAvatar(userId: member.userId, size: 22)
-                Text(directory.name(of: member.userId)).textVariant(.caption).foregroundStyle(theme.text).lineLimit(1)
+                Text(firstName)
+                    .textVariant(.caption)
+                    .foregroundStyle(theme.text)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+                    .accessibilityLabel(directory.name(of: member.userId))
             }
             .frame(width: Self.nameWidth - Spacing.sm, alignment: .leading)
             bar
@@ -28,6 +33,12 @@ struct MemberTimeline: View {
             }
         }
         .accessibilityElement(children: .combine)
+    }
+
+    /// The column is narrow; a first name fits where a full one only shows its first letters.
+    private var firstName: String {
+        let name = directory.name(of: member.userId)
+        return name.split(separator: " ").first.map(String.init) ?? name
     }
 
     private var bar: some View {

@@ -18,11 +18,10 @@ struct FaceStack: View {
         let faces = Array(userIds.prefix(shown))
         let rest = userIds.count - faces.count
         HStack(spacing: -overlap) {
-            ForEach(Array(faces.enumerated()), id: \.element) { index, userId in
+            ForEach(faces, id: \.self) { userId in
                 PersonAvatar(userId: userId, size: size)
                     .padding(ringWidth)
                     .background(ring, in: .circle)
-                    .zIndex(Double(faces.count - index))
             }
             if rest > 0 {
                 Text("+\(rest)")

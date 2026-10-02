@@ -29,7 +29,6 @@ struct GroupActions: View {
                 router.present(pro ? .team(group.id) : .paywall(.largeGroups))
             }
         }
-        .padding(.top, Spacing.md)
         .alert("Invite", isPresented: $asking) {
             TextField("name@example.com", text: $email)
                 .keyboardType(.emailAddress)
@@ -53,7 +52,7 @@ struct GroupActions: View {
         _ symbol: String, _ title: LocalizedStringResource, _ ramp: Ramp, locked: Bool = false, perform: @escaping () -> Void
     ) -> some View {
         Button(action: perform) {
-            CircleTile(symbol: symbol, ramp: ramp, title: title) {
+            CircleTile(symbol: symbol, ramp: ramp, title: title, titleVariant: .caption) {
                 if locked { TileMark(symbol: "crown.fill", fill: theme.accent, tint: theme.onAccent) }
             } below: {
                 EmptyView()

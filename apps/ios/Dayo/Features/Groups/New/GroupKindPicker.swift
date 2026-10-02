@@ -8,7 +8,7 @@ struct GroupKindPicker: View {
     let onChange: (GroupKind) -> Void
 
     var body: some View {
-        Section("What kind of group") {
+        EdgeSection(title: "What kind of group") {
             HStack(spacing: Spacing.sm) {
                 ForEach(GroupKind.allCases, id: \.self) { option in
                     Button { onChange(option) } label: { tile(option) }
@@ -17,7 +17,6 @@ struct GroupKindPicker: View {
                 }
             }
             .sensoryFeedback(.selection, trigger: kind)
-            .bareRow()
         }
     }
 
@@ -28,7 +27,7 @@ struct GroupKindPicker: View {
             Image(systemName: option.profile.symbol)
                 .font(.system(size: 18))
                 .foregroundStyle(Color(selected ? ramp.onBase : ramp.text))
-                .symbolEffect(.bounce, value: selected)
+                .symbolMotion(.bounce, trigger: selected)
                 .frame(width: 40, height: 40)
                 .background(Color(selected ? ramp.base : ramp.soft), in: .circle)
             Text(option.title).textVariant(.callout).foregroundStyle(selected ? Color(ramp.text) : theme.text)

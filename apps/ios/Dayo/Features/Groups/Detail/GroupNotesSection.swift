@@ -42,11 +42,12 @@ struct GroupNotesSection: View {
         return HStack(alignment: .bottom, spacing: Spacing.sm) {
             TextField("Write to everyone in the group…", text: $draft, axis: .vertical)
                 .lineLimit(1...5)
-            Button("Post") { post(text) }
-                .font(.headline)
-                .disabled(text.isEmpty)
-                .buttonStyle(.borderless)
-                .sensoryFeedback(.impact(weight: .medium), trigger: posted)
+            Button { post(text) } label: {
+                Text("Post").textVariant(.headline).foregroundStyle(text.isEmpty ? theme.textTertiary : theme.accentText)
+            }
+            .disabled(text.isEmpty)
+            .buttonStyle(.pressable)
+            .sensoryFeedback(.impact(weight: .medium), trigger: posted)
         }
     }
 

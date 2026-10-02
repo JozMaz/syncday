@@ -57,11 +57,11 @@ struct GroupCard: View {
         return HStack(spacing: Spacing.sm) {
             FaceStack(userIds: memberIds, ring: theme.surface, restColor: theme.textSecondary)
             Spacer(minLength: 0)
-            Label(todayLabel, systemImage: "calendar")
-                .labelStyle(.titleAndIcon)
-                .textVariant(.caption)
-                .foregroundStyle(tint)
-                .contentTransition(.numericText())
+            HStack(spacing: Spacing.xs) {
+                Image(systemName: "calendar").font(.system(size: 13))
+                Text(todayLabel).textVariant(.caption).contentTransition(.numericText())
+            }
+            .foregroundStyle(tint)
         }
         .padding(.horizontal, Spacing.lg)
         .padding(.vertical, Spacing.md)

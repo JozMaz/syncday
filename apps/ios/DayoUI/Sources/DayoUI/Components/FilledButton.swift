@@ -6,11 +6,14 @@ public struct FilledButton: View {
     @Environment(\.isEnabled) private var isEnabled
     private let title: LocalizedStringKey
     private let isBusy: Bool
+    private let tint: Color?
     private let action: () -> Void
 
-    public init(_ title: LocalizedStringKey, isBusy: Bool = false, action: @escaping () -> Void) {
+    /// `tint` fills it in another colour than the accent, e.g. a group's own.
+    public init(_ title: LocalizedStringKey, isBusy: Bool = false, tint: Color? = nil, action: @escaping () -> Void) {
         self.title = title
         self.isBusy = isBusy
+        self.tint = tint
         self.action = action
     }
 
@@ -23,7 +26,7 @@ public struct FilledButton: View {
             .font(.headline)
             .foregroundStyle(theme.onAccent)
             .frame(maxWidth: .infinity, minHeight: 50)
-            .background(theme.accent.opacity(isEnabled ? 1 : 0.4), in: .rect(cornerRadius: Radius.md))
+            .background((tint ?? theme.accent).opacity(isEnabled ? 1 : 0.4), in: .rect(cornerRadius: Radius.md))
         }
         .buttonStyle(.plain)
         .disabled(isBusy)

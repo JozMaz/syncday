@@ -58,7 +58,7 @@ private struct NewGroupFormView: View {
     var body: some View {
         let maxPeople = groupLimits(entitlements.plan).maxMembers
         Form {
-            Section { GroupPreviewCard(kind: form.kind, name: form.trimmedName, emails: form.valid).appear() }.bareRow()
+            EdgeSection { GroupPreviewCard(kind: form.kind, name: form.trimmedName, emails: form.valid).appear() }
             GroupKindPicker(kind: form.kind, onChange: form.setKind)
             Section("Name") {
                 TextField(form.kind.namePlaceholder, text: $form.name)
@@ -67,7 +67,7 @@ private struct NewGroupFormView: View {
                     .onChange(of: form.name) { _, next in if next.count > 60 { form.name = String(next.prefix(60)) } }
             }
             .themedRows()
-            PolicyChoice(policy: $form.policy)
+            PolicyChoice(policy: $form.policy).id("middle")
             if form.kind == .group {
                 Section {
                     Toggle("Add practice every Tue and Thu at 18:00", isOn: $form.practice)
@@ -76,13 +76,14 @@ private struct NewGroupFormView: View {
                 }
                 .themedRows()
             }
-            InviteEmails(emails: $form.emails, seats: form.seats(maxPeople: maxPeople), maxPeople: maxPeople)
+            InviteEmails(emails: $form.emails, seats: form.seats(maxPeople: maxPeople), maxPeople: maxPeople).id("end")
             if let error = form.error {
                 Section { Text(error).textVariant(.caption).foregroundStyle(theme.danger) }.themedRows()
             }
-            Section { createButton }.bareRow()
+            EdgeSection { createButton }
         }
         .themedForm()
+        .demoScroll()
         .scrollDismissesKeyboard(.interactively)
         .navigationTitle("New group")
         .toolbar {
@@ -92,22 +93,13 @@ private struct NewGroupFormView: View {
         }
         .animation(.snappy, value: form.kind)
         .animation(.snappy, value: form.error)
+        .sensoryFeedback(trigger: form.emails.count) { old, new in new > old ? .selection : .impact(weight: .light) }
     }
 
     private var createButton: some View {
         let count = form.valid.count
-        return Button(action: create) {
-            ZStack {
-                Text(count > 0 ? "Create and invite \(count)" : "Create group").opacity(form.busy ? 0 : 1)
-                if form.busy { ProgressView() }
-            }
-            .font(.headline)
-            .frame(maxWidth: .infinity, minHeight: 34)
-        }
-        .buttonStyle(.glassProminent)
-        .controlSize(.large)
-        .tint(Color(theme.ramp(form.kind.profile.color).base))
-        .disabled(!form.canCreate)
-        .sensoryFeedback(.impact(weight: .medium), trigger: form.busy) { _, busy in busy }
+        let tint = Color(theme.ramp(form.kind.profile.color).base)
+        return FilledButton(count > 0 ? "Create and invite \(count)" : "Create group", isBusy: form.busy, tint: tint, action: create)
+            .disabled(!form.canCreate)
     }
 }

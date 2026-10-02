@@ -15,9 +15,10 @@ struct TeamScreen: View {
 
     var body: some View {
         let summary = directory.group(teamId)
+        let locked = model.locked || summary.map { $0.group.ownerPlan != .pro } == true
         NavigationStack {
             Form {
-                if model.locked || summary.map({ $0.group.ownerPlan != .pro }) == true {
+                if locked {
                     TeamLocked()
                 } else {
                     Section {
@@ -41,7 +42,7 @@ struct TeamScreen: View {
             .themedForm()
             .navigationTitle(summary?.group.name ?? String(localized: "Team"))
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar { toolbar }
+            .toolbar { toolbar(locked: locked) }
             .sensoryFeedback(.selection, trigger: date)
             .animation(.snappy, value: model.loading)
             .task(id: date) { await model.load(groupId: teamId, date: date, TeamEndpoints(api: environment.api)) }
@@ -49,13 +50,15 @@ struct TeamScreen: View {
     }
 
     @ToolbarContentBuilder
-    private var toolbar: some ToolbarContent {
+    private func toolbar(locked: Bool) -> some ToolbarContent {
         ToolbarItem(placement: .cancellationAction) {
             Button("Close", systemImage: "xmark") { dismiss() }
         }
-        ToolbarItemGroup(placement: .primaryAction) {
-            Button("Previous day", systemImage: "chevron.left") { withAnimation { date = date.adding(days: -1) } }
-            Button("Next day", systemImage: "chevron.right") { withAnimation { date = date.adding(days: 1) } }
+        if !locked {
+            ToolbarItemGroup(placement: .primaryAction) {
+                Button("Previous day", systemImage: "chevron.left") { withAnimation { date = date.adding(days: -1) } }
+                Button("Next day", systemImage: "chevron.right") { withAnimation { date = date.adding(days: 1) } }
+            }
         }
     }
 }

@@ -17,20 +17,18 @@ struct GroupsSection: View {
         PendingInvites(model: invites)
 
         if !groups.isEmpty {
-            Section("Groups") {
-                ForEach(Array(groups.enumerated()), id: \.element.id) { index, summary in
-                    GroupCard(summary: summary, memberIds: directory.members(of: summary.id).map(\.userId))
-                        .appear(index: index)
+            EdgeSection(title: "Groups") {
+                VStack(spacing: Spacing.sm) {
+                    ForEach(Array(groups.enumerated()), id: \.element.id) { index, summary in
+                        GroupCard(summary: summary, memberIds: directory.members(of: summary.id).map(\.userId))
+                            .appear(index: index)
+                    }
                 }
-                .padding(.vertical, Spacing.xs)
-                .bareRow()
             }
         }
 
-        Section {
-            StartGroupTiles(canCreate: quota.canCreate).bareRow().pendingInvites(invites)
-        } header: {
-            Text(groups.isEmpty ? "Groups" : "Start a group")
+        EdgeSection(title: groups.isEmpty ? "Groups" : "Start a group") {
+            StartGroupTiles(canCreate: quota.canCreate).pendingInvites(invites)
         } footer: {
             if groups.isEmpty {
                 Text("A group shares one schedule with the people it involves.")

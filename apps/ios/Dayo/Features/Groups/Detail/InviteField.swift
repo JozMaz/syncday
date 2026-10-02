@@ -33,6 +33,7 @@ struct InviteField: View {
 
 /// Someone invited who has not answered yet; tapping offers to take it back.
 private struct PendingInviteRow: View {
+    @Environment(\.theme) private var theme
     let invite: SentInvite
     let onCancel: () -> Void
     @State private var confirming = false
@@ -41,6 +42,7 @@ private struct PendingInviteRow: View {
         Button { confirming = true } label: {
             LabeledContent(invite.email, value: String(localized: "Invited"))
         }
+        .tint(theme.text)
         .confirmationDialog(
             String(localized: "Cancel the invitation to \(invite.email)?"), isPresented: $confirming, titleVisibility: .visible
         ) {
@@ -59,7 +61,8 @@ private struct EmailRow: View {
     var body: some View {
         HStack(spacing: Spacing.md) {
             Image(systemName: "envelope").font(.system(size: 18)).foregroundStyle(theme.accent)
-            TextField("name@example.com", text: $draft)
+            TextField("Email", text: $draft, prompt: Text(verbatim: "name@example.com").foregroundStyle(theme.textTertiary))
+                .foregroundStyle(theme.text)
                 .keyboardType(.emailAddress)
                 .textContentType(.emailAddress)
                 .textInputAutocapitalization(.never)

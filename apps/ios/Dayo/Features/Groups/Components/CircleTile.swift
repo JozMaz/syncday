@@ -9,6 +9,8 @@ struct CircleTile<Mark: View, Below: View>: View {
     let ramp: Ramp
     let title: LocalizedStringResource
     var markAlignment: Alignment = .topTrailing
+    var titleVariant: TextVariant = .callout
+    var verticalPadding = Spacing.md
     @ViewBuilder var mark: Mark
     @ViewBuilder var below: Below
 
@@ -23,7 +25,7 @@ struct CircleTile<Mark: View, Below: View>: View {
                     mark.offset(x: 5, y: markAlignment == .topTrailing ? -3 : 4)
                 }
             Text(title)
-                .textVariant(.callout)
+                .textVariant(titleVariant)
                 .foregroundStyle(theme.text)
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
@@ -31,7 +33,7 @@ struct CircleTile<Mark: View, Below: View>: View {
             below
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, Spacing.md)
+        .padding(.vertical, verticalPadding)
         .padding(.horizontal, Spacing.xs)
         .background(theme.surface, in: .rect(cornerRadius: Radius.lg))
         .contentShape(.rect(cornerRadius: Radius.lg))
