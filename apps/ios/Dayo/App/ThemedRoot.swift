@@ -8,6 +8,7 @@ import SwiftUI
 struct ThemedRoot<Content: View>: View {
     @Environment(AppEnvironment.self) private var environment
     @Environment(Session.self) private var session
+    @Environment(Entitlements.self) private var entitlements
     @Environment(\.colorScheme) private var systemScheme
     @State private var settings = SettingsRepository.fallback
     @ViewBuilder var content: Content
@@ -21,7 +22,7 @@ struct ThemedRoot<Content: View>: View {
     }
 
     private var theme: Theme {
-        Theme(settings: settings, plan: session.account?.plan ?? .free, scheme: scheme)
+        Theme(settings: settings, plan: entitlements.plan, scheme: scheme)
     }
 
     var body: some View {

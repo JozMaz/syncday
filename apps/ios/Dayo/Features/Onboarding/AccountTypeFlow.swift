@@ -8,8 +8,7 @@ import SwiftUI
 struct AccountTypeFlow: View {
     @Environment(AppEnvironment.self) private var environment
     @Environment(Session.self) private var session
-    /// Today opens the paywall once the app itself is showing.
-    @AppStorage("onboarding.pendingPaywall") private var pendingPaywall = false
+    @Environment(Entitlements.self) private var entitlements
     @State private var flow: AccountTypeFlowModel
 
     init(type: AccountType?) {
@@ -34,7 +33,7 @@ struct AccountTypeFlow: View {
                 .transition(.push(from: .trailing))
             case .pro:
                 ProStep(type: flow.type) {
-                    pendingPaywall = true
+                    entitlements.pendingPaywall.request()
                     flow.finish(session)
                 } onDone: {
                     flow.finish(session)

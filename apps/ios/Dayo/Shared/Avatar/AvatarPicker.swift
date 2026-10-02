@@ -4,8 +4,8 @@ import DayoUI
 import PhotosUI
 import SwiftUI
 
-/// Uploads as soon as a picture is chosen rather than on Continue, so a failed
-/// upload is reported next to the thing that failed instead of when leaving.
+/// Uploads as soon as a picture is chosen rather than on Save or Continue, so a
+/// failed upload is reported next to the thing that failed.
 struct AvatarPicker: View {
     @Environment(AppEnvironment.self) private var environment
     @Environment(Session.self) private var session
@@ -18,6 +18,21 @@ struct AvatarPicker: View {
     let imageURL: URL?
     var hint: LocalizedStringKey?
     var onChanged: () -> Void = {}
+
+    init(initials: String, colour: ColorKey, imageURL: URL?, hint: LocalizedStringKey? = nil, onChanged: @escaping () -> Void = {}) {
+        self.initials = initials
+        self.colour = colour
+        self.imageURL = imageURL
+        self.hint = hint
+        self.onChanged = onChanged
+    }
+
+    init(account: Account, hint: LocalizedStringKey? = nil) {
+        self.init(
+            initials: DayoCore.initials(account.profile), colour: profileColour(account.profile),
+            imageURL: avatarURL(account.avatarUrl), hint: hint
+        )
+    }
 
     var body: some View {
         let face = AvatarFace(initials: initials, imageURL: imageURL, colour: colour, isBusy: isBusy)
@@ -54,10 +69,11 @@ struct AvatarPicker: View {
             item = nil
         }
         do {
-            guard let data = try await picked.loadTransferable(type: Data.self),
-                  let jpeg = AvatarImage.squareJPEG(data)
-            else { return }
-            session.adopt(try await environment.accountEndpoints.uploadAvatar(jpeg, mimeType: "image/jpeg"))
+            guard let data = try await picked.loadTransferable(type: Data.self), let jpeg = await AvatarImage.prepare(data) else {
+                failure = String(localized: "That file is not a picture we can read.")
+                return
+            }
+            session.adopt(try await environment.accountEndpoints.uploadAvatar(jpeg, mimeType: AvatarImage.mimeType))
             onChanged()
         } catch {
             failure = error.userMessage

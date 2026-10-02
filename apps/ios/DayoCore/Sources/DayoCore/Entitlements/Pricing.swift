@@ -1,0 +1,37 @@
+import Foundation
+
+/// A stretch of a subscription as the store describes it: "1 week", "3 months".
+public struct BillingPeriod: Hashable, Sendable {
+    public enum Unit: Hashable, Sendable { case day, week, month, year }
+
+    public let value: Int
+    public let unit: Unit
+
+    public init(value: Int, unit: Unit) {
+        self.value = value
+        self.unit = unit
+    }
+
+    /// Weeks read as days and years as months, the way a trial is usually told.
+    public var trialLength: TrialLength {
+        switch unit {
+        case .day: .days(value)
+        case .week: .days(value * 7)
+        case .month: .months(value)
+        case .year: .months(value * 12)
+        }
+    }
+}
+
+public enum TrialLength: Hashable, Sendable {
+    case days(Int)
+    case months(Int)
+}
+
+/// What a year saves over twelve months, as a whole percentage; nil when the
+/// saving is too small to be worth a badge.
+public func yearlySaving(yearly: Decimal, monthly: Decimal) -> Int? {
+    guard monthly > 0 else { return nil }
+    let saving = 1 - NSDecimalNumber(decimal: yearly / (monthly * 12)).doubleValue
+    return saving > 0.05 ? Int((saving * 100).rounded()) : nil
+}
