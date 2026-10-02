@@ -2,34 +2,48 @@ import DayoCore
 import DayoData
 import SwiftUI
 
-/// A card with its actions in the system menu on a long press. Marking is open
-/// to anyone; changing a shared event waits for the event screens.
+/// A card that opens the event on a tap, with its actions in the system menu on
+/// a long press.
 struct EventRow: View {
     @Environment(AppEnvironment.self) private var environment
+    @Environment(Router.self) private var router
+    @Environment(Directory.self) private var directory
     @State private var confirmingDelete = false
     let segment: DaySegment
     let day: DaySnapshot
     let conflicts: [DaySegment]?
     let today: LocalDate
     let nowMinute: Minutes
+    /// How many said they are going, for a group event.
+    let going: Int
+    let hidesGroup: Bool
 
-    private var mark: MarkOutcome? { day.mark(of: segment) }
+    /// False for a day still ahead: nothing there can be done yet.
     private var markable: Bool { segment.occurrenceDate <= today }
-    private var personal: Bool { segment.groupId == nil }
     private var repeats: Bool { day.rules[segment.ruleId].map { $0.freq != .none } ?? false }
 
     var body: some View {
-        EventCard(
-            segment: segment,
-            activity: day.activities[segment.activityId],
-            checklist: day.checklist(for: segment),
-            conflictText: day.conflictText(conflicts),
-            groupName: segment.groupId.flatMap { day.groupNames[$0] },
-            mark: mark,
-            nowProgress: nowProgress,
-            toggleDone: markable ? { setMark(mark == .done ? nil : .done) } : nil
-        )
-        .contextMenu { menu }
+        DoneToggle(segment: segment, stored: day.mark(of: segment)) { mark, setMark in
+            EventCard(
+                segment: segment,
+                activity: day.activities[segment.activityId],
+                checklist: day.checklist(for: segment),
+                conflictText: day.conflictText(conflicts),
+                hidesGroup: hidesGroup,
+                going: going,
+                mark: mark,
+                nowProgress: nowProgress,
+                open: { router.present(.event(ruleId: segment.ruleId, date: segment.occurrenceDate)) },
+                toggleDone: markable ? { setMark(mark == .done ? nil : .done) } : nil,
+                menu: {
+                    EventMenu(
+                        segment: segment, title: day.title(of: segment), repeats: repeats,
+                        canEdit: directory.canEdit(segment), markable: markable, mark: mark,
+                        setMark: setMark, confirmDelete: { confirmingDelete = true }
+                    )
+                }
+            )
+        }
         .confirmationDialog("Delete event?", isPresented: $confirmingDelete, titleVisibility: .visible) {
             Button("Delete", role: .destructive) {
                 Task { try? await RuleRepository(environment.database).delete(segment.ruleId) }
@@ -42,40 +56,5 @@ struct EventRow: View {
     private var nowProgress: Double? {
         guard segment.date == today, nowMinute >= segment.startMinute, nowMinute < segment.endMinute else { return nil }
         return Double(nowMinute - segment.startMinute) / Double(segment.endMinute - segment.startMinute)
-    }
-
-    @ViewBuilder
-    private var menu: some View {
-        if markable {
-            if mark == nil {
-                Button("Mark done", systemImage: "checkmark.circle") { setMark(.done) }
-                Button("Didn't happen", systemImage: "xmark.circle") { setMark(.skipped) }
-            } else {
-                Button("Not done", systemImage: "arrow.uturn.backward") { setMark(nil) }
-            }
-        }
-        Button(personal ? "Duplicate" : "Copy to my schedule", systemImage: "plus.square.on.square") {
-            Task { _ = try? await RuleRepository(environment.database).duplicate(segment.ruleId, on: segment.occurrenceDate) }
-        }
-        if personal {
-            if repeats {
-                Button("Skip this day", systemImage: "calendar.badge.minus") {
-                    Task { _ = try? await OverrideRepository(environment.database).cancel(segment.ruleId, on: segment.occurrenceDate) }
-                }
-            }
-            Button("Delete", systemImage: "trash", role: .destructive) { confirmingDelete = true }
-        }
-    }
-
-    private func setMark(_ outcome: MarkOutcome?) {
-        let marks = MarkRepository(environment.database)
-        let (ruleId, date) = (segment.ruleId, segment.occurrenceDate)
-        Task {
-            if let outcome {
-                try? await marks.mark(ruleId, on: date, outcome)
-            } else {
-                try? await marks.clear(ruleId, on: date)
-            }
-        }
     }
 }
