@@ -9,7 +9,7 @@ extension AppEnvironment {
     static func demo() -> AppEnvironment {
         let viewer = DemoMode.viewer
         let storage = MemoryKeyValueStore()
-        AccountStore(storage).write(viewer)
+        if DemoRoute.current != .auth { AccountStore(storage).write(viewer) }
         let database: AppDatabase
         do {
             database = try AppDatabase.inMemory()

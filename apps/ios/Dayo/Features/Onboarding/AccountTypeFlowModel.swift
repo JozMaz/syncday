@@ -18,6 +18,12 @@ final class AccountTypeFlowModel {
 
     init(type: AccountType?) {
         self.type = type ?? .personal
+        #if DEBUG
+        if case .onboarding(let step, let type)? = DemoRoute.current {
+            self.step = step
+            self.type = type
+        }
+        #endif
     }
 
     func chooseType(_ environment: AppEnvironment) async {

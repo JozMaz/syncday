@@ -23,6 +23,15 @@ extension View {
         #endif
     }
 
+    /// Demo mode pushes the profile page when `DAYO_DEMO_PUSH` is `profile`.
+    func demoProfilePush() -> some View {
+        #if DEBUG
+        modifier(DemoProfilePush())
+        #else
+        self
+        #endif
+    }
+
     /// Demo mode pushes the group named in `DAYO_DEMO_GROUP`. Attach inside
     /// the stack's `.groupDestinations()`.
     func demoGroupPush() -> some View {
@@ -61,6 +70,15 @@ private struct DemoGroupPush: ViewModifier {
             pushed = true
             showGroupRoute(.group(summary.id))
         }
+    }
+}
+private struct DemoProfilePush: ViewModifier {
+    @State private var isShown = false
+
+    func body(content: Content) -> some View {
+        content
+            .navigationDestination(isPresented: $isShown) { ProfileScreen() }
+            .task { isShown = DemoMode.isOn && DemoMode.push == "profile" }
     }
 }
 #endif

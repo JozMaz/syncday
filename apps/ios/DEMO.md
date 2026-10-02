@@ -23,7 +23,11 @@ All are environment variables (or `-KEY value` launch arguments, except `DAYO_FO
 | `DAYO_DEMO_DAY` | days from today for the Today tab to open on, e.g. `-1`, `2`, `-60` (empty); event sheets look for their event from that day |
 | `DAYO_DEMO_MINUTE` | pins the clock of Today and the event detail to this minute past midnight, e.g. `1350` (nothing on now) |
 | `DAYO_DEMO_EMPTY` | `activities`, `habits` or both comma-separated: removes them from the sample, for their empty states |
-| `DAYO_DEMO_SCROLL` | `end` starts the Today list scrolled to the bottom and the Activities list at its last group, `habits` scrolls it to the habits strip; `middle` or `end` scrolls the event editor and event detail to the rows tagged with that id |
+| `DAYO_DEMO_SCROLL` | `end` starts the Today list scrolled to the bottom and the Activities list at its last group, `habits` scrolls it to the habits strip; `middle` or `end` scrolls the event editor and event detail to the rows tagged with that id; on Settings `middle` scrolls to Appearance and `end` to Account, and on the paywall `end` scrolls to the plans |
+| `DAYO_DEMO_ROUTE` | starts short of the app: `auth` (signed out), `profileSetup`, `accountType`, `groupSetup:<type>` or `pro:<type>` (`personal`, `family`, `business`, `group`) |
+| `DAYO_DEMO_PUSH` | `profile` pushes the profile page (use with `DAYO_DEMO_TAB=settings`) |
+| `DAYO_DEMO_UNVERIFIED` | `1` leaves the demo account's address unconfirmed |
+| `DAYO_DEMO_PLANS` | the paywall always shows 999 Kč a year and 119 Kč a month in demo mode; `trial` gives the yearly plan a 7-day free trial |
 
 Sheets: `newEvent`, `event:first` (next event today), `event:<title or activity>`
 (e.g. `event:Long run`), `editEvent:first`, `editEvent:<title>`, `activity:new`,
