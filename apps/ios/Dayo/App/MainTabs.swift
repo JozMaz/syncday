@@ -7,21 +7,14 @@ struct MainTabs: View {
     @Environment(Session.self) private var session
     @State private var people = PeopleSnapshot()
     @Environment(\.scenePhase) private var scenePhase
+    @State private var selection = AppTab.today
 
     var body: some View {
-        TabView {
-            Tab("Today", systemImage: "calendar.day.timeline.left") {
-                TodayScreen()
-            }
-            Tab("Activities", systemImage: "square.grid.2x2") {
-                ActivitiesScreen()
-            }
-            Tab("Insights", systemImage: "chart.bar") {
-                InsightsScreen()
-            }
-            Tab("Settings", systemImage: "gearshape") {
-                SettingsScreen()
-            }
+        TabView(selection: $selection) {
+            Tab(value: .today) { TodayScreen() } label: { label(.today) }
+            Tab(value: .activities) { ActivitiesScreen() } label: { label(.activities) }
+            Tab(value: .insights) { InsightsScreen() } label: { label(.insights) }
+            Tab(value: .settings) { SettingsScreen() } label: { label(.settings) }
         }
         .tabBarMinimizeBehavior(.onScrollDown)
         .pendingPaywall()
@@ -36,5 +29,12 @@ struct MainTabs: View {
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { Task { await sync.syncNow() } }
         }
+    }
+
+    /// The tab bar fills every symbol by default; asking for no variant keeps
+    /// the outline on the tabs not chosen.
+    private func label(_ tab: AppTab) -> some View {
+        Label(tab.title, systemImage: tab.symbol(selected: selection == tab))
+            .environment(\.symbolVariants, .none)
     }
 }
