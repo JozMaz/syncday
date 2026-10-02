@@ -22,10 +22,11 @@ struct InsightsList: View {
         List {
             PeriodPicker(period: $period)
             ReviewSection(review: insights.review, habits: habits, dayCount: range.dayCount, today: today)
-            TeamProgress(groups: led, progress: team)
+            TeamProgress(groups: led, progress: team).id("middle")
             PlannedTimeSection(summary: insights.summary, dayCount: range.dayCount)
-            ActivityBreakdown(summary: insights.summary, activities: insights.activities)
+            ActivityBreakdown(summary: insights.summary, activities: insights.activities).id("end")
         }
+        .demoScroll()
         .scrollContentBackground(.hidden)
         .background(theme.bg)
         .animation(.smooth, value: insights)

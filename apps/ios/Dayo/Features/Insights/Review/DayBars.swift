@@ -42,7 +42,7 @@ struct DayBars: View {
         }
         .chartXAxis(labelled ? .visible : .hidden)
         .frame(height: labelled ? 90 : 72)
-        .padding(.vertical, Spacing.sm)
+        .listRowInsets(.vertical, Spacing.lg)
         .animation(.smooth, value: days)
         .accessibilityElement()
         .accessibilityLabel(Text("Done per day"))

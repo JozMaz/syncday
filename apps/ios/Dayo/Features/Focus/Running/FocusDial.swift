@@ -23,7 +23,7 @@ struct FocusDial: View {
                     .symbolEffect(.pulse, isActive: !state.isPaused)
                     .symbolEffect(.bounce, value: state.step)
                 Text(clock)
-                    .font(.system(size: 54, weight: .bold, design: .rounded))
+                    .font(.system(size: 54, weight: .bold))
                     .monospacedDigit()
                     .foregroundStyle(theme.text)
                     .contentTransition(.numericText(countsDown: true))

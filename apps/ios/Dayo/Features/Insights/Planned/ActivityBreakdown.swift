@@ -14,7 +14,7 @@ struct ActivityBreakdown: View {
                 Text("No activities yet")
                     .textVariant(.body)
                     .foregroundStyle(theme.textTertiary)
-                    .padding(.vertical, Spacing.sm)
+                    .listRowInsets(.vertical, Spacing.lg)
             } else {
                 ForEach(summary.totals, id: \.activityId) { total in
                     ActivityBar(total: total, activity: activities[total.activityId])

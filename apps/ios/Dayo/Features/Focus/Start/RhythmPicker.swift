@@ -25,14 +25,14 @@ struct RhythmPicker: View {
                             Text(label(of: option)).tag(option)
                         }
                     }
-                    .transition(.move(edge: .top).combined(with: .opacity))
+                    .transition(.opacity)
                 }
             }
             .pickerStyle(.segmented)
             .labelsHidden()
             .padding(Spacing.md)
-            .background(theme.surface, in: .rect(cornerRadius: Radius.lg))
-            .clipped()
+            .background(theme.surface)
+            .clipShape(.rect(cornerRadius: Radius.lg))
         }
         .sensoryFeedback(.selection, trigger: rhythm)
         .sensoryFeedback(.selection, trigger: length)

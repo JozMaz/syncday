@@ -22,7 +22,7 @@ struct HabitHistoryRow: View {
                 Spacer(minLength: 0)
                 if history.streak > 0 {
                     HStack(spacing: Spacing.xs) {
-                        Image(systemName: "flame.fill").font(.system(size: 12)).symbolEffect(.bounce, value: history.streak)
+                        Image(systemName: "flame.fill").font(.system(size: 12))
                         Text("\(history.streak)").textVariant(.caption).contentTransition(.numericText())
                     }
                     .foregroundStyle(Color(flame))
@@ -32,6 +32,6 @@ struct HabitHistoryRow: View {
             }
             StreakGrid(history: history, today: today)
         }
-        .padding(.vertical, Spacing.sm)
+        .listRowInsets(.vertical, Spacing.lg)
     }
 }

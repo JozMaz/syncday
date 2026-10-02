@@ -12,7 +12,7 @@ struct MemberProgressRow: View {
             PersonAvatar(userId: member.userId, size: 28)
             VStack(alignment: .leading, spacing: Spacing.xs) {
                 HStack {
-                    Text(directory.name(of: member.userId)).textVariant(.callout).foregroundStyle(theme.text)
+                    Text(directory.name(of: member.userId)).textVariant(.callout).foregroundStyle(theme.text).lineLimit(1)
                     Spacer()
                     Text("\(member.done) / \(member.planned)").textVariant(.caption).foregroundStyle(theme.textSecondary)
                 }
@@ -22,7 +22,7 @@ struct MemberProgressRow: View {
                 )
             }
         }
-        .padding(.vertical, Spacing.xs)
+        .listRowInsets(.vertical, Spacing.md)
         .accessibilityElement(children: .combine)
     }
 }

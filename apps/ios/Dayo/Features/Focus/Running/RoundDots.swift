@@ -11,8 +11,8 @@ struct RoundDots: View {
         HStack(spacing: Spacing.sm) {
             ForEach(0..<rounds, id: \.self) { index in
                 Circle()
-                    .fill(Color(index < done ? ramp.base : ramp.soft))
-                    .opacity(index == done ? 0.6 : 1)
+                    .fill(Color(index <= done ? ramp.base : ramp.soft))
+                    .opacity(index == done ? 0.5 : 1)
                     .frame(width: 8, height: 8)
             }
         }

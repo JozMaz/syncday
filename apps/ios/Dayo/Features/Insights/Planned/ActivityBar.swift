@@ -32,7 +32,7 @@ struct ActivityBar: View {
                     .frame(width: 38, alignment: .trailing)
             }
         }
-        .padding(.vertical, Spacing.xs)
+        .listRowInsets(.vertical, Spacing.sm)
         .accessibilityElement(children: .combine)
     }
 }

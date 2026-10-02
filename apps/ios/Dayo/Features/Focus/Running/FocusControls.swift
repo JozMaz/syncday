@@ -15,7 +15,7 @@ struct FocusControls: View {
             RoundButton(title: "Stop", symbol: "xmark", size: 56, fill: theme.surface, tint: theme.text, action: stop)
             RoundButton(
                 title: paused ? "Resume" : "Pause", symbol: paused ? "play.fill" : "pause.fill", size: 84,
-                fill: Color(ramp.base), tint: Color(ramp.onBase), action: toggle
+                fill: Color(ramp.base), tint: Color(ramp.onBase), trigger: paused, action: toggle
             )
             .glow(Color(ramp.base))
             RoundButton(title: "Skip", symbol: "forward.end.fill", size: 56, fill: theme.surface, tint: theme.text, action: skip)

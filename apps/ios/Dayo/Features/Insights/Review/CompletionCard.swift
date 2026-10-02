@@ -34,7 +34,7 @@ struct CompletionCard: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .padding(.vertical, Spacing.sm)
+        .listRowInsets(.vertical, Spacing.lg)
     }
 
     private func detail(_ text: LocalizedStringKey, symbol: String, tint: ColorKey, bounce: Bool = false) -> some View {
