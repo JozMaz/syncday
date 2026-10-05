@@ -1,5 +1,5 @@
 {
-  "extends": "@dayo/tsconfig/base.json",
+  "extends": "@syncday/tsconfig/base.json",
   "compilerOptions": {
     "types": ["@cloudflare/workers-types"],
     "lib": ["ES2022"],

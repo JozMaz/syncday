@@ -33,11 +33,11 @@ export function isInviteUsable(
  * the app has no domain yet; swapping in a universal link later only changes
  * this one function.
  */
-export function inviteLink(token: string, scheme = 'dayo'): string {
+export function inviteLink(token: string, scheme = 'syncday'): string {
   return `${scheme}://invite/${token}`;
 }
 
 export function inviteMessage(groupName: string, link: string, from: string | null): string {
   const who = from ? `${from} invited you` : 'You are invited';
-  return `${who} to the "${groupName}" schedule on Dayo.\n\n${link}`;
+  return `${who} to the "${groupName}" schedule on Syncday.\n\n${link}`;
 }

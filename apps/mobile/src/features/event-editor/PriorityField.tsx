@@ -1,4 +1,4 @@
-import type { Priority } from '@dayo/core';
+import type { Priority } from '@syncday/core';
 import { Switch } from 'react-native';
 import { t } from '@/i18n';
 import { useTheme } from '@/theme';

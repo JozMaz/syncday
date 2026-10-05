@@ -1,5 +1,5 @@
 {
-  "name": "dayo",
+  "name": "syncday",
   "private": true,
   "version": "0.0.0",
   "engines": {
@@ -7,11 +7,11 @@
   },
   "packageManager": "pnpm@10.13.1",
   "scripts": {
-    "start": "pnpm --filter @dayo/mobile start",
-    "ios": "pnpm --filter @dayo/mobile ios",
-    "prebuild": "pnpm --filter @dayo/mobile prebuild",
-    "api": "pnpm --filter @dayo/api dev",
-    "admin": "pnpm --filter @dayo/admin dev",
+    "start": "pnpm --filter @syncday/mobile start",
+    "ios": "pnpm --filter @syncday/mobile ios",
+    "prebuild": "pnpm --filter @syncday/mobile prebuild",
+    "api": "pnpm --filter @syncday/api dev",
+    "admin": "pnpm --filter @syncday/admin dev",
     "test": "pnpm -r test",
     "typecheck": "pnpm -r typecheck",
     "lint": "pnpm -r lint",

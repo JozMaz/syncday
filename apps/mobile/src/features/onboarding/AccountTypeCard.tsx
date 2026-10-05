@@ -1,4 +1,4 @@
-import { ACCOUNT_PROFILES, type AccountType } from '@dayo/core';
+import { ACCOUNT_PROFILES, type AccountType } from '@syncday/core';
 import { View } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
 import { t } from '@/i18n';

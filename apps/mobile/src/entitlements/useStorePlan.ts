@@ -1,4 +1,4 @@
-import type { Plan } from '@dayo/core';
+import type { Plan } from '@syncday/core';
 import { useEffect, useState } from 'react';
 import Purchases, { type CustomerInfo } from 'react-native-purchases';
 import { identifyPurchaser, planFrom, purchasesEnabled } from './purchases';

@@ -1,4 +1,4 @@
-import type { ChecklistDraft } from '@dayo/core';
+import type { ChecklistDraft } from '@syncday/core';
 import { FormGroup } from '@/ui';
 import { ChecklistAddRow } from './ChecklistAddRow';
 import { ChecklistRow } from './ChecklistRow';

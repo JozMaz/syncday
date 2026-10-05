@@ -18,7 +18,7 @@ export function Shell({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col md:flex-row">
       <nav className="flex shrink-0 items-center gap-1 overflow-x-auto border-b border-zinc-200 bg-white px-4 py-2.5 md:w-56 md:flex-col md:items-stretch md:border-r md:border-b-0 md:px-3.5 md:py-6 dark:border-zinc-800 dark:bg-zinc-900">
-        <div className="pr-3 text-[17px] font-bold md:px-2.5 md:pb-4">Dayo Admin</div>
+        <div className="pr-3 text-[17px] font-bold md:px-2.5 md:pb-4">Syncday Admin</div>
         {LINKS.map(({ href, label }) => {
           const active = href === '/' ? pathname === '/' : pathname.startsWith(href);
           return (

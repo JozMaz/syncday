@@ -1,4 +1,4 @@
-import type { LocalDate } from '@dayo/core';
+import type { LocalDate } from '@syncday/core';
 import { PremiumGate } from '@/features/premium';
 import { useHabitDay } from '@/hooks';
 import { t } from '@/i18n';

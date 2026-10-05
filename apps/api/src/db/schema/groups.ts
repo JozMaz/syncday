@@ -1,5 +1,5 @@
 import { boolean, index, integer, pgTable, text, timestamp, uniqueIndex } from 'drizzle-orm/pg-core';
-import type { EventPolicy, GroupRole, InviteStatus } from '@dayo/core';
+import type { EventPolicy, GroupRole, InviteStatus } from '@syncday/core';
 import { syncColumns } from './columns';
 import { users } from './users';
 

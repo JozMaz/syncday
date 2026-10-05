@@ -1,4 +1,4 @@
-import { ACCOUNT_PROFILES } from '@dayo/core';
+import { ACCOUNT_PROFILES } from '@syncday/core';
 import { useRouter } from 'expo-router';
 import { TYPE_COPY } from '@/features/onboarding/accountTypeCopy';
 import { t } from '@/i18n';

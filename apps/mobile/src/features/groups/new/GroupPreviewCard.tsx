@@ -1,4 +1,4 @@
-import { ACCOUNT_PROFILES } from '@dayo/core';
+import { ACCOUNT_PROFILES } from '@syncday/core';
 import { View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { TYPE_COPY } from '@/features/onboarding/accountTypeCopy';

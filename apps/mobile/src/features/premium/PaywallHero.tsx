@@ -1,4 +1,4 @@
-import type { AccountType } from '@dayo/core';
+import type { AccountType } from '@syncday/core';
 import { View } from 'react-native';
 import { t } from '@/i18n';
 import { glow, useTheme } from '@/theme';

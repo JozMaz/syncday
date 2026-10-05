@@ -1,4 +1,4 @@
-import { validateNewPassword, type NewPasswordInput } from '@dayo/core';
+import { validateNewPassword, type NewPasswordInput } from '@syncday/core';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useRef, useState } from 'react';
 import type { TextInput } from 'react-native';

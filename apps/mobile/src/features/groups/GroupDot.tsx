@@ -1,4 +1,4 @@
-import { groupColour } from '@dayo/core';
+import { groupColour } from '@syncday/core';
 import { View } from 'react-native';
 import { useTheme } from '@/theme';
 

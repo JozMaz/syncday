@@ -1,4 +1,4 @@
-import { newId } from '@dayo/core';
+import { newId } from '@syncday/core';
 import { eq } from 'drizzle-orm';
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { signAccessToken } from '../auth/tokens';
@@ -15,7 +15,7 @@ const DATABASE_URL =
 const env = {
   DATABASE_URL,
   JWT_SECRET: 'test-secret',
-  APPLE_CLIENT_ID: 'com.josh.Dayo',
+  APPLE_CLIENT_ID: 'com.josh.Syncday',
   GOOGLE_CLIENT_IDS: 'test-google',
 };
 
@@ -187,7 +187,7 @@ describe('notifying users', () => {
 
     expect(calls).toHaveLength(1);
     expect(calls[0]).toMatchObject({ host: APNS_PRODUCTION, token });
-    expect(calls[0]!.headers).toMatchObject({ 'apns-topic': 'com.josh.Dayo', 'apns-push-type': 'alert' });
+    expect(calls[0]!.headers).toMatchObject({ 'apns-topic': 'com.josh.Syncday', 'apns-push-type': 'alert' });
     const jwt = calls[0]!.headers.authorization!.replace('bearer ', '');
     expect(decodeProtectedHeader(jwt)).toMatchObject({ alg: 'ES256', kid: 'KEY123' });
     expect(decodeJwt(jwt)).toMatchObject({ iss: 'TEAM456' });

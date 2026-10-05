@@ -1,4 +1,4 @@
-import type { AccentKey, ThemeId } from '@dayo/core';
+import type { AccentKey, ThemeId } from '@syncday/core';
 import type { Scheme } from '../palette';
 
 export interface NeutralColors {

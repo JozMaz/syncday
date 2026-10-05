@@ -8,7 +8,7 @@ import {
   type Habit,
   type PlannedNotification,
   type UserSettings,
-} from '@dayo/core';
+} from '@syncday/core';
 import { activeGroupsQuery, activeHabitsQuery, habitLogsSinceQuery, toHabit, toHabitLog } from '@/db';
 import { currentPlan } from '@/entitlements/currentPlan';
 import { readAccount } from '@/sync/session';

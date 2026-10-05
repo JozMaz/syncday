@@ -1,4 +1,4 @@
-import { fullName, profileColour } from '@dayo/core';
+import { fullName, profileColour } from '@syncday/core';
 import type { UserRow } from '../db/schema';
 
 export function fullNameOf(user: Pick<UserRow, 'firstName' | 'lastName'>): string | null {

@@ -1,4 +1,4 @@
-import type { RsvpAnswer } from '@dayo/core';
+import type { RsvpAnswer } from '@syncday/core';
 import { t } from '@/i18n';
 import { useTheme } from '@/theme';
 import { Icon, Pressable, Row, Text } from '@/ui';

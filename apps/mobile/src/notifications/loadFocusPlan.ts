@@ -1,4 +1,4 @@
-import { advanceFocus, planFocusNotifications, type PlannedNotification } from '@dayo/core';
+import { advanceFocus, planFocusNotifications, type PlannedNotification } from '@syncday/core';
 import { readFocus } from '@/features/focus/focusStore';
 
 export function loadFocusPlan(now: Date): PlannedNotification[] {

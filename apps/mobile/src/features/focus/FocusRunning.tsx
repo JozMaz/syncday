@@ -1,4 +1,4 @@
-import { currentStep, formatClock, isContinuous, remainingMs } from '@dayo/core';
+import { currentStep, formatClock, isContinuous, remainingMs } from '@syncday/core';
 import { useEffect } from 'react';
 import { t } from '@/i18n';
 import { useTheme } from '@/theme';

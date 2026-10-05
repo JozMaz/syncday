@@ -1,4 +1,4 @@
-import { formatStep, habitCategoryId, type Habit } from '@dayo/core';
+import { formatStep, habitCategoryId, type Habit } from '@syncday/core';
 import * as Notifications from 'expo-notifications';
 
 export const LOG_ACTION = 'log';

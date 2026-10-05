@@ -1,4 +1,4 @@
-import type { DaySegment } from '@dayo/core';
+import type { DaySegment } from '@syncday/core';
 import { describe, expect, it } from 'vitest';
 import { dayViewLayout } from './dayViewLayout';
 

@@ -1,4 +1,4 @@
-import type { AccountType, ColorKey, PremiumFeature } from '@dayo/core';
+import type { AccountType, ColorKey, PremiumFeature } from '@syncday/core';
 import type { TranslationKey } from '@/i18n';
 
 export interface Benefit {

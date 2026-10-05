@@ -1,4 +1,4 @@
-import type { AccountType, ColorKey } from '@dayo/core';
+import type { AccountType, ColorKey } from '@syncday/core';
 import { sql } from 'drizzle-orm';
 import { boolean, index, pgTable, text, timestamp, uniqueIndex } from 'drizzle-orm/pg-core';
 

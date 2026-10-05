@@ -1,4 +1,4 @@
-import { validateRegistration, type RegistrationInput } from '@dayo/core';
+import { validateRegistration, type RegistrationInput } from '@syncday/core';
 import { useRef } from 'react';
 import type { TextInput } from 'react-native';
 import { t } from '@/i18n';

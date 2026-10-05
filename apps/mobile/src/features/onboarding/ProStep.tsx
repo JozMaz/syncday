@@ -1,4 +1,4 @@
-import { ACCOUNT_PROFILES, type AccountType } from '@dayo/core';
+import { ACCOUNT_PROFILES, type AccountType } from '@syncday/core';
 import { t } from '@/i18n';
 import { useTheme } from '@/theme';
 import { Appear, Column, FeatureLine, FilledButton, Pressable, Surface, Text } from '@/ui';

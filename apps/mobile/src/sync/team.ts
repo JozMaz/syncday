@@ -1,4 +1,4 @@
-import type { BusyBlock, LocalDate } from '@dayo/core';
+import type { BusyBlock, LocalDate } from '@syncday/core';
 import { authedRequest } from './client';
 
 export interface MemberAvailability {

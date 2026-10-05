@@ -1,4 +1,4 @@
-import { markOf, type Occurrence } from '@dayo/core';
+import { markOf, type Occurrence } from '@syncday/core';
 import { useMemo } from 'react';
 import { clearMark, markOccurrence } from '@/db';
 import { useDoneToggle } from '@/features/today';

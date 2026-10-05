@@ -1,5 +1,5 @@
 {
-  "extends": "@dayo/tsconfig/base.json",
+  "extends": "@syncday/tsconfig/base.json",
   "compilerOptions": {
     "outDir": "dist",
     "rootDir": "src"

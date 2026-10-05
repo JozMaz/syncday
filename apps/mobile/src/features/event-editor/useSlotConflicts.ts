@@ -1,4 +1,4 @@
-import { conflictsWithSlot, segmentsForDay, MINUTES_PER_DAY, type LocalDate } from '@dayo/core';
+import { conflictsWithSlot, segmentsForDay, MINUTES_PER_DAY, type LocalDate } from '@syncday/core';
 import { useMemo } from 'react';
 import { useOccurrences } from '@/hooks';
 

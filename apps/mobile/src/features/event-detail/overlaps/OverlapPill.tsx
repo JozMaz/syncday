@@ -1,4 +1,4 @@
-import { formatDuration, formatRange, type OverlapWindow, type Span } from '@dayo/core';
+import { formatDuration, formatRange, type OverlapWindow, type Span } from '@syncday/core';
 import { t } from '@/i18n';
 import { useTheme, withAlpha } from '@/theme';
 import { Icon, Row, Text } from '@/ui';

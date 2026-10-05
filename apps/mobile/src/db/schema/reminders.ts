@@ -1,5 +1,5 @@
 import { index, integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
-import type { ReminderAnchor } from '@dayo/core';
+import type { ReminderAnchor } from '@syncday/core';
 import { boolean, syncColumns } from './columns';
 import { scheduleRules } from './rules';
 

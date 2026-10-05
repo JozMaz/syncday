@@ -1,5 +1,5 @@
 import { integer, sqliteTable, text, uniqueIndex } from 'drizzle-orm/sqlite-core';
-import type { OverrideStatus, Priority } from '@dayo/core';
+import type { OverrideStatus, Priority } from '@syncday/core';
 import { sharedColumns, syncColumns } from './columns';
 import { scheduleRules } from './rules';
 

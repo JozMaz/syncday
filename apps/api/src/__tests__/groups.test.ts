@@ -1,4 +1,4 @@
-import { newId } from '@dayo/core';
+import { newId } from '@syncday/core';
 import { eq } from 'drizzle-orm';
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { signAccessToken } from '../auth/tokens';
@@ -19,7 +19,7 @@ const DATABASE_URL =
 const env = {
   DATABASE_URL,
   JWT_SECRET: 'test-secret',
-  APPLE_CLIENT_ID: 'com.josh.Dayo',
+  APPLE_CLIENT_ID: 'com.josh.Syncday',
   GOOGLE_CLIENT_IDS: 'test-google',
 };
 
@@ -80,7 +80,7 @@ async function invite(owner: Actor, groupId: string, email: string, role?: strin
   };
 }
 
-/** Token is the tail of `dayo://invite/<token>`. */
+/** Token is the tail of `syncday://invite/<token>`. */
 const tokenFrom = (link: string) => link.split('/').pop()!;
 
 function ruleRow(overrides: Record<string, unknown> = {}) {
@@ -169,7 +169,7 @@ describe('invitations', () => {
     const group = await createGroup(owner);
     const result = await invite(owner, group.id, member.email);
 
-    expect(result.link).toMatch(/^dayo:\/\/invite\//);
+    expect(result.link).toMatch(/^syncday:\/\/invite\//);
     // Nothing is sent without a mail key configured; the link is the delivery.
     expect(result.emailed).toBe(false);
   });

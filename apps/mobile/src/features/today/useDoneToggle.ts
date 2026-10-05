@@ -1,4 +1,4 @@
-import type { MarkOutcome } from '@dayo/core';
+import type { MarkOutcome } from '@syncday/core';
 import { useCallback, useEffect, useState } from 'react';
 import { clearMark, markOccurrence } from '@/db';
 

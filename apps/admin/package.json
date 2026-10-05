@@ -1,5 +1,5 @@
 {
-  "name": "@dayo/admin",
+  "name": "@syncday/admin",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -17,7 +17,7 @@
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20260823.1",
-    "@dayo/tsconfig": "workspace:*",
+    "@syncday/tsconfig": "workspace:*",
     "@tailwindcss/postcss": "^4.3.3",
     "@types/react": "~19.2.18",
     "@types/react-dom": "^19.3.0",

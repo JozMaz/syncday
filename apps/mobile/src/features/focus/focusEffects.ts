@@ -5,7 +5,7 @@ import {
   isContinuous,
   todayIn,
   deviceTimeZone,
-} from '@dayo/core';
+} from '@syncday/core';
 import { recordFocusSession } from '@/db';
 import { syncNotifications } from '@/notifications';
 import { rampFor } from '@/theme';

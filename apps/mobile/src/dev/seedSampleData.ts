@@ -7,7 +7,7 @@ import {
   todayIn,
   weekdayMask,
   type LocalDate,
-} from '@dayo/core';
+} from '@syncday/core';
 import {
   activeActivitiesQuery,
   activeGroupsQuery,

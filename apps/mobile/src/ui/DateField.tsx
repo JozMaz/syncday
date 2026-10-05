@@ -1,5 +1,5 @@
 import { DateTimePicker } from '@expo/ui/community/datetime-picker';
-import { formatLocalDate, parseLocalDate } from '@dayo/core';
+import { formatLocalDate, parseLocalDate } from '@syncday/core';
 import { useMemo } from 'react';
 import { FormRow } from './FormRow';
 import type { DateFieldProps } from './DateField.types';

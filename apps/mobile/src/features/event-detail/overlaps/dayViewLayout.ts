@@ -1,4 +1,4 @@
-import { assignLanes, type DaySegment, type Span } from '@dayo/core';
+import { assignLanes, type DaySegment, type Span } from '@syncday/core';
 
 export interface DayViewLayout {
   /** Whole hours around every block, so the grid starts and ends on a line. */

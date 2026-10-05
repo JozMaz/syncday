@@ -1,4 +1,4 @@
-import type { HabitDraft } from '@dayo/core';
+import type { HabitDraft } from '@syncday/core';
 import { Switch } from 'react-native';
 import { t } from '@/i18n';
 import { FormBlock, FormGroup, FormRow, Section, Segmented, TimeField } from '@/ui';

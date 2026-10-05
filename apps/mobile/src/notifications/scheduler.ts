@@ -1,4 +1,4 @@
-import { mergePlans, planFingerprint } from '@dayo/core';
+import { mergePlans, planFingerprint } from '@syncday/core';
 import * as Notifications from 'expo-notifications';
 import Storage from 'expo-sqlite/kv-store';
 import { ensureDigestCategories, ensureHabitCategories } from './categories';

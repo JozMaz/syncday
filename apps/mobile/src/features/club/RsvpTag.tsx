@@ -1,4 +1,4 @@
-import type { LocalDate } from '@dayo/core';
+import type { LocalDate } from '@syncday/core';
 import { useRsvpLookup } from '@/hooks';
 import { t } from '@/i18n';
 import { useTheme } from '@/theme';

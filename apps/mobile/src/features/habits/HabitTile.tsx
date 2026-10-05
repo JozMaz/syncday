@@ -1,4 +1,4 @@
-import { canEditHabit, formatAmount, minuteOfDayIn, type LocalDate } from '@dayo/core';
+import { canEditHabit, formatAmount, minuteOfDayIn, type LocalDate } from '@syncday/core';
 import { useRouter } from 'expo-router';
 import { logHabit, undoLastLog } from '@/db';
 import { useViewerId } from '@/sync';

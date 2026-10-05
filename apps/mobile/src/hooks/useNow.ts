@@ -1,4 +1,4 @@
-import { deviceTimeZone, minuteOfDayIn, todayIn, type Moment } from '@dayo/core';
+import { deviceTimeZone, minuteOfDayIn, todayIn, type Moment } from '@syncday/core';
 import { useEffect, useState } from 'react';
 import { AppState } from 'react-native';
 

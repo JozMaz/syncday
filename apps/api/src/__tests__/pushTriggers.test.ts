@@ -1,4 +1,4 @@
-import { newId } from '@dayo/core';
+import { newId } from '@syncday/core';
 import { exportPKCS8, generateKeyPair } from 'jose';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { signAccessToken } from '../auth/tokens';
@@ -21,7 +21,7 @@ const DATABASE_URL =
 const env: Record<string, string> = {
   DATABASE_URL,
   JWT_SECRET: 'test-secret',
-  APPLE_CLIENT_ID: 'com.josh.Dayo',
+  APPLE_CLIENT_ID: 'com.josh.Syncday',
   GOOGLE_CLIENT_IDS: 'test-google',
   APNS_KEY_ID: 'KEY123',
   APNS_TEAM_ID: 'TEAM456',

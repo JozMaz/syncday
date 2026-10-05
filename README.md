@@ -1,4 +1,4 @@
-# Dayo
+# Syncday
 
 Day planner for iOS. Local-first SQLite, Hono API on Cloudflare Workers, Neon Postgres.
 
@@ -81,7 +81,7 @@ pnpm typecheck   # all three packages
 
 The API tests hit a real Postgres (`dayo_test`) through Hono's
 `app.request`, so they exercise the sync protocol end to end without a server.
-Start the database first with `pnpm --filter @dayo/api db:start`.
+Start the database first with `pnpm --filter @syncday/api db:start`.
 
 ## Layout
 

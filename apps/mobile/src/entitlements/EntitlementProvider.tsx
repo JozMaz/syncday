@@ -1,4 +1,4 @@
-import { isFeatureAllowed, type Plan, type PremiumFeature } from '@dayo/core';
+import { isFeatureAllowed, type Plan, type PremiumFeature } from '@syncday/core';
 import { createContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useSession } from '@/sync';
 import { readCachedPlan, writeCachedPlan } from './cache';

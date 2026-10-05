@@ -1,5 +1,5 @@
 import { index, integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
-import type { DetailScope, Frequency, Priority } from '@dayo/core';
+import type { DetailScope, Frequency, Priority } from '@syncday/core';
 import { sharedColumns, syncColumns } from './columns';
 import { activities } from './activities';
 

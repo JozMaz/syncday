@@ -5,7 +5,7 @@ import {
   type LocalDate,
   type Priority,
   type ScheduleRule,
-} from '@dayo/core';
+} from '@syncday/core';
 import { useCallback, useEffect, useState } from 'react';
 import {
   cancelOccurrence,

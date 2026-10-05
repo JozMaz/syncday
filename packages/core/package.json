@@ -1,5 +1,5 @@
 {
-  "name": "@dayo/core",
+  "name": "@syncday/core",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -17,7 +17,7 @@
     "zod": "^4.1.5"
   },
   "devDependencies": {
-    "@dayo/tsconfig": "workspace:*",
+    "@syncday/tsconfig": "workspace:*",
     "typescript": "^5.9.2",
     "vitest": "^3.2.4"
   }

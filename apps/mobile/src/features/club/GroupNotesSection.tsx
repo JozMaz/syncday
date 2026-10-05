@@ -1,4 +1,4 @@
-import { canWriteEvents, type Group } from '@dayo/core';
+import { canWriteEvents, type Group } from '@syncday/core';
 import { useState } from 'react';
 import { postNote } from '@/db';
 import { useGroupNotes, useGroups, useProfiles } from '@/hooks';

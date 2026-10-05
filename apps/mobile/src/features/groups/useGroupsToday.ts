@@ -1,4 +1,4 @@
-import { expandDay, todayIn } from '@dayo/core';
+import { expandDay, todayIn } from '@syncday/core';
 import { useMemo } from 'react';
 import { useScheduleSource, useSettings } from '@/hooks';
 

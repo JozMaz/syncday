@@ -1,4 +1,4 @@
-import { ACCOUNT_PROFILES, type AccountType } from '@dayo/core';
+import { ACCOUNT_PROFILES, type AccountType } from '@syncday/core';
 import { kv } from '@/storage/kv';
 import { useState } from 'react';
 import { createGroupSetup, DEFAULT_POLICY } from '@/features/groups/new/groupKinds';

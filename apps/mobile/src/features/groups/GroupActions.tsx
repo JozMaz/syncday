@@ -1,4 +1,4 @@
-import { groupColour, todayIn, type Group } from '@dayo/core';
+import { groupColour, todayIn, type Group } from '@syncday/core';
 import { useRouter } from 'expo-router';
 import { Alert, View } from 'react-native';
 import { usePaywall } from '@/features/premium';

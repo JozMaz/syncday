@@ -1,4 +1,4 @@
-import type { Activity } from '@dayo/core';
+import type { Activity } from '@syncday/core';
 import { useRouter } from 'expo-router';
 import { View } from 'react-native';
 import { useActivityChoices } from '@/hooks';

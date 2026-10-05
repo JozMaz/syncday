@@ -1,4 +1,4 @@
-import type { LocalDate } from '@dayo/core';
+import type { LocalDate } from '@syncday/core';
 
 export interface DateFieldProps {
   label: string;

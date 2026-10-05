@@ -4,7 +4,7 @@ import {
   isAccentLocked,
   type ColorKey,
   type ThemeMode,
-} from '@dayo/core';
+} from '@syncday/core';
 import { updateSettings } from '@/db';
 import { useEntitlement } from '@/entitlements';
 import { usePaywall } from '@/features/premium';

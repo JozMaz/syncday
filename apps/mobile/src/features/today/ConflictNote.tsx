@@ -1,4 +1,4 @@
-import type { DaySegment } from '@dayo/core';
+import type { DaySegment } from '@syncday/core';
 import { useTheme } from '@/theme';
 import { Icon, Row, Text } from '@/ui';
 import { useConflictText } from './useConflictText';

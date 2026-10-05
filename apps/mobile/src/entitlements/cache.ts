@@ -1,4 +1,4 @@
-import type { Plan } from '@dayo/core';
+import type { Plan } from '@syncday/core';
 import { kv } from '@/storage/kv';
 
 const PLAN_KEY = 'entitlement.plan';

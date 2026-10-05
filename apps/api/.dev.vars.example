@@ -2,7 +2,7 @@
 DATABASE_URL=postgres://postgres@localhost:55432/dayo_dev
 JWT_SECRET=change-me
 # The bundle id Sign in with Apple tokens are issued for (comma-separated if more than one).
-APPLE_CLIENT_ID=com.josh.Dayo
+APPLE_CLIENT_ID=com.josh.Syncday
 # The iOS OAuth client id Google sign-in issues tokens for (comma-separated if more than one).
 GOOGLE_CLIENT_IDS=
 
@@ -19,7 +19,7 @@ REVENUECAT_SECRET_KEY=
 APNS_KEY=
 APNS_KEY_ID=
 APNS_TEAM_ID=N55SYW5XMC
-APNS_TOPIC=com.josh.Dayo
+APNS_TOPIC=com.josh.Syncday
 
 # Admin: Cloudflare Access in front of the admin site. Without both the admin API answers 503.
 ACCESS_TEAM_DOMAIN=

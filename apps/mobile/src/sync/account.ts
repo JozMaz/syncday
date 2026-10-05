@@ -1,4 +1,4 @@
-import { normaliseEmail } from '@dayo/core';
+import { normaliseEmail } from '@syncday/core';
 import { authedRequest, request } from './client';
 import type { Account } from './session';
 

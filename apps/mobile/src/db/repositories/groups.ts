@@ -1,4 +1,4 @@
-import type { Group, GroupMember, Profile } from '@dayo/core';
+import type { Group, GroupMember, Profile } from '@syncday/core';
 import { and, eq, inArray, isNotNull, isNull, notInArray } from 'drizzle-orm';
 import { db } from '../client';
 import {

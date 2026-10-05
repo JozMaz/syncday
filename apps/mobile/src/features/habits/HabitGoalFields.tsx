@@ -1,4 +1,4 @@
-import { HABIT_UNITS, formatAmount, type HabitDraft, type HabitUnit } from '@dayo/core';
+import { HABIT_UNITS, formatAmount, type HabitDraft, type HabitUnit } from '@syncday/core';
 import { t } from '@/i18n';
 import { FormBlock, FormGroup, Section, Segmented } from '@/ui';
 import { NumberRow } from './NumberRow';

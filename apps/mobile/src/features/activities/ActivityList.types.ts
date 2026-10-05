@@ -1,4 +1,4 @@
-import type { Activity } from '@dayo/core';
+import type { Activity } from '@syncday/core';
 
 export interface ActivityListProps {
   activities: readonly Activity[];

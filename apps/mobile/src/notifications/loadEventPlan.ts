@@ -10,7 +10,7 @@ import {
   type Id,
   type PlannedNotification,
   type UserSettings,
-} from '@dayo/core';
+} from '@syncday/core';
 import {
   activeActivitiesQuery,
   activeGroupsQuery,

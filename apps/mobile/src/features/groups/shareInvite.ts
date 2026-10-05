@@ -1,4 +1,4 @@
-import { inviteMessage } from '@dayo/core';
+import { inviteMessage } from '@syncday/core';
 import { Share } from 'react-native';
 import type { CreatedInvite } from '@/sync';
 

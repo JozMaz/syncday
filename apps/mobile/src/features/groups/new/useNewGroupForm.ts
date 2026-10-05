@@ -1,4 +1,4 @@
-import { groupLimits, isEmail, type EventPolicy } from '@dayo/core';
+import { groupLimits, isEmail, type EventPolicy } from '@syncday/core';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useEntitlement } from '@/entitlements';

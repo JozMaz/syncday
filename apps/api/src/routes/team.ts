@@ -6,7 +6,7 @@ import {
   segmentsForDay,
   todayIn,
   type LocalDate,
-} from '@dayo/core';
+} from '@syncday/core';
 import { and, eq, gte, inArray, isNull, lte, type SQL } from 'drizzle-orm';
 import { Hono } from 'hono';
 import { z } from 'zod';

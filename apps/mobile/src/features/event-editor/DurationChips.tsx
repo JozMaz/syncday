@@ -1,4 +1,4 @@
-import { formatDuration } from '@dayo/core';
+import { formatDuration } from '@syncday/core';
 import { ScrollView } from 'react-native';
 import { useTheme } from '@/theme';
 import { Pressable, Text } from '@/ui';

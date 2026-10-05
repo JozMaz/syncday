@@ -1,4 +1,4 @@
-import { newId } from '@dayo/core';
+import { newId } from '@syncday/core';
 import { and, eq, isNull } from 'drizzle-orm';
 import { createOpaqueToken, sha256Hex } from '../auth/tokens';
 import type { Database } from '../db/client';

@@ -1,4 +1,4 @@
-import { RSVP_ANSWERS, type LocalDate } from '@dayo/core';
+import { RSVP_ANSWERS, type LocalDate } from '@syncday/core';
 import { answerEvent } from '@/db';
 import { LockedRow } from '@/features/premium';
 import { useGroups, useProfiles, useRsvpLookup } from '@/hooks';

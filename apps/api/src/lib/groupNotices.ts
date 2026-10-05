@@ -1,4 +1,4 @@
-import { normaliseEmail } from '@dayo/core';
+import { normaliseEmail } from '@syncday/core';
 import { and, eq, sql } from 'drizzle-orm';
 import type { Database } from '../db/client';
 import { groups, users } from '../db/schema';

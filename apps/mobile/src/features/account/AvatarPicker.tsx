@@ -1,4 +1,4 @@
-import type { ColorKey } from '@dayo/core';
+import type { ColorKey } from '@syncday/core';
 import * as ImagePicker from 'expo-image-picker';
 import { useState } from 'react';
 import { Alert, View } from 'react-native';

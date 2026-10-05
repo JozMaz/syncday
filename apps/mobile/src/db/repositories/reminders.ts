@@ -1,4 +1,4 @@
-import type { ReminderAnchor } from '@dayo/core';
+import type { ReminderAnchor } from '@syncday/core';
 import { eq, isNull } from 'drizzle-orm';
 import { db } from '../client';
 import { created, tombstoned } from '../mutation';

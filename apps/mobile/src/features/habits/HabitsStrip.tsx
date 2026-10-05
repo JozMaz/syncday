@@ -1,4 +1,4 @@
-import type { LocalDate } from '@dayo/core';
+import type { LocalDate } from '@syncday/core';
 import { useRouter } from 'expo-router';
 import { ScrollView } from 'react-native';
 import { useEntitlement } from '@/entitlements';

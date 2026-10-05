@@ -1,4 +1,4 @@
-import { ACCOUNT_PROFILES, isEmail, type AccountType } from '@dayo/core';
+import { ACCOUNT_PROFILES, isEmail, type AccountType } from '@syncday/core';
 import { useState } from 'react';
 import { Switch } from 'react-native';
 import { t } from '@/i18n';

@@ -11,7 +11,7 @@ import {
   type DaySegment,
   type Id,
   type Moment,
-} from '@dayo/core';
+} from '@syncday/core';
 import {
   activeActivitiesQuery,
   activeOverridesQuery,

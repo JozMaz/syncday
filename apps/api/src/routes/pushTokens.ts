@@ -1,4 +1,4 @@
-import { newId } from '@dayo/core';
+import { newId } from '@syncday/core';
 import { and, eq } from 'drizzle-orm';
 import { Hono } from 'hono';
 import { z } from 'zod';

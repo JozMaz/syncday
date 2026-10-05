@@ -1,4 +1,4 @@
-import { maskHasWeekday, type Weekday } from '@dayo/core';
+import { maskHasWeekday, type Weekday } from '@syncday/core';
 import { View } from 'react-native';
 import { useTheme } from '@/theme';
 import { Pressable } from './Pressable';

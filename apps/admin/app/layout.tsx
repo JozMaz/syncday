@@ -4,7 +4,7 @@ import { Providers } from './providers';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Dayo Admin',
+  title: 'Syncday Admin',
   robots: { index: false, follow: false },
 };
 

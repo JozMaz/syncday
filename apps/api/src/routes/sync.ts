@@ -1,4 +1,4 @@
-import { canMoveShared, canWriteEvents } from '@dayo/core';
+import { canMoveShared, canWriteEvents } from '@syncday/core';
 import { and, asc, eq, gt, inArray, isNull, lt, or, type SQL } from 'drizzle-orm';
 import { Hono } from 'hono';
 import { z } from 'zod';

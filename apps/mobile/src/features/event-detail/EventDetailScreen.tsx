@@ -1,4 +1,4 @@
-import type { LocalDate } from '@dayo/core';
+import type { LocalDate } from '@syncday/core';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback } from 'react';
 import { modifyOccurrence, updateRule } from '@/db';

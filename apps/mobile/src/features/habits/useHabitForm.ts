@@ -1,4 +1,4 @@
-import { WATER_PRESET, type HabitAudience, type HabitDraft } from '@dayo/core';
+import { WATER_PRESET, type HabitAudience, type HabitDraft } from '@syncday/core';
 import { useEffect, useState } from 'react';
 import { createHabit, deleteHabit, updateHabit } from '@/db';
 import { useHabits } from '@/hooks';

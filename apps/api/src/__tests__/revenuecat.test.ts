@@ -1,4 +1,4 @@
-import { newId } from '@dayo/core';
+import { newId } from '@syncday/core';
 import { eq } from 'drizzle-orm';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createDb } from '../db/client';
@@ -12,7 +12,7 @@ const DATABASE_URL =
 const env = {
   DATABASE_URL,
   JWT_SECRET: 'test-secret',
-  APPLE_CLIENT_ID: 'com.josh.Dayo',
+  APPLE_CLIENT_ID: 'com.josh.Syncday',
   GOOGLE_CLIENT_IDS: 'test-google',
   REVENUECAT_WEBHOOK_AUTH: 'Bearer hook-secret',
   REVENUECAT_SECRET_KEY: 'sk_test',

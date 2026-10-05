@@ -1,4 +1,4 @@
-import { completionOf, isDayComplete } from '@dayo/core';
+import { completionOf, isDayComplete } from '@syncday/core';
 import { useRouter } from 'expo-router';
 import { useCallback } from 'react';
 import { useDayTimeline, useMarks, useNow, useNowSnapshot, useSettings } from '@/hooks';

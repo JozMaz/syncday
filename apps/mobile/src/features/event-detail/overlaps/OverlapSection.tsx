@@ -1,4 +1,4 @@
-import type { LocalDate } from '@dayo/core';
+import type { LocalDate } from '@syncday/core';
 import { t } from '@/i18n';
 import { Column, FormBlock, FormGroup, Section } from '@/ui';
 import { OverlapRow } from './OverlapRow';

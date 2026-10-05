@@ -1,0 +1,830 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		5C0FFEE1A1B2C3D4E5F60001 /* RevenueCat in Frameworks */ = {isa = PBXBuildFile; productRef = 5C0FFEE1A1B2C3D4E5F60002 /* RevenueCat */; };
+		03209962306F0CD000FC936B /* SyncdayCore in Frameworks */ = {isa = PBXBuildFile; productRef = 03209961306F0CD000FC936B /* SyncdayCore */; };
+		AEC6A59700E7ED3DA57A8366 /* SyncdayData in Frameworks */ = {isa = PBXBuildFile; productRef = F053660FAE4819276699584F /* SyncdayData */; };
+		DAAD7597DE8642348D685389 /* SyncdayUI in Frameworks */ = {isa = PBXBuildFile; productRef = A37DE299F59BC13B4EF46026 /* SyncdayUI */; };
+		D4W1D6E70000000000000011 /* SyncdayCore in Frameworks */ = {isa = PBXBuildFile; productRef = D4W1D6E7000000000000000E /* SyncdayCore */; };
+		D4W1D6E70000000000000012 /* SyncdayData in Frameworks */ = {isa = PBXBuildFile; productRef = D4W1D6E7000000000000000F /* SyncdayData */; };
+		D4W1D6E70000000000000013 /* SyncdayUI in Frameworks */ = {isa = PBXBuildFile; productRef = D4W1D6E70000000000000010 /* SyncdayUI */; };
+		D4W1D6E70000000000000008 /* SyncdayWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = D4W1D6E70000000000000001 /* SyncdayWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		03DFDCDF306EFFBB008B16E8 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 03DFDCC9306EFFBA008B16E8 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 03DFDCD0306EFFBA008B16E8;
+			remoteInfo = Syncday;
+		};
+		03DFDCE9306EFFBB008B16E8 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 03DFDCC9306EFFBA008B16E8 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 03DFDCD0306EFFBA008B16E8;
+			remoteInfo = Syncday;
+		};
+		D4W1D6E70000000000000009 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 03DFDCC9306EFFBA008B16E8 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D4W1D6E70000000000000003;
+			remoteInfo = SyncdayWidgets;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		D4W1D6E70000000000000007 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				D4W1D6E70000000000000008 /* SyncdayWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		03DFDCD1306EFFBA008B16E8 /* Syncday.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Syncday.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		03DFDCDE306EFFBB008B16E8 /* SyncdayTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SyncdayTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		03DFDCE8306EFFBB008B16E8 /* SyncdayUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SyncdayUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		D4W1D6E70000000000000001 /* SyncdayWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SyncdayWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		03DFDCD3306EFFBA008B16E8 /* Syncday */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Syncday;
+			sourceTree = "<group>";
+		};
+		03DFDCE1306EFFBB008B16E8 /* SyncdayTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = SyncdayTests;
+			sourceTree = "<group>";
+		};
+		03DFDCEB306EFFBB008B16E8 /* SyncdayUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = SyncdayUITests;
+			sourceTree = "<group>";
+		};
+		D4W1D6E70000000000000002 /* SyncdayWidgets */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = SyncdayWidgets;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		03DFDCCE306EFFBA008B16E8 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DAAD7597DE8642348D685389 /* SyncdayUI in Frameworks */,
+				AEC6A59700E7ED3DA57A8366 /* SyncdayData in Frameworks */,
+				03209962306F0CD000FC936B /* SyncdayCore in Frameworks */,
+				5C0FFEE1A1B2C3D4E5F60001 /* RevenueCat in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		03DFDCDB306EFFBB008B16E8 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		03DFDCE5306EFFBB008B16E8 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D4W1D6E70000000000000005 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D4W1D6E70000000000000011 /* SyncdayCore in Frameworks */,
+				D4W1D6E70000000000000012 /* SyncdayData in Frameworks */,
+				D4W1D6E70000000000000013 /* SyncdayUI in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		03DFDCC8306EFFB9008B16E8 = {
+			isa = PBXGroup;
+			children = (
+				03DFDCD3306EFFBA008B16E8 /* Syncday */,
+				03DFDCE1306EFFBB008B16E8 /* SyncdayTests */,
+				03DFDCEB306EFFBB008B16E8 /* SyncdayUITests */,
+				D4W1D6E70000000000000002 /* SyncdayWidgets */,
+				03DFDCD2306EFFBA008B16E8 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		03DFDCD2306EFFBA008B16E8 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				03DFDCD1306EFFBA008B16E8 /* Syncday.app */,
+				03DFDCDE306EFFBB008B16E8 /* SyncdayTests.xctest */,
+				03DFDCE8306EFFBB008B16E8 /* SyncdayUITests.xctest */,
+				D4W1D6E70000000000000001 /* SyncdayWidgets.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		03DFDCD0306EFFBA008B16E8 /* Syncday */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 03DFDCF2306EFFBB008B16E8 /* Build configuration list for PBXNativeTarget "Syncday" */;
+			buildPhases = (
+				03DFDCCD306EFFBA008B16E8 /* Sources */,
+				03DFDCCE306EFFBA008B16E8 /* Frameworks */,
+				03DFDCCF306EFFBA008B16E8 /* Resources */,
+				D4W1D6E70000000000000007 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D4W1D6E7000000000000000A /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				03DFDCD3306EFFBA008B16E8 /* Syncday */,
+			);
+			name = Syncday;
+			packageProductDependencies = (
+				A37DE299F59BC13B4EF46026 /* SyncdayUI */,
+				F053660FAE4819276699584F /* SyncdayData */,
+				03209961306F0CD000FC936B /* SyncdayCore */,
+				5C0FFEE1A1B2C3D4E5F60002 /* RevenueCat */,
+			);
+			productName = Syncday;
+			productReference = 03DFDCD1306EFFBA008B16E8 /* Syncday.app */;
+			productType = "com.apple.product-type.application";
+		};
+		03DFDCDD306EFFBB008B16E8 /* SyncdayTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 03DFDCF5306EFFBB008B16E8 /* Build configuration list for PBXNativeTarget "SyncdayTests" */;
+			buildPhases = (
+				03DFDCDA306EFFBB008B16E8 /* Sources */,
+				03DFDCDB306EFFBB008B16E8 /* Frameworks */,
+				03DFDCDC306EFFBB008B16E8 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				03DFDCE0306EFFBB008B16E8 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				03DFDCE1306EFFBB008B16E8 /* SyncdayTests */,
+			);
+			name = SyncdayTests;
+			packageProductDependencies = (
+			);
+			productName = SyncdayTests;
+			productReference = 03DFDCDE306EFFBB008B16E8 /* SyncdayTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		03DFDCE7306EFFBB008B16E8 /* SyncdayUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 03DFDCF8306EFFBB008B16E8 /* Build configuration list for PBXNativeTarget "SyncdayUITests" */;
+			buildPhases = (
+				03DFDCE4306EFFBB008B16E8 /* Sources */,
+				03DFDCE5306EFFBB008B16E8 /* Frameworks */,
+				03DFDCE6306EFFBB008B16E8 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				03DFDCEA306EFFBB008B16E8 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				03DFDCEB306EFFBB008B16E8 /* SyncdayUITests */,
+			);
+			name = SyncdayUITests;
+			packageProductDependencies = (
+			);
+			productName = SyncdayUITests;
+			productReference = 03DFDCE8306EFFBB008B16E8 /* SyncdayUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		D4W1D6E70000000000000003 /* SyncdayWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D4W1D6E7000000000000000B /* Build configuration list for PBXNativeTarget "SyncdayWidgets" */;
+			buildPhases = (
+				D4W1D6E70000000000000004 /* Sources */,
+				D4W1D6E70000000000000005 /* Frameworks */,
+				D4W1D6E70000000000000006 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				D4W1D6E70000000000000002 /* SyncdayWidgets */,
+			);
+			name = SyncdayWidgets;
+			packageProductDependencies = (
+				D4W1D6E7000000000000000E /* SyncdayCore */,
+				D4W1D6E7000000000000000F /* SyncdayData */,
+				D4W1D6E70000000000000010 /* SyncdayUI */,
+			);
+			productName = SyncdayWidgets;
+			productReference = D4W1D6E70000000000000001 /* SyncdayWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		03DFDCC9306EFFBA008B16E8 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2640;
+				LastUpgradeCheck = 2640;
+				TargetAttributes = {
+					03DFDCD0306EFFBA008B16E8 = {
+						CreatedOnToolsVersion = 26.4;
+					};
+					03DFDCDD306EFFBB008B16E8 = {
+						CreatedOnToolsVersion = 26.4;
+						TestTargetID = 03DFDCD0306EFFBA008B16E8;
+					};
+					03DFDCE7306EFFBB008B16E8 = {
+						CreatedOnToolsVersion = 26.4;
+						TestTargetID = 03DFDCD0306EFFBA008B16E8;
+					};
+					D4W1D6E70000000000000003 = {
+						CreatedOnToolsVersion = 26.4;
+					};
+				};
+			};
+			buildConfigurationList = 03DFDCCC306EFFBA008B16E8 /* Build configuration list for PBXProject "Syncday" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 03DFDCC8306EFFB9008B16E8;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				2B1A782960E0E7EF32956392 /* XCLocalSwiftPackageReference "SyncdayUI" */,
+				314543E335F728F58CD8EB79 /* XCLocalSwiftPackageReference "SyncdayData" */,
+				03209960306F0CD000FC936B /* XCLocalSwiftPackageReference "SyncdayCore" */,
+				5C0FFEE1A1B2C3D4E5F60003 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 03DFDCD2306EFFBA008B16E8 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				03DFDCD0306EFFBA008B16E8 /* Syncday */,
+				03DFDCDD306EFFBB008B16E8 /* SyncdayTests */,
+				03DFDCE7306EFFBB008B16E8 /* SyncdayUITests */,
+				D4W1D6E70000000000000003 /* SyncdayWidgets */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		03DFDCCF306EFFBA008B16E8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		03DFDCDC306EFFBB008B16E8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		03DFDCE6306EFFBB008B16E8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D4W1D6E70000000000000006 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		03DFDCCD306EFFBA008B16E8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		03DFDCDA306EFFBB008B16E8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		03DFDCE4306EFFBB008B16E8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D4W1D6E70000000000000004 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		03DFDCE0306EFFBB008B16E8 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 03DFDCD0306EFFBA008B16E8 /* Syncday */;
+			targetProxy = 03DFDCDF306EFFBB008B16E8 /* PBXContainerItemProxy */;
+		};
+		03DFDCEA306EFFBB008B16E8 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 03DFDCD0306EFFBA008B16E8 /* Syncday */;
+			targetProxy = 03DFDCE9306EFFBB008B16E8 /* PBXContainerItemProxy */;
+		};
+		D4W1D6E7000000000000000A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D4W1D6E70000000000000003 /* SyncdayWidgets */;
+			targetProxy = D4W1D6E70000000000000009 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		03DFDCF0306EFFBB008B16E8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = N55SYW5XMC;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		03DFDCF1306EFFBB008B16E8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = N55SYW5XMC;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		03DFDCF3306EFFBB008B16E8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = N55SYW5XMC;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Syncday-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Syncday;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				CODE_SIGN_ENTITLEMENTS = Syncday.entitlements;
+				PRODUCT_BUNDLE_IDENTIFIER = com.josh.Syncday;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REVENUECAT_IOS_KEY = "";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		03DFDCF4306EFFBB008B16E8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = N55SYW5XMC;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Syncday-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Syncday;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				CODE_SIGN_ENTITLEMENTS = Syncday.entitlements;
+				PRODUCT_BUNDLE_IDENTIFIER = com.josh.Syncday;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REVENUECAT_IOS_KEY = "";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		03DFDCF6306EFFBB008B16E8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = N55SYW5XMC;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.josh.SyncdayTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Syncday.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Syncday";
+			};
+			name = Debug;
+		};
+		03DFDCF7306EFFBB008B16E8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = N55SYW5XMC;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.josh.SyncdayTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Syncday.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Syncday";
+			};
+			name = Release;
+		};
+		03DFDCF9306EFFBB008B16E8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = N55SYW5XMC;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.josh.SyncdayUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Syncday;
+			};
+			name = Debug;
+		};
+		03DFDCFA306EFFBB008B16E8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = N55SYW5XMC;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.josh.SyncdayUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Syncday;
+			};
+			name = Release;
+		};
+		D4W1D6E7000000000000000C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = SyncdayWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = N55SYW5XMC;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "SyncdayWidgets-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Syncday;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.josh.Syncday.Widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		D4W1D6E7000000000000000D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = SyncdayWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = N55SYW5XMC;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "SyncdayWidgets-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Syncday;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.josh.Syncday.Widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		03DFDCCC306EFFBA008B16E8 /* Build configuration list for PBXProject "Syncday" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				03DFDCF0306EFFBB008B16E8 /* Debug */,
+				03DFDCF1306EFFBB008B16E8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		03DFDCF2306EFFBB008B16E8 /* Build configuration list for PBXNativeTarget "Syncday" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				03DFDCF3306EFFBB008B16E8 /* Debug */,
+				03DFDCF4306EFFBB008B16E8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		03DFDCF5306EFFBB008B16E8 /* Build configuration list for PBXNativeTarget "SyncdayTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				03DFDCF6306EFFBB008B16E8 /* Debug */,
+				03DFDCF7306EFFBB008B16E8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		03DFDCF8306EFFBB008B16E8 /* Build configuration list for PBXNativeTarget "SyncdayUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				03DFDCF9306EFFBB008B16E8 /* Debug */,
+				03DFDCFA306EFFBB008B16E8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D4W1D6E7000000000000000B /* Build configuration list for PBXNativeTarget "SyncdayWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D4W1D6E7000000000000000C /* Debug */,
+				D4W1D6E7000000000000000D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		03209960306F0CD000FC936B /* XCLocalSwiftPackageReference "SyncdayCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = SyncdayCore;
+		};
+		314543E335F728F58CD8EB79 /* XCLocalSwiftPackageReference "SyncdayData" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = SyncdayData;
+		};
+		2B1A782960E0E7EF32956392 /* XCLocalSwiftPackageReference "SyncdayUI" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = SyncdayUI;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		5C0FFEE1A1B2C3D4E5F60003 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/RevenueCat/purchases-ios-spm";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.92.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		03209961306F0CD000FC936B /* SyncdayCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SyncdayCore;
+		};
+		F053660FAE4819276699584F /* SyncdayData */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SyncdayData;
+		};
+		A37DE299F59BC13B4EF46026 /* SyncdayUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SyncdayUI;
+		};
+		5C0FFEE1A1B2C3D4E5F60002 /* RevenueCat */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5C0FFEE1A1B2C3D4E5F60003 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */;
+			productName = RevenueCat;
+		};
+		D4W1D6E7000000000000000E /* SyncdayCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SyncdayCore;
+		};
+		D4W1D6E7000000000000000F /* SyncdayData */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SyncdayData;
+		};
+		D4W1D6E70000000000000010 /* SyncdayUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SyncdayUI;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 03DFDCC9306EFFBA008B16E8 /* Project object */;
+}

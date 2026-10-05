@@ -1,4 +1,4 @@
-import { formatRange } from '@dayo/core';
+import { formatRange } from '@syncday/core';
 import { useRouter } from 'expo-router';
 import { View } from 'react-native';
 import { useGroups } from '@/hooks';

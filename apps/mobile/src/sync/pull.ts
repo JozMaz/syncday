@@ -1,4 +1,4 @@
-import { planMerge, type SyncRow } from '@dayo/core';
+import { planMerge, type SyncRow } from '@syncday/core';
 import { inArray } from 'drizzle-orm';
 import { db, purgeLeftGroups } from '@/db';
 import { authedRequest } from './client';

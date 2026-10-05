@@ -1,4 +1,4 @@
-import { newId } from '@dayo/core';
+import { newId } from '@syncday/core';
 import type { Database } from '../db/client';
 import { adminAudit } from '../db/schema';
 

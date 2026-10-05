@@ -1,4 +1,4 @@
-import { addDays, expandRules, isLocalDate, type LocalDate } from '@dayo/core';
+import { addDays, expandRules, isLocalDate, type LocalDate } from '@syncday/core';
 import { and, eq, isNull } from 'drizzle-orm';
 import { Hono } from 'hono';
 import { requireAuth } from '../auth/middleware';

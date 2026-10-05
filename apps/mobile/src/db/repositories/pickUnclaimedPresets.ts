@@ -1,4 +1,4 @@
-import { ACTIVITY_PRESETS } from '@dayo/core';
+import { ACTIVITY_PRESETS } from '@syncday/core';
 
 interface PresetCandidate {
   id: string;

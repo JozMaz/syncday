@@ -1,4 +1,4 @@
-import type { Activity } from '@dayo/core';
+import type { Activity } from '@syncday/core';
 import { t } from '@/i18n';
 import type { Ramp } from '@/theme';
 import { Icon, Row, Text } from '@/ui';

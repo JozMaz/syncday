@@ -1,4 +1,4 @@
-import { newId } from '@dayo/core';
+import { newId } from '@syncday/core';
 
 export const nowIso = () => new Date().toISOString();
 

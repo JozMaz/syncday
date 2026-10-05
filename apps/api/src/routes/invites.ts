@@ -1,4 +1,4 @@
-import { isInviteUsable, newId, normaliseEmail } from '@dayo/core';
+import { isInviteUsable, newId, normaliseEmail } from '@syncday/core';
 import { and, eq, isNull } from 'drizzle-orm';
 import { Hono } from 'hono';
 import { z } from 'zod';

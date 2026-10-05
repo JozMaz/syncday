@@ -1,4 +1,4 @@
-import { EVENT_POLICIES, policySummary, type EventPolicy } from '@dayo/core';
+import { EVENT_POLICIES, policySummary, type EventPolicy } from '@syncday/core';
 import { t } from '@/i18n';
 import { FormBlock, FormGroup, Section, Segmented } from '@/ui';
 

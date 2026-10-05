@@ -1,4 +1,4 @@
-import { expandDay, formatRange, todayIn, type Group } from '@dayo/core';
+import { expandDay, formatRange, todayIn, type Group } from '@syncday/core';
 import { useRouter } from 'expo-router';
 import { useMemo } from 'react';
 import { View } from 'react-native';

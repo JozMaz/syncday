@@ -1,4 +1,4 @@
-import { deviceTimeZone, inviteMessage, todayIn, weekdayMask, type EventPolicy } from '@dayo/core';
+import { deviceTimeZone, inviteMessage, todayIn, weekdayMask, type EventPolicy } from '@syncday/core';
 import { Share } from 'react-native';
 import { createActivity, createRule } from '@/db';
 import { createGroup, inviteToGroup, updateGroup } from '@/sync';

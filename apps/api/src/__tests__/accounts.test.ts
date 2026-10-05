@@ -1,4 +1,4 @@
-import { newId } from '@dayo/core';
+import { newId } from '@syncday/core';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { hashPassword, verifyPassword } from '../auth/password';
 import { createDb } from '../db/client';
@@ -11,7 +11,7 @@ const DATABASE_URL =
 const env = {
   DATABASE_URL,
   JWT_SECRET: 'test-secret',
-  APPLE_CLIENT_ID: 'com.josh.Dayo',
+  APPLE_CLIENT_ID: 'com.josh.Syncday',
   GOOGLE_CLIENT_IDS: 'test-google',
 };
 

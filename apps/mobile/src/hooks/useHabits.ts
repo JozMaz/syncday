@@ -10,7 +10,7 @@ import {
   type Habit,
   type HabitLog,
   type LocalDate,
-} from '@dayo/core';
+} from '@syncday/core';
 import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { useMemo } from 'react';
 import { activeHabitsQuery, habitLogsSinceQuery, toHabit, toHabitLog } from '@/db';

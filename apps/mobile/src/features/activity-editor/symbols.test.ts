@@ -1,4 +1,4 @@
-import { ACTIVITY_PRESETS } from '@dayo/core';
+import { ACTIVITY_PRESETS } from '@syncday/core';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { describe, expect, it } from 'vitest';
@@ -6,7 +6,7 @@ import { ALL_SYMBOLS, DEFAULT_SYMBOL } from './symbols';
 
 /**
  * The catalogue in `symbols.ts` is typed, so a bad name there fails the build.
- * These presets live in `@dayo/core`, which stays platform-agnostic and
+ * These presets live in `@syncday/core`, which stays platform-agnostic and
  * cannot import an iOS-only type — so they are checked here instead.
  */
 function validSymbolNames(): Set<string> {

@@ -1,4 +1,4 @@
-import { isEmail } from '@dayo/core';
+import { isEmail } from '@syncday/core';
 
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import { t } from '@/i18n';

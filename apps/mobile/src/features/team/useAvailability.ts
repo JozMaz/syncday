@@ -1,4 +1,4 @@
-import type { LocalDate } from '@dayo/core';
+import type { LocalDate } from '@syncday/core';
 import { useCallback, useEffect, useState } from 'react';
 import { fetchAvailability, isLimitError, type MemberAvailability } from '@/sync';
 

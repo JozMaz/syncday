@@ -1,4 +1,4 @@
-import { validateCredentials } from '@dayo/core';
+import { validateCredentials } from '@syncday/core';
 import { useRef } from 'react';
 import type { TextInput } from 'react-native';
 import { t } from '@/i18n';

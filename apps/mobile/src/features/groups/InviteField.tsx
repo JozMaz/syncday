@@ -1,4 +1,4 @@
-import { isEmail, type GroupInvite } from '@dayo/core';
+import { isEmail, type GroupInvite } from '@syncday/core';
 import { useState } from 'react';
 import { Alert } from 'react-native';
 import { t } from '@/i18n';

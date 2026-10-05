@@ -1,4 +1,4 @@
-import { WEEKDAY_MASK_ALL, type Frequency } from '@dayo/core';
+import { WEEKDAY_MASK_ALL, type Frequency } from '@syncday/core';
 import { useSettings } from '@/hooks';
 import { t } from '@/i18n';
 import { Column, DayPicker, Segmented } from '@/ui';

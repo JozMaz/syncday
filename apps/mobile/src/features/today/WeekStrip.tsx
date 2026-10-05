@@ -1,4 +1,4 @@
-import { addDays, type LocalDate } from '@dayo/core';
+import { addDays, type LocalDate } from '@syncday/core';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { FlatList, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { WeekPage } from './WeekPage';

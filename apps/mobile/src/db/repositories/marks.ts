@@ -1,4 +1,4 @@
-import type { MarkOutcome, OccurrenceMark } from '@dayo/core';
+import type { MarkOutcome, OccurrenceMark } from '@syncday/core';
 import { and, eq, isNull } from 'drizzle-orm';
 import { db } from '../client';
 import { created, tombstoned, touched } from '../mutation';

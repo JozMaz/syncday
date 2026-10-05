@@ -1,4 +1,4 @@
-import type { Activity } from '@dayo/core';
+import type { Activity } from '@syncday/core';
 import { describe, expect, it } from 'vitest';
 import { pickCreatedActivity } from './pickCreatedActivity';
 

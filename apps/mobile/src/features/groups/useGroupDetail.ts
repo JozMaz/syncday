@@ -1,4 +1,4 @@
-import { EVENT_POLICIES, type EventPolicy, type GroupInvite } from '@dayo/core';
+import { EVENT_POLICIES, type EventPolicy, type GroupInvite } from '@syncday/core';
 import { useCallback, useEffect, useState } from 'react';
 import { usePaywall } from '@/features/premium';
 import { forgetGroup } from '@/db';

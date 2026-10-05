@@ -1,5 +1,5 @@
 {
-  "name": "@dayo/api",
+  "name": "@syncday/api",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -17,7 +17,7 @@
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.1.0",
-    "@dayo/core": "workspace:*",
+    "@syncday/core": "workspace:*",
     "drizzle-orm": "^0.45.2",
     "hono": "^4.13.4",
     "jose": "^6.2.10",
@@ -26,7 +26,7 @@
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20260823.1",
-    "@dayo/tsconfig": "workspace:*",
+    "@syncday/tsconfig": "workspace:*",
     "drizzle-kit": "^0.31.10",
     "typescript": "^5.9.2",
     "vitest": "^3.2.4",

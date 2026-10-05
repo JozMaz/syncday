@@ -1,4 +1,4 @@
-import type { EventResponse, GroupNote, RsvpAnswer } from '@dayo/core';
+import type { EventResponse, GroupNote, RsvpAnswer } from '@syncday/core';
 import { and, desc, eq, isNull, or } from 'drizzle-orm';
 import { db } from '../client';
 import { created, touched } from '../mutation';

@@ -4,7 +4,7 @@ import {
   todayIn,
   unfinishedOn,
   type LocalDate,
-} from '@dayo/core';
+} from '@syncday/core';
 import { duplicateRuleOnDate, markOccurrence, updateRule } from '@/db';
 import { loadDays } from './loadDays';
 

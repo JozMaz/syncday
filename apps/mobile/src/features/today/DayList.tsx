@@ -5,7 +5,7 @@ import {
   type DaySegment,
   type LocalDate,
   type TimelineItem,
-} from '@dayo/core';
+} from '@syncday/core';
 import { FlatList, View } from 'react-native';
 import {
   useActivities,

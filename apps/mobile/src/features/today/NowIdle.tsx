@@ -1,4 +1,4 @@
-import type { NowSnapshot } from '@dayo/core';
+import type { NowSnapshot } from '@syncday/core';
 import { t } from '@/i18n';
 import { useTheme } from '@/theme';
 import { Column, Icon, Row, Text } from '@/ui';

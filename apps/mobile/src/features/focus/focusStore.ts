@@ -1,4 +1,4 @@
-import type { ColorKey, FocusState } from '@dayo/core';
+import type { ColorKey, FocusState } from '@syncday/core';
 import { kv } from '@/storage/kv';
 
 export interface FocusSession {

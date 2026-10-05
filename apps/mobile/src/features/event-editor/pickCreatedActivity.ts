@@ -1,4 +1,4 @@
-import type { Activity } from '@dayo/core';
+import type { Activity } from '@syncday/core';
 
 /**
  * The newest activity created after `handledAfter`, or null when there is none.

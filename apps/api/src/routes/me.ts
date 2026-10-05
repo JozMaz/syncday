@@ -1,6 +1,6 @@
 import { eq } from 'drizzle-orm';
 import { Hono } from 'hono';
-import { ACCOUNT_TYPES, COLOR_KEYS, THEME_IDS } from '@dayo/core';
+import { ACCOUNT_TYPES, COLOR_KEYS, THEME_IDS } from '@syncday/core';
 import { z } from 'zod';
 import { requireAuth } from '../auth/middleware';
 import { createDb } from '../db/client';

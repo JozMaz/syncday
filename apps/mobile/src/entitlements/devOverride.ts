@@ -1,4 +1,4 @@
-import type { Plan } from '@dayo/core';
+import type { Plan } from '@syncday/core';
 
 /** Lets a dev build try every premium screen without a sandbox purchase. */
 export function devPlanOverride(): Plan | null {

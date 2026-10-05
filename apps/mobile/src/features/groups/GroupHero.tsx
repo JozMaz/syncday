@@ -1,4 +1,4 @@
-import { groupColour, type Group } from '@dayo/core';
+import { groupColour, type Group } from '@syncday/core';
 import { View } from 'react-native';
 import { useProfiles } from '@/hooks';
 import { t } from '@/i18n';

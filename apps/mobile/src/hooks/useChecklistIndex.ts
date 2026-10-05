@@ -1,4 +1,4 @@
-import { itemsForScope, type ChecklistItem, type Id, type LocalDate } from '@dayo/core';
+import { itemsForScope, type ChecklistItem, type Id, type LocalDate } from '@syncday/core';
 import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { useCallback, useMemo } from 'react';
 import { activeChecklistQuery, toChecklistItem } from '@/db';

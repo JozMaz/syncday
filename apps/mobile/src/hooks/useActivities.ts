@@ -1,4 +1,4 @@
-import { mergeActivityChoices, type Activity, type Id } from '@dayo/core';
+import { mergeActivityChoices, type Activity, type Id } from '@syncday/core';
 import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { useMemo } from 'react';
 import { activeActivitiesQuery, toActivity } from '@/db';

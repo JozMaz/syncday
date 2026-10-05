@@ -5,7 +5,7 @@ import {
   validateCredentials,
   validateRegistration,
   hasErrors,
-} from '@dayo/core';
+} from '@syncday/core';
 import { and, eq, isNull, sql } from 'drizzle-orm';
 import { Hono } from 'hono';
 import { z } from 'zod';

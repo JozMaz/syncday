@@ -1,4 +1,4 @@
-import { reviewPeriod, segmentsForDay, eachDate, type LocalDate } from '@dayo/core';
+import { reviewPeriod, segmentsForDay, eachDate, type LocalDate } from '@syncday/core';
 import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { useMemo } from 'react';
 import { focusSessionsSinceQuery } from '@/db';

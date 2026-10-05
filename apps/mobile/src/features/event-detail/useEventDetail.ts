@@ -8,7 +8,7 @@ import {
   type LocalDate,
   type Occurrence,
   type ScheduleRule,
-} from '@dayo/core';
+} from '@syncday/core';
 import { useMemo } from 'react';
 import { useActivities, useScheduleSource } from '@/hooks';
 import { describeWeekdays } from '@/ui';

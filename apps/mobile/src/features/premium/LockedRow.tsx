@@ -1,4 +1,4 @@
-import type { PremiumFeature } from '@dayo/core';
+import type { PremiumFeature } from '@syncday/core';
 import { useTheme } from '@/theme';
 import { FormGroup, FormRow, Icon, ProBadge } from '@/ui';
 import { usePaywall } from './usePaywall';

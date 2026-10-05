@@ -5,7 +5,7 @@ import {
   groupLimits,
   type Plan,
   type Seats,
-} from '@dayo/core';
+} from '@syncday/core';
 import { and, count, eq, gt, isNull, ne } from 'drizzle-orm';
 import type { Database } from '../db/client';
 import { groupInvites, groupMembers, groups, users, type GroupRow } from '../db/schema';

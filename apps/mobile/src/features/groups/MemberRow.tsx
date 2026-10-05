@@ -1,4 +1,4 @@
-import type { GroupMember } from '@dayo/core';
+import type { GroupMember } from '@syncday/core';
 import { Alert } from 'react-native';
 import type { ProfilesState } from '@/hooks';
 import { t } from '@/i18n';

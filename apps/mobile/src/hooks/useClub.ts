@@ -1,4 +1,4 @@
-import { summarizeRsvp, type EventResponse, type GroupNote, type LocalDate } from '@dayo/core';
+import { summarizeRsvp, type EventResponse, type GroupNote, type LocalDate } from '@syncday/core';
 import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { useCallback, useMemo } from 'react';
 import { activeNotesQuery, activeResponsesQuery, toNote, toResponse } from '@/db';

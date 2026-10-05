@@ -1,4 +1,4 @@
-import type { ColorKey } from '@dayo/core';
+import type { ColorKey } from '@syncday/core';
 import { contrastRatio, oklchToHex } from './color/oklch';
 
 export type Scheme = 'light' | 'dark';

@@ -5,7 +5,7 @@ import {
   todayIn,
   type PlannedNotification,
   type UserSettings,
-} from '@dayo/core';
+} from '@syncday/core';
 import { activeActivitiesQuery, toActivity } from '@/db';
 import { currentPlan } from '@/entitlements/currentPlan';
 import { loadDays } from '@/features/planning/loadDays';

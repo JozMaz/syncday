@@ -1,4 +1,4 @@
-import { MINUTES_PER_DAY, toInstant, type Moment } from '@dayo/core';
+import { MINUTES_PER_DAY, toInstant, type Moment } from '@syncday/core';
 import type { WidgetTimelineEntry } from 'expo-widgets';
 import { loadDayContext, propsAtMoment, type DayContext } from './snapshot';
 import type { CurrentActivityProps } from './types';

@@ -1,4 +1,4 @@
-import { addDays, diffDays, startOfIsoWeek, type LocalDate } from '@dayo/core';
+import { addDays, diffDays, startOfIsoWeek, type LocalDate } from '@syncday/core';
 
 /** Ten years of weeks either side of the anchor: further than anyone swipes. */
 export const WEEKS_EACH_WAY = 520;

@@ -10,27 +10,27 @@ Every launch starts fresh.
 
 ## Settings
 
-All are environment variables (or `-KEY value` launch arguments, except `DAYO_FORCE_PRO`).
+All are environment variables (or `-KEY value` launch arguments, except `SYNCDAY_FORCE_PRO`).
 
 | Variable | Values |
 | --- | --- |
-| `DAYO_DEMO` | `1` turns demo mode on |
-| `DAYO_FORCE_PRO` | `1` makes the account and its groups Pro |
-| `DAYO_DEMO_SCHEME` | `light`, `dark` or `system` (the in-app theme setting) |
-| `DAYO_DEMO_TAB` | `today`, `activities`, `insights`, `settings` |
-| `DAYO_DEMO_GROUP` | `family`, `team`, `club`: pushes that group's screen (use with `DAYO_DEMO_TAB=settings`) |
-| `DAYO_DEMO_SHEET` | a sheet to open on launch, below |
-| `DAYO_DEMO_DAY` | days from today for the Today tab to open on, e.g. `-1`, `2`, `-60` (empty); event sheets look for their event from that day |
-| `DAYO_DEMO_MINUTE` | pins the clock of Today and the event detail to this minute past midnight, e.g. `1350` (nothing on now) |
-| `DAYO_DEMO_EMPTY` | `activities`, `habits`, `events`, comma-separated: removes them from the sample, for their empty states |
-| `DAYO_DEMO_SCROLL` | `end` starts the Today list scrolled to the bottom and the Activities list at its last group, `habits` scrolls it to the habits strip; `middle` or `end` scrolls the event editor and event detail to the rows tagged with that id; on Settings `middle` scrolls to Appearance and `end` to Account, on a group `middle` to its people and `end` to its settings, on the new group form `middle` to who can add events and `end` to the invitations, and on the paywall `end` scrolls to the plans |
-| `DAYO_DEMO_ROUTE` | starts short of the app: `auth` (signed out), `profileSetup`, `accountType`, `groupSetup:<type>` or `pro:<type>` (`personal`, `family`, `business`, `group`) |
-| `DAYO_DEMO_PUSH` | `profile` pushes the profile page, `newGroup` or `newGroup:family\|business\|group` the new group form (use with `DAYO_DEMO_TAB=settings`) |
-| `DAYO_DEMO_INVITES` | `1` puts an invitation to "Book club" in Settings, answered as if the server took it |
-| `DAYO_DEMO_UNVERIFIED` | `1` leaves the demo account's address unconfirmed |
-| `DAYO_DEMO_PERIOD` | `day`, `week` or `month`: the period Insights opens on |
-| `DAYO_DEMO_FOCUS` | with `DAYO_DEMO_SHEET=focus…`: `running`, `paused`, `break` or `noBreaks` starts a session first, `pickNoBreaks` opens the start screen on "No breaks"; without it any stored session is cleared |
-| `DAYO_DEMO_PLANS` | the paywall always shows 999 Kč a year and 119 Kč a month in demo mode; `trial` gives the yearly plan a 7-day free trial |
+| `SYNCDAY_DEMO` | `1` turns demo mode on |
+| `SYNCDAY_FORCE_PRO` | `1` makes the account and its groups Pro |
+| `SYNCDAY_DEMO_SCHEME` | `light`, `dark` or `system` (the in-app theme setting) |
+| `SYNCDAY_DEMO_TAB` | `today`, `activities`, `insights`, `settings` |
+| `SYNCDAY_DEMO_GROUP` | `family`, `team`, `club`: pushes that group's screen (use with `SYNCDAY_DEMO_TAB=settings`) |
+| `SYNCDAY_DEMO_SHEET` | a sheet to open on launch, below |
+| `SYNCDAY_DEMO_DAY` | days from today for the Today tab to open on, e.g. `-1`, `2`, `-60` (empty); event sheets look for their event from that day |
+| `SYNCDAY_DEMO_MINUTE` | pins the clock of Today and the event detail to this minute past midnight, e.g. `1350` (nothing on now) |
+| `SYNCDAY_DEMO_EMPTY` | `activities`, `habits`, `events`, comma-separated: removes them from the sample, for their empty states |
+| `SYNCDAY_DEMO_SCROLL` | `end` starts the Today list scrolled to the bottom and the Activities list at its last group, `habits` scrolls it to the habits strip; `middle` or `end` scrolls the event editor and event detail to the rows tagged with that id; on Settings `middle` scrolls to Appearance and `end` to Account, on a group `middle` to its people and `end` to its settings, on the new group form `middle` to who can add events and `end` to the invitations, and on the paywall `end` scrolls to the plans |
+| `SYNCDAY_DEMO_ROUTE` | starts short of the app: `auth` (signed out), `profileSetup`, `accountType`, `groupSetup:<type>` or `pro:<type>` (`personal`, `family`, `business`, `group`) |
+| `SYNCDAY_DEMO_PUSH` | `profile` pushes the profile page, `newGroup` or `newGroup:family\|business\|group` the new group form (use with `SYNCDAY_DEMO_TAB=settings`) |
+| `SYNCDAY_DEMO_INVITES` | `1` puts an invitation to "Book club" in Settings, answered as if the server took it |
+| `SYNCDAY_DEMO_UNVERIFIED` | `1` leaves the demo account's address unconfirmed |
+| `SYNCDAY_DEMO_PERIOD` | `day`, `week` or `month`: the period Insights opens on |
+| `SYNCDAY_DEMO_FOCUS` | with `SYNCDAY_DEMO_SHEET=focus…`: `running`, `paused`, `break` or `noBreaks` starts a session first, `pickNoBreaks` opens the start screen on "No breaks"; without it any stored session is cleared |
+| `SYNCDAY_DEMO_PLANS` | the paywall always shows 999 Kč a year and 119 Kč a month in demo mode; `trial` gives the yearly plan a 7-day free trial |
 
 Sheets: `newEvent`, `event:first` (next event today), `event:<title or activity>`
 (e.g. `event:Long run`), `editEvent:first`, `editEvent:<title>`, `activity:new`,
@@ -42,16 +42,16 @@ Sheets: `newEvent`, `event:first` (next event today), `event:<title or activity>
 
 ```sh
 cd apps/ios
-xcodebuild -project Dayo.xcodeproj -scheme Dayo -destination 'platform=iOS Simulator,name=iPhone 17' \
+xcodebuild -project Syncday.xcodeproj -scheme Syncday -destination 'platform=iOS Simulator,name=iPhone 17' \
   -derivedDataPath /tmp/dd-demo -quiet build
-xcrun simctl install booted /tmp/dd-demo/Build/Products/Debug-iphonesimulator/Dayo.app
+xcrun simctl install booted /tmp/dd-demo/Build/Products/Debug-iphonesimulator/Syncday.app
 
-SIMCTL_CHILD_DAYO_DEMO=1 SIMCTL_CHILD_DAYO_FORCE_PRO=1 SIMCTL_CHILD_DAYO_DEMO_SCHEME=dark \
-SIMCTL_CHILD_DAYO_DEMO_TAB=settings SIMCTL_CHILD_DAYO_DEMO_GROUP=team \
-  xcrun simctl launch --terminate-running-process booted com.josh.Dayo
+SIMCTL_CHILD_SYNCDAY_DEMO=1 SIMCTL_CHILD_SYNCDAY_FORCE_PRO=1 SIMCTL_CHILD_SYNCDAY_DEMO_SCHEME=dark \
+SIMCTL_CHILD_SYNCDAY_DEMO_TAB=settings SIMCTL_CHILD_SYNCDAY_DEMO_GROUP=team \
+  xcrun simctl launch --terminate-running-process booted com.josh.Syncday
 
-SIMCTL_CHILD_DAYO_DEMO=1 SIMCTL_CHILD_DAYO_DEMO_SHEET='event:Quarterly review' \
-  xcrun simctl launch --terminate-running-process booted com.josh.Dayo
+SIMCTL_CHILD_SYNCDAY_DEMO=1 SIMCTL_CHILD_SYNCDAY_DEMO_SHEET='event:Quarterly review' \
+  xcrun simctl launch --terminate-running-process booted com.josh.Syncday
 
 sleep 4; xcrun simctl io booted screenshot today.png
 ```
@@ -62,7 +62,7 @@ after the tabs appear.
 
 ## In Xcode
 
-Edit Scheme → Run → Arguments → Environment Variables, add `DAYO_DEMO = 1` and any of the above.
+Edit Scheme → Run → Arguments → Environment Variables, add `SYNCDAY_DEMO = 1` and any of the above.
 
 ## On a real account
 

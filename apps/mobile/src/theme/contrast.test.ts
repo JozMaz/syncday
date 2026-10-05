@@ -1,4 +1,4 @@
-import { COLOR_KEYS } from '@dayo/core';
+import { COLOR_KEYS } from '@syncday/core';
 import { describe, expect, it } from 'vitest';
 import { contrastRatio } from './color/oklch';
 import { rampFor } from './palette';

@@ -31,7 +31,7 @@ export interface Env {
   APNS_KEY_ID?: string;
   /** The Apple Developer team id. */
   APNS_TEAM_ID?: string;
-  /** The app's bundle id; defaults to com.josh.Dayo. */
+  /** The app's bundle id; defaults to com.josh.Syncday. */
   APNS_TOPIC?: string;
   /** Profile photos. Objects are keyed randomly, never by user id. */
   AVATARS: R2Bucket;

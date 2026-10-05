@@ -29,7 +29,7 @@ export function apnsConfig(env: ApnsEnv): ApnsConfig | null {
     key: env.APNS_KEY,
     keyId: env.APNS_KEY_ID,
     teamId: env.APNS_TEAM_ID,
-    topic: env.APNS_TOPIC || 'com.josh.Dayo',
+    topic: env.APNS_TOPIC || 'com.josh.Syncday',
   };
 }
 

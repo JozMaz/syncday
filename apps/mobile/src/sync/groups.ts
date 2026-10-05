@@ -6,7 +6,7 @@ import type {
   GroupInvite,
   GroupMember,
   GroupRole,
-} from '@dayo/core';
+} from '@syncday/core';
 import { mirrorGroup } from '@/db';
 import { authedRequest } from './client';
 import { API_URL } from './config';

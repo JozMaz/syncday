@@ -1,4 +1,4 @@
-import { canEditShared, type SharedRow } from '@dayo/core';
+import { canEditShared, type SharedRow } from '@syncday/core';
 import { useCallback } from 'react';
 import { useViewerId } from '@/sync';
 import { useGroups } from './useGroups';

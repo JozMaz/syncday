@@ -1,4 +1,4 @@
-import type { AccountType, EventPolicy } from '@dayo/core';
+import type { AccountType, EventPolicy } from '@syncday/core';
 
 export { createGroupSetup } from '../createGroupSetup';
 

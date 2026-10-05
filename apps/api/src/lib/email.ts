@@ -18,9 +18,9 @@ export interface EmailSender {
 
 function inviteHtml({ groupName, invitedBy, link }: InviteEmail): string {
   const who = invitedBy ? `${invitedBy} invited you` : 'You have been invited';
-  return `<p>${who} to the <strong>${groupName}</strong> schedule on Dayo.</p>
+  return `<p>${who} to the <strong>${groupName}</strong> schedule on Syncday.</p>
 <p><a href="${link}">Open the invitation</a></p>
-<p>If the link does not open, paste this into Dayo: ${link}</p>`;
+<p>If the link does not open, paste this into Syncday: ${link}</p>`;
 }
 
 /**
@@ -49,23 +49,23 @@ export function resendSender(apiKey: string, from: string): EmailSender {
 
   return {
     sendInvite: (message) =>
-      send(message.to, `Join "${message.groupName}" on Dayo`, inviteHtml(message)),
+      send(message.to, `Join "${message.groupName}" on Syncday`, inviteHtml(message)),
 
     sendVerification: (message) =>
       send(
         message.to,
-        'Confirm your email for Dayo',
+        'Confirm your email for Syncday',
         linkHtml(
           'Open this link to confirm this address belongs to you.',
           message.link,
-          'If you did not create a Dayo account, ignore this message.',
+          'If you did not create a Syncday account, ignore this message.',
         ),
       ),
 
     sendPasswordReset: (message) =>
       send(
         message.to,
-        'Reset your Dayo password',
+        'Reset your Syncday password',
         linkHtml(
           'Open this link to choose a new password. It works once and expires in an hour.',
           message.link,
@@ -87,5 +87,5 @@ export function senderFor(env: {
   INVITE_FROM_EMAIL?: string;
 }): EmailSender {
   if (!env.RESEND_API_KEY) return noopSender;
-  return resendSender(env.RESEND_API_KEY, env.INVITE_FROM_EMAIL ?? 'invites@dayo.app');
+  return resendSender(env.RESEND_API_KEY, env.INVITE_FROM_EMAIL ?? 'invites@syncday.app');
 }

@@ -1,4 +1,4 @@
-import { canCreateGroup, groupLimits } from '@dayo/core';
+import { canCreateGroup, groupLimits } from '@syncday/core';
 import { useEntitlement } from '@/entitlements';
 import { useGroups } from '@/hooks';
 

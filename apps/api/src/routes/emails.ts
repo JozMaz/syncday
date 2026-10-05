@@ -1,4 +1,4 @@
-import { hasErrors, normaliseEmail, validateNewPassword } from '@dayo/core';
+import { hasErrors, normaliseEmail, validateNewPassword } from '@syncday/core';
 import { and, eq, isNull, sql } from 'drizzle-orm';
 import { Hono } from 'hono';
 import { z } from 'zod';
@@ -18,7 +18,7 @@ const resetBody = z.object({ token: z.string().min(8), password: z.string() });
 
 const byEmail = (email: string) => sql`lower(${users.email}) = ${normaliseEmail(email)}`;
 
-const scheme = (env: { INVITE_LINK_SCHEME?: string }) => env.INVITE_LINK_SCHEME ?? 'dayo';
+const scheme = (env: { INVITE_LINK_SCHEME?: string }) => env.INVITE_LINK_SCHEME ?? 'syncday';
 
 /** Delivery is best effort: a link that cannot be sent must not fail the call. */
 async function deliver(action: Promise<void>): Promise<boolean> {

@@ -1,4 +1,4 @@
-import { WEEKDAY_MASK_ALL } from '@dayo/core';
+import { WEEKDAY_MASK_ALL } from '@syncday/core';
 import { useSettings } from '@/hooks';
 import { t } from '@/i18n';
 import { DayPicker, Section } from '@/ui';

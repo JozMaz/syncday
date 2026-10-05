@@ -1,4 +1,4 @@
-import { isEmail } from '@dayo/core';
+import { isEmail } from '@syncday/core';
 import { useState } from 'react';
 import { t } from '@/i18n';
 import { forgotPassword } from '@/sync';

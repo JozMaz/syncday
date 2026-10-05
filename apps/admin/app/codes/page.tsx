@@ -49,7 +49,7 @@ export default function CodesPage() {
             <a className="text-accent dark:text-accent-dark" href={ASC_URL} target="_blank" rel="noreferrer">
               App Store Connect
             </a>{' '}
-            → Dayo → Subscriptions → vyber předplatné → <b>Offer Codes</b>.
+            → Syncday → Subscriptions → vyber předplatné → <b>Offer Codes</b>.
           </li>
           <li>
             Zvol typ: <b>Free</b> (zdarma na dobu), <b>Pay as you go</b> (sleva na několik období) nebo{' '}

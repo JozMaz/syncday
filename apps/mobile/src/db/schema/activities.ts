@@ -1,5 +1,5 @@
 import { index, integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
-import type { ColorKey } from '@dayo/core';
+import type { ColorKey } from '@syncday/core';
 import { boolean, sharedColumns, syncColumns } from './columns';
 
 export const activities = sqliteTable(

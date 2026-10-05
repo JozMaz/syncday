@@ -1,4 +1,4 @@
-import { effectiveThemeId, type ThemeId } from '@dayo/core';
+import { effectiveThemeId, type ThemeId } from '@syncday/core';
 import { ScrollView } from 'react-native';
 import { updateSettings } from '@/db';
 import { useEntitlement } from '@/entitlements';

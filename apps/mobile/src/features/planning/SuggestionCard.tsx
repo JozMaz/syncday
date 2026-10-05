@@ -1,4 +1,4 @@
-import { formatRange, type Activity, type GapSuggestion } from '@dayo/core';
+import { formatRange, type Activity, type GapSuggestion } from '@syncday/core';
 import { View } from 'react-native';
 import { t } from '@/i18n';
 import { useTheme } from '@/theme';

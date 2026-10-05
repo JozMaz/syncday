@@ -1,5 +1,5 @@
 import { index, sqliteTable, text } from 'drizzle-orm/sqlite-core';
-import type { MarkOutcome } from '@dayo/core';
+import type { MarkOutcome } from '@syncday/core';
 import { syncColumns } from './columns';
 
 /**

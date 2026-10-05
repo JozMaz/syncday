@@ -5,7 +5,7 @@ import {
   type MarkOutcome,
   type Occurrence,
   type OccurrencePhase,
-} from '@dayo/core';
+} from '@syncday/core';
 import { useNow, useSettings } from '@/hooks';
 import { t } from '@/i18n';
 import type { Ramp } from '@/theme';

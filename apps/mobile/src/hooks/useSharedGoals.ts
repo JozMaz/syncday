@@ -1,4 +1,4 @@
-import { canEditHabit, memberProgress, type Habit, type LocalDate, type MemberProgress } from '@dayo/core';
+import { canEditHabit, memberProgress, type Habit, type LocalDate, type MemberProgress } from '@syncday/core';
 import { useMemo } from 'react';
 import { useViewerId } from '@/sync';
 import { useGroups } from './useGroups';

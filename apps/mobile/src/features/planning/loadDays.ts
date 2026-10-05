@@ -5,7 +5,7 @@ import {
   segmentsForDay,
   type DaySegment,
   type LocalDate,
-} from '@dayo/core';
+} from '@syncday/core';
 import {
   activeMarksQuery,
   activeOverridesQuery,

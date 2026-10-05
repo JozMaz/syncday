@@ -1,4 +1,4 @@
-import type { LocalDate } from '@dayo/core';
+import type { LocalDate } from '@syncday/core';
 import { useEffect, useState } from 'react';
 import { useGroups, useProfiles } from '@/hooks';
 import { t } from '@/i18n';

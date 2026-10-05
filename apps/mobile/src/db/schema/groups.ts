@@ -1,6 +1,6 @@
 import { index, integer, sqliteTable, text, uniqueIndex } from 'drizzle-orm/sqlite-core';
 import { boolean } from './columns';
-import type { ColorKey, EventPolicy, GroupRole, Plan } from '@dayo/core';
+import type { ColorKey, EventPolicy, GroupRole, Plan } from '@syncday/core';
 import { mirrorColumns } from './columns';
 
 export const groups = sqliteTable('groups', {
