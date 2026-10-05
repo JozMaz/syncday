@@ -8,7 +8,7 @@ public enum HTTPMethod: String, Sendable {
 /// refresh; parallel calls share a single refresh, so a refresh token (which the
 /// server rotates on use, revoking the family on reuse) is never spent twice.
 public actor APIClient {
-    public static let productionURL = URL(string: "https://dayo-api.joz-maz-work.workers.dev")!
+    public static let productionURL = URL(string: "https://syncday-api.joz-maz-work.workers.dev")!
 
     private let baseURL: URL
     private let session: URLSession

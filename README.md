@@ -26,7 +26,7 @@ edits silently never reach the device.
 
 ## Backend
 
-Deployed at `https://dayo-api.joz-maz-work.workers.dev` on Cloudflare
+Deployed at `https://syncday-api.joz-maz-work.workers.dev` on Cloudflare
 Workers. `wrangler deploy` from `apps/api` ships it.
 
 Secrets live on the Worker, never in the repo. `apps/api/.dev.vars.example`

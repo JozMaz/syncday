@@ -133,7 +133,7 @@ jobs:
 
       - name: Check it answers
         run: |
-          url=https://dayo-api.joz-maz-work.workers.dev/v1/health
+          url=https://syncday-api.joz-maz-work.workers.dev/v1/health
           for attempt in 1 2 3 4 5; do
             body=$(curl -s "$url")
             if [ "$(echo "$body" | jq -r '.ok // empty')" = "true" ]; then

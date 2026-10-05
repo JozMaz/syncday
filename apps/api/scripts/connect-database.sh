@@ -67,4 +67,4 @@ fi
 
 echo
 echo "Done. Check it with:"
-echo "  curl -s https://dayo-api.joz-maz-work.workers.dev/v1/health"
+echo "  curl -s https://syncday-api.joz-maz-work.workers.dev/v1/health"
