@@ -1,13 +1,15 @@
 import { addDays, expandRules, isLocalDate, type LocalDate } from '@syncday/core';
-import { and, eq, isNull } from 'drizzle-orm';
+import { and, inArray, isNull } from 'drizzle-orm';
 import { Hono } from 'hono';
 import { requireAuth } from '../auth/middleware';
 import { createDb } from '../db/client';
 import { activities, occurrenceOverrides, scheduleRules } from '../db/schema';
+import { asOverride, asRule } from '../lib/asDomain';
 import type { AppBindings } from '../lib/env';
 import { badRequest } from '../lib/errors';
-
-const toIso = (value: Date | null) => value?.toISOString() ?? null;
+import { loadMembership } from '../lib/membership';
+import { forDevice } from '../sync/tables';
+import { ownedFilter, visibilityFilter } from '../sync/visibility';
 
 /**
  * Server-side expansion for clients that do not carry the recurrence engine
@@ -16,11 +18,13 @@ const toIso = (value: Date | null) => value?.toISOString() ?? null;
 export const scheduleRoutes = new Hono<AppBindings>()
   .get('/activities', requireAuth, async (c) => {
     const db = createDb(c.env.DATABASE_URL);
+    const userId = c.get('user').id;
+    const { groupIds } = await loadMembership(db, userId);
     const rows = await db
       .select()
       .from(activities)
-      .where(and(eq(activities.userId, c.get('user').id), isNull(activities.deletedAt)));
-    return c.json(rows);
+      .where(and(ownedFilter('activities', userId, groupIds), isNull(activities.deletedAt)));
+    return c.json(rows.map(forDevice));
   })
 
   .get('/schedule', requireAuth, async (c) => {
@@ -34,35 +38,30 @@ export const scheduleRoutes = new Hono<AppBindings>()
 
     const db = createDb(c.env.DATABASE_URL);
     const userId = c.get('user').id;
+    const { groupIds } = await loadMembership(db, userId);
 
-    const [rules, overrides] = await Promise.all([
-      db
-        .select()
-        .from(scheduleRules)
-        .where(and(eq(scheduleRules.userId, userId), isNull(scheduleRules.deletedAt))),
-      db
-        .select()
-        .from(occurrenceOverrides)
-        .where(
-          and(eq(occurrenceOverrides.userId, userId), isNull(occurrenceOverrides.deletedAt)),
-        ),
-    ]);
+    const rules = await db
+      .select()
+      .from(scheduleRules)
+      .where(and(ownedFilter('scheduleRules', userId, groupIds), isNull(scheduleRules.deletedAt)));
+    const ruleIds = rules.map((rule) => rule.id);
+    const overrides = ruleIds.length
+      ? await db
+          .select()
+          .from(occurrenceOverrides)
+          .where(
+            and(
+              visibilityFilter('occurrenceOverrides', userId, groupIds),
+              inArray(occurrenceOverrides.ruleId, ruleIds),
+              isNull(occurrenceOverrides.deletedAt),
+            ),
+          )
+      : [];
 
-    const occurrences = expandRules(
-      rules.map((row) => ({
-        ...row,
-        createdAt: row.createdAt.toISOString(),
-        updatedAt: row.updatedAt.toISOString(),
-        deletedAt: toIso(row.deletedAt),
-      })),
-      overrides.map((row) => ({
-        ...row,
-        createdAt: row.createdAt.toISOString(),
-        updatedAt: row.updatedAt.toISOString(),
-        deletedAt: toIso(row.deletedAt),
-      })),
-      { from: from as LocalDate, to: to as LocalDate },
-    );
+    const occurrences = expandRules(rules.map(asRule), overrides.map(asOverride), {
+      from: from as LocalDate,
+      to: to as LocalDate,
+    });
 
     return c.json({ from, to, occurrences });
   });

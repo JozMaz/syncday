@@ -1,6 +1,6 @@
-import { and, inArray, isNull } from 'drizzle-orm';
+import { and, eq, gt, inArray, isNull, notInArray, or } from 'drizzle-orm';
 import type { Database } from '../db/client';
-import { activities, groupMembers, groups, users } from '../db/schema';
+import { activities, groupMembers, groupNotes, groups, users } from '../db/schema';
 import { fullNameOf } from './profile';
 import { notifyUsers, type PushEnv, type PushMessage } from './push';
 
@@ -14,6 +14,9 @@ export interface NewSharedRows {
 
 const NOTE_LIMIT = 120;
 
+/** A member hears about announcements in a group at most once in this window. */
+export const NOTE_QUIET_MS = 60_000;
+
 const text = (value: unknown): string | null =>
   typeof value === 'string' && value.trim() ? value.trim() : null;
 
@@ -25,9 +28,71 @@ function clip(value: string): string {
 }
 
 /**
- * Tells the rest of each group about new events and notes. A whole sync push is
- * handled with a fixed number of queries, however many rows or groups it
- * touched, so a device catching up after a week offline cannot fan out.
+ * Names for rules that have no title of their own, read only from the rule's
+ * own group or the author's personal library, so a push can never reveal what
+ * an activity is called somewhere the recipients cannot see.
+ */
+async function activityNames(db: Database, authorId: string, rules: Row[]) {
+  const ids = unique(rules.filter((rule) => !text(rule.title)).map((rule) => rule.activityId));
+  if (ids.length === 0) return () => undefined;
+
+  const groupIds = unique(rules.map((rule) => rule.groupId));
+  const found = await db
+    .select({ id: activities.id, name: activities.name, groupId: activities.groupId })
+    .from(activities)
+    .where(
+      and(
+        inArray(activities.id, ids),
+        or(
+          groupIds.length > 0 ? inArray(activities.groupId, groupIds) : undefined,
+          and(isNull(activities.groupId), eq(activities.userId, authorId)),
+        ),
+      ),
+    );
+  const byId = new Map(found.map((activity) => [activity.id, activity]));
+  return (rule: Row) => {
+    const activity = byId.get(rule.activityId as string);
+    return activity && (activity.groupId === null || activity.groupId === rule.groupId)
+      ? activity.name
+      : undefined;
+  };
+}
+
+/** Who wrote announcements in each group within the quiet window, besides this push. */
+async function recentNoteAuthors(db: Database, notes: Row[]) {
+  const groupIds = unique(notes.map((note) => note.groupId));
+  if (groupIds.length === 0) return [];
+  return db
+    .select({ groupId: groupNotes.groupId, userId: groupNotes.userId })
+    .from(groupNotes)
+    .where(
+      and(
+        inArray(groupNotes.groupId, groupIds),
+        notInArray(groupNotes.id, unique(notes.map((note) => note.id))),
+        gt(groupNotes.updatedAt, new Date(Date.now() - NOTE_QUIET_MS)),
+      ),
+    );
+}
+
+function eventMessage(author: string, groupId: string, groupName: string, rules: Row[], title: string): PushMessage {
+  const only = rules.length === 1 ? rules[0] : undefined;
+  return {
+    title: groupName,
+    body: only ? `${author} added ${title}` : `${author} added ${rules.length} events`,
+    data: only ? { type: 'event', groupId, ruleId: only.id } : { type: 'event', groupId },
+  };
+}
+
+function noteMessage(author: string, groupId: string, groupName: string, bodies: string[]): PushMessage {
+  const body = bodies.length === 1 ? `${author}: ${clip(bodies[0]!)}` : `${author} posted ${bodies.length} announcements`;
+  return { title: groupName, body, data: { type: 'note', groupId } };
+}
+
+/**
+ * Tells the rest of each group about new events and notes: one notification per
+ * group per push, however many rows it carried, and announcements no more than
+ * once a minute. The whole push is handled with a fixed number of queries, so a
+ * device catching up after a week offline cannot fan out.
  */
 export async function notifyNewShared(
   db: Database,
@@ -40,12 +105,7 @@ export async function notifyNewShared(
     if (all.length === 0) return;
 
     const groupIds = unique(all.map((row) => row.groupId));
-    // A rule without a title of its own is shown under its activity's name.
-    const activityIds = unique(
-      rows.scheduleRules.filter((rule) => !text(rule.title)).map((rule) => rule.activityId),
-    );
-
-    const [groupRows, members, authors, named] = await Promise.all([
+    const [groupRows, members, authors, nameOf, recent] = await Promise.all([
       db
         .select({ id: groups.id, name: groups.name })
         .from(groups)
@@ -55,55 +115,35 @@ export async function notifyNewShared(
         .from(groupMembers)
         .where(and(inArray(groupMembers.groupId, groupIds), isNull(groupMembers.deletedAt))),
       db.select().from(users).where(inArray(users.id, [authorId])),
-      activityIds.length
-        ? db
-            .select({ id: activities.id, name: activities.name })
-            .from(activities)
-            .where(inArray(activities.id, activityIds))
-        : Promise.resolve([]),
+      activityNames(db, authorId, rows.scheduleRules),
+      recentNoteAuthors(db, rows.groupNotes),
     ]);
 
-    const groupName = new Map(groupRows.map((group) => [group.id, group.name]));
-    const activityName = new Map(named.map((activity) => [activity.id, activity.name]));
     const author = (authors[0] && fullNameOf(authors[0])) ?? 'Someone';
-
     const recipients = (groupId: string) =>
       members
         .filter((member) => member.groupId === groupId && member.userId !== authorId)
         .map((member) => member.userId);
+    // Someone already told about another person's note this minute stays quiet.
+    const heardLately = (groupId: string, userId: string) =>
+      recent.some((note) => note.groupId === groupId && note.userId !== userId);
 
-    const outgoing: { groupId: string; message: PushMessage }[] = [];
+    for (const { id: groupId, name } of groupRows) {
+      const rules = rows.scheduleRules.filter((rule) => rule.groupId === groupId);
+      if (rules.length > 0) {
+        const title = text(rules[0]!.title) ?? nameOf(rules[0]!) ?? 'an event';
+        const to = recipients(groupId);
+        if (to.length > 0) await notifyUsers(db, env, to, eventMessage(author, groupId, name, rules, title));
+      }
 
-    for (const rule of rows.scheduleRules) {
-      const groupId = rule.groupId as string;
-      const name = groupName.get(groupId);
-      if (!name) continue;
-      const title =
-        text(rule.title) ?? activityName.get(rule.activityId as string) ?? 'an event';
-      outgoing.push({
-        groupId,
-        message: {
-          title: name,
-          body: `${author} added ${title}`,
-          data: { type: 'event', groupId, ruleId: rule.id },
-        },
-      });
-    }
-
-    for (const note of rows.groupNotes) {
-      const groupId = note.groupId as string;
-      const name = groupName.get(groupId);
-      const body = text(note.text);
-      if (!name || !body) continue;
-      outgoing.push({
-        groupId,
-        message: { title: name, body: `${author}: ${clip(body)}`, data: { type: 'note', groupId } },
-      });
-    }
-
-    for (const { groupId, message } of outgoing) {
-      const to = recipients(groupId);
-      if (to.length > 0) await notifyUsers(db, env, to, message);
+      const bodies = rows.groupNotes
+        .filter((note) => note.groupId === groupId)
+        .map((note) => text(note.text))
+        .filter((body): body is string => body !== null);
+      if (bodies.length > 0) {
+        const to = recipients(groupId).filter((userId) => !heardLately(groupId, userId));
+        if (to.length > 0) await notifyUsers(db, env, to, noteMessage(author, groupId, name, bodies));
+      }
     }
   } catch (error) {
     console.error('sync push notice failed', error);

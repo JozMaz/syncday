@@ -228,6 +228,40 @@ describe('new shared events', () => {
       expect.objectContaining({ to: owner.device, body: 'Member added Swimming' }),
     ]);
   });
+
+  it('never name an event after an activity from somewhere the group cannot see', async () => {
+    const groupId = await sharedGroup();
+    const elsewhere = newId();
+    await db.insert(groups).values({ id: elsewhere, name: 'Private', ownerId: owner.id });
+    const secret = newId();
+    await db.insert(activities).values({
+      id: secret,
+      userId: owner.id,
+      groupId: elsewhere,
+      name: 'Secret project',
+      symbol: 'lock',
+      color: 'red',
+      defaultDurationMin: 60,
+    });
+
+    await push(owner, { scheduleRules: [ruleRow({ groupId, activityId: secret, title: null })] });
+
+    expect(sent).toEqual([expect.objectContaining({ to: member.device, body: 'Owner added an event' })]);
+  });
+
+  it('collapse into one notification per group however many arrive at once', async () => {
+    const groupId = await sharedGroup();
+
+    await push(owner, { scheduleRules: [ruleRow({ groupId }), ruleRow({ groupId }), ruleRow({ groupId })] });
+
+    expect(sent).toEqual([
+      expect.objectContaining({
+        to: member.device,
+        body: 'Owner added 3 events',
+        data: { type: 'event', groupId },
+      }),
+    ]);
+  });
 });
 
 describe('new group notes', () => {
@@ -243,6 +277,32 @@ describe('new group notes', () => {
     expect(sent[0]).toMatchObject({ to: member.device, data: { type: 'note', groupId } });
     expect(sent[0]!.body.startsWith('Owner: xxx')).toBe(true);
     expect(sent[0]!.body.length).toBeLessThanOrEqual('Owner: '.length + 120);
+  });
+
+  const note = (groupId: string, text: string) => {
+    const now = new Date().toISOString();
+    return { id: newId(), text, groupId, createdAt: now, updatedAt: now, deletedAt: null };
+  };
+
+  it('arrive as one notification when several are posted at once', async () => {
+    const groupId = await sharedGroup();
+
+    await push(owner, { groupNotes: [note(groupId, 'One'), note(groupId, 'Two')] });
+
+    expect(sent).toEqual([
+      expect.objectContaining({ to: member.device, body: 'Owner posted 2 announcements' }),
+    ]);
+  });
+
+  it('reach each member at most once a minute', async () => {
+    const groupId = await sharedGroup();
+
+    await push(owner, { groupNotes: [note(groupId, 'First')] });
+    await push(owner, { groupNotes: [note(groupId, 'Second')] });
+    expect(sent.map((message) => message.body)).toEqual(['Owner: First']);
+
+    await push(member, { groupNotes: [note(groupId, 'Reply')] });
+    expect(sent.map((message) => message.body)).toEqual(['Owner: First', 'Member: Reply']);
   });
 });
 
