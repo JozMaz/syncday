@@ -37,8 +37,11 @@ struct ProfileScreen: View {
                     }
                     .listRowBackground(Color.clear)
                 }
+                AccountTypeRow()
+                AccountSection().id("end")
             }
             .themedForm()
+            .demoScroll()
             .navigationTitle("Profile")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -97,7 +100,7 @@ struct ProfileScreen: View {
             // which would otherwise look like the link simply never came.
             message = try await environment.accountEndpoints.resendVerification()
                 ? .notice(String(localized: "Check your inbox for the confirmation link."))
-                : .notice(String(localized: "Confirmation emails are not switched on yet, so nothing was sent."))
+                : .error(String(localized: "The email couldn't be sent right now. Try again later."))
         } catch {
             message = .error(error.userMessage)
         }

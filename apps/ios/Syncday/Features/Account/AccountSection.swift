@@ -7,7 +7,7 @@ struct AccountSection: View {
     @State private var isSigningOut = false
 
     var body: some View {
-        Section("Account") {
+        Section {
             SyncStatusRow()
             Button("Sign out", role: .destructive) { confirmingSignOut = true }
                 .disabled(isSigningOut)
@@ -23,6 +23,9 @@ struct AccountSection: View {
                 } message: {
                     Text("Your schedule is removed from this device and comes back when you sign in again. Changes that haven't synced yet are lost if you're offline.")
                 }
+        }
+        .themedRows()
+        Section {
             DeleteAccountButton()
         }
         .themedRows()

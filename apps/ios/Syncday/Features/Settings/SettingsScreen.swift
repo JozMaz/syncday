@@ -13,16 +13,12 @@ struct SettingsScreen: View {
         NavigationStack {
             Form {
                 ProfileSection()
-                AccountTypeRow()
                 SubscriptionSection()
                 GroupsSection()
                 AppearanceSection(settings: saved).id("middle")
-                AccentSection(scheme: .light, settings: saved)
-                AccentSection(scheme: .dark, settings: saved)
                 DigestSection(settings: saved)
                 QuietHoursSection(settings: saved)
-                AboutSection()
-                AccountSection().id("end")
+                AboutRow().id("end")
                 #if DEBUG
                 DeveloperSection()
                 #endif

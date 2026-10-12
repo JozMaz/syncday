@@ -5,7 +5,6 @@ import UserNotifications
 /// The morning briefing and evening review, a Pro feature.
 struct DigestSection: View {
     @Environment(AppEnvironment.self) private var environment
-    @Environment(Entitlements.self) private var entitlements
     private static let briefingDefault: Minutes = 450
     private static let reviewDefault: Minutes = 1260
 
@@ -24,7 +23,7 @@ struct DigestSection: View {
                 )
             }
         } header: {
-            if entitlements.can(.smartPlanning) { Text("Daily recap") }
+            Text("Notifications")
         } footer: {
             Text("A morning look at the day ahead and an evening check-in on how it went.")
         }

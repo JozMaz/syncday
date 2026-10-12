@@ -15,8 +15,6 @@ struct QuietHoursSection: View {
                 TimeOfDayPicker(title: "From", minute: $settings.quietHours.fromMinute)
                 TimeOfDayPicker(title: "Until", minute: $settings.quietHours.toMinute)
             }
-        } header: {
-            Text("Notifications")
         } footer: {
             Text("No reminders or nudges during these hours.")
         }
