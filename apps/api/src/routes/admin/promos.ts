@@ -1,6 +1,7 @@
 import { aliasedTable, and, desc, eq, gt, isNull, or, sql } from 'drizzle-orm';
 import type { Database } from '../../db/client';
 import { adminAudit, users } from '../../db/schema';
+import { promoHistory } from './history';
 
 /** Everyone on Pro that was handed out rather than bought, and what was given to whom. */
 export async function listPromos(db: Database) {
@@ -37,6 +38,7 @@ export async function listPromos(db: Database) {
       .from(adminAudit)
       .leftJoin(admin, eq(admin.id, adminAudit.adminId))
       .leftJoin(target, eq(target.id, adminAudit.targetUserId))
+      .where(promoHistory)
       .orderBy(desc(adminAudit.createdAt))
       .limit(100),
   ]);

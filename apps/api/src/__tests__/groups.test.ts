@@ -506,6 +506,20 @@ describe('profiles', () => {
     const { changes } = await pull(owner);
     expect((changes.profiles ?? []).map((p) => p.id)).not.toContain(stranger.id);
   });
+
+  it('carries an address only for someone without a name to show instead', async () => {
+    const group = await groupWith('everyone');
+    const nameless = await makeActor('');
+    await db.update(users).set({ firstName: null }).where(eq(users.id, nameless.id));
+    const { link } = await invite(owner, group.id, nameless.email);
+    await post('/v1/invites/accept', nameless, { token: tokenFrom(link) });
+
+    const { changes } = await pull(member);
+    const emailOf = (actor: Actor) => changes.profiles?.find((profile) => profile.id === actor.id)?.email;
+    expect(emailOf(owner)).toBeNull();
+    expect(emailOf(member)).toBeNull();
+    expect(emailOf(nameless)).toBe(nameless.email);
+  });
 });
 
 describe('plan limits', () => {

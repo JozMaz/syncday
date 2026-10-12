@@ -5,11 +5,15 @@ export function fullNameOf(user: Pick<UserRow, 'firstName' | 'lastName'>): strin
   return fullName(user);
 }
 
-/** The slice of another account that other members are allowed to see. */
+/**
+ * The slice of another account that other members are allowed to see. The
+ * address goes out only for someone who has not set a name, since the app has
+ * nothing else to label them with; everyone else is known by their name.
+ */
 export function toProfile(user: UserRow) {
   return {
     id: user.id,
-    email: user.email,
+    email: fullNameOf(user) ? null : user.email,
     firstName: user.firstName,
     lastName: user.lastName,
     avatarUrl: user.avatarUrl,

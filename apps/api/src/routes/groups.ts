@@ -1,5 +1,5 @@
 import { inviteExpiry, inviteLink, isEmail, newId, normaliseEmail } from '@syncday/core';
-import { and, eq, isNull } from 'drizzle-orm';
+import { and, eq, isNull, sql } from 'drizzle-orm';
 import { Hono } from 'hono';
 import { z } from 'zod';
 import { requireAuth } from '../auth/middleware';
@@ -11,8 +11,9 @@ import { senderFor } from '../lib/email';
 import { badRequest, conflict, forbidden, notFound } from '../lib/errors';
 import type { AppBindings } from '../lib/env';
 import { loadMembership, requireMember, requireOwner } from '../lib/groupGuards';
-import { assertCanCreateGroup, assertCanInvite, withOwnerPlans } from '../lib/groupLimits';
+import { createGroupWithinPlan, inviteWithinPlan } from '../lib/groupLimits';
 import { notifyInvitee } from '../lib/groupNotices';
+import { requireLiveAccount } from '../lib/liveAccount';
 import { fullNameOf } from '../lib/profile';
 
 const createBody = z.object({ name: z.string().trim().min(1).max(60) });
@@ -33,30 +34,17 @@ const roleBody = z.object({ role: z.enum(['editor', 'member']) });
 
 export const groupRoutes = new Hono<AppBindings>()
   .use('*', requireAuth)
+  .use('*', requireLiveAccount)
 
   .post('/', async (c) => {
     const body = createBody.safeParse(await c.req.json().catch(() => null));
     if (!body.success) throw badRequest('A group needs a name');
 
     const db = createDb(c.env.DATABASE_URL);
-    const userId = c.get('user').id;
-    await assertCanCreateGroup(db, userId);
-    const id = newId();
-
-    const [group] = await db
-      .insert(groups)
-      .values({ id, name: body.data.name, ownerId: userId })
-      .returning();
-
-    const [member] = await db
-      .insert(groupMembers)
-      .values({ id: newId(), groupId: id, userId, role: 'owner' })
-      .returning();
-
     // Both rows go back so the app can show the group at once, rather than
     // waiting on a sync round that may already be in flight.
-    const [stamped] = await withOwnerPlans(db, [group!]);
-    return c.json({ group: stamped, member }, 201);
+    const created = await createGroupWithinPlan(db, c.get('user').id, body.data.name);
+    return c.json(created, 201);
   })
 
   .patch('/:id', async (c) => {
@@ -195,41 +183,25 @@ export const groupRoutes = new Hono<AppBindings>()
       .where(
         and(
           eq(groupMembers.groupId, groupId),
-          eq(users.email, email),
+          sql`lower(${users.email}) = ${email}`,
           isNull(groupMembers.deletedAt),
         ),
       )
       .limit(1);
 
     if (alreadyIn) throw conflict('That person is already in the group');
-    await assertCanInvite(db, group, email);
 
     // A second invitation to the same address replaces the first, so a resend
     // cannot leave two live tokens behind.
-    await db
-      .update(groupInvites)
-      .set({ status: 'revoked', updatedAt: new Date() })
-      .where(
-        and(
-          eq(groupInvites.groupId, groupId),
-          eq(groupInvites.email, email),
-          eq(groupInvites.status, 'pending'),
-        ),
-      );
-
     const token = createOpaqueToken();
-    const [invite] = await db
-      .insert(groupInvites)
-      .values({
-        id: newId(),
-        groupId,
-        email,
-        role: body.data.role ?? 'member',
-        tokenHash: await sha256Hex(token),
-        invitedBy: userId,
-        expiresAt: inviteExpiry(),
-      })
-      .returning();
+    const invite = {
+      id: newId(),
+      email,
+      role: body.data.role ?? 'member',
+      tokenHash: await sha256Hex(token),
+      expiresAt: inviteExpiry(),
+    };
+    await inviteWithinPlan(db, group, invite);
 
     const [inviter] = await db.select().from(users).where(eq(users.id, userId)).limit(1);
     const inviterName = inviter ? fullNameOf(inviter) : null;
@@ -237,7 +209,13 @@ export const groupRoutes = new Hono<AppBindings>()
 
     inBackground(
       c,
-      notifyInvitee(db, c.env, { email, actorId: userId, groupName: group.name, inviterName }),
+      notifyInvitee(db, c.env, {
+        groupId,
+        email,
+        actorId: userId,
+        groupName: group.name,
+        inviterName,
+      }),
     );
 
     // Delivery is best-effort: the app always gets the link back and can send it
@@ -257,7 +235,7 @@ export const groupRoutes = new Hono<AppBindings>()
 
     return c.json(
       {
-        invite: { id: invite!.id, email, role: invite!.role, expiresAt: invite!.expiresAt },
+        invite: { id: invite.id, email, role: invite.role, expiresAt: invite.expiresAt },
         link,
         emailed,
         groupName: group.name,

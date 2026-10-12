@@ -2,7 +2,7 @@ import { Hono } from 'hono';
 import { HTTPException } from 'hono/http-exception';
 import { z } from 'zod';
 import { createDb } from '../../db/client';
-import { recordAdminAction } from '../../lib/audit';
+import { audited, recordAdminAction } from '../../lib/audit';
 import type { AppBindings } from '../../lib/env';
 import { badRequest, notFound } from '../../lib/errors';
 import { syncPlanFromRevenueCat } from '../../lib/planSync';
@@ -10,7 +10,7 @@ import { PROMO_DURATIONS, grantPromo, revokePromo } from '../../lib/revenuecatPr
 import { requireAdmin } from './guard';
 import { listPromos } from './promos';
 import { loadStats } from './stats';
-import { listUsers, userDetail } from './users';
+import { MAX_SEARCH_LENGTH, listUsers, userDetail, userExists } from './users';
 
 const promoBody = z.object({ duration: z.enum(PROMO_DURATIONS) });
 
@@ -24,13 +24,19 @@ export const adminRoutes = new Hono<AppBindings>()
 
   .get('/stats', async (c) => c.json(await loadStats(createDb(c.env.DATABASE_URL), c.env)))
 
-  .get('/users', async (c) =>
-    c.json(await listUsers(createDb(c.env.DATABASE_URL), c.req.query('q'), c.req.query('cursor'))),
-  )
+  .get('/users', async (c) => {
+    const query = c.req.query('q');
+    if (query && query.length > MAX_SEARCH_LENGTH) throw badRequest('That search is too long');
+    return c.json(await listUsers(createDb(c.env.DATABASE_URL), query, c.req.query('cursor')));
+  })
 
+  /** Shows someone's email and usage, so every look is written down. */
   .get('/users/:id', async (c) => {
-    const detail = await userDetail(createDb(c.env.DATABASE_URL), c.req.param('id'));
+    const db = createDb(c.env.DATABASE_URL);
+    const id = c.req.param('id');
+    const detail = await userDetail(db, id);
     if (!detail) throw notFound('No such user');
+    await recordAdminAction(db, { adminId: c.get('user').id, action: 'user.view', targetUserId: id });
     return c.json(detail);
   })
 
@@ -41,23 +47,31 @@ export const adminRoutes = new Hono<AppBindings>()
     const key = revenueCatKey(c.env.REVENUECAT_SECRET_KEY);
     const db = createDb(c.env.DATABASE_URL);
     const id = c.req.param('id');
-    if (!(await userDetail(db, id))) throw notFound('No such user');
+    if (!(await userExists(db, id))) throw notFound('No such user');
 
-    await grantPromo(key, id, body.data.duration);
-    const entitlement = await syncPlanFromRevenueCat(db, key, id);
-    await recordAdminAction(db, c.get('user').id, 'promo.grant', id, { duration: body.data.duration });
-    return c.json(entitlement);
+    const { duration } = body.data;
+    const entry = { adminId: c.get('user').id, action: 'promo.grant', targetUserId: id, details: { duration } };
+    return c.json(
+      await audited(db, entry, async () => {
+        await grantPromo(key, id, duration);
+        return syncPlanFromRevenueCat(db, key, id);
+      }),
+    );
   })
 
   .delete('/users/:id/promo', async (c) => {
     const key = revenueCatKey(c.env.REVENUECAT_SECRET_KEY);
     const db = createDb(c.env.DATABASE_URL);
     const id = c.req.param('id');
+    if (!(await userExists(db, id, true))) throw notFound('No such user');
 
-    await revokePromo(key, id);
-    const entitlement = await syncPlanFromRevenueCat(db, key, id);
-    await recordAdminAction(db, c.get('user').id, 'promo.revoke', id);
-    return c.json(entitlement);
+    const entry = { adminId: c.get('user').id, action: 'promo.revoke', targetUserId: id };
+    return c.json(
+      await audited(db, entry, async () => {
+        await revokePromo(key, id);
+        return syncPlanFromRevenueCat(db, key, id);
+      }),
+    );
   })
 
   .get('/promos', async (c) => c.json(await listPromos(createDb(c.env.DATABASE_URL))));

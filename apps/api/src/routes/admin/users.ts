@@ -12,8 +12,14 @@ import {
   type UserRow,
 } from '../../db/schema';
 import { effectivePlan } from '../../lib/planSync';
+import { promoHistory } from './history';
 
 export const USERS_PAGE = 50;
+
+export const MAX_SEARCH_LENGTH = 100;
+
+/** A typed `%` or `_` is looked for as itself, not as a wildcard. */
+const likeEscape = (term: string) => term.replace(/[\\%_]/g, (char) => `\\${char}`);
 
 const signInMethod = (user: UserRow) =>
   user.appleSub ? 'apple' : user.googleSub ? 'google' : 'email';
@@ -53,11 +59,12 @@ function parseCursor(cursor: string | undefined): SQL | undefined {
 
 export async function listUsers(db: Database, query: string | undefined, cursor: string | undefined) {
   const term = query?.trim();
+  const pattern = `%${likeEscape(term ?? '')}%`;
   const search = term
     ? or(
-        ilike(users.email, `%${term}%`),
-        ilike(users.firstName, `%${term}%`),
-        ilike(users.lastName, `%${term}%`),
+        ilike(users.email, pattern),
+        ilike(users.firstName, pattern),
+        ilike(users.lastName, pattern),
         eq(users.id, term),
       )
     : undefined;
@@ -75,6 +82,15 @@ export async function listUsers(db: Database, query: string | undefined, cursor:
     users: page.map((row) => toAdminUser(row.user, row.groups)),
     nextCursor: rows.length > USERS_PAGE && last ? `${last.createdAt.toISOString()}|${last.id}` : null,
   };
+}
+
+export async function userExists(db: Database, id: string, includeDeleted = false) {
+  const [row] = await db
+    .select({ id: users.id })
+    .from(users)
+    .where(and(eq(users.id, id), includeDeleted ? undefined : isNull(users.deletedAt)))
+    .limit(1);
+  return Boolean(row);
 }
 
 export async function userDetail(db: Database, id: string) {
@@ -106,7 +122,7 @@ export async function userDetail(db: Database, id: string) {
     db
       .select()
       .from(adminAudit)
-      .where(eq(adminAudit.targetUserId, id))
+      .where(and(eq(adminAudit.targetUserId, id), promoHistory))
       .orderBy(desc(adminAudit.createdAt))
       .limit(20),
   ]);
