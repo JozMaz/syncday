@@ -12,11 +12,24 @@ export interface LinkEmail {
   link: string;
 }
 
+export interface ChangedEmail {
+  to: string;
+  newEmail: string;
+}
+
 export interface EmailSender {
   sendInvite(message: InviteEmail): Promise<void>;
   sendVerification(message: LinkEmail): Promise<void>;
   sendPasswordReset(message: LinkEmail): Promise<void>;
+  sendEmailChange(message: LinkEmail): Promise<void>;
+  sendEmailChanged(message: ChangedEmail): Promise<void>;
 }
+
+/** Enough of an address to recognise it, not enough to hand it to whoever reads the old inbox. */
+export const maskEmail = (email: string) => {
+  const [name = '', domain = ''] = email.split('@');
+  return `${name.slice(0, 1)}•••@${domain}`;
+};
 
 /** A subject is one line; anything that could start a new header goes. */
 const oneLine = (value: string) => value.replace(/[\r\n]+/g, ' ').trim();
@@ -26,8 +39,7 @@ const openOnIphone = 'Open this email on the iPhone where Syncday is installed.'
 const inviteContent = ({ groupName, invitedBy, link }: InviteEmail): EmailContent => ({
   heading: invitedBy ? `${invitedBy} invited you to "${groupName}"` : `You're invited to "${groupName}"`,
   lead: `Join the group on Syncday to see its schedule next to your own. ${openOnIphone}`,
-  action: 'Open invitation',
-  link,
+  action: { label: 'Open invitation', link },
   footnote: "Don't have Syncday yet? Install it from the App Store, then open this email again.",
 });
 
@@ -59,8 +71,7 @@ export function resendSender(apiKey: string, from: string): EmailSender {
       deliver(to, 'Confirm your email for Syncday', {
         heading: 'Confirm your email',
         lead: `Confirm this address for your Syncday account. ${openOnIphone}`,
-        action: 'Confirm email',
-        link,
+        action: { label: 'Confirm email', link },
         footnote: "If you didn't create a Syncday account, you can ignore this email.",
       }),
 
@@ -68,9 +79,23 @@ export function resendSender(apiKey: string, from: string): EmailSender {
       deliver(to, 'Reset your Syncday password', {
         heading: 'Reset your password',
         lead: `Choose a new password for your Syncday account. ${openOnIphone} The link works once and expires in an hour.`,
-        action: 'Choose a new password',
-        link,
+        action: { label: 'Choose a new password', link },
         footnote: "If you didn't ask for this, you can ignore this email. Your password hasn't changed.",
+      }),
+
+    sendEmailChange: ({ to, link }) =>
+      deliver(to, 'Confirm your new email for Syncday', {
+        heading: 'Confirm your new email',
+        lead: `Make this the email for your Syncday account. ${openOnIphone}`,
+        action: { label: 'Confirm new email', link },
+        footnote: "If you didn't ask for this, you can ignore this email. Nothing changes until the link is opened.",
+      }),
+
+    sendEmailChanged: ({ to, newEmail }) =>
+      deliver(to, 'Your Syncday email was changed', {
+        heading: 'Your email was changed',
+        lead: `Your Syncday account now uses ${maskEmail(newEmail)}. This address no longer receives its emails.`,
+        footnote: "If you didn't do this, write to support@getsyncday.com straight away.",
       }),
   };
 }
@@ -80,6 +105,8 @@ export const noopSender: EmailSender = {
   async sendInvite() {},
   async sendVerification() {},
   async sendPasswordReset() {},
+  async sendEmailChange() {},
+  async sendEmailChanged() {},
 };
 
 export function senderFor(env: {

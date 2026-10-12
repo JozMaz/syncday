@@ -80,7 +80,7 @@ export const sessions = pgTable(
 export type UserRow = typeof users.$inferSelect;
 export type SessionRow = typeof sessions.$inferSelect;
 
-export type EmailTokenKind = 'verify' | 'reset';
+export type EmailTokenKind = 'verify' | 'reset' | 'email';
 
 /**
  * One-shot links sent by email. Only the hash is stored, the way refresh tokens
@@ -96,6 +96,8 @@ export const emailTokens = pgTable(
       .references(() => users.id, { onDelete: 'cascade' }),
     kind: text('kind').$type<EmailTokenKind>().notNull(),
     tokenHash: text('token_hash').notNull(),
+    /** For a change of address: the new one, which only takes over once the link is opened. */
+    newEmail: text('new_email'),
     expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
     usedAt: timestamp('used_at', { withTimezone: true }),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),

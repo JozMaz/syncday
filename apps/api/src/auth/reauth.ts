@@ -11,11 +11,16 @@ export interface Reauthentication {
 /**
  * Whether the request proves its sender is the account's owner right now. A
  * password account answers with its password; an Apple account with a code
- * from signing in with Apple again, which is checked with Apple and then used
- * to revoke the app's access. Without a Sign in with Apple key the code cannot
- * be checked, so it is taken as given.
+ * from signing in with Apple again, which is checked with Apple and, when the
+ * account is going away, used to revoke the app's access. Without a Sign in
+ * with Apple key the code cannot be checked, so it is taken as given.
  */
-export async function confirmIdentity(env: Env, user: UserRow, proof: Reauthentication): Promise<boolean> {
+export async function confirmIdentity(
+  env: Env,
+  user: UserRow,
+  proof: Reauthentication,
+  { revokeApple = true }: { revokeApple?: boolean } = {},
+): Promise<boolean> {
   if (proof.password !== undefined && user.passwordHash) {
     return verifyPassword(proof.password, user.passwordHash, env.PASSWORD_PEPPER);
   }
@@ -24,7 +29,9 @@ export async function confirmIdentity(env: Env, user: UserRow, proof: Reauthenti
     if (!canTalkToApple(env)) return true;
     const redeemed = await redeemAppleCode(env, proof.appleAuthorizationCode).catch(() => null);
     if (!redeemed || redeemed.subject !== user.appleSub) return false;
-    if (redeemed.refreshToken) await revokeAppleToken(env, redeemed.refreshToken).catch(() => undefined);
+    if (revokeApple && redeemed.refreshToken) {
+      await revokeAppleToken(env, redeemed.refreshToken).catch(() => undefined);
+    }
     return true;
   }
 

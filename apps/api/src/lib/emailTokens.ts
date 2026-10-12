@@ -8,6 +8,7 @@ const TTL_MINUTES: Record<EmailTokenKind, number> = {
   verify: 60 * 24,
   // Short, because anyone holding it can take the account over.
   reset: 60,
+  email: 60 * 24,
 };
 
 /** At most this many links of one kind per account per hour, so nobody can mail-bomb an address. */
@@ -27,6 +28,7 @@ export async function issueEmailToken(
   userId: string,
   kind: EmailTokenKind,
   now: Date = new Date(),
+  newEmail?: string,
 ): Promise<IssuedToken | null> {
   const [recent] = await db
     .select({ n: count() })
@@ -53,6 +55,7 @@ export async function issueEmailToken(
     userId,
     kind,
     tokenHash: await sha256Hex(token),
+    newEmail,
     expiresAt,
   });
 

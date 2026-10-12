@@ -4,7 +4,7 @@ import type { AppBindings } from '../lib/env';
 /** The app that may open this host's `/l/*` links instead of the browser. */
 const APP_ID = 'N55SYW5XMC.com.josh.Syncday';
 
-export const LINK_KINDS = ['invite', 'reset', 'verify'] as const;
+export const LINK_KINDS = ['invite', 'reset', 'verify', 'email'] as const;
 export type LinkKind = (typeof LINK_KINDS)[number];
 
 /**
