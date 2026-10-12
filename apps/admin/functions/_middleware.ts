@@ -1,10 +1,10 @@
 /** The one address Cloudflare Access guards. */
-const HOME = 'dayo-admin-byy.pages.dev';
+const HOME = 'admin.getsyncday.com';
 const LOCAL = new Set(['localhost', '127.0.0.1']);
 
 /**
- * Every deployment also answers on its own `<hash>.dayo-admin-byy.pages.dev`
- * address, which Access does not cover. Anything that arrives there is sent to
+ * The project also answers on `dayo-admin-byy.pages.dev` and on each deployment's
+ * own `<hash>.dayo-admin-byy.pages.dev`. Anything that arrives there is sent to
  * the guarded address instead, so the admin only ever opens behind Access.
  */
 export const onRequest: PagesFunction = async ({ request, next }) => {
