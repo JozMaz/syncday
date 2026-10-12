@@ -1,4 +1,5 @@
 import SyncdayCore
+import SyncdayData
 import Foundation
 import Observation
 
@@ -78,15 +79,13 @@ final class Router {
         }
     }
 
+    /// Universal links from the API's own host, and invitations from the old scheme.
     func handle(_ url: URL) {
-        let parts = url.pathComponents.filter { $0 != "/" }
-        let route = url.host() == nil || url.host() == "syncday.app" ? parts : [url.host() ?? ""] + parts
-        guard route.count == 2 else { return }
-        switch route[0] {
-        case "invite": present(.invite(token: route[1]))
-        case "reset": present(.resetPassword(token: route[1]))
-        case "verify": present(.verifyEmail(token: route[1]))
-        default: break
+        guard let host = APIClient.productionURL.host(), let link = AppLink(url, host: host) else { return }
+        switch link {
+        case .invite(let token): present(.invite(token: token))
+        case .resetPassword(let token): present(.resetPassword(token: token))
+        case .verifyEmail(let token): present(.verifyEmail(token: token))
         }
     }
 }

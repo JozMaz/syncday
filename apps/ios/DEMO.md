@@ -36,7 +36,7 @@ Sheets: `newEvent`, `event:first` (next event today), `event:<title or activity>
 (e.g. `event:Long run`), `editEvent:first`, `editEvent:<title>`, `activity:new`,
 `activity:first`, `activity:<name>`, `activity:family|team|club` (that group's first activity), `habit:new`, `habit:first`, `habit:<name>`,
 `paywall`, `paywall:<PremiumFeature>`, `focus`, `focus:event` (the first activity, as if from an event ending in 75 minutes), `team:family|team|club`, `fillGap`,
-`accountType`, `invite:<token>` (an invite link: `invite:demo` joins, any other token fails).
+`accountType`, `invite:<token>` (an invite link: `invite:demo` asks to join Book club and joins on Join, any other token fails).
 
 ## From the command line
 

@@ -27,6 +27,25 @@ struct InviteEndpointsTests {
         #expect(byId.groupId == "g1")
     }
 
+    @Test func inspectsAShareLinkWithoutJoining() async throws {
+        let server = StubServer { _ in
+            (200, ["groupName": "Club", "invitedByName": "Ann", "role": "editor", "memberCount": 4])
+        }
+        let preview = try await InviteEndpoints(api: server.api()).inspect(token: "tok12345")
+
+        let request = try #require(server.requests.first)
+        #expect("\(request.method) \(request.path)" == "POST /v1/invites/inspect")
+        #expect(request.body?["token"] as? String == "tok12345")
+        #expect(request.authorization == "Bearer a1")
+        #expect(preview == InvitePreview(groupName: "Club", invitedByName: "Ann", role: .editor, memberCount: 4))
+        #expect(server.requests.count == 1)
+    }
+
+    @Test func aDeadShareLinkHasNothingToShow() async throws {
+        let server = StubServer { _ in (404, ["error": "That invitation has expired or was already used"]) }
+        await #expect(throws: APIError.self) { try await InviteEndpoints(api: server.api()).inspect(token: "tok12345") }
+    }
+
     @Test func declines() async throws {
         let server = StubServer { _ in (204, nil) }
         try await InviteEndpoints(api: server.api()).decline(inviteId: "i1")
