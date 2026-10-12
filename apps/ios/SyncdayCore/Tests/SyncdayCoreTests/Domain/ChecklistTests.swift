@@ -3,11 +3,11 @@ import Testing
 
 private func item(
     id: Id = "i1", ruleId: Id = "r1", occurrenceDate: LocalDate? = nil, text: String = "Warm up",
-    doneOn: LocalDate? = nil, sortOrder: Int = 0, deletedAt: Timestamp? = nil
+    doneOn: LocalDate? = nil, sortOrder: Int = 0, indent: Int? = nil, deletedAt: Timestamp? = nil
 ) -> ChecklistItem {
     ChecklistItem(
         id: id, ruleId: ruleId, occurrenceDate: occurrenceDate, text: text, doneOn: doneOn,
-        sortOrder: sortOrder, createdAt: "2026-08-24T10:00:00.000Z",
+        sortOrder: sortOrder, indent: indent, createdAt: "2026-08-24T10:00:00.000Z",
         updatedAt: "2026-08-24T10:00:00.000Z", deletedAt: deletedAt
     )
 }
@@ -149,5 +149,36 @@ struct DiffChecklistTests {
 
     @Test func trimsWhatItWrites() {
         #expect(diffChecklist([], [ChecklistDraft(text: "  Bottle  ")]).inserts == [.init(text: "Bottle", sortOrder: 0)])
+    }
+}
+
+struct ChecklistSubTaskTests {
+    private let list = [
+        item(id: "a", text: "Prepare"),
+        item(id: "b", text: "Slides", indent: 1),
+        item(id: "c", text: "Charts", indent: 2),
+        item(id: "d", text: "Notes", indent: 1),
+        item(id: "e", text: "Present"),
+        item(id: "f", text: "Follow up", indent: 1),
+    ]
+
+    @Test func aLineTakesItsSubTasksWithIt() {
+        #expect(checklistBranch(of: list[0], in: list).map(\.id) == ["a", "b", "c", "d"])
+        #expect(checklistBranch(of: list[1], in: list).map(\.id) == ["b", "c"])
+        #expect(checklistBranch(of: list[2], in: list).map(\.id) == ["c"])
+        #expect(checklistBranch(of: list[4], in: list).map(\.id) == ["e", "f"])
+    }
+
+    @Test func readsAMissingOrOutOfRangeIndentAsALevel() {
+        #expect(item().level == 0)
+        #expect(item(indent: 9).level == ChecklistItem.maxIndent)
+        #expect(item(indent: -2).level == 0)
+    }
+
+    @Test func savesAChangedIndent() {
+        let existing = [item(id: "a", text: "Prepare"), item(id: "b", text: "Slides", sortOrder: 1)]
+        let drafts = [ChecklistDraft(existing[0]), ChecklistDraft(id: "b", text: "Slides", indent: 1)]
+        #expect(diffChecklist(existing, drafts).updates == [.init(id: "b", text: "Slides", sortOrder: 1, indent: 1)])
+        #expect(diffChecklist([], [ChecklistDraft(text: "Charts", indent: 2)]).inserts == [.init(text: "Charts", sortOrder: 0, indent: 2)])
     }
 }

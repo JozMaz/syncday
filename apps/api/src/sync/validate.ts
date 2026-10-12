@@ -20,7 +20,7 @@ export const TEXT_LIMITS = {
   name: 80,
   symbol: 64,
   title: 200,
-  notes: 5000,
+  notes: 20000,
   noteText: 2000,
   checklistText: 500,
 } as const;
@@ -103,6 +103,7 @@ const SCHEMAS = {
     text: text(TEXT_LIMITS.checklistText),
     doneOn: nullable(localDate),
     sortOrder: sortOrder.default(0),
+    indent: nullable(z.number().int().min(0).max(3)),
   }),
   habits: z.object({
     ...meta,

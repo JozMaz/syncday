@@ -38,6 +38,7 @@ struct CardChecklist: View {
                 .foregroundStyle(done ? theme.textTertiary : theme.textSecondary)
                 .lineLimit(1)
         }
+        .padding(.leading, CGFloat(item.level) * Spacing.md)
         .frame(height: CardLayout.checklistLineHeight)
     }
 }

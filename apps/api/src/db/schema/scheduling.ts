@@ -143,6 +143,8 @@ export const checklistItems = pgTable(
     text: text('text').notNull(),
     doneOn: text('done_on'),
     sortOrder: integer('sort_order').notNull().default(0),
+    /** Levels in from the list's edge, making the line a sub-task; null is the edge. */
+    indent: integer('indent'),
     ...shared(),
     ...pushedColumns,
   },

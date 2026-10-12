@@ -27,9 +27,18 @@ public struct ChecklistRepository: Sendable {
         }
     }
 
-    /// Ticking records the day, so a line shared by a series resets on the next one.
-    public func setDone(_ id: Id, on doneOn: LocalDate?) async throws {
-        try await database.writer.write { db in _ = try db.edit(ChecklistItem.self, id) { $0.doneOn = doneOn } }
+    /// Ticking records the day, so a line shared by a series resets on the next
+    /// one. A line's sub-tasks are passed along and go with it.
+    public func setDone(_ ids: [Id], on doneOn: LocalDate?) async throws {
+        try await database.writer.write { db in
+            let now = timestamp()
+            for id in ids { _ = try db.edit(ChecklistItem.self, id, now: now) { $0.doneOn = doneOn } }
+        }
+    }
+
+    public func setIndent(_ id: Id, to indent: Int) async throws {
+        let level = min(max(indent, 0), ChecklistItem.maxIndent)
+        try await database.writer.write { db in _ = try db.edit(ChecklistItem.self, id) { $0.indent = level == 0 ? nil : level } }
     }
 
     public func rename(_ id: Id, to text: String) async throws {
@@ -56,7 +65,7 @@ public struct ChecklistRepository: Sendable {
                 try db.savePending(
                     ChecklistItem(
                         id: newId(), ruleId: ruleId, occurrenceDate: scope, text: line.text, sortOrder: line.sortOrder,
-                        groupId: groupId, createdAt: now, updatedAt: now
+                        indent: line.indent == 0 ? nil : line.indent, groupId: groupId, createdAt: now, updatedAt: now
                     ),
                     now: now
                 )
@@ -65,6 +74,7 @@ public struct ChecklistRepository: Sendable {
                 try db.edit(ChecklistItem.self, line.id, now: now) { item in
                     item.text = line.text
                     item.sortOrder = line.sortOrder
+                    item.indent = line.indent == 0 ? nil : line.indent
                 }
             }
             try db.tombstone(ChecklistItem.self, ids: diff.removals, now: now)

@@ -17,7 +17,7 @@ public let sampleWeek: [SampleEvent] = [
     SampleEvent("Dinner", start: "19:00", minutes: 45, freq: .daily),
     SampleEvent(
         "Meeting", title: "Quarterly review", start: "14:00", minutes: 90, freq: .none, dayOffset: 3, priority: .high,
-        checklist: ["Slides", "Numbers from finance", "Book the room"]
+        checklist: ["Slides", "Numbers from finance", "Book the room"], notes: reviewNote
     ),
     SampleEvent("Drive", title: "Visit parents", start: "10:00", minutes: 120, freq: .none, dayOffset: 6),
     SampleEvent("Focus", title: "Deep work", start: "15:00", minutes: 90, freq: .weekly, weekdays: [.monday, .wednesday]),
@@ -31,4 +31,16 @@ public let sampleHabits: [(name: String, hitRate: Double)] = [
 ]
 
 let workdays: [Weekday] = [.monday, .tuesday, .wednesday, .thursday, .friday]
+
+/// A formatted note, so the editor has every kind of formatting to show.
+private let reviewNote = RichNote(blocks: [
+    RichBlock(text: "Agenda", style: .heading),
+    RichBlock(runs: [RichRun("Keep it to "), RichRun("one hour", bold: true), RichRun(" and end with "), RichRun("decisions", underline: true, color: .red), RichRun(".")]),
+    RichBlock(text: "Numbers from last quarter", list: .number),
+    RichBlock(text: "Revenue by region", list: .bullet, indent: 1),
+    RichBlock(text: "Hiring plan", list: .number),
+    RichBlock(text: "Open questions", style: .subheading),
+    RichBlock(runs: [RichRun("Do we move the launch?", highlight: .mint)]),
+    RichBlock(text: "git log --since=\"3 months ago\"", style: .code),
+]).storage
 #endif

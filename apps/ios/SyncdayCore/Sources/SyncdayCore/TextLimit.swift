@@ -6,8 +6,8 @@ public enum TextLimit {
     public static let name = 80
     public static let groupName = 60
     public static let title = 200
-    /// Notes on an event, for the series or for one day.
-    public static let notes = 5000
+    /// Notes on an event, for the series or for one day, formatting included.
+    public static let notes = 20000
     /// A group announcement.
     public static let noteText = 2000
     public static let checklistText = 500

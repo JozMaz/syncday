@@ -8,7 +8,8 @@ extension SampleSeed {
     func seedEvent(_ event: SampleEvent, activityId: Id, groupId: Id?) throws -> (ScheduleRule, [LocalDate]) {
         let rule = try RuleRepository.create(
             RuleDraft(
-                activityId: activityId, title: event.title, startMinute: minutesOf(event.start), durationMin: event.minutes,
+                activityId: activityId, title: event.title, notes: event.notes, startMinute: minutesOf(event.start),
+                durationMin: event.minutes,
                 freq: event.freq, byWeekday: event.freq == .weekly ? WeekdayMask(event.weekdays) : nil,
                 startDate: event.freq == .none ? monday.adding(days: event.dayOffset) : firstDay,
                 priority: event.priority, groupId: groupId

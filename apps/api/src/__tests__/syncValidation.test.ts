@@ -14,6 +14,7 @@ import {
   noteRow,
   overrideRow,
   pull,
+  pulled,
   push,
   reminderRow,
   resetSync,
@@ -38,7 +39,7 @@ describe('rows the app sends', () => {
       activities: [activityRow()],
       scheduleRules: [rule],
       occurrenceOverrides: [overrideRow(rule.id as string, { status: 'cancelled', startMinute: null })],
-      checklistItems: [checklistRow(rule.id as string, { doneOn: '2026-10-02' })],
+      checklistItems: [checklistRow(rule.id as string, { doneOn: '2026-10-02', indent: 2 })],
       habits: [habit],
       habitLogs: [logRow(habit.id as string)],
       eventResponses: [answerRow(rule.id as string, null)],
@@ -53,6 +54,9 @@ describe('rows the app sends', () => {
     expect(reply.status).toBe(200);
     expect(reply.rejected).toEqual({});
     expect(Object.values(reply.applied)).toEqual(Array(12).fill(1));
+
+    const line = changes.checklistItems[0]!;
+    expect(await pulled(alice, 'checklistItems', line.id as string)).toMatchObject({ indent: 2 });
   });
 
   it('drop fields the server owns and anything unknown', async () => {
@@ -80,7 +84,7 @@ describe('a row out of shape', () => {
     ['a start past midnight', 'scheduleRules', () => ruleRow({ startMinute: 1441 })],
     ['an unknown frequency', 'scheduleRules', () => ruleRow({ freq: 'hourly' })],
     ['an overlong title', 'scheduleRules', () => ruleRow({ title: 'x'.repeat(201) })],
-    ['overlong notes', 'scheduleRules', () => ruleRow({ notes: 'x'.repeat(5001) })],
+    ['overlong notes', 'scheduleRules', () => ruleRow({ notes: 'x'.repeat(20_001) })],
     ['a made-up activity id', 'scheduleRules', () => ruleRow({ activityId: 'activity-1' })],
     ['an unknown override status', 'occurrenceOverrides', () => overrideRow(newId(), { status: 'moved' })],
     ['an unknown habit unit', 'habits', () => habitRow({ unit: 'litres' })],
@@ -88,6 +92,7 @@ describe('a row out of shape', () => {
     ['an answer that is not one', 'eventResponses', () => answerRow(newId(), null, { answer: 'yes' })],
     ['an overlong announcement', 'groupNotes', () => noteRow(null, { text: 'x'.repeat(2001) })],
     ['an overlong checklist line', 'checklistItems', () => checklistRow(newId(), { text: 'x'.repeat(501) })],
+    ['a sub-task nested too deep', 'checklistItems', () => checklistRow(newId(), { indent: 4 })],
     ['an unknown reminder anchor', 'reminders', () => reminderRow(newId(), { anchor: 'middle' })],
     ['a weekday past Saturday', 'userSettings', () => settingsRow(alice.id, { weekStart: 7 })],
     ['an unknown outcome', 'occurrenceMarks', () => markRow(newId(), { outcome: 'half' })],

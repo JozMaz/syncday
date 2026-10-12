@@ -13,12 +13,13 @@ public struct SampleEvent: Hashable, Sendable {
     public var dayOffset: Int
     public var priority: Priority
     public var checklist: [String]
+    public var notes: String?
     public var group: SampleGroup?
 
     public init(
         _ activity: String, title: String? = nil, start: String, minutes: DurationMinutes, freq: Frequency,
         weekdays: [Weekday] = [], dayOffset: Int = 0, priority: Priority = .none, checklist: [String] = [],
-        group: SampleGroup? = nil
+        notes: String? = nil, group: SampleGroup? = nil
     ) {
         self.activity = activity
         self.title = title
@@ -29,6 +30,7 @@ public struct SampleEvent: Hashable, Sendable {
         self.dayOffset = dayOffset
         self.priority = priority
         self.checklist = checklist
+        self.notes = notes
         self.group = group
     }
 }

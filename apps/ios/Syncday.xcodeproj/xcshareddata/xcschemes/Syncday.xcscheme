@@ -38,6 +38,16 @@
                ReferencedContainer = "container:Syncday.xcodeproj">
             </BuildableReference>
          </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "03DFDCE7306EFFBB008B16E8"
+               BuildableName = "SyncdayUITests.xctest"
+               BlueprintName = "SyncdayUITests"
+               ReferencedContainer = "container:Syncday.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
    </TestAction>
    <LaunchAction

@@ -8,6 +8,9 @@ enum Schema {
     static func migrator() -> DatabaseMigrator {
         var migrator = DatabaseMigrator()
         migrator.registerMigration("v1", migrate: createTables)
+        migrator.registerMigration("v2-checklist-indent") { db in
+            try db.alter(table: "checklistItems") { t in t.add(column: "indent", .integer) }
+        }
         return migrator
     }
 

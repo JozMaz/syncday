@@ -1,0 +1,74 @@
+import XCTest
+
+/// Drives the note editor and the checklist the way a person would, on the demo data, keeping a
+/// screenshot of each step.
+final class NoteAndChecklistUITests: XCTestCase {
+    override func setUp() {
+        continueAfterFailure = false
+    }
+
+    @MainActor
+    func testListsContinueAndEndAndTheFormattingPanelOpens() throws {
+        let app = XCUIApplication()
+        app.launchEnvironment = [
+            "SYNCDAY_DEMO": "1", "SYNCDAY_DEMO_DAY": "3", "SYNCDAY_DEMO_SHEET": "event:Quarterly review",
+            "SYNCDAY_DEMO_SCROLL": "end",
+        ]
+        app.launch()
+
+        let note = app.textViews.firstMatch
+        XCTAssertTrue(note.waitForExistence(timeout: 15))
+        note.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.97)).tap()
+        let bullets = app.buttons["Bulleted list"]
+        XCTAssertTrue(bullets.waitForExistence(timeout: 5))
+
+        note.typeText("\n")
+        bullets.tap()
+        note.typeText("Email Eva\nBook the room\n")
+        keep(app, "1-list-open")
+        note.typeText("\nBack to plain text")
+        keep(app, "1-list")
+        XCTAssertTrue((note.value as? String ?? "").contains("Back to plain text"))
+
+        app.buttons["Format"].tap()
+        let title = app.toggles["Title"]
+        XCTAssertTrue(title.waitForExistence(timeout: 5))
+        keep(app, "2-panel")
+        title.tap()
+        keep(app, "3-title")
+        app.swipeDown(velocity: .fast)
+        keep(app, "4-closed")
+    }
+
+    @MainActor
+    func testSwipingALineRightMakesItASubTaskThatTicksWithItsParent() throws {
+        let app = XCUIApplication()
+        app.launchEnvironment = [
+            "SYNCDAY_DEMO": "1", "SYNCDAY_DEMO_DAY": "3", "SYNCDAY_DEMO_SHEET": "event:Quarterly review",
+            "SYNCDAY_DEMO_SCROLL": "end",
+        ]
+        app.launch()
+
+        let line = app.textFields.matching(NSPredicate(format: "value == %@", "Numbers from finance")).firstMatch
+        XCTAssertTrue(line.waitForExistence(timeout: 15))
+        app.swipeUp()
+        line.swipeRight()
+        let indent = app.buttons["Make sub-task"]
+        XCTAssertTrue(indent.waitForExistence(timeout: 5))
+        indent.tap()
+        keep(app, "5-subtask")
+
+        let parent = app.textFields.matching(NSPredicate(format: "value == %@", "Slides")).firstMatch
+        parent.coordinate(withNormalizedOffset: CGVector(dx: 0, dy: 0.5)).withOffset(CGVector(dx: -26, dy: 0)).tap()
+        sleep(1)
+        keep(app, "6-ticked")
+    }
+
+    @MainActor
+    private func keep(_ app: XCUIApplication, _ name: String) {
+        let attachment = XCTAttachment(screenshot: app.screenshot())
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+}

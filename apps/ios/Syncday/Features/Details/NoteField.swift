@@ -2,25 +2,26 @@ import SyncdayCore
 import SyncdayUI
 import SwiftUI
 
-/// A plain multiline field, not a rich editor: somewhere to jot what this block
-/// is actually for.
+/// What this block is for, with formatting: headings, lists, colours and the
+/// rest of what the system's formatting panel offers.
 struct NoteField: View {
     @Binding var text: String
     var editable = true
+    var onEditingChanged: (Bool) -> Void = { _ in }
 
     var body: some View {
-        TextField(editable ? "Add a note" : "", text: $text, axis: .vertical)
-            .textVariant(.body)
-            .lineLimit(5...)
-            .disabled(!editable)
-            .characterLimit(TextLimit.notes, of: $text)
+        RichNoteEditor(
+            storage: $text, editable: editable, placeholder: editable ? String(localized: "Add a note") : nil,
+            onEditingChanged: onEditingChanged
+        )
+        .frame(minHeight: 88, alignment: .topLeading)
     }
 }
 
 /// A note written to the store once the person is done with it, rather than on
 /// every keystroke: on leaving the field, or the screen.
 struct SavedNoteField: View {
-    @SwiftUI.FocusState private var focused: Bool
+    @State private var focused = false
     @State private var draft: String
     let value: String
     let editable: Bool
@@ -34,11 +35,12 @@ struct SavedNoteField: View {
     }
 
     var body: some View {
-        NoteField(text: $draft, editable: editable)
-            .focused($focused)
-            .onChange(of: value) { _, next in if !focused { draft = next } }
-            .onChange(of: focused) { _, isFocused in if !isFocused { commit() } }
-            .onDisappear(perform: commit)
+        NoteField(text: $draft, editable: editable) { editing in
+            focused = editing
+            if !editing { commit() }
+        }
+        .onChange(of: value) { _, next in if !focused { draft = next } }
+        .onDisappear(perform: commit)
     }
 
     private func commit() {
