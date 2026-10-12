@@ -14,12 +14,14 @@ public final class AppDatabase: Sendable {
 
     /// Shared with the widget extension through the App Group container.
     public static func onDisk(at url: URL) throws -> AppDatabase {
-        try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try DatabaseFolder.prepare(url.deletingLastPathComponent())
         var config = Configuration()
         config.prepareDatabase { db in
             try db.execute(sql: "PRAGMA journal_mode = WAL")
         }
-        return try AppDatabase(DatabasePool(path: url.path, configuration: config))
+        let database = try AppDatabase(DatabasePool(path: url.path, configuration: config))
+        DatabaseFolder.protectContents(of: url.deletingLastPathComponent())
+        return database
     }
 
     public static func inMemory() throws -> AppDatabase {
