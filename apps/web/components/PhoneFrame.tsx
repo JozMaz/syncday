@@ -18,6 +18,10 @@ export function PhoneFrame({
 }) {
   return (
     <figure className={cn('phone m-0 shrink-0', className)} aria-label={label}>
+      <span className="phone-button top-[17%] -left-[0.9%] h-[4.5%]" aria-hidden="true" />
+      <span className="phone-button top-[24.5%] -left-[0.9%] h-[8%]" aria-hidden="true" />
+      <span className="phone-button top-[34%] -left-[0.9%] h-[8%]" aria-hidden="true" />
+      <span className="phone-button top-[27%] -right-[0.9%] h-[12%]" aria-hidden="true" />
       <div className={cn('phone-screen', screenClassName)}>{children}</div>
     </figure>
   );
@@ -37,7 +41,16 @@ export function PhoneShot({
 }) {
   return (
     <PhoneFrame className={className}>
-      <img src={src} alt={alt} width={780} height={1695} loading={lazy ? 'lazy' : 'eager'} className="size-full" />
+      <img
+        src={src}
+        alt={alt}
+        width={780}
+        height={1695}
+        loading={lazy ? 'lazy' : 'eager'}
+        fetchPriority={lazy ? 'auto' : 'high'}
+        decoding="async"
+        className="size-full"
+      />
     </PhoneFrame>
   );
 }

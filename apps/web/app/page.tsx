@@ -11,13 +11,15 @@ import { Widgets } from '@/components/home/Widgets';
 import { Section } from '@/components/Section';
 import { SectionHeading } from '@/components/SectionHeading';
 import { story } from '@/lib/content';
+import { preload } from 'react-dom';
 
 export default function Home() {
+  preload('/img/today.webp', { as: 'image', fetchPriority: 'high' });
   return (
     <>
       <Hero />
       <Facts />
-      <Section id="day" className="pt-6 sm:pt-10 lg:pt-14">
+      <Section id="day" className="scroll-mt-20 pt-6 sm:scroll-mt-16 sm:pt-10 lg:scroll-mt-12 lg:pt-14">
         <SectionHeading eyebrow="Your day" title="Everything about today, on one screen." />
         <Story steps={story} />
       </Section>

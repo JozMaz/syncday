@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react';
 import { Container } from '@/components/Container';
 import { Parallax } from '@/components/Parallax';
 import { PhoneShot } from '@/components/PhoneFrame';
+import { ScrollLink } from '@/components/ScrollLink';
 import { StoreBadge } from '@/components/StoreBadge';
 import { TimeBlock, type BlockColor } from '@/components/TimeBlock';
 import { DayWidget } from '@/components/widgets/DayWidget';
@@ -33,14 +34,14 @@ export function Hero() {
           </p>
           <div className="mt-9 flex animate-rise flex-wrap items-center gap-x-7 gap-y-3.5 [animation-delay:240ms]">
             <StoreBadge />
-            <a href="#day" className="group font-semibold text-ink">
+            <ScrollLink href="#day" className="group font-semibold text-ink">
               See how it works{' '}
               <span className="inline-block transition-transform duration-300 ease-soft group-hover:translate-y-[3px]">↓</span>
-            </a>
+            </ScrollLink>
           </div>
         </div>
 
-        <div className="relative flex justify-center sm:min-h-[720px]">
+        <div className="relative flex items-start justify-center pt-6 sm:min-h-[760px]">
           <div className="absolute inset-x-[-40px] inset-y-10 hidden sm:block lg:right-[-40px] lg:left-[-60px]" aria-hidden="true">
             {hours.map((hour, index) => (
               <div key={hour} className="absolute inset-x-0 border-t border-dashed border-ink/10" style={{ top: `${4 + index * 16}%` }}>

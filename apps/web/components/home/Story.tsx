@@ -63,6 +63,7 @@ export function Story({ steps }: { steps: StoryStep[] }) {
               width={780}
               height={1695}
               loading={index === 0 ? 'eager' : 'lazy'}
+              decoding="async"
               className={cn(
                 'absolute inset-0 size-full transition-[opacity,transform] duration-700 ease-soft',
                 index === active ? 'scale-100 opacity-100' : 'scale-[1.03] opacity-0',

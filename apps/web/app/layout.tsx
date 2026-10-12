@@ -2,8 +2,9 @@ import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
-import { RevealObserver } from '@/components/RevealObserver';
+import { SmoothScroll } from '@/components/SmoothScroll';
 import { site } from '@/lib/site';
+import 'lenis/dist/lenis.css';
 import './globals.css';
 
 const description =
@@ -33,20 +34,15 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: '#fbfbfd' };
 
-/** Set before first paint, so content that reveals on scroll starts hidden only when scripts run. */
-const markScripted = "document.documentElement.classList.add('js')";
-
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: markScripted }} />
-      </head>
       <body>
-        <Header />
-        <main>{children}</main>
-        <Footer />
-        <RevealObserver />
+        <SmoothScroll>
+          <Header />
+          <main>{children}</main>
+          <Footer />
+        </SmoothScroll>
       </body>
     </html>
   );

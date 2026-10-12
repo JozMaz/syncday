@@ -1,10 +1,12 @@
 'use client';
 
-import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import { useRef, type CSSProperties, type ReactNode } from 'react';
 
 /**
- * Drifts against the scroll by `speed` times its distance from the middle of
- * the screen, so floating pieces sit at a different depth from the page.
+ * Drifts against the scroll, `speed` times its travel through the screen, so
+ * floating pieces sit at a different depth from the page. Motion runs it on
+ * the browser's scroll timeline where it can.
  */
 export function Parallax({
   speed,
@@ -18,34 +20,13 @@ export function Parallax({
   children: ReactNode;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const element = ref.current;
-    if (!element || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const box = element.parentElement?.getBoundingClientRect();
-      if (!box) return;
-      const offset = (box.top + box.height / 2 - window.innerHeight / 2) * speed;
-      element.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-      cancelAnimationFrame(frame);
-    };
-  }, [speed]);
-
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
+  const travel = speed * 600;
+  const y = useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : [-travel, travel]);
   return (
-    <div ref={ref} className={className} style={{ ...style, willChange: 'transform' }}>
+    <motion.div ref={ref} className={className} style={{ ...style, y }}>
       {children}
-    </div>
+    </motion.div>
   );
 }

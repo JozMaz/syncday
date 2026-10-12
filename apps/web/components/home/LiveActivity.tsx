@@ -28,7 +28,7 @@ export function LiveActivity() {
         </div>
         <time className="ml-auto text-[28px] font-semibold text-[#8f86ff] tabular-nums">{clock}</time>
       </div>
-      <ProgressBar value={(ROUND - left) / ROUND} tint="#8f86ff" trackClassName="bg-white/15" className="mt-2.5" />
+      <ProgressBar value={(ROUND - left) / ROUND} tint="#8f86ff" live trackClassName="bg-white/15" className="mt-2.5" />
     </div>
   );
 }

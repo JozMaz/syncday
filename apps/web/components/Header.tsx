@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { cn } from '@/lib/cn';
 import { Brand } from './Brand';
 import { Container } from './Container';
+import { ScrollLink } from './ScrollLink';
 
 const links = [
   { href: '/#day', label: 'Features' },
@@ -34,18 +35,18 @@ export function Header() {
         <Brand />
         <nav aria-label="Main" className="ml-auto hidden gap-7 md:flex">
           {links.map((link) => (
-            <a key={link.href} href={link.href} className="text-[15px] text-ink-2 transition-colors hover:text-ink">
+            <ScrollLink key={link.href} href={link.href} className="text-[15px] text-ink-2 transition-colors hover:text-ink">
               {link.label}
-            </a>
+            </ScrollLink>
           ))}
         </nav>
-        <a
+        <ScrollLink
           href="/#pricing"
           className="ml-auto inline-flex items-center gap-2 rounded-full bg-ink px-3.5 py-2 text-sm font-semibold whitespace-nowrap text-white transition-colors hover:bg-[#23252e] md:ml-0"
         >
           <span className="size-[7px] rounded-full bg-[#34c759] shadow-[0_0_0_3px_rgb(52_199_89/0.25)]" />
           Coming soon to iPhone
-        </a>
+        </ScrollLink>
       </Container>
     </header>
   );
