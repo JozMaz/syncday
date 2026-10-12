@@ -1,6 +1,6 @@
 import { boolean, index, integer, pgTable, text } from 'drizzle-orm/pg-core';
 import type { ColorKey, HabitKind, HabitUnit } from '@syncday/core';
-import { syncColumns } from './columns';
+import { pushedColumns } from './columns';
 import { groups } from './groups';
 import { users } from './users';
 
@@ -35,7 +35,7 @@ export const habits = pgTable(
     isArchived: boolean('is_archived').notNull().default(false),
     assigneeId: text('assignee_id'),
     ...shared(),
-    ...syncColumns,
+    ...pushedColumns,
   },
   (table) => [
     index('habits_user_updated_idx').on(table.userId, table.updatedAt),
@@ -53,7 +53,7 @@ export const habitLogs = pgTable(
     amount: integer('amount').notNull(),
     minute: integer('minute').notNull(),
     ...shared(),
-    ...syncColumns,
+    ...pushedColumns,
   },
   (table) => [
     index('habit_logs_user_updated_idx').on(table.userId, table.updatedAt),
@@ -73,7 +73,7 @@ export const focusSessions = pgTable(
     date: text('date').notNull(),
     startedAt: text('started_at').notNull(),
     minutes: integer('minutes').notNull(),
-    ...syncColumns,
+    ...pushedColumns,
   },
   (table) => [index('focus_sessions_user_updated_idx').on(table.userId, table.updatedAt)],
 );

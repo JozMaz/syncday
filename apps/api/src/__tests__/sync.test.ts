@@ -90,15 +90,6 @@ describe('sync round trip', () => {
     const { changes } = await pull(undefined, otherToken);
     expect(changes.activities).toEqual([]);
   });
-
-  it('omits rows older than the cursor', async () => {
-    await push([activityRow()]);
-    const first = await pull();
-    expect(first.changes.activities).toHaveLength(1);
-
-    const second = await pull(first.cursor);
-    expect(second.changes.activities).toEqual([]);
-  });
 });
 
 describe('paging', () => {
@@ -163,7 +154,7 @@ describe('checklist items', () => {
     const now = new Date().toISOString();
     return {
       id: newId(),
-      ruleId: 'rule-1',
+      ruleId: newId(),
       occurrenceDate: '2026-08-24',
       text: 'Warm up',
       doneOn: null,

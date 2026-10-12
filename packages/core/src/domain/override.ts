@@ -1,7 +1,9 @@
 import type { Id, Priority, SyncMeta } from './common';
 import type { DurationMinutes, LocalDate, Minutes } from '../time';
 
-export type OverrideStatus = 'modified' | 'cancelled';
+export const OVERRIDE_STATUSES = ['modified', 'cancelled'] as const;
+
+export type OverrideStatus = (typeof OVERRIDE_STATUSES)[number];
 
 /**
  * `occurrenceDate` always refers to the rule's original anchor date. Moving an

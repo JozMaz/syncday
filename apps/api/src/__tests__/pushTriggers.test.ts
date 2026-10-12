@@ -36,11 +36,11 @@ interface Actor {
   device: string;
 }
 
-async function makeActor(firstName: string): Promise<Actor> {
+async function makeActor(firstName: string, plan: 'free' | 'pro' = 'free'): Promise<Actor> {
   const id = newId();
   const email = `${id}@example.com`;
   const device = (id + newId()).replace(/-/g, '').slice(0, 64);
-  await db.insert(users).values({ id, email, firstName, emailVerified: true });
+  await db.insert(users).values({ id, email, firstName, emailVerified: true, plan });
   await db.insert(pushTokens).values({ id: newId(), userId: id, token: device, platform: 'ios' });
   const token = await signAccessToken('test-secret', { sub: id, plan: 'free' });
   return { id, email, device, token };
@@ -98,7 +98,7 @@ function ruleRow(overrides: Record<string, unknown> = {}) {
   const now = new Date().toISOString();
   return {
     id: newId(),
-    activityId: 'activity-1',
+    activityId: newId(),
     title: 'Standup',
     notes: null,
     startMinute: 540,
@@ -131,7 +131,7 @@ let member: Actor;
 beforeAll(async () => {
   const { privateKey } = await generateKeyPair('ES256', { extractable: true });
   env.APNS_KEY = await exportPKCS8(privateKey);
-  owner = await makeActor('Owner');
+  owner = await makeActor('Owner', 'pro');
   member = await makeActor('Member');
 });
 

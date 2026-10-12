@@ -1,4 +1,5 @@
 import {
+  addDays,
   busyFor,
   eachDate,
   expandRules,
@@ -19,17 +20,38 @@ import { badRequest, forbidden } from '../lib/errors';
 import { requireMember } from '../lib/groupGuards';
 import { requireGroupPro } from '../lib/groupPro';
 
-async function scheduleOf(db: Database, where: SQL | undefined) {
-  const rows = await db.select().from(scheduleRules).where(and(where, isNull(scheduleRules.deletedAt)));
+/**
+ * A schedule and the overrides that belong with it. Overrides are matched by
+ * scope as well as rule, so one stored under the wrong owner or group can
+ * never reshape someone else's day.
+ */
+async function scheduleOf(db: Database, rulesWhere: SQL | undefined, overridesWhere: SQL | undefined) {
+  const rows = await db.select().from(scheduleRules).where(and(rulesWhere, isNull(scheduleRules.deletedAt)));
   const ids = rows.map((rule) => rule.id);
   const overrides = ids.length
     ? await db
         .select()
         .from(occurrenceOverrides)
-        .where(and(inArray(occurrenceOverrides.ruleId, ids), isNull(occurrenceOverrides.deletedAt)))
+        .where(
+          and(
+            overridesWhere,
+            inArray(occurrenceOverrides.ruleId, ids),
+            isNull(occurrenceOverrides.deletedAt),
+          ),
+        )
     : [];
   return { rows, rules: rows.map(asRule), overrides: overrides.map(asOverride) };
 }
+
+const groupSchedule = (db: Database, groupId: string) =>
+  scheduleOf(db, eq(scheduleRules.groupId, groupId), eq(occurrenceOverrides.groupId, groupId));
+
+const personalSchedule = (db: Database, userId: string) =>
+  scheduleOf(
+    db,
+    and(eq(scheduleRules.userId, userId), isNull(scheduleRules.groupId)),
+    and(eq(occurrenceOverrides.userId, userId), isNull(occurrenceOverrides.groupId)),
+  );
 
 function dayOf(schedule: Awaited<ReturnType<typeof scheduleOf>>, date: LocalDate) {
   return segmentsForDay(expandRules(schedule.rules, schedule.overrides, { from: date, to: date }), date);
@@ -59,16 +81,11 @@ export const teamRoutes = new Hono<AppBindings>()
 
     const day = date as LocalDate;
     const members = await activeMembers(db, groupId);
-    const groupSegments = dayOf(await scheduleOf(db, eq(scheduleRules.groupId, groupId)), day);
+    const groupSegments = dayOf(await groupSchedule(db, groupId), day);
 
     const result = await Promise.all(
       members.map(async ({ userId, shareBusy }) => {
-        const own = shareBusy
-          ? dayOf(
-              await scheduleOf(db, and(eq(scheduleRules.userId, userId), isNull(scheduleRules.groupId))),
-              day,
-            )
-          : [];
+        const own = shareBusy ? dayOf(await personalSchedule(db, userId), day) : [];
         return { userId, shareBusy, busy: busyFor(userId, groupSegments, own) };
       }),
     );
@@ -81,6 +98,7 @@ export const teamRoutes = new Hono<AppBindings>()
     const from = c.req.query('from');
     const to = c.req.query('to');
     if (!isLocalDate(from) || !isLocalDate(to) || from > to) throw badRequest('from and to must be dates');
+    if (addDays(from, 366) < to) throw badRequest('range must not exceed one year');
 
     const db = createDb(c.env.DATABASE_URL);
     const groupId = c.req.param('id');
@@ -91,7 +109,7 @@ export const teamRoutes = new Hono<AppBindings>()
     const members = await activeMembers(db, groupId);
     const today = todayIn('UTC');
     const until = (to < today ? to : today) as LocalDate;
-    const shared = await scheduleOf(db, eq(scheduleRules.groupId, groupId));
+    const shared = await groupSchedule(db, groupId);
     const occurrences =
       from <= until
         ? expandRules(shared.rules, shared.overrides, { from: from as LocalDate, to: until })

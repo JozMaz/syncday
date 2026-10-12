@@ -1,16 +1,18 @@
 import type { Id, Priority, SyncMeta } from './common';
 import type { DurationMinutes, LocalDate, Minutes } from '../time';
 
-export type Frequency = 'none' | 'daily' | 'weekly' | 'monthly';
+export const FREQUENCIES = ['none', 'daily', 'weekly', 'monthly'] as const;
 
-export const FREQUENCIES: readonly Frequency[] = ['none', 'daily', 'weekly', 'monthly'];
+export type Frequency = (typeof FREQUENCIES)[number];
 
 /**
  * Where an event's note and checklist live. `series` keeps one copy on the event
  * so every repeat shows it; `day` gives each occurrence its own. Meaningless for
  * a one-off, which has a single day either way.
  */
-export type DetailScope = 'series' | 'day';
+export const DETAIL_SCOPES = ['series', 'day'] as const;
+
+export type DetailScope = (typeof DETAIL_SCOPES)[number];
 
 /**
  * A one-off event is a rule with `freq: 'none'` — one model, one code path,

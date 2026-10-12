@@ -11,7 +11,7 @@ import type {
   ThemeId,
   ThemeMode,
 } from '@syncday/core';
-import { syncColumns } from './columns';
+import { pushedColumns } from './columns';
 import { groups } from './groups';
 import { users } from './users';
 
@@ -42,7 +42,7 @@ export const activities = pgTable(
     sortOrder: integer('sort_order').notNull().default(0),
     isArchived: boolean('is_archived').notNull().default(false),
     ...shared(),
-    ...syncColumns,
+    ...pushedColumns,
   },
   (table) => [
     index('activities_user_updated_idx').on(table.userId, table.updatedAt),
@@ -70,7 +70,7 @@ export const scheduleRules = pgTable(
     priority: text('priority').$type<Priority>().notNull().default('none'),
     assigneeId: text('assignee_id'),
     ...shared(),
-    ...syncColumns,
+    ...pushedColumns,
   },
   (table) => [
     index('rules_user_updated_idx').on(table.userId, table.updatedAt),
@@ -93,7 +93,7 @@ export const occurrenceOverrides = pgTable(
     notes: text('notes'),
     priority: text('priority').$type<Priority>(),
     ...shared(),
-    ...syncColumns,
+    ...pushedColumns,
   },
   (table) => [
     uniqueIndex('overrides_occurrence_idx').on(table.ruleId, table.occurrenceDate),
@@ -111,7 +111,7 @@ export const reminders = pgTable(
     anchor: text('anchor').$type<ReminderAnchor>().notNull().default('start'),
     offsetMin: integer('offset_min').notNull(),
     enabled: boolean('enabled').notNull().default(true),
-    ...syncColumns,
+    ...pushedColumns,
   },
   (table) => [index('reminders_user_updated_idx').on(table.userId, table.updatedAt)],
 );
@@ -125,7 +125,7 @@ export const occurrenceMarks = pgTable(
     ruleId: text('rule_id').notNull(),
     occurrenceDate: text('occurrence_date').notNull(),
     outcome: text('outcome').$type<MarkOutcome>().notNull(),
-    ...syncColumns,
+    ...pushedColumns,
   },
   (table) => [
     index('marks_occurrence_idx').on(table.ruleId, table.occurrenceDate),
@@ -144,7 +144,7 @@ export const checklistItems = pgTable(
     doneOn: text('done_on'),
     sortOrder: integer('sort_order').notNull().default(0),
     ...shared(),
-    ...syncColumns,
+    ...pushedColumns,
   },
   (table) => [
     index('checklist_scope_idx').on(table.ruleId, table.occurrenceDate),
@@ -169,7 +169,7 @@ export const userSettings = pgTable('user_settings', {
   briefingMinute: integer('briefing_minute'),
   reviewMinute: integer('review_minute'),
   themeId: text('theme_id').$type<ThemeId>().notNull().default('default'),
-  ...syncColumns,
+  ...pushedColumns,
 });
 
 /** Going / maybe / no, one row per member per occurrence of a group event. */
@@ -182,7 +182,7 @@ export const eventResponses = pgTable(
     occurrenceDate: text('occurrence_date').notNull(),
     answer: text('answer').$type<RsvpAnswer>().notNull(),
     ...shared(),
-    ...syncColumns,
+    ...pushedColumns,
   },
   (table) => [
     index('responses_occurrence_idx').on(table.ruleId, table.occurrenceDate),
@@ -199,7 +199,7 @@ export const groupNotes = pgTable(
     userId: owner(),
     text: text('text').notNull(),
     ...shared(),
-    ...syncColumns,
+    ...pushedColumns,
   },
   (table) => [
     index('notes_group_updated_idx').on(table.groupId, table.updatedAt),
