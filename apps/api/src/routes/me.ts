@@ -97,7 +97,7 @@ export const meRoutes = new Hono<AppBindings>()
     const db = createDb(c.env.DATABASE_URL);
     const [updated] = await db
       .update(userSettings)
-      .set({ ...body.data, updatedAt: new Date() } as never)
+      .set({ ...body.data, updatedAt: new Date(), clientUpdatedAt: new Date() } as never)
       .where(eq(userSettings.userId, c.get('user').id))
       .returning();
 

@@ -5,7 +5,9 @@ import type { LocalDate, Minutes } from '../time';
  * `water` and `counter` add up towards a target; `check` is a single tick a day.
  * Water is its own kind only so it can carry its own wording and glass sizes.
  */
-export type HabitKind = 'water' | 'counter' | 'check';
+export const HABIT_KINDS = ['water', 'counter', 'check'] as const;
+
+export type HabitKind = (typeof HABIT_KINDS)[number];
 
 export const HABIT_UNITS = ['ml', 'steps', 'min', 'pages', 'times'] as const;
 

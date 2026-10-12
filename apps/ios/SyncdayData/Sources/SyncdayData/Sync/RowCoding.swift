@@ -1,6 +1,7 @@
 import SyncdayCore
 import Foundation
 import GRDB
+import os
 
 /// A pending row on its way to the server, with what is needed to mark it synced
 /// afterwards only if it was not edited again while the request was in flight.
@@ -22,9 +23,43 @@ enum RowCoding {
         }
     }
 
-    static func decode<T: Decodable>(_ type: T.Type, _ json: Any?) throws -> [T] {
-        guard let json, JSONSerialization.isValidJSONObject(json) else { return [] }
-        return try JSONDecoder().decode([T].self, from: JSONSerialization.data(withJSONObject: json))
+    /// Decodes pulled rows one at a time, so a row this build cannot read is
+    /// skipped instead of stopping sync for everything else. The log names the
+    /// table and the field, never what the row holds.
+    static func decode<T: Decodable>(_ type: T.Type, _ json: Any?, table: String) -> [T] {
+        guard let rows = json as? [Any] else { return [] }
+        let decoder = JSONDecoder()
+        return rows.compactMap { row in
+            guard JSONSerialization.isValidJSONObject(row) else {
+                skip(table, "not a row")
+                return nil
+            }
+            do {
+                return try decoder.decode(T.self, from: JSONSerialization.data(withJSONObject: row))
+            } catch {
+                skip(table, reason(error))
+                return nil
+            }
+        }
+    }
+
+    private static let log = Logger(subsystem: "com.josh.Syncday", category: "sync")
+
+    private static func skip(_ table: String, _ reason: String) {
+        log.error("Skipped an unreadable \(table, privacy: .public) row: \(reason, privacy: .public)")
+    }
+
+    private static func reason(_ error: any Error) -> String {
+        let path = { (keys: [any CodingKey]) in keys.map(\.stringValue).joined(separator: ".") }
+        switch error {
+        case DecodingError.keyNotFound(let key, let context):
+            return "missing \(path(context.codingPath + [key]))"
+        case DecodingError.typeMismatch(_, let context), DecodingError.valueNotFound(_, let context),
+             DecodingError.dataCorrupted(let context):
+            return "bad \(path(context.codingPath))"
+        default:
+            return "not a row"
+        }
     }
 }
 

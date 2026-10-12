@@ -1,6 +1,8 @@
 import type { Id, SyncMeta } from './common';
 
-export type ReminderAnchor = 'start' | 'end';
+export const REMINDER_ANCHORS = ['start', 'end'] as const;
+
+export type ReminderAnchor = (typeof REMINDER_ANCHORS)[number];
 
 export interface Reminder extends SyncMeta {
   id: Id;

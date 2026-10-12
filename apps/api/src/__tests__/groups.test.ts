@@ -87,7 +87,7 @@ function ruleRow(overrides: Record<string, unknown> = {}) {
   const now = new Date().toISOString();
   return {
     id: newId(),
-    activityId: 'activity-1',
+    activityId: newId(),
     title: 'Standup',
     notes: null,
     startMinute: 540,
@@ -767,7 +767,7 @@ describe('club answers and announcements', () => {
   const stamp = () => ({ createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(), deletedAt: null });
 
   async function club() {
-    const coach = await makeActor('Coach');
+    const coach = await makeActor('Coach', 'pro');
     const player = await makeActor('Player');
     const group = await createGroup(coach, 'Tuesday football');
     await patch(`/v1/groups/${group.id}`, coach, { eventPolicy: 'owner' });
@@ -781,7 +781,7 @@ describe('club answers and announcements', () => {
 
   it('lets any member answer, but nobody outside the group', async () => {
     const { player, group } = await club();
-    const answer = { id: newId(), ruleId: 'r', occurrenceDate: '2026-10-01', answer: 'going', groupId: group.id, ...stamp() };
+    const answer = { id: newId(), ruleId: newId(), occurrenceDate: '2026-10-01', answer: 'going', groupId: group.id, ...stamp() };
     expect(await rejected(await post('/v1/sync/push', player, { changes: { eventResponses: [answer] } }))).toEqual({});
 
     const outsider = await makeActor('Outsider');

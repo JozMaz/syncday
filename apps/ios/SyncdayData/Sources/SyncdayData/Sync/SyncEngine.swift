@@ -115,11 +115,24 @@ public actor SyncEngine {
     }
 
     private func send(_ batch: [OutgoingRow]) async throws -> [String: Set<Id>] {
-        let changes = Dictionary(grouping: batch, by: \.table).mapValues { $0.map(\.json) }
-        let body = try JSONSerialization.data(withJSONObject: ["changes": changes])
+        let byTable = Dictionary(grouping: batch, by: \.table)
+        let body = try JSONSerialization.data(withJSONObject: ["changes": byTable.mapValues { $0.map(\.json) }])
         let data = try await api.sendData(.post, "/v1/sync/push", json: body)
         let result = try JSONDecoder().decode(PushResult.self, from: data)
-        return result.rejected.mapValues(Set.init)
+        return Self.refusals(result.rejected, sent: byTable.mapValues { Set($0.map(\.id)) })
+    }
+
+    /// The only table names that ever reach SQL from a server reply.
+    static let syncedTables = Set(SyncTables.synced.map { $0.databaseTableName })
+
+    /// A refusal counts only for a row this batch sent, in a table the app
+    /// syncs: the name goes into SQL, and a confused reply must delete nothing else.
+    static func refusals(_ rejected: [String: [Id]], sent: [String: Set<Id>]) -> [String: Set<Id>] {
+        rejected.reduce(into: [:]) { result, entry in
+            guard syncedTables.contains(entry.key), let ids = sent[entry.key] else { return }
+            let refused = ids.intersection(entry.value)
+            if !refused.isEmpty { result[entry.key] = refused }
+        }
     }
 
     private func pull() async throws -> Int {
@@ -149,7 +162,7 @@ public actor SyncEngine {
     private static func apply<T: PersistableRecord & SyncRow & Decodable>(
         _ type: T.Type, _ json: Any?, tracked: Bool, _ db: Database
     ) throws -> Int {
-        try RowMerge.apply(RowCoding.decode(T.self, json), tracked: tracked, db)
+        try RowMerge.apply(RowCoding.decode(T.self, json, table: T.databaseTableName), tracked: tracked, db)
     }
 }
 

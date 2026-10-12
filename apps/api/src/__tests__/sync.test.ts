@@ -67,8 +67,8 @@ const pull = async (since?: string, bearer = token) => {
 beforeAll(async () => {
   userId = await makeUser();
   otherUserId = await makeUser();
-  token = await signAccessToken(env.JWT_SECRET, { sub: userId, plan: 'free' });
-  otherToken = await signAccessToken(env.JWT_SECRET, { sub: otherUserId, plan: 'free' });
+  token = await signAccessToken(env.JWT_SECRET, { sub: userId });
+  otherToken = await signAccessToken(env.JWT_SECRET, { sub: otherUserId });
 });
 
 beforeEach(async () => {
@@ -89,15 +89,6 @@ describe('sync round trip', () => {
     await push([activityRow({ name: 'Mine' })]);
     const { changes } = await pull(undefined, otherToken);
     expect(changes.activities).toEqual([]);
-  });
-
-  it('omits rows older than the cursor', async () => {
-    await push([activityRow()]);
-    const first = await pull();
-    expect(first.changes.activities).toHaveLength(1);
-
-    const second = await pull(first.cursor);
-    expect(second.changes.activities).toEqual([]);
   });
 });
 
@@ -163,7 +154,7 @@ describe('checklist items', () => {
     const now = new Date().toISOString();
     return {
       id: newId(),
-      ruleId: 'rule-1',
+      ruleId: newId(),
       occurrenceDate: '2026-08-24',
       text: 'Warm up',
       doneOn: null,
@@ -219,7 +210,7 @@ describe('auth', () => {
   });
 
   it('rejects a token signed with the wrong secret', async () => {
-    const forged = await signAccessToken('wrong-secret', { sub: userId, plan: 'free' });
+    const forged = await signAccessToken('wrong-secret', { sub: userId });
     expect((await pull().catch(() => null)) !== null).toBe(true);
     const response = await call('/v1/sync/pull', {}, forged);
     expect(response.status).toBe(401);

@@ -44,7 +44,7 @@ export async function deleteAccount(db: Database, userId: string, avatars?: R2Bu
   for (const table of Object.values(SHARED_TABLES)) {
     await db
       .update(table)
-      .set(tombstone)
+      .set({ ...tombstone, clientUpdatedAt: now })
       .where(and(eq(table.userId, userId), isNotNull(table.groupId), isNull(table.deletedAt)));
     await db.delete(table).where(and(eq(table.userId, userId), isNull(table.groupId)));
   }

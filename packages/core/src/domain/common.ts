@@ -50,7 +50,9 @@ export const ACCENT_KEYS = [
 
 export type AccentKey = (typeof ACCENT_KEYS)[number];
 
-export type ThemeMode = 'system' | 'light' | 'dark';
+export const THEME_MODES = ['system', 'light', 'dark'] as const;
+
+export type ThemeMode = (typeof THEME_MODES)[number];
 
 /** Full-app looks beyond the accent. `default` is the free one. */
 export const THEME_IDS = ['default', 'midnight', 'paper', 'forest', 'rose'] as const;

@@ -183,6 +183,13 @@
       "when": 1791805961039,
       "tag": "0025_guarded_group_writes",
       "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1791807641765,
+      "tag": "0026_sync_hardening",
+      "breakpoints": true
     }
   ]
 }

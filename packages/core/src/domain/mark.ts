@@ -2,7 +2,9 @@ import type { Id, SyncMeta } from './common';
 import { overrideKey } from './override';
 import type { LocalDate } from '../time';
 
-export type MarkOutcome = 'done' | 'skipped';
+export const MARK_OUTCOMES = ['done', 'skipped'] as const;
+
+export type MarkOutcome = (typeof MARK_OUTCOMES)[number];
 
 /**
  * How one occurrence went, for the account that marked it. Private rather than
