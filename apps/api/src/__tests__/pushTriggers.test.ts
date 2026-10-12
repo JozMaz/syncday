@@ -266,6 +266,18 @@ describe('invitations', () => {
     ]);
   });
 
+  it('push about the same group only once a day, however often it is resent', async () => {
+    const created = await post('/v1/groups', owner, { name: 'Book club' });
+    const { group } = (await created.json()) as { group: { id: string } };
+    const resend = () => post(`/v1/groups/${group.id}/invites`, owner, { email: member.email });
+
+    await Promise.all([resend(), resend(), resend()]);
+    await resend();
+    await drain();
+
+    expect(sent.filter((push) => push.data?.type === 'invite')).toHaveLength(1);
+  });
+
   it('tell the owner when someone joins', async () => {
     const created = await post('/v1/groups', owner, { name: 'Family' });
     const { group } = (await created.json()) as { group: { id: string } };

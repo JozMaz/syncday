@@ -1,4 +1,13 @@
-import { boolean, index, integer, pgTable, text, timestamp, uniqueIndex } from 'drizzle-orm/pg-core';
+import {
+  boolean,
+  index,
+  integer,
+  pgTable,
+  primaryKey,
+  text,
+  timestamp,
+  uniqueIndex,
+} from 'drizzle-orm/pg-core';
 import type { EventPolicy, GroupRole, InviteStatus } from '@syncday/core';
 import { syncColumns } from './columns';
 import { users } from './users';
@@ -67,9 +76,25 @@ export const groupInvites = pgTable(
   },
   (table) => [
     uniqueIndex('group_invites_token_idx').on(table.tokenHash),
-    index('group_invites_email_idx').on(table.email),
+    index('group_invites_email_idx').on(table.email, table.createdAt),
+    index('group_invites_sender_idx').on(table.invitedBy, table.createdAt),
     index('group_invites_group_idx').on(table.groupId),
   ],
+);
+
+/** When someone was last pushed about an invitation to a group, so a resend cannot buzz them again. */
+export const invitePushes = pgTable(
+  'invite_pushes',
+  {
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    groupId: text('group_id')
+      .notNull()
+      .references(() => groups.id, { onDelete: 'cascade' }),
+    pushedAt: timestamp('pushed_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [primaryKey({ columns: [table.userId, table.groupId] })],
 );
 
 export type GroupRow = typeof groups.$inferSelect;

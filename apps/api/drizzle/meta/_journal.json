@@ -169,6 +169,20 @@
       "when": 1790937810437,
       "tag": "0023_account_deletion",
       "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1791805955946,
+      "tag": "0024_invite_quotas",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1791805961039,
+      "tag": "0025_guarded_group_writes",
+      "breakpoints": true
     }
   ]
 }
