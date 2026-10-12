@@ -1,9 +1,10 @@
-import { inviteExpiry, inviteLink, isEmail, newId, normaliseEmail } from '@syncday/core';
+import { inviteExpiry, isEmail, newId, normaliseEmail } from '@syncday/core';
 import { and, eq, isNull, sql } from 'drizzle-orm';
 import { Hono } from 'hono';
 import { z } from 'zod';
 import { requireAuth } from '../auth/middleware';
 import { createOpaqueToken, sha256Hex } from '../auth/tokens';
+import { appLink } from '../http/links';
 import { createDb } from '../db/client';
 import { groupInvites, groupMembers, groups, users } from '../db/schema';
 import { inBackground } from '../lib/background';
@@ -205,7 +206,7 @@ export const groupRoutes = new Hono<AppBindings>()
 
     const [inviter] = await db.select().from(users).where(eq(users.id, userId)).limit(1);
     const inviterName = inviter ? fullNameOf(inviter) : null;
-    const link = inviteLink(token, c.env.INVITE_LINK_SCHEME ?? 'syncday');
+    const link = appLink(new URL(c.req.url).origin, 'invite', token);
 
     inBackground(
       c,

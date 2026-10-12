@@ -34,13 +34,6 @@ extension GroupInvite {
     }
 }
 
-/// The link a share sheet sends. A custom scheme rather than a web URL because
-/// the app has no domain yet; swapping in a universal link later only changes
-/// this one function.
-public func inviteLink(_ token: String, scheme: String = "syncday") -> String {
-    "\(scheme)://invite/\(token)"
-}
-
 public func inviteMessage(_ groupName: String, _ link: String, from: String?) -> String {
     let who = from.map { $0.isEmpty ? "You are invited" : "\($0) invited you" } ?? "You are invited"
     return "\(who) to the \"\(groupName)\" schedule on Syncday.\n\n\(link)"

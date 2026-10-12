@@ -95,7 +95,7 @@ describe('free Pro from the admin', () => {
 describe('last seen', () => {
   it('is stamped by a pull', async () => {
     const person = await makeUser();
-    const token = await signAccessToken(env.JWT_SECRET, { sub: person.id, plan: 'free' });
+    const token = await signAccessToken(env.JWT_SECRET, { sub: person.id });
     await app.request('/v1/sync/pull', { headers: { Authorization: `Bearer ${token}` } }, env);
     const [row] = await db.select({ seen: users.lastSeenAt }).from(users).where(eq(users.id, person.id));
     expect(row?.seen).toBeInstanceOf(Date);

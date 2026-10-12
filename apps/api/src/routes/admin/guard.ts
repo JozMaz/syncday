@@ -6,7 +6,6 @@ import { users } from '../../db/schema';
 import { accessEmail } from '../../lib/cloudflareAccess';
 import type { AppBindings, Env } from '../../lib/env';
 import { forbidden } from '../../lib/errors';
-import { effectivePlan } from '../../lib/planSync';
 
 const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1']);
 
@@ -59,6 +58,6 @@ export const requireAdmin: MiddlewareHandler<AppBindings> = async (c, next) => {
     .limit(1);
   if (!admin) throw forbidden('Admins only');
 
-  c.set('user', { id: admin.id, plan: effectivePlan(admin) });
+  c.set('user', { id: admin.id });
   await next();
 };

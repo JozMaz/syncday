@@ -21,8 +21,6 @@ export interface Env {
   RESEND_API_KEY?: string;
   /** Sender address; must be on a domain verified in Resend. */
   INVITE_FROM_EMAIL?: string;
-  /** Superseded by universal links; still read by the group invite route. */
-  INVITE_LINK_SCHEME?: string;
   /** The Authorization header RevenueCat sends with each webhook. */
   REVENUECAT_WEBHOOK_AUTH?: string;
   /** Secret API key, used to read a subscriber's entitlements back. */

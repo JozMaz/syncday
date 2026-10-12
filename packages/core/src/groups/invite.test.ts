@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
   inviteExpiry,
-  inviteLink,
   inviteMessage,
   isEmail,
   isInviteUsable,
@@ -70,12 +69,6 @@ describe('inviteExpiry', () => {
   it('lands two weeks out', () => {
     const from = new Date('2026-08-25T10:00:00.000Z');
     expect(inviteExpiry(from).toISOString()).toBe('2026-09-08T10:00:00.000Z');
-  });
-});
-
-describe('inviteLink', () => {
-  it('builds a deep link the app can open', () => {
-    expect(inviteLink('abc123')).toBe('syncday://invite/abc123');
   });
 });
 

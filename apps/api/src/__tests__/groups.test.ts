@@ -37,7 +37,7 @@ async function makeActor(firstName: string, plan: 'free' | 'pro' = 'free'): Prom
   // Signed in through a provider, which is what vouches for the address. The
   // token always says free, so a pro account proves the plan is read from the row.
   await db.insert(users).values({ id, email, firstName, emailVerified: true, plan });
-  return { id, email, token: await signAccessToken(env.JWT_SECRET, { sub: id, plan: 'free' }) };
+  return { id, email, token: await signAccessToken(env.JWT_SECRET, { sub: id }) };
 }
 
 const call = (path: string, actor: Actor, init: RequestInit = {}) =>
@@ -80,8 +80,8 @@ async function invite(owner: Actor, groupId: string, email: string, role?: strin
   };
 }
 
-/** Token is the tail of `syncday://invite/<token>`. */
-const tokenFrom = (link: string) => link.split('/').pop()!;
+/** The token is the fragment of `https://<host>/l/invite#<token>`. */
+const tokenFrom = (link: string) => link.split('#').pop()!;
 
 function ruleRow(overrides: Record<string, unknown> = {}) {
   const now = new Date().toISOString();
@@ -169,7 +169,7 @@ describe('invitations', () => {
     const group = await createGroup(owner);
     const result = await invite(owner, group.id, member.email);
 
-    expect(result.link).toMatch(/^syncday:\/\/invite\//);
+    expect(result.link).toMatch(/^https?:\/\/[^/]+\/l\/invite#/);
     // Nothing is sent without a mail key configured; the link is the delivery.
     expect(result.emailed).toBe(false);
   });

@@ -88,7 +88,7 @@ async function sharedGroup(name = 'Family') {
   const { group } = (await created.json()) as { group: { id: string } };
   const invited = await post(`/v1/groups/${group.id}/invites`, owner, { email: member.email });
   const { link } = (await invited.json()) as { link: string };
-  await post('/v1/invites/accept', member, { token: link.split('/').pop() });
+  await post('/v1/invites/accept', member, { token: link.split('#').pop() });
   await drain();
   sent = [];
   return group.id;
@@ -286,7 +286,7 @@ describe('invitations', () => {
     await drain();
     sent = [];
 
-    await post('/v1/invites/accept', member, { token: link.split('/').pop() });
+    await post('/v1/invites/accept', member, { token: link.split('#').pop() });
     await drain();
 
     expect(sent).toEqual([

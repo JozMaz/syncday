@@ -55,12 +55,6 @@ struct InviteExpiryTests {
     }
 }
 
-struct InviteLinkTests {
-    @Test func buildsADeepLinkTheAppCanOpen() {
-        #expect(inviteLink("abc123") == "syncday://invite/abc123")
-    }
-}
-
 struct InviteMessageTests {
     @Test func namesWhoIsInvitingWhenItKnows() {
         let text = inviteMessage("Family", "syncday://invite/x", from: "Josh")

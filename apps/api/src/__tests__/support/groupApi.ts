@@ -24,7 +24,7 @@ export async function makeActor(firstName: string, plan: 'free' | 'pro' = 'free'
   const id = newId();
   const email = `${id}@example.com`;
   await db.insert(users).values({ id, email, firstName, emailVerified: true, plan });
-  return { id, email, token: await signAccessToken(env.JWT_SECRET, { sub: id, plan: 'free' }) };
+  return { id, email, token: await signAccessToken(env.JWT_SECRET, { sub: id }) };
 }
 
 export const call = (path: string, actor: Actor, init: RequestInit = {}) =>
@@ -50,7 +50,7 @@ export async function invite(owner: Actor, groupId: string, email: string) {
   return { status: response.status, ...((await response.json()) as { invite: { id: string }; link: string; error?: string }) };
 }
 
-export const tokenFrom = (link: string) => link.split('/').pop()!;
+export const tokenFrom = (link: string) => link.split('#').pop()!;
 
 export async function inviteStatus(id: string) {
   const [row] = await db.select({ status: groupInvites.status }).from(groupInvites).where(eq(groupInvites.id, id));
