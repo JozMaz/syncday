@@ -34,3 +34,4 @@ xcuserdata/
 DerivedData/
 .build/
 .swiftpm/
+.claude/
