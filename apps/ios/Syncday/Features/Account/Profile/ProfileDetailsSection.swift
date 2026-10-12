@@ -12,7 +12,11 @@ struct ProfileDetailsSection: View {
 
     var body: some View {
         Section {
-            LabeledContent("Email", value: account.email ?? "—")
+            NavigationLink {
+                ChangeEmailScreen()
+            } label: {
+                LabeledContent("Email", value: account.email ?? "—")
+            }
             if account.emailVerified {
                 LabeledContent("Email status", value: String(localized: "Confirmed"))
             } else {

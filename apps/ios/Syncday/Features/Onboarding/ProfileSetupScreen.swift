@@ -26,6 +26,9 @@ struct ProfileSetupScreen: View {
                         .foregroundStyle(theme.textSecondary)
                 }
                 .multilineTextAlignment(.center)
+                if let account = session.account, let email = account.email, !account.emailVerified {
+                    EmailSentNote(email: email)
+                }
                 AvatarPicker(
                     initials: initials(preview), colour: profileColour(preview),
                     imageURL: avatarURL(session.account?.avatarUrl), hint: "Tap to choose a picture"

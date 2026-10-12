@@ -19,6 +19,7 @@ struct RegisterForm: View {
                 .submitLabel(.next)
                 .onSubmit { focus = .password }
                 .onChange(of: email) { form.edited(.email) }
+            if focus != .email { EmailSuggestionLink(email: $email) }
             PasswordField(label: "Password", text: $password, error: form.errors[.password], isNew: true)
                 .focused($focus, equals: .password)
                 .submitLabel(.next)
@@ -36,6 +37,7 @@ struct RegisterForm: View {
         }
         .animation(.snappy, value: form.errors)
         .animation(.snappy, value: form.message)
+        .animation(.snappy, value: focus)
     }
 
     private func submit() {

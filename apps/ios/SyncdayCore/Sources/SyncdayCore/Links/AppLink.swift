@@ -5,6 +5,7 @@ public enum AppLink: Hashable, Sendable {
     case invite(token: String)
     case resetPassword(token: String)
     case verifyEmail(token: String)
+    case changeEmail(token: String)
 
     public static let customScheme = "syncday"
 
@@ -24,6 +25,7 @@ public enum AppLink: Hashable, Sendable {
             case "invite": self = .invite(token: token)
             case "reset": self = .resetPassword(token: token)
             case "verify": self = .verifyEmail(token: token)
+            case "email": self = .changeEmail(token: token)
             default: return nil
             }
         case Self.customScheme:

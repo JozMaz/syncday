@@ -70,6 +70,25 @@ struct AccountEndpointsTests {
         #expect(account.emailVerified)
     }
 
+    @Test func changingTheAddressSendsItWithTheProofAndConfirmsByToken() async throws {
+        let server = StubServer { request in
+            request.path == "/v1/auth/email/change" ? (200, ["sent": true]) : (200, EndpointFixtures.account())
+        }
+        let endpoints = AccountEndpoints(api: server.api())
+        #expect(try await endpoints.requestEmailChange(to: " New@Example.com ", proof: .password("secret123")))
+        _ = try await endpoints.requestEmailChange(to: "new@example.com", proof: .apple(authorizationCode: "code"))
+        _ = try await endpoints.confirmEmailChange(token: "tok12345")
+
+        let (withPassword, withApple, confirm) = (server.requests[0], server.requests[1], server.requests[2])
+        #expect("\(withPassword.method) \(withPassword.path)" == "POST /v1/auth/email/change")
+        #expect(withPassword.body?["email"] as? String == "new@example.com")
+        #expect(withPassword.body?["password"] as? String == "secret123")
+        #expect(withApple.body?["appleAuthorizationCode"] as? String == "code")
+        #expect(withApple.body?["password"] == nil)
+        #expect("\(confirm.method) \(confirm.path)" == "POST /v1/auth/email/confirm")
+        #expect(confirm.body?["token"] as? String == "tok12345")
+    }
+
     @Test func verifyingNeedsTheAccountItConfirms() async throws {
         let server = StubServer { _ in (200, EndpointFixtures.account()) }
         await #expect(throws: APIError.signedOut) {

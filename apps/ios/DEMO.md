@@ -25,7 +25,7 @@ All are environment variables (or `-KEY value` launch arguments, except `SYNCDAY
 | `SYNCDAY_DEMO_EMPTY` | `activities`, `habits`, `events`, comma-separated: removes them from the sample, for their empty states |
 | `SYNCDAY_DEMO_SCROLL` | `end` starts the Today list scrolled to the bottom and the Activities list at its last group, `habits` scrolls it to the habits strip; `middle` or `end` scrolls the event editor and event detail to the rows tagged with that id; on Settings `middle` scrolls to Appearance and `end` to About, on the profile page `end` to the account actions, on a group `middle` to its people and `end` to its settings, on the new group form `middle` to who can add events and `end` to the invitations, and on the paywall `end` scrolls to the plans |
 | `SYNCDAY_DEMO_ROUTE` | starts short of the app: `auth` (signed out), `profileSetup`, `accountType`, `groupSetup:<type>` or `pro:<type>` (`personal`, `family`, `business`, `group`) |
-| `SYNCDAY_DEMO_PUSH` | `profile` pushes the profile page, `newGroup` or `newGroup:family\|business\|group` the new group form (use with `SYNCDAY_DEMO_TAB=settings`) |
+| `SYNCDAY_DEMO_PUSH` | `profile` pushes the profile page, `changeEmail` the change of email, `newGroup` or `newGroup:family\|business\|group` the new group form (use with `SYNCDAY_DEMO_TAB=settings`) |
 | `SYNCDAY_DEMO_INVITES` | `1` puts an invitation to "Book club" in Settings, answered as if the server took it |
 | `SYNCDAY_DEMO_UNVERIFIED` | `1` leaves the demo account's address unconfirmed |
 | `SYNCDAY_DEMO_PERIOD` | `day`, `week` or `month`: the period Insights opens on |

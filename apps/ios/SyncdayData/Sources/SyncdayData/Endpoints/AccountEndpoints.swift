@@ -68,6 +68,20 @@ public struct AccountEndpoints: Sendable {
         try await api.send(.post, "/v1/auth/verify", body: ["token": token])
     }
 
+    /// Sends a link to the new address; the account keeps its old one until the
+    /// link is opened. False when no mail could go out.
+    public func requestEmailChange(to email: String, proof: IdentityProof) async throws -> Bool {
+        try await api.send(
+            .post, "/v1/auth/email/change", body: EmailChangeBody(email: normaliseEmail(email), proof: proof),
+            as: SentResponse.self
+        ).sent
+    }
+
+    /// Moves the signed-in account to the address the emailed link was sent to.
+    public func confirmEmailChange(token: String) async throws -> Account {
+        try await api.send(.post, "/v1/auth/email/confirm", body: ["token": token])
+    }
+
     /// Always succeeds, whether or not the address has an account behind it.
     public func forgotPassword(email: String) async throws {
         try await api.send(.post, "/v1/auth/password/forgot", body: ["email": normaliseEmail(email)], authenticated: false)
@@ -87,6 +101,19 @@ public func avatarURL(_ url: String?, base: URL = APIClient.productionURL) -> UR
 private struct AvatarBody: Encodable {
     let data: String
     let mimeType: String
+}
+
+private struct EmailChangeBody: Encodable {
+    let email: String
+    let proof: IdentityProof
+
+    private enum CodingKeys: String, CodingKey { case email }
+
+    func encode(to encoder: any Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(email, forKey: .email)
+        try proof.encode(to: encoder)
+    }
 }
 
 private struct SentResponse: Decodable {

@@ -39,7 +39,7 @@ public final class Session {
         await ending { await auth.signOut() }
     }
 
-    public func deleteAccount(_ proof: DeletionProof) async throws {
+    public func deleteAccount(_ proof: IdentityProof) async throws {
         try await ending { try await auth.deleteAccount(proof) }
     }
 

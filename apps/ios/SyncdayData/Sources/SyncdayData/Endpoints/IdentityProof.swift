@@ -1,6 +1,6 @@
-/// What `DELETE /v1/me` asks for: proof, given just now, that the person
-/// holding the phone owns the account.
-public enum DeletionProof: Encodable, Sendable {
+/// What deleting the account or changing its address asks for: proof, given
+/// just now, that the person holding the phone owns the account.
+public enum IdentityProof: Encodable, Sendable {
     case password(String)
     /// A fresh code from running Sign in with Apple again.
     case apple(authorizationCode: String)

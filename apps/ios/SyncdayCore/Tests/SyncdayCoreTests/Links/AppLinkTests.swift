@@ -13,6 +13,7 @@ struct AppLinkTests {
         #expect(link("https://\(host)/l/invite#Ab3_x-9") == .invite(token: "Ab3_x-9"))
         #expect(link("https://\(host)/l/reset#tok12345") == .resetPassword(token: "tok12345"))
         #expect(link("https://\(host)/l/verify#tok12345") == .verifyEmail(token: "tok12345"))
+        #expect(link("https://\(host)/l/email#tok12345") == .changeEmail(token: "tok12345"))
     }
 
     @Test func refusesUniversalLinksFromAnotherHostOrShape() {

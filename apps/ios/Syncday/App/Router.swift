@@ -22,6 +22,7 @@ enum Sheet: Identifiable, Hashable {
     case invite(token: String)
     case resetPassword(token: String)
     case verifyEmail(token: String)
+    case changeEmail(token: String)
 
     var id: Self { self }
 }
@@ -86,6 +87,7 @@ final class Router {
         case .invite(let token): present(.invite(token: token))
         case .resetPassword(let token): present(.resetPassword(token: token))
         case .verifyEmail(let token): present(.verifyEmail(token: token))
+        case .changeEmail(let token): present(.changeEmail(token: token))
         }
     }
 }

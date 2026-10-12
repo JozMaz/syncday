@@ -3,11 +3,12 @@ import SwiftUI
 
 /// The address field every auth form starts with, set up for AutoFill.
 struct EmailField: View {
+    var label: LocalizedStringKey = "Email"
     @Binding var text: String
     let error: String?
 
     var body: some View {
-        LabeledField("Email", text: $text, error: error, prompt: Text(verbatim: "name@example.com"))
+        LabeledField(label, text: $text, error: error, prompt: Text(verbatim: "name@example.com"))
             .textContentType(.username)
             .keyboardType(.emailAddress)
             .textInputAutocapitalization(.never)

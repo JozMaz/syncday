@@ -37,6 +37,7 @@ private struct SheetContent: View {
         case .invite(let token): InviteScreen(token: token)
         case .resetPassword(let token): ResetPasswordScreen(token: token)
         case .verifyEmail(let token): VerifyEmailScreen(token: token)
+        case .changeEmail(let token): ConfirmEmailChangeScreen(token: token)
         }
     }
 }

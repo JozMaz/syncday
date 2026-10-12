@@ -63,7 +63,7 @@ public struct AuthService: Sendable {
 
     /// Irreversible. The server removes the account first; only once it has
     /// does anything of it leave this device, so a refused proof changes nothing.
-    public func deleteAccount(_ proof: DeletionProof) async throws {
+    public func deleteAccount(_ proof: IdentityProof) async throws {
         try await api.send(.delete, "/v1/me", body: proof)
         await endSession()
     }
