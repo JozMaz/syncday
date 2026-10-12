@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "next dev -p 5181",
-    "build": "next build",
+    "build": "next build && node scripts/csp.mjs",
     "typecheck": "next typegen && tsc --noEmit",
     "deploy": "next build && wrangler pages deploy"
   },

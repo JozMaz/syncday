@@ -2,7 +2,11 @@ import type { Metadata } from 'next';
 import { LegalPage } from '@/components/legal/LegalPage';
 import { SupportEmail } from '@/components/SupportEmail';
 
-export const metadata: Metadata = { title: 'Support', description: 'Get help with Syncday.' };
+export const metadata: Metadata = {
+  title: 'Support',
+  description: 'Get help with Syncday.',
+  alternates: { canonical: '/support' },
+};
 
 export default function Support() {
   return (

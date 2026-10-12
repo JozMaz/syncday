@@ -1,7 +1,11 @@
-/** Who runs Syncday and how to reach them, said once and used on every page. */
+/** Who runs Syncday, how to reach them and how the site describes itself, said once. */
 export const site = {
   url: 'https://getsyncday.com',
   name: 'Syncday',
+  tagline: 'Day planner for iPhone',
+  title: 'Syncday — Time-blocking day planner for iPhone',
+  description:
+    'Plan your day in blocks of time and share it with your family, team or club. Syncday is a day planner for iPhone with a shared calendar, habits, a Lock Screen focus timer, widgets and formatted notes.',
   supportEmail: 'support@getsyncday.com',
   operator: {
     name: 'Jozue Mazur',

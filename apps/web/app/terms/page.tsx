@@ -3,7 +3,11 @@ import { LegalPage } from '@/components/legal/LegalPage';
 import { Operator } from '@/components/Operator';
 import { SupportEmail } from '@/components/SupportEmail';
 
-export const metadata: Metadata = { title: 'Terms of Use', description: 'Terms of Use for Syncday.' };
+export const metadata: Metadata = {
+  title: 'Terms of Use',
+  description: 'Terms of Use for Syncday.',
+  alternates: { canonical: '/terms' },
+};
 
 const appleEula = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
 

@@ -7,13 +7,17 @@ import { site } from '@/lib/site';
 import 'lenis/dist/lenis.css';
 import './globals.css';
 
-const description =
-  'Syncday lays your day out in blocks of time and shares the plans that matter with your family, team or club. A day planner for iPhone, with widgets, Lock Screen focus and formatted notes.';
-
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: 'Syncday — Your day, in sync', template: '%s — Syncday' },
-  description,
+  title: { default: site.title, template: `%s — ${site.name}` },
+  description: site.description,
+  applicationName: site.name,
+  category: 'productivity',
+  authors: [{ name: site.operator.name, url: site.url }],
+  creator: site.operator.name,
+  alternates: { canonical: '/' },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large' } },
+  formatDetection: { telephone: false, address: false, email: false },
   icons: {
     icon: [
       { url: '/icon.svg', type: 'image/svg+xml' },
@@ -25,11 +29,12 @@ export const metadata: Metadata = {
     type: 'website',
     url: '/',
     siteName: site.name,
-    title: 'Syncday — Your day, in sync',
-    description: 'A day planner for iPhone. Plan in blocks of time and share it with your family, team or club.',
-    images: [{ url: '/og.png', width: 1200, height: 630 }],
+    locale: 'en_US',
+    title: site.title,
+    description: site.description,
+    images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Syncday: Your day, in sync. A day planner for iPhone.' }],
   },
-  twitter: { card: 'summary_large_image' },
+  twitter: { card: 'summary_large_image', title: site.title, description: site.description, images: ['/og.png'] },
 };
 
 export const viewport: Viewport = { themeColor: '#fbfbfd' };

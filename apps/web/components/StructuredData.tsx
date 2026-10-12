@@ -1,0 +1,48 @@
+import { faqs, plans } from '@/lib/content';
+import { site } from '@/lib/site';
+
+const amount = (price: string) => price.replace(/[^\d]/g, '');
+
+/** What search engines read about the app: the app and its prices, the site, and the questions. */
+export function StructuredData() {
+  const publisher = { '@type': 'Person', name: site.operator.name, url: site.url };
+  const data = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'MobileApplication',
+      name: site.name,
+      url: `${site.url}/`,
+      description: site.description,
+      image: `${site.url}/og.png`,
+      operatingSystem: 'iOS',
+      applicationCategory: 'ProductivityApplication',
+      inLanguage: 'en',
+      author: publisher,
+      publisher,
+      offers: [
+        { '@type': 'Offer', name: 'Free', price: '0', priceCurrency: 'CZK' },
+        { '@type': 'Offer', name: 'Syncday Pro, yearly', price: amount(plans.prices.year.amount), priceCurrency: 'CZK' },
+        { '@type': 'Offer', name: 'Syncday Pro, monthly', price: amount(plans.prices.month.amount), priceCurrency: 'CZK' },
+      ],
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: site.name,
+      url: `${site.url}/`,
+      publisher,
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+      })),
+    },
+  ];
+  return (
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }} />
+  );
+}

@@ -3,7 +3,11 @@ import { LegalPage, Summary } from '@/components/legal/LegalPage';
 import { Operator } from '@/components/Operator';
 import { SupportEmail } from '@/components/SupportEmail';
 
-export const metadata: Metadata = { title: 'Privacy Policy', description: 'How Syncday handles your data.' };
+export const metadata: Metadata = {
+  title: 'Privacy Policy',
+  description: 'How Syncday handles your data.',
+  alternates: { canonical: '/privacy' },
+};
 
 export default function Privacy() {
   return (
