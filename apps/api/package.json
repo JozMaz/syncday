@@ -19,7 +19,7 @@
     "@neondatabase/serverless": "^1.1.0",
     "@syncday/core": "workspace:*",
     "drizzle-orm": "^0.45.2",
-    "hono": "^4.13.4",
+    "hono": "^4.13.13",
     "jose": "^6.2.10",
     "postgres": "^3.4.9",
     "zod": "^4.1.5"
