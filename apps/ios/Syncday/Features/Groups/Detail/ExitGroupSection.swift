@@ -17,9 +17,9 @@ struct ExitGroupSection: View {
                 .confirmationDialog(title, isPresented: $confirming, titleVisibility: .visible) {
                     Button(isOwner ? "Delete" : "Leave group", role: .destructive) { Task { await exit() } }
                 } message: {
-                    Text(isOwner ? "Everyone loses its events. This cannot be undone." : "Its events will disappear from your schedule.")
+                    Text(isOwner ? "The group and its events are deleted for everyone. This can't be undone." : "Its events will be removed from your schedule.")
                 }
-                .alert("That did not go through", isPresented: Binding(presenting: $failure)) {} message: {
+                .alert("Something went wrong. Try again.", isPresented: Binding(presenting: $failure)) {} message: {
                     Text(failure ?? "")
                 }
                 .sensoryFeedback(.warning, trigger: confirming) { _, open in open }

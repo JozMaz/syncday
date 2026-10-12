@@ -10,7 +10,7 @@ public struct Account: Codable, Hashable, Sendable {
     public var avatarUrl: String?
     /// Their disc colour behind the initials, when there is no picture.
     public var color: ColorKey
-    /// False for an address typed into the form; Apple and Google vouch for theirs.
+    /// False for an address typed into the form; Apple vouches for its own.
     public var emailVerified: Bool
     /// False until the profile step has been through; it gates the app, not sign-in.
     public var onboarded: Bool

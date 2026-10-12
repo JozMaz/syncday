@@ -42,7 +42,7 @@ struct GroupActions: View {
                 if !address.isEmpty { onInvite(address) }
             }
         } message: {
-            Text("Their email address. You will get a link to send them for \(group.name).")
+            Text("Enter their email. You'll get an invitation link to send them.")
         }
     }
 

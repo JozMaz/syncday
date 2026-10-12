@@ -32,7 +32,7 @@ final class PurchaseActions {
             await session.refresh()
             return true
         } catch is RestoreError {
-            failure = String(localized: "No earlier purchase was found for this Apple ID.")
+            failure = String(localized: "No previous purchase was found for this Apple Account.")
         } catch {
             failure = error.localizedDescription
         }

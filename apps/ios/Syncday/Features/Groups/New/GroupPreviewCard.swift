@@ -22,7 +22,7 @@ struct GroupPreviewCard: View {
                 .frame(width: 72, height: 72)
                 .background(Color(ramp.base), in: .circle)
             VStack(spacing: Spacing.xs) {
-                (name.isEmpty ? Text(kind.namePlaceholder) : Text(verbatim: name))
+                (name.isEmpty ? Text("Group name") : Text(verbatim: name))
                     .textVariant(.title)
                     .foregroundStyle(name.isEmpty ? theme.textTertiary : theme.text)
                     .lineLimit(1)

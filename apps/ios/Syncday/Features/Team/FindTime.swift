@@ -43,7 +43,7 @@ struct FindTime: View {
         } header: {
             Text("Find a time")
         } footer: {
-            Text("Times everyone picked is free, within working hours. Tap one to plan it.")
+            Text("Times when everyone you picked is free, within working hours. Tap one to plan it.")
         }
         .themedRows()
     }

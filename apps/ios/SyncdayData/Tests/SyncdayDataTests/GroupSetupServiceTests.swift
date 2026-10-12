@@ -30,12 +30,12 @@ struct GroupSetupServiceTests {
     let database = try! AppDatabase.inMemory()
 
     private func service(_ server: StubServer) -> GroupSetupService {
-        GroupSetupService(groups: GroupEndpoints(api: server.api(), database: database), database: database)
+        GroupSetupService(groups: GroupEndpoints(api: server.api(), database: database))
     }
 
     @Test func keepsTheServersPolicyWhenItAlreadyMatches() async throws {
         let server = server()
-        let group = try await service(server).create(GroupSetup(name: "Novaks", policy: .everyone), startDate: "2026-10-02")
+        let group = try await service(server).create(GroupSetup(name: "Novaks", policy: .everyone))
 
         #expect(group.id == "g1")
         #expect(server.requests.map { "\($0.method) \($0.path)" } == ["POST /v1/groups"])
@@ -46,8 +46,7 @@ struct GroupSetupServiceTests {
         let server = server()
         let log = InviteLog()
         try await service(server).create(
-            GroupSetup(name: "ACME", policy: .editors, emails: [" Ann@Example.com ", "bob@example.com"]),
-            startDate: "2026-10-02"
+            GroupSetup(name: "ACME", policy: .editors, emails: [" Ann@Example.com ", "bob@example.com"])
         ) { await log.record($0) }
 
         #expect(server.requests.map { "\($0.method) \($0.path)" } == [
@@ -56,25 +55,5 @@ struct GroupSetupServiceTests {
         #expect(server.requests[1].body?["eventPolicy"] as? String == "editors")
         #expect(server.requests[2].body?["role"] as? String == "member")
         #expect(await log.emails == ["ann@example.com", "bob@example.com"])
-    }
-
-    @Test func thePracticeTemplateAddsATuesdayAndThursdayEvening() async throws {
-        try await service(server()).create(
-            GroupSetup(name: "Tuesday football", policy: .owner, practice: true), startDate: "2026-10-02"
-        )
-
-        let activity = try #require(try fetchAll(database, Activity.self).first)
-        let rule = try #require(try fetchAll(database, ScheduleRule.self).first)
-        #expect(activity.name == "Practice")
-        #expect(activity.groupId == "g1")
-        #expect(activity.defaultDurationMin == 90)
-        #expect(rule.activityId == activity.id)
-        #expect(rule.groupId == "g1")
-        #expect(rule.freq == .weekly)
-        #expect(rule.byWeekday == WeekdayMask(.tuesday, .thursday))
-        #expect(rule.startMinute == 18 * 60)
-        #expect(rule.durationMin == 90)
-        #expect(rule.startDate == "2026-10-02")
-        #expect(try syncStatusOf(database, "scheduleRules", rule.id) == "pending")
     }
 }

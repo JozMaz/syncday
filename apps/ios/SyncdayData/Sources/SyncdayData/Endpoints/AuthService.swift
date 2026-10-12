@@ -1,8 +1,8 @@
 import SyncdayCore
 import Foundation
 
-/// Signing in and out. The Apple and Google sheets live in the app; this only
-/// takes the tokens they hand back.
+/// Signing in and out. The Apple sheet lives in the app; this only takes the
+/// tokens it hands back.
 public struct AuthService: Sendable {
     /// How long signing out waits for edits still on their way to the server.
     static let flushLimit: Duration = .seconds(5)
@@ -41,11 +41,7 @@ public struct AuthService: Sendable {
         return account
     }
 
-    public func signInWithGoogle(idToken: String) async throws -> Account {
-        try await establish("/v1/auth/google", GoogleBody(idToken: idToken, deviceId: device.id()))
-    }
-
-    /// Creating an account with an address; Apple and Google have no separate step.
+    /// Creating an account with an address; Apple has no separate step.
     public func register(email: String, password: String) async throws -> Account {
         try await establish("/v1/auth/register", CredentialsBody(email: normaliseEmail(email), password: password, deviceId: device.id()))
     }
@@ -128,11 +124,6 @@ private struct AppleBody: Encodable, Sendable {
     let authorizationCode: String?
     let firstName: String?
     let lastName: String?
-    let deviceId: String
-}
-
-private struct GoogleBody: Encodable, Sendable {
-    let idToken: String
     let deviceId: String
 }
 

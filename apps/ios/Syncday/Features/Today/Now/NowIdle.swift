@@ -15,7 +15,7 @@ struct NowIdle: View {
                     .symbolMotion(.bounce)
                 VStack(alignment: .leading, spacing: Spacing.xs) {
                     Text("All done for today").textVariant(.title)
-                    Text("Every plan is settled. Enjoy the rest of it.")
+                    Text("Every plan is settled. Enjoy the rest of your day.")
                         .textVariant(.caption)
                         .foregroundStyle(theme.textSecondary)
                 }

@@ -15,10 +15,10 @@ struct BenefitCopy {
         case .smartPlanning:
             self.init(
                 "sparkles", .violet, "Smart day planning",
-                "Fill free gaps, carry unfinished plans to tomorrow, morning and evening recaps."
+                "Suggestions for free time, unfinished plans carried over, and morning and evening recaps."
             )
         case .focus:
-            self.init("timer", .coral, "Focus sessions", "A Pomodoro timer on your Lock Screen and in the Dynamic Island.")
+            self.init("timer", .coral, "Focus sessions", "A focus timer with breaks, on your Lock Screen and in the Dynamic Island.")
         case .largeGroups:
             self.init(
                 "person.3.fill", .teal, "Bigger groups",
@@ -29,7 +29,7 @@ struct BenefitCopy {
                 "chart.line.uptrend.xyaxis", .green, "Deeper insights", "Weekly reviews, completion rates and your streak history."
             )
         default:
-            self.init("paintpalette.fill", .pink, "Themes and colours", "Any accent colour, extra themes, app icons and widgets.")
+            self.init("paintpalette.fill", .pink, "Themes and colours", "Any accent colour and extra themes.")
         }
     }
 

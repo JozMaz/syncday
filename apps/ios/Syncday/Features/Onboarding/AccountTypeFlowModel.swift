@@ -34,9 +34,9 @@ final class AccountTypeFlowModel {
     }
 
     func createGroup(_ setup: GroupSetup, _ environment: AppEnvironment) async {
-        let service = GroupSetupService(groups: environment.groupEndpoints, database: environment.database)
+        let service = GroupSetupService(groups: environment.groupEndpoints)
         await attempt {
-            try await service.create(setup, startDate: today(in: .current)) { invite in
+            try await service.create(setup) { invite in
                 await ShareSheet.present(inviteMessage(invite.groupName, invite.link, from: invite.invitedByName))
             }
             step = .pro

@@ -14,9 +14,9 @@ struct ProfileDetailsSection: View {
         Section {
             LabeledContent("Email", value: account.email ?? "—")
             if account.emailVerified {
-                LabeledContent("Address", value: String(localized: "Verified"))
+                LabeledContent("Email status", value: String(localized: "Confirmed"))
             } else {
-                ActionRow("Address", detail: String(localized: "Not verified"), action: resendConfirmation)
+                ActionRow("Email status", detail: String(localized: "Not confirmed"), action: resendConfirmation)
                     .disabled(isBusy)
             }
             LabeledContent("Plan", value: entitlements.isPro ? String(localized: "Pro") : String(localized: "Free"))
@@ -24,7 +24,7 @@ struct ProfileDetailsSection: View {
             Text("Account")
         } footer: {
             if !account.emailVerified {
-                Text("Apple vouches for the address it shares; one typed in has to be confirmed. Until then this account cannot accept a group invitation sent to it — a share link still works. Tap the row above to send the link again.")
+                Text("Confirm your email to accept group invitations sent to it. Tap Email status to get a new confirmation link.")
             }
         }
         .themedRows()

@@ -22,13 +22,13 @@ private func passwordError(_ password: String) -> String? {
 
 private func emailError(_ email: String) -> String? {
     if !required(email) { return "Email is required" }
-    if !isEmail(email) { return "That does not look like an email address" }
+    if !isEmail(email) { return "Enter a valid email address" }
     return nil
 }
 
 private func confirmationError(_ confirmPassword: String, _ password: String) -> String? {
     if confirmPassword.isEmpty { return "Repeat the password" }
-    if confirmPassword != password { return "The passwords do not match" }
+    if confirmPassword != password { return "The passwords don't match" }
     return nil
 }
 

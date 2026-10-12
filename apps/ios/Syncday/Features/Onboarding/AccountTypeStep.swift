@@ -15,7 +15,7 @@ struct AccountTypeStep: View {
         OnboardingFrame {
             OnboardingHero(
                 symbol: selection.profile.symbol, color: selection.profile.color,
-                title: "How will you use Syncday?", message: "We will shape it around you. You can change this any time."
+                title: "How will you use Syncday?", message: "We'll tailor Syncday to how you plan. You can change this any time."
             )
             VStack(spacing: Spacing.md) {
                 ForEach(Array(AccountType.allCases.enumerated()), id: \.element) { index, type in

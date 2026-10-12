@@ -13,17 +13,14 @@ enum GroupKind: String, CaseIterable, Hashable {
     var accountType: AccountType { AccountType(rawValue: rawValue)! }
     var profile: AccountProfile { accountType.profile }
     var title: LocalizedStringResource { accountType.copy.title }
-    var namePlaceholder: LocalizedStringKey { accountType.copy.groupPlaceholder ?? "Family, Team, Flatmates…" }
+    var namePlaceholder: LocalizedStringKey { accountType.copy.groupPlaceholder ?? "Group name" }
     var defaultPolicy: EventPolicy { accountType.defaultEventPolicy }
 
     var hint: LocalizedStringKey {
         switch self {
         case .family: "Home, kids and chores"
         case .business: "Shifts and meetings"
-        case .group: "Practice and events"
+        case .group: "Clubs, classes and teams"
         }
     }
-
-    /// Clubs usually meet on a fixed rhythm, so they start with practice in place.
-    var startsWithPractice: Bool { self == .group }
 }

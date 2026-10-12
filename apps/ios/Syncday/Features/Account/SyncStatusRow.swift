@@ -18,17 +18,17 @@ struct SyncStatusRow: View {
     private var status: String {
         if sync.isRunning { return String(localized: "Syncing…") }
         switch sync.outcome {
-        case .synced(let pushed, let pulled, let rejected)?:
+        case .synced(_, _, let rejected)? where rejected > 0:
             // A refused change reverts on the next pull, so saying nothing would
             // look like the edit simply did not take.
-            return rejected > 0
-                ? String(localized: "\(rejected) changes were not yours to make")
-                : String(localized: "Sent \(pushed), received \(pulled)")
+            return rejected == 1
+                ? String(localized: "1 change wasn't allowed and was undone")
+                : String(localized: "\(rejected) changes weren't allowed and were undone")
         case .offline?: return String(localized: "Offline — will retry")
         case .signedOut?: return String(localized: "Signed out")
         // What broke inside says nothing useful to the person.
         case .failed?: return String(localized: "Couldn't sync — tap to retry")
-        case .skipped?, nil: return String(localized: "Up to date")
+        case .synced?, .skipped?, nil: return String(localized: "Up to date")
         }
     }
 

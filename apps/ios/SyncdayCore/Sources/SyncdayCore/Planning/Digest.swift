@@ -41,7 +41,7 @@ private func plural(_ count: Int, _ word: String) -> String {
 
 private func briefingBody(_ segments: [DaySegment], _ activities: [Id: Activity]) -> String {
     let own = segments.filter { !$0.continuesFromPrevDay }
-    guard let first = own.first else { return "Nothing planned yet. A good day to plan something good." }
+    guard let first = own.first else { return "Nothing planned yet. Take a minute to plan your day." }
 
     let name = first.title ?? activities[first.activityId]?.name ?? "your first plan"
     let important = own.filter { $0.priority == .high }.count

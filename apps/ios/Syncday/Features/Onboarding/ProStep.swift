@@ -9,12 +9,17 @@ struct ProStep: View {
     let onTryPro: () -> Void
     let onDone: () -> Void
 
+    private var message: LocalizedStringKey {
+        type.profile.createsGroup
+            ? "Features marked Pro come with a subscription. Only the group owner subscribes, and everyone in the group gets them."
+            : "Features marked Pro come with a subscription."
+    }
+
     var body: some View {
         let ramp = theme.ramp(type.profile.color)
         OnboardingFrame {
             OnboardingHero(
-                symbol: "crown.fill", color: type.profile.color, title: "Made for \(type.copy.noun)",
-                message: "Everything below comes with Pro. Whoever owns the group pays; everyone in it gets it."
+                symbol: "crown.fill", color: type.profile.color, title: type.copy.proTitle, message: message
             )
             VStack(alignment: .leading, spacing: Spacing.md) {
                 ForEach(Array(type.copy.features.enumerated()), id: \.element.id) { index, feature in

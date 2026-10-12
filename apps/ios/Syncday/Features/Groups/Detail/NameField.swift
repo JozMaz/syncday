@@ -12,7 +12,7 @@ struct NameField: View {
 
     var body: some View {
         Section("Group settings") {
-            TextField("Family, Team, Flatmates…", text: $draft)
+            TextField("Group name", text: $draft)
                 .characterLimit(TextLimit.groupName, of: $draft)
                 .textInputAutocapitalization(.words)
                 .submitLabel(.done)

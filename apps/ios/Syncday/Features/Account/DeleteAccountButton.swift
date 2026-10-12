@@ -27,7 +27,7 @@ struct DeleteAccountButton: View {
             Button("Cancel", role: .cancel) {}
         } message: {
             Text(
-                "Your plans, habits and history are deleted for good, and groups you own are deleted for everyone in them. This does not cancel a subscription: manage that in the App Store."
+                "Your plans, habits and history are deleted for good, and groups you own are deleted for everyone in them. Deleting your account doesn't cancel a subscription. Cancel it in your iPhone's Settings."
             )
         }
         .sheet(isPresented: $askingPassword) {

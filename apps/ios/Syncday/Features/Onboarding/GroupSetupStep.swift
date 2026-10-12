@@ -12,7 +12,6 @@ struct GroupSetupStep: View {
     @Environment(\.theme) private var theme
     @State private var name = ""
     @State private var emails = Array(repeating: "", count: inviteSlots)
-    @State private var practice: Bool
     @SwiftUI.FocusState private var isNameFocused: Bool
     let type: AccountType
     let isBusy: Bool
@@ -29,7 +28,6 @@ struct GroupSetupStep: View {
         self.error = error
         self.onCreate = onCreate
         self.onSkip = onSkip
-        _practice = State(initialValue: type == .group)
     }
 
     private var trimmedName: String { name.trimmingCharacters(in: .whitespacesAndNewlines) }
@@ -37,7 +35,7 @@ struct GroupSetupStep: View {
     var body: some View {
         OnboardingFrame {
             OnboardingHero(
-                symbol: type.profile.symbol, color: type.profile.color, title: "Name your \(type.copy.noun)",
+                symbol: type.profile.symbol, color: type.profile.color, title: type.copy.groupTitle,
                 message: "Everyone you invite sees its events next to their own."
             )
             OnboardingCard {
@@ -46,11 +44,6 @@ struct GroupSetupStep: View {
                     .textInputAutocapitalization(.words)
                     .submitLabel(.done)
                     .focused($isNameFocused)
-            }
-            if type == .group {
-                OnboardingCard {
-                    Toggle("Add practice every Tue and Thu at 18:00", isOn: $practice)
-                }
             }
             InviteFields(emails: $emails)
             FormError(message: error)
@@ -68,6 +61,6 @@ struct GroupSetupStep: View {
 
     private func create() {
         let valid = emails.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter(isEmail)
-        onCreate(GroupSetup(name: trimmedName, policy: type.defaultEventPolicy, emails: valid, practice: type == .group && practice))
+        onCreate(GroupSetup(name: trimmedName, policy: type.defaultEventPolicy, emails: valid))
     }
 }

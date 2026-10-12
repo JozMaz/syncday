@@ -92,12 +92,11 @@ struct AuthServiceTests {
     @Test func theDeviceIdIsStableAcrossSignIns() async throws {
         let harness = Harness { _ in (200, EndpointFixtures.session()) }
         _ = try await harness.auth.register(email: "eva@example.com", password: "secret123")
-        _ = try await harness.auth.signInWithGoogle(idToken: "g-token")
+        _ = try await harness.auth.login(email: "eva@example.com", password: "secret123")
         let ids = harness.server.requests.compactMap { $0.body?["deviceId"] as? String }
         #expect(ids.count == 2)
         #expect(Set(ids).count == 1)
-        #expect(harness.server.requests.map(\.path) == ["/v1/auth/register", "/v1/auth/google"])
-        #expect(harness.server.requests.last?.body?["idToken"] as? String == "g-token")
+        #expect(harness.server.requests.map(\.path) == ["/v1/auth/register", "/v1/auth/login"])
     }
 
     @Test func appleSendsTheRawNonceAndCodeAndForwardsTheNameOnlyWhenGiven() async throws {

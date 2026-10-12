@@ -3,7 +3,7 @@ public let passwordMaxLength = 200
 public let nameMaxLength = 80
 
 /// Creating the account asks for as little as possible; the name and photo come
-/// afterwards, in a step Apple and Google can fill in on the person's behalf.
+/// afterwards, in a step Apple can fill in on the person's behalf.
 public struct RegistrationInput: Hashable, Sendable {
     public var email: String
     public var password: String

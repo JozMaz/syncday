@@ -39,8 +39,8 @@ struct AuthHeader: View {
 
     private var subtitle: LocalizedStringKey? {
         switch mode {
-        case .register: "Your schedule syncs to your account, and a group needs a name to put next to what you add."
-        case .signIn: "Your schedule syncs to your account so it follows you between devices."
+        case .register: "Keep your plans in sync across your devices and share them with the people you plan with."
+        case .signIn: "Pick up your plans right where you left them."
         case .forgot: nil
         }
     }

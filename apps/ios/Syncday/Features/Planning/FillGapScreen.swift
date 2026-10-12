@@ -17,7 +17,7 @@ struct FillGapScreen: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: Spacing.lg) {
-                    Text("You are free \(formatRange(seed.startMinute, seed.endMinute)). Here is what usually fits.")
+                    Text("You're free \(formatRange(seed.startMinute, seed.endMinute)). Here's what usually fits.")
                         .textVariant(.callout)
                         .foregroundStyle(theme.textSecondary)
                     suggestions

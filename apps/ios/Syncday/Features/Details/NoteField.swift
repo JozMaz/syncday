@@ -9,7 +9,7 @@ struct NoteField: View {
     var editable = true
 
     var body: some View {
-        TextField(editable ? "What is this for?" : "", text: $text, axis: .vertical)
+        TextField(editable ? "Add a note" : "", text: $text, axis: .vertical)
             .textVariant(.body)
             .lineLimit(5...)
             .disabled(!editable)

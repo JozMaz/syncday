@@ -79,7 +79,7 @@ struct InviteJoin: View {
         case .loading: String(localized: "Opening the invitation…")
         case .asking(let preview), .joining(let preview): String(localized: "Join \(preview.groupName)?")
         case .joined(let group): String(localized: "You have joined \(group).")
-        case .failed: String(localized: "That invitation could not be used.")
+        case .failed: String(localized: "This invitation can't be used. It may have expired or been cancelled.")
         }
     }
 

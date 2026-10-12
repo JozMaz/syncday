@@ -7,9 +7,6 @@
   },
   "packageManager": "pnpm@10.13.1",
   "scripts": {
-    "start": "pnpm --filter @syncday/mobile start",
-    "ios": "pnpm --filter @syncday/mobile ios",
-    "prebuild": "pnpm --filter @syncday/mobile prebuild",
     "api": "pnpm --filter @syncday/api dev",
     "admin": "pnpm --filter @syncday/admin dev",
     "test": "pnpm -r test",

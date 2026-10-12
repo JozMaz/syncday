@@ -22,7 +22,7 @@ struct ReminderField: View {
         } header: {
             Text("Reminders")
         } footer: {
-            Text("Reminders fire relative to the start of the block.")
+            Text("Reminders are timed from when the event starts.")
         }
         .themedRows()
     }

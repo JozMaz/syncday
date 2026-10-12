@@ -41,7 +41,7 @@ struct PlanChooser: View {
             }
             .padding(.top, Spacing.xs)
             if let trial {
-                Text("Free for \(trial.span), then \(chosen.priceAfterTrial). Cancel at least a day before the trial ends and you will not be charged.")
+                Text("Free for \(trial.span), then \(chosen.priceAfterTrial). Cancel at least a day before the trial ends and you won't be charged.")
                     .textVariant(.caption)
                     .foregroundStyle(theme.textSecondary)
                     .multilineTextAlignment(.center)

@@ -68,14 +68,6 @@ private struct NewGroupFormView: View {
             }
             .themedRows()
             PolicyChoice(policy: $form.policy).id("middle")
-            if form.kind == .group {
-                Section {
-                    Toggle("Add practice every Tue and Thu at 18:00", isOn: $form.practice)
-                } footer: {
-                    Text("Creates a repeating event for the whole group; edit or delete it any time.")
-                }
-                .themedRows()
-            }
             InviteEmails(emails: $form.emails, seats: form.seats(maxPeople: maxPeople), maxPeople: maxPeople).id("end")
             if let error = form.error {
                 Section { Text(error).textVariant(.caption).foregroundStyle(theme.danger) }.themedRows()

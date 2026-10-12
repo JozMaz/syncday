@@ -14,10 +14,10 @@ struct ForgotPasswordForm: View {
     var body: some View {
         VStack(spacing: Spacing.md) {
             if isSent {
-                note("If that address has an account, a link is on its way. It works once and expires in an hour.")
+                note("If there's an account for that email, a reset link is on its way. It works once and expires in an hour.")
                 FilledButton("Back to sign in", action: onDone)
             } else {
-                note("Enter the address you signed up with and we will send you a link.")
+                note("Enter the email you signed up with and we'll send you a reset link.")
                 EmailField(text: $email, error: form.errors[.email] ?? form.message)
                     .submitLabel(.go)
                     .onSubmit(submit)
@@ -43,7 +43,7 @@ struct ForgotPasswordForm: View {
 
     private func submit() {
         let found: [CredentialsField: String] = isEmail(email)
-            ? [:] : [.email: String(localized: "That does not look like an email address")]
+            ? [:] : [.email: String(localized: "Enter a valid email address")]
         Task {
             await form.run(found) {
                 try await environment.accountEndpoints.forgotPassword(email: email)

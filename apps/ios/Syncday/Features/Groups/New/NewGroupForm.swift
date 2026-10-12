@@ -14,20 +14,17 @@ final class NewGroupForm {
     var name = ""
     var policy: EventPolicy
     var emails = [EmailDraft()]
-    var practice: Bool
     private(set) var busy = false
     var error: String?
 
     init(kind: GroupKind) {
         self.kind = kind
         policy = kind.defaultPolicy
-        practice = kind.startsWithPractice
     }
 
     func setKind(_ next: GroupKind) {
         kind = next
         policy = next.defaultPolicy
-        practice = next.startsWithPractice
     }
 
     var trimmedName: String { name.trimmingCharacters(in: .whitespacesAndNewlines) }
@@ -47,9 +44,9 @@ final class NewGroupForm {
         busy = true
         error = nil
         do {
-            let setup = GroupSetup(name: trimmedName, policy: policy, emails: valid, practice: kind == .group && practice)
-            let service = GroupSetupService(groups: environment.groupEndpoints, database: environment.database)
-            let group = try await service.create(setup, startDate: today(in: .current)) { invite in
+            let setup = GroupSetup(name: trimmedName, policy: policy, emails: valid)
+            let service = GroupSetupService(groups: environment.groupEndpoints)
+            let group = try await service.create(setup) { invite in
                 await ShareSheet.present(invite)
             }
             await environment.sync.syncNow()
