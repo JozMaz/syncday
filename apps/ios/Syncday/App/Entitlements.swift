@@ -5,14 +5,13 @@ import Observation
 
 /// Pro if either the store or the account says so. The store answers the
 /// moment a purchase lands; the account follows once the webhook has run, and
-/// is what the person's other devices go by.
+/// is what the person's other devices go by. Signed out, nothing is Pro.
 @Observable
 final class Entitlements {
     let store: PurchaseStore
     let pendingPaywall: PendingPaywall
     private let session: Session
     private let cache: PlanCache
-    private let cachedPlan: Plan?
     #if DEBUG
     private static let forceProKey = "debug.forcePro"
     private let storage: any KeyValueStore
@@ -27,7 +26,6 @@ final class Entitlements {
         self.store = store
         pendingPaywall = PendingPaywall(storage)
         cache = PlanCache(storage)
-        cachedPlan = cache.read()
         #if DEBUG
         self.storage = storage
         forcesPro = storage.string(forKey: Self.forceProKey) == "1"
@@ -36,14 +34,15 @@ final class Entitlements {
         follow()
     }
 
-    /// What the App Store says right now, or nil before it has answered.
-    var storePlan: Plan? { store.plan }
+    /// What the App Store says right now about the signed-in account, or nil
+    /// before it has answered for them.
+    var storePlan: Plan? { store.plan(for: session.viewerId) }
 
     var plan: Plan {
         #if DEBUG
         if forcesPro { return .pro }
         #endif
-        return known ?? cachedPlan ?? .free
+        return known ?? .free
     }
 
     var isPro: Bool { plan == .pro }
@@ -52,6 +51,7 @@ final class Entitlements {
         isFeatureAllowed(plan, feature)
     }
 
+    /// The stored account carries its plan across a relaunch without a network.
     private var known: Plan? {
         if storePlan == .pro || session.account?.plan == .pro { return .pro }
         return session.account?.plan ?? storePlan
@@ -63,6 +63,8 @@ final class Entitlements {
         }
         Task { [session, cache] in
             for await (plan, storePlan, accountPlan) in Observations({ (self.plan, self.storePlan, session.account?.plan) }) {
+                // Signed out, there is no plan to remember; signing out cleared it.
+                guard accountPlan != nil else { continue }
                 // The widgets read the plan from here, so they follow it too.
                 cache.write(plan)
                 // The store has the purchase but the account has not caught up.
