@@ -28,6 +28,22 @@ describe('isEmail', () => {
     expect(isEmail('josh@example')).toBe(false);
     expect(isEmail('josh @example.com')).toBe(false);
     expect(isEmail('')).toBe(false);
+    expect(isEmail('josh@example..com')).toBe(false);
+  });
+
+  it('accepts subdomains', () => {
+    expect(isEmail('josh@mail.example.co.uk')).toBe(true);
+  });
+
+  it('refuses an address longer than SMTP allows', () => {
+    expect(isEmail(`${'a'.repeat(250)}@example.com`)).toBe(false);
+  });
+
+  it('answers at once for input built to make the pattern backtrack', () => {
+    const started = Date.now();
+    expect(isEmail(`a@${'.'.repeat(200_000)}@`)).toBe(false);
+    expect(isEmail(`a@${'a.'.repeat(100_000)}`)).toBe(false);
+    expect(Date.now() - started).toBeLessThan(200);
   });
 });
 

@@ -9,8 +9,14 @@ public func normaliseEmail(_ email: String) -> String {
     email.trimmed.lowercased()
 }
 
+/// The longest address SMTP allows; anything longer is refused before matching.
+public let maxEmailLength = 254
+
+/// Dots are kept out of the domain's labels so the pattern cannot backtrack on
+/// a long run of dots; it matches the server's check.
 public func isEmail(_ value: String) -> Bool {
-    normaliseEmail(value).wholeMatch(of: /[^\s@]+@[^\s@]+\.[^\s@]+/) != nil
+    let email = normaliseEmail(value)
+    return email.count <= maxEmailLength && email.wholeMatch(of: /[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+/) != nil
 }
 
 public func inviteExpiry(now: Date = .now) -> Date {

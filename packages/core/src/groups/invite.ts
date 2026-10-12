@@ -11,10 +11,19 @@ export function normaliseEmail(email: string): string {
   return email.trim().toLowerCase();
 }
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+/** The longest address SMTP allows; anything longer is refused before matching. */
+export const MAX_EMAIL_LENGTH = 254;
+
+/**
+ * Dots are kept out of the domain's labels so the pattern cannot backtrack:
+ * the looser `[^\s@]+\.[^\s@]+` took seconds on a long run of dots, which
+ * anyone could send to the sign-in endpoints.
+ */
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/;
 
 export function isEmail(value: string): boolean {
-  return EMAIL_PATTERN.test(normaliseEmail(value));
+  const email = normaliseEmail(value);
+  return email.length <= MAX_EMAIL_LENGTH && EMAIL_PATTERN.test(email);
 }
 
 export function inviteExpiry(now: Date = new Date()): Date {
