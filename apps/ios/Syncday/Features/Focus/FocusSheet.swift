@@ -25,7 +25,7 @@ struct FocusSheet: View {
                 FocusLocked(meta: FocusMeta(seed: seed, activity: activity))
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(theme.bg)
+            .themedBackground()
             .navigationTitle("Focus")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

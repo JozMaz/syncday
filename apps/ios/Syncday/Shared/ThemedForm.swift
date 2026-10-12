@@ -14,6 +14,12 @@ extension View {
         modifier(ThemedRows())
     }
 
+    /// The theme's page colour behind a screen, reaching under the keyboard too:
+    /// iOS 26 rounds the keyboard's corners, and whatever is behind them shows.
+    func themedBackground() -> some View {
+        background { ThemedBackground() }
+    }
+
     /// A row that draws its own card, so the Form adds no background or inset.
     func bareRow() -> some View {
         listRowInsets(EdgeInsets()).listRowBackground(Color.clear).listRowSeparator(.hidden)
@@ -21,10 +27,16 @@ extension View {
 }
 
 private struct ThemedForm: ViewModifier {
+    func body(content: Content) -> some View {
+        content.scrollContentBackground(.hidden).themedBackground()
+    }
+}
+
+private struct ThemedBackground: View {
     @Environment(\.theme) private var theme
 
-    func body(content: Content) -> some View {
-        content.scrollContentBackground(.hidden).background(theme.bg)
+    var body: some View {
+        theme.bg.ignoresSafeArea()
     }
 }
 

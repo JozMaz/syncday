@@ -17,7 +17,7 @@ struct ActivitiesScreen: View {
     var body: some View {
         NavigationStack {
             content
-                .background(theme.bg)
+                .themedBackground()
                 .navigationTitle("Activities")
                 .toolbar { toolbar }
         }

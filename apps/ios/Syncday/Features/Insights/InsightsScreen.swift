@@ -11,7 +11,7 @@ struct InsightsScreen: View {
             TimelineView(.everyMinute) { context in
                 InsightsList(period: $period, today: today(in: .current, now: context.date))
             }
-            .background(theme.bg)
+            .themedBackground()
             .navigationTitle("Insights")
         }
     }

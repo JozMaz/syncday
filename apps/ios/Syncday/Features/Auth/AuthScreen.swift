@@ -39,6 +39,6 @@ struct AuthScreen: View {
             .animation(.smooth, value: mode)
         }
         .scrollDismissesKeyboard(.interactively)
-        .background(theme.bg)
+        .themedBackground()
     }
 }

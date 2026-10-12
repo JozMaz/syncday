@@ -47,7 +47,7 @@ struct ProfileSetupScreen: View {
             .animation(.snappy, value: form.message)
         }
         .scrollDismissesKeyboard(.interactively)
-        .background(theme.bg)
+        .themedBackground()
         .onAppear(perform: load)
     }
 

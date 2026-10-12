@@ -30,7 +30,7 @@ struct SymbolSheet: View {
                 }
             }
             .scrollDismissesKeyboard(.immediately)
-            .background(theme.bg)
+            .themedBackground()
             .navigationTitle("Icon")
             .navigationBarTitleDisplayMode(.inline)
             .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search icons")

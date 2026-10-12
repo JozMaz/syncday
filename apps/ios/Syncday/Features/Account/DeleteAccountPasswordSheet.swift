@@ -29,7 +29,7 @@ struct DeleteAccountPasswordSheet: View {
             }
             .padding(.horizontal, Spacing.xl)
             .padding(.vertical, Spacing.lg)
-            .background(theme.bg)
+            .themedBackground()
             .navigationTitle("Confirm it's you")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

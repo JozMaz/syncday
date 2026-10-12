@@ -19,7 +19,7 @@ struct EmailLinkSheet<Content: View>: View {
                 .padding(.vertical, Spacing.lg)
             }
             .scrollDismissesKeyboard(.interactively)
-            .background(theme.bg)
+            .themedBackground()
             .navigationTitle(title)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

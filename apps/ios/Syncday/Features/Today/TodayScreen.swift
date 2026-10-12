@@ -30,7 +30,7 @@ struct TodayScreen: View {
                         )
                     }
             }
-            .background(theme.bg)
+            .themedBackground()
         }
         .announcementAlerts()
     }

@@ -37,7 +37,7 @@ struct InviteJoin: View {
         .padding(.horizontal, Spacing.gutter)
         .padding(.bottom, Spacing.xl)
         .frame(maxWidth: .infinity)
-        .background(theme.bg)
+        .themedBackground()
         .animation(.snappy, value: status)
         .sensoryFeedback(trigger: status) { _, next in
             switch next {

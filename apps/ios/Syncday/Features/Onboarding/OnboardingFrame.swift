@@ -21,8 +21,8 @@ struct OnboardingFrame<Content: View, Footer: View>: View {
             }
             .padding(.horizontal, Spacing.xl)
             .padding(.vertical, Spacing.md)
-            .background(theme.bg)
+            .themedBackground()
         }
-        .background(theme.bg)
+        .themedBackground()
     }
 }

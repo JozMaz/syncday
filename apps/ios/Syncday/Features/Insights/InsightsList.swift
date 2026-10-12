@@ -28,7 +28,7 @@ struct InsightsList: View {
         }
         .demoScroll()
         .scrollContentBackground(.hidden)
-        .background(theme.bg)
+        .themedBackground()
         .animation(.smooth, value: insights)
         .live($insights, id: [range.from, range.to, today]) { db in
             try InsightsSnapshot.fetch(db, in: range, today: today)

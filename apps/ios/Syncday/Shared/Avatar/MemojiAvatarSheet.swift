@@ -48,7 +48,7 @@ struct MemojiAvatarSheet: View {
                     .opacity(0.01)
                     .accessibilityHidden(true)
             }
-            .background(theme.bg)
+            .themedBackground()
             .navigationTitle("Memoji or emoji")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

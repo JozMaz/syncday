@@ -26,7 +26,7 @@ struct FillGapScreen: View {
                 .padding(.horizontal, Spacing.gutter)
                 .padding(.vertical, Spacing.lg)
             }
-            .background(theme.bg)
+            .themedBackground()
             .navigationTitle("Fill the gap")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

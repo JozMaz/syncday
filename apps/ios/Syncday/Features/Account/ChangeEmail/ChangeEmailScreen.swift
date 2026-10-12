@@ -37,7 +37,7 @@ struct ChangeEmailScreen: View {
             .padding(.vertical, Spacing.lg)
         }
         .scrollDismissesKeyboard(.interactively)
-        .background(theme.bg)
+        .themedBackground()
         .navigationTitle("Change email")
         .navigationBarTitleDisplayMode(.inline)
         .animation(.snappy, value: sentTo)
