@@ -17,7 +17,7 @@ public let sampleGroupEvents: [SampleEvent] = [
         checklist: ["Milk", "Bread", "Vegetables", "Coffee"], group: .family
     ),
     SampleEvent("Meeting", title: "Sprint planning", start: "10:00", minutes: 60, freq: .weekly, weekdays: [.monday], group: .team),
-    SampleEvent("Meeting", title: "1:1 with Petra", start: "11:00", minutes: 30, freq: .weekly, weekdays: [.wednesday], group: .team),
+    SampleEvent("Meeting", title: "1:1 with Priya", start: "11:00", minutes: 30, freq: .weekly, weekdays: [.wednesday], group: .team),
     SampleEvent(
         "Meeting", title: "Design review", start: "13:30", minutes: 45, freq: .weekly, weekdays: [.tuesday, .thursday],
         group: .team

@@ -1,8 +1,8 @@
 # Demo mode (Debug builds only)
 
-Runs the app signed in as a fake account ("Alex Novák", family account type) on an
+Runs the app signed in as a fake account ("Alex Morgan", family account type) on an
 in-memory database filled with the sample fortnight: the sample week, three groups
-(Novák family, Product team, Riverside runners) with other members, notes, RSVPs,
+(Morgan family, Product team, Riverside runners) with other members, notes, RSVPs,
 shared goals, marks, habits and focus time. Sync is off and nothing reaches the
 network: the few server reads the screens make (team availability, team progress,
 sent invites) are answered on the device by `DemoServer`; anything else fails as offline.

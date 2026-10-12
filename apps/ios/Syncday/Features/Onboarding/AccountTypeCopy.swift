@@ -41,7 +41,7 @@ extension AccountType {
                     .init(symbol: "drop.fill", text: "Shared goals with reminders on every phone", isPro: true),
                     .init(symbol: "person.crop.circle.badge.checkmark", text: "See who's doing what today", isPro: false),
                 ],
-                proTitle: "Made for families", groupTitle: "Name your family", groupPlaceholder: "e.g. The Novák family"
+                proTitle: "Made for families", groupTitle: "Name your family", groupPlaceholder: "e.g. The Miller family"
             )
         case .business:
             AccountTypeCopy(

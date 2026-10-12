@@ -8,7 +8,7 @@ import Foundation
 nonisolated extension DemoResponder {
     func pendingInvites() -> [GroupInvite] {
         guard ProcessInfo.processInfo.environment["SYNCDAY_DEMO_INVITES"] == "1" else { return [] }
-        return [invite(invitedBy: "Jana Dvořák")]
+        return [invite(invitedBy: "Jane Cooper")]
     }
 
     func answer(_ request: URLRequest) throws -> DemoReply? {
@@ -16,7 +16,7 @@ nonisolated extension DemoResponder {
         case "decline": return try ok([String: String]())
         case "inspect":
             return Self.token(of: request) == "demo"
-                ? try ok(InvitePreview(groupName: "Book club", invitedByName: "Jana Dvořák", role: .member, memberCount: 5))
+                ? try ok(InvitePreview(groupName: "Book club", invitedByName: "Jane Cooper", role: .member, memberCount: 5))
                 : try refusal(404, "That invitation has expired or was already used.", code: "not_found")
         case "accept" where request.url?.path == "/v1/invites/accept":
             return Self.token(of: request) == "demo" ? try ok(invite(invitedBy: nil)) : nil

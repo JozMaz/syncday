@@ -24,8 +24,8 @@ struct DemoGroupSetup: Sendable {
             DemoGroupSetup(
                 viewerRole: .owner, policy: .everyone, workHours: nil,
                 people: [
-                    DemoPerson(firstName: "Eva", lastName: "Nováková", color: .rose, role: .editor),
-                    DemoPerson(firstName: "Tomáš", lastName: "Novák", color: .green, role: .member),
+                    DemoPerson(firstName: "Emma", lastName: "Morgan", color: .rose, role: .editor),
+                    DemoPerson(firstName: "Tom", lastName: "Morgan", color: .green, role: .member),
                 ],
                 notes: [("Grandma is coming on Saturday, dinner moves to six!", 3)]
             )
@@ -33,9 +33,9 @@ struct DemoGroupSetup: Sendable {
             DemoGroupSetup(
                 viewerRole: .editor, policy: .editors, workHours: (540, 1050),
                 people: [
-                    DemoPerson(firstName: "Petra", lastName: "Svobodová", color: .violet, role: .owner),
-                    DemoPerson(firstName: "Jakub", lastName: "Dvořák", color: .orange, role: .member),
-                    DemoPerson(firstName: "Lucie", lastName: "Černá", color: .teal, role: .member),
+                    DemoPerson(firstName: "Priya", lastName: "Shah", color: .violet, role: .owner),
+                    DemoPerson(firstName: "Jake", lastName: "Miller", color: .orange, role: .member),
+                    DemoPerson(firstName: "Lucy", lastName: "Chen", color: .teal, role: .member),
                 ],
                 notes: [
                     ("Release moves to Friday. Design review stays on Thursday.", 1.5),
@@ -46,9 +46,9 @@ struct DemoGroupSetup: Sendable {
             DemoGroupSetup(
                 viewerRole: .member, policy: .owner, workHours: nil,
                 people: [
-                    DemoPerson(firstName: "Ondřej", lastName: "Marek", color: .amber, role: .owner),
-                    DemoPerson(firstName: "Anna", lastName: "Veselá", color: .pink, role: .member),
-                    DemoPerson(firstName: "Filip", lastName: "Horák", color: .sky, role: .member),
+                    DemoPerson(firstName: "Oliver", lastName: "Grant", color: .amber, role: .owner),
+                    DemoPerson(firstName: "Anna", lastName: "Brooks", color: .pink, role: .member),
+                    DemoPerson(firstName: "Finn", lastName: "Walker", color: .sky, role: .member),
                 ],
                 notes: [("Track is closed on Thursday, intervals start from the boathouse.", 5)]
             )
