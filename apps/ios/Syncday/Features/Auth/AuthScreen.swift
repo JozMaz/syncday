@@ -31,6 +31,7 @@ struct AuthScreen: View {
                     TextLink(mode == .register ? "Already have an account? Sign in" : "New here? Create an account") {
                         mode = mode == .register ? .signIn : .register
                     }
+                    ConsentNote()
                 }
             }
             .padding(.horizontal, Spacing.xl)

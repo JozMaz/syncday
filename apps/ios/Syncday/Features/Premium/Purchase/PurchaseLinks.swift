@@ -7,6 +7,7 @@ struct PurchaseLinks: View {
     @Environment(Entitlements.self) private var entitlements
     @Environment(Session.self) private var session
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.openURL) private var openURL
     @Environment(\.theme) private var theme
     let actions: PurchaseActions
 
@@ -23,6 +24,10 @@ struct PurchaseLinks: View {
                 .foregroundStyle(theme.textTertiary)
                 .multilineTextAlignment(.center)
                 .padding(.top, Spacing.sm)
+            HStack(spacing: Spacing.md) {
+                TextLink("Terms of Use", emphasis: .quiet) { openURL(LegalLink.terms.url) }
+                TextLink("Privacy Policy", emphasis: .quiet) { openURL(LegalLink.privacy.url) }
+            }
         }
         .disabled(actions.isBusy)
     }

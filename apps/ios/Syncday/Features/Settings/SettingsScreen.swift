@@ -21,6 +21,7 @@ struct SettingsScreen: View {
                 AccentSection(scheme: .dark, settings: saved)
                 DigestSection(settings: saved)
                 QuietHoursSection(settings: saved)
+                AboutSection()
                 AccountSection().id("end")
                 #if DEBUG
                 DeveloperSection()
