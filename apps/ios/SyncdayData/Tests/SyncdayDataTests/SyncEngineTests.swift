@@ -101,6 +101,43 @@ struct SyncEngineTests {
         #expect(try status(database, "activities", "fresh") == "synced")
     }
 
+    @Test func skipsAPulledRowItCannotReadAndKeepsTheRest() async throws {
+        let database = try signedIn()
+        var unreadable = json(activity(id: "odd", name: "Odd")) as! [String: Any]
+        unreadable["color"] = "chartreuse"
+        let incoming: [Any] = [json(activity(id: "good", name: "Good")), unreadable, "not a row"]
+        let server = StubServer { request in
+            request.path == "/v1/sync/push"
+                ? (200, ["rejected": [:]])
+                : (200, page(cursor: "c1", changes: ["activities": incoming, "habits": "not a list"]))
+        }
+        let outcome = await SyncEngine(database: database, api: server.api()).sync()
+
+        #expect(outcome == .synced(pushed: 0, pulled: 1, rejected: 0))
+        #expect(try await database.reader.read { try String.fetchAll($0, sql: "SELECT id FROM activities") } == ["good"])
+        #expect(try await database.reader.read { try LocalState.read($0, .syncCursor) } == "c1")
+    }
+
+    @Test func ignoresRefusalsForTablesItDoesNotSyncOrRowsItDidNotSend() async throws {
+        let database = try signedIn()
+        try await database.writer.write { db in
+            try rule().insert(db)
+            try activity().insert(db)
+            try db.execute(sql: "UPDATE activities SET syncStatus = 'synced'")
+        }
+        let server = StubServer { request in
+            request.path == "/v1/sync/push"
+                ? (200, ["rejected": ["localState": ["syncCursor"], "scheduleRules; DROP TABLE activities": ["r1"], "activities": ["a1"]]])
+                : (200, page(cursor: "c1"))
+        }
+        let outcome = await SyncEngine(database: database, api: server.api()).sync()
+
+        #expect(outcome == .synced(pushed: 1, pulled: 0, rejected: 0))
+        #expect(try status(database, "scheduleRules", "r1") == "synced")
+        #expect(try await database.reader.read { try Activity.fetchCount($0) } == 1)
+        #expect(try await database.reader.read { try LocalState.read($0, .syncCursor) } == "c1")
+    }
+
     @Test func followsPagesAndStoresTheLastCursor() async throws {
         let database = try signedIn(cursor: "c0")
         let server = StubServer { request in
