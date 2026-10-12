@@ -11,6 +11,8 @@ struct AvatarPicker: View {
     @Environment(Session.self) private var session
     @Environment(\.theme) private var theme
     @State private var item: PhotosPickerItem?
+    @State private var isPickingPhoto = false
+    @State private var isPickingGlyph = false
     @State private var isBusy = false
     @State private var failure: String?
     let initials: String
@@ -37,21 +39,31 @@ struct AvatarPicker: View {
     var body: some View {
         let face = AvatarFace(initials: initials, imageURL: imageURL, colour: colour, isBusy: isBusy)
         VStack(spacing: Spacing.sm) {
-            PhotosPicker(selection: $item, matching: .images, preferredItemEncoding: .compatible) { face }
-                .buttonStyle(.pressable)
-                .disabled(isBusy)
-                .accessibilityLabel("Profile picture")
+            Menu {
+                Button("Choose photo", systemImage: "photo.on.rectangle") { isPickingPhoto = true }
+                Button("Memoji or emoji", systemImage: "face.smiling") { isPickingGlyph = true }
+            } label: {
+                face
+            }
+            .menuStyle(.button)
+            .buttonStyle(.pressable)
+            .disabled(isBusy)
+            .accessibilityLabel("Profile picture")
             if let hint {
                 Text(hint).textVariant(.caption).foregroundStyle(theme.textTertiary)
             }
         }
         .frame(maxWidth: .infinity)
         .sensoryFeedback(.impact(weight: .light), trigger: item) { _, next in next != nil }
+        .photosPicker(isPresented: $isPickingPhoto, selection: $item, matching: .images, preferredItemEncoding: .compatible)
+        .sheet(isPresented: $isPickingGlyph) {
+            MemojiAvatarSheet(colour: colour) { jpeg in Task { await send(jpeg) } }
+        }
         .onChange(of: item) { _, next in
             guard let next else { return }
             Task { await upload(next) }
         }
-        .alert("That picture could not be uploaded", isPresented: isFailing) {
+        .alert("The picture couldn't be uploaded", isPresented: isFailing) {
             Button("OK", role: .cancel) {}
         } message: {
             Text(failure ?? "")
@@ -64,15 +76,19 @@ struct AvatarPicker: View {
 
     private func upload(_ picked: PhotosPickerItem) async {
         isBusy = true
-        defer {
+        defer { item = nil }
+        guard let data = try? await picked.loadTransferable(type: Data.self), let jpeg = await AvatarImage.prepare(data) else {
             isBusy = false
-            item = nil
+            failure = String(localized: "That file isn't a picture Syncday can read.")
+            return
         }
+        await send(jpeg)
+    }
+
+    private func send(_ jpeg: Data) async {
+        isBusy = true
+        defer { isBusy = false }
         do {
-            guard let data = try await picked.loadTransferable(type: Data.self), let jpeg = await AvatarImage.prepare(data) else {
-                failure = String(localized: "That file is not a picture we can read.")
-                return
-            }
             session.adopt(try await environment.accountEndpoints.uploadAvatar(jpeg, mimeType: AvatarImage.mimeType))
             onChanged()
         } catch {
