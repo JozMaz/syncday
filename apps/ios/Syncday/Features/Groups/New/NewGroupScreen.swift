@@ -64,7 +64,7 @@ private struct NewGroupFormView: View {
                 TextField(form.kind.namePlaceholder, text: $form.name)
                     .textInputAutocapitalization(.words)
                     .submitLabel(.done)
-                    .onChange(of: form.name) { _, next in if next.count > 60 { form.name = String(next.prefix(60)) } }
+                    .characterLimit(TextLimit.groupName, of: $form.name)
             }
             .themedRows()
             PolicyChoice(policy: $form.policy).id("middle")

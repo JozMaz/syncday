@@ -19,6 +19,7 @@ struct ActivityNameSection: View {
     var body: some View {
         Section {
             TextField("Activity name", text: $name)
+                .characterLimit(TextLimit.name, of: $name)
                 .focused($focused)
                 .submitLabel(.done)
                 .disabled(!editable)

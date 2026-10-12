@@ -42,6 +42,7 @@ struct GroupSetupStep: View {
             )
             OnboardingCard {
                 TextField("Name", text: $name, prompt: type.copy.groupPlaceholder.map { Text($0).foregroundStyle(theme.textTertiary) })
+                    .characterLimit(TextLimit.groupName, of: $name)
                     .textInputAutocapitalization(.words)
                     .submitLabel(.done)
                     .focused($isNameFocused)

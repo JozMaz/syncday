@@ -31,6 +31,7 @@ struct ProfileNameSection: View {
         VStack(alignment: .leading, spacing: Spacing.xs) {
             LabeledContent(title) {
                 TextField(title, text: text)
+                    .characterLimit(TextLimit.name, of: text)
                     .multilineTextAlignment(.trailing)
                     .textContentType(content)
                     .textInputAutocapitalization(.words)
