@@ -3,9 +3,9 @@ export const site = {
   url: 'https://getsyncday.com',
   name: 'Syncday',
   tagline: 'Day planner for iPhone',
-  title: 'Syncday — Time-blocking day planner for iPhone',
+  title: 'Syncday — Your day, in sync. Day planner for iPhone',
   description:
-    'Plan your day in blocks of time and share it with your family, team or club. Syncday is a day planner for iPhone with a shared calendar, habits, a Lock Screen focus timer, widgets and formatted notes.',
+    'Plan your day in blocks of time and share it with your family, team or club. Habits, a Lock Screen focus timer and widgets, in one day planner for iPhone.',
   supportEmail: 'support@getsyncday.com',
   operator: {
     name: 'Jozue Mazur',
