@@ -1,22 +1,15 @@
 import SyncdayCore
-import SyncdayData
 import SyncdayUI
 import SwiftUI
 
 struct ProfileColourSection: View {
-    let account: Account
-    let isBusy: Bool
+    let colour: ColorKey
     let change: (ColorKey) -> Void
-
-    private var colour: Binding<ColorKey> {
-        Binding { profileColour(account.profile) } set: { change($0) }
-    }
 
     var body: some View {
         Section {
-            ColorSwatches(colour)
+            ColorSwatches(Binding { colour } set: { change($0) })
                 .padding(.vertical, Spacing.xs)
-                .disabled(isBusy)
         } header: {
             Text("Colour")
         } footer: {

@@ -12,22 +12,26 @@ struct ProfileScreen: View {
     @State private var message: ProfileMessage?
     @State private var isBusy = false
     @State private var saves = 0
+    /// The colour just picked, shown at once while it saves; nil once the account has it.
+    @State private var pickedColour: ColorKey?
+    @State private var colourSave: Task<Void, Never>?
 
     var body: some View {
         if let account = session.account {
             Form {
                 Section {
                     VStack(spacing: Spacing.sm) {
-                        AvatarPicker(account: account, hint: "Tap to choose a picture")
+                        AvatarPicker(
+                            initials: initials(account.profile), colour: shownColour(account),
+                            imageURL: avatarURL(account.avatarUrl), hint: "Tap to choose a picture"
+                        )
                         Text(displayName(account.profile)).textVariant(.headline).foregroundStyle(theme.text)
                     }
                     .frame(maxWidth: .infinity)
                 }
                 .listRowBackground(Color.clear)
                 ProfileNameSection(name: $name, errors: $errors, submit: save)
-                ProfileColourSection(account: account, isBusy: isBusy) { color in
-                    Task { await send(ProfilePatch(color: color)) }
-                }
+                ProfileColourSection(colour: shownColour(account), change: pickColour)
                 ProfileDetailsSection(account: account, isBusy: isBusy) { Task { await confirmAddress() } }
                 if let message {
                     Section {
@@ -59,6 +63,29 @@ struct ProfileScreen: View {
             // fields follow whatever comes back rather than holding a stale copy.
             .onChange(of: [account.firstName, account.lastName], initial: true) {
                 name = ProfileInput(firstName: account.firstName ?? "", lastName: account.lastName ?? "")
+            }
+        }
+    }
+
+    private func shownColour(_ account: Account) -> ColorKey {
+        pickedColour ?? profileColour(account.profile)
+    }
+
+    /// Shown at once and saved behind the scenes, so the screen never waits on
+    /// the network; quick taps through the swatches save only the last one.
+    private func pickColour(_ colour: ColorKey) {
+        pickedColour = colour
+        colourSave?.cancel()
+        colourSave = Task {
+            try? await Task.sleep(for: .milliseconds(400))
+            guard !Task.isCancelled else { return }
+            do {
+                session.adopt(try await environment.accountEndpoints.updateProfile(ProfilePatch(color: colour)))
+                if pickedColour == colour { pickedColour = nil }
+            } catch {
+                guard !Task.isCancelled else { return }
+                pickedColour = nil
+                message = .error(error.userMessage)
             }
         }
     }
