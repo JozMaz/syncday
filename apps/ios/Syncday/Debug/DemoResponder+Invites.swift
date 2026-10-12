@@ -14,13 +14,20 @@ nonisolated extension DemoResponder {
     func answer(_ request: URLRequest) throws -> DemoReply? {
         switch request.url?.lastPathComponent {
         case "decline": return try ok([String: String]())
+        case "inspect":
+            return Self.token(of: request) == "demo"
+                ? try ok(InvitePreview(groupName: "Book club", invitedByName: "Jana Dvořák", role: .member, memberCount: 5))
+                : try refusal(404, "That invitation has expired or was already used.", code: "not_found")
         case "accept" where request.url?.path == "/v1/invites/accept":
-            let body = request.httpBody ?? request.httpBodyStream.map(Self.read)
-            let token = body.flatMap { try? JSONDecoder().decode([String: String].self, from: $0) }?["token"]
-            return token == "demo" ? try ok(invite(invitedBy: nil)) : nil
+            return Self.token(of: request) == "demo" ? try ok(invite(invitedBy: nil)) : nil
         case "accept": return try ok(invite(invitedBy: nil))
         default: return nil
         }
+    }
+
+    private static func token(of request: URLRequest) -> String? {
+        let body = request.httpBody ?? request.httpBodyStream.map(read)
+        return body.flatMap { try? JSONDecoder().decode([String: String].self, from: $0) }?["token"]
     }
 
     private func invite(invitedBy: String?) -> GroupInvite {

@@ -13,7 +13,13 @@ public struct InviteEndpoints: Sendable {
         try await api.send(.get, "/v1/invites/pending", as: InviteList.self).invites
     }
 
-    /// Used when a share link is opened; the token is proof on its own.
+    /// What a share link's invitation is for, without accepting it. 404 when
+    /// the link is dead.
+    public func inspect(token: String) async throws -> InvitePreview {
+        try await api.send(.post, "/v1/invites/inspect", body: ["token": token])
+    }
+
+    /// Accepts a share link's invitation, once the person has said yes to its preview.
     public func accept(token: String) async throws -> GroupInvite {
         try await api.send(.post, "/v1/invites/accept", body: ["token": token])
     }

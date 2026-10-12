@@ -18,9 +18,6 @@ struct RootView: View {
                 .environment(\.lockScreenTimers, LiveTimers())
                 .environment(\.focusReminders, SchedulerFocusReminders(scheduler: environment.notifications))
         }
-        .onChange(of: session.account?.id) { _, id in
-            if id == nil { Task { await environment.notifications.clear() } }
-        }
         .animation(.default, value: session.account?.id)
         .animation(.default, value: session.account?.onboarded)
         .animation(.default, value: session.account?.accountType)

@@ -65,15 +65,27 @@ struct AccountEndpointsTests {
         #expect("\(send.method) \(send.path)" == "POST /v1/auth/verify/send")
         #expect(send.authorization == "Bearer a1")
         #expect("\(verify.method) \(verify.path)" == "POST /v1/auth/verify")
-        #expect(verify.authorization == nil)
+        #expect(verify.authorization == "Bearer a1")
         #expect(verify.body?["token"] as? String == "tok12345")
         #expect(account.emailVerified)
     }
 
-    @Test func verifyingWorksWithoutASession() async throws {
+    @Test func verifyingNeedsTheAccountItConfirms() async throws {
         let server = StubServer { _ in (200, EndpointFixtures.account()) }
-        _ = try await AccountEndpoints(api: server.api(tokens: MemoryTokenStore())).verifyEmail(token: "tok12345")
-        #expect(server.requests.count == 1)
+        await #expect(throws: APIError.signedOut) {
+            try await AccountEndpoints(api: server.api(tokens: MemoryTokenStore())).verifyEmail(token: "tok12345")
+        }
+        #expect(server.requests.isEmpty)
+    }
+
+    @Test func readsHowTheAccountProvesItIsTheOwner() async throws {
+        var json = EndpointFixtures.account()
+        json["hasPassword"] = false
+        json["signsInWithApple"] = true
+        let server = StubServer { [json] _ in (200, json) }
+        let account = try await AccountEndpoints(api: server.api()).me()
+        #expect(account.hasPassword == false)
+        #expect(account.signsInWithApple == true)
     }
 
     @Test func forgotAndResetPassword() async throws {

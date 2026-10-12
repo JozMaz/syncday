@@ -26,7 +26,8 @@ struct SyncStatusRow: View {
                 : String(localized: "Sent \(pushed), received \(pulled)")
         case .offline?: return String(localized: "Offline — will retry")
         case .signedOut?: return String(localized: "Signed out")
-        case .failed(let message)?: return message
+        // What broke inside says nothing useful to the person.
+        case .failed?: return String(localized: "Couldn't sync — tap to retry")
         case .skipped?, nil: return String(localized: "Up to date")
         }
     }

@@ -28,6 +28,13 @@ nonisolated struct LiveTimers: FocusLiveActivity, LockScreenTimers {
         await show(TimerActivityAttributes.Kind(kind), timer.map(FocusTimer.init))
     }
 
+    /// Every timer on the Lock Screen, whatever it is for, as the account signs out.
+    func endAll() async {
+        for activity in ActivityKit.Activity<TimerActivityAttributes>.activities {
+            await activity.end(nil, dismissalPolicy: .immediate)
+        }
+    }
+
     private func show(_ kind: TimerActivityAttributes.Kind, _ timer: FocusTimer?) async {
         let existing = activity(for: kind)
         guard let timer else {

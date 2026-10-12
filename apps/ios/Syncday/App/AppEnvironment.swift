@@ -25,19 +25,15 @@ final class AppEnvironment {
 
     init(
         database: AppDatabase, baseURL: URL, tokens: any TokenStore, storage: any KeyValueStore,
-        urlSession: URLSession = .shared, syncs: Bool = true
+        urlSession: URLSession = APIClient.uncachedSession(), syncs: Bool = true
     ) {
         let (signedOut, signal) = AsyncStream.makeStream(of: Void.self)
         let api = APIClient(baseURL: baseURL, session: urlSession, tokens: tokens) { signal.yield() }
         let syncEngine = SyncEngine(database: database, api: api)
-        let accounts = AccountStore(storage)
         let accountEndpoints = AccountEndpoints(api: api)
         let pushTokens = PushTokenEndpoints(api: api, storage: storage)
-        let auth = AuthService(
-            database: database, api: api, syncEngine: syncEngine, accounts: accounts,
-            device: DeviceIdentity(storage), pushTokens: pushTokens
-        )
-        let session = Session(accounts: accounts, endpoints: accountEndpoints, auth: auth)
+        let auth = AuthService(database: database, api: api, syncEngine: syncEngine, storage: storage, pushTokens: pushTokens)
+        let session = Session(accounts: AccountStore(storage), endpoints: accountEndpoints, auth: auth)
 
         self.database = database
         self.storage = storage
@@ -51,12 +47,20 @@ final class AppEnvironment {
         let entitlements = Entitlements(session: session, storage: storage)
         self.entitlements = entitlements
         self.pushTokens = pushTokens
-        self.notifications = NotificationScheduler(
+        let notifications = NotificationScheduler(
             database: database, session: session, entitlements: entitlements, storage: storage
         )
+        self.notifications = notifications
 
         Task { [session] in
-            for await _ in signedOut { session.sessionEnded() }
+            for await _ in signedOut { await session.sessionEnded() }
+        }
+        Task { [session] in
+            await session.reconcile()
+            await DeviceSession.follow(session, notifications)
+        }
+        Task { [session] in
+            await AppleCredentialWatch(session: session, storage: storage).run()
         }
     }
 

@@ -1,3 +1,4 @@
+import SyncdayCore
 import SyncdayUI
 import SwiftUI
 
@@ -5,7 +6,7 @@ import SwiftUI
 /// tick box or a strike-through is styled in exactly one place.
 struct ChecklistRow: View {
     @Environment(\.theme) private var theme
-    @FocusState private var focused: Bool
+    @SwiftUI.FocusState private var focused: Bool
     @State private var draft: String
     let text: String
     let done: Bool
@@ -38,6 +39,7 @@ struct ChecklistRow: View {
                 .submitLabel(.done)
                 .onSubmit(commit)
                 .disabled(!editable)
+                .characterLimit(TextLimit.checklistText, of: $draft)
             if editable {
                 Button("Remove", systemImage: "xmark", action: remove)
                     .labelStyle(.iconOnly)

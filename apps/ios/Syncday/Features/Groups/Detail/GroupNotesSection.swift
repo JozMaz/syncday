@@ -42,6 +42,7 @@ struct GroupNotesSection: View {
         return HStack(alignment: .bottom, spacing: Spacing.sm) {
             TextField("Write to everyone in the group…", text: $draft, axis: .vertical)
                 .lineLimit(1...5)
+                .characterLimit(TextLimit.noteText, of: $draft)
             Button { post(text) } label: {
                 Text("Post").textVariant(.headline).foregroundStyle(text.isEmpty ? theme.textTertiary : theme.accentText)
             }

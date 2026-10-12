@@ -10,6 +10,8 @@ struct PlanCacheTests {
         #expect(cache.read() == .pro)
         cache.write(.free)
         #expect(cache.read() == .free)
+        cache.clear()
+        #expect(cache.read() == nil)
     }
 
     @Test func ignoresAnythingThatIsNotAPlan() {
@@ -25,6 +27,13 @@ struct PendingPaywallTests {
         #expect(!pending.take())
         pending.request()
         #expect(pending.take())
+        #expect(!pending.take())
+    }
+
+    @Test func aClearedRequestNeverOpens() {
+        let pending = PendingPaywall(MemoryKeyValueStore())
+        pending.request()
+        pending.clear()
         #expect(!pending.take())
     }
 }

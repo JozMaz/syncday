@@ -3,7 +3,8 @@ import SyncdayUI
 import SwiftUI
 
 /// Where a shared invite link lands. Signed out, it asks for an account first
-/// and joins the moment there is one, so the link never has to be opened twice.
+/// and shows the invitation the moment there is one, so the link never has to
+/// be opened twice.
 struct InviteScreen: View {
     @Environment(Session.self) private var session
     @Environment(\.dismiss) private var dismiss

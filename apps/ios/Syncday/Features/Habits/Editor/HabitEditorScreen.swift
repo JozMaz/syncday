@@ -28,7 +28,9 @@ struct HabitEditorScreen: View {
                     }
                 }
                 Section("Name") {
-                    TextField("e.g. Water", text: $form.draft.name).submitLabel(.done)
+                    TextField("e.g. Water", text: $form.draft.name)
+                        .submitLabel(.done)
+                        .characterLimit(TextLimit.name, of: $form.draft.name)
                 }
                 .themedRows()
                 HabitAudienceField(audience: $form.audience)

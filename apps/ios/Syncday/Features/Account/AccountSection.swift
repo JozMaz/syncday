@@ -21,7 +21,7 @@ struct AccountSection: View {
                     }
                     Button("Cancel", role: .cancel) {}
                 } message: {
-                    Text("Your schedule stays on this device until another account signs in.")
+                    Text("Your schedule is removed from this device and comes back when you sign in again. Changes that haven't synced yet are lost if you're offline.")
                 }
             DeleteAccountButton()
         }

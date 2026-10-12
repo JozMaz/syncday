@@ -51,9 +51,11 @@ final class NotificationScheduler {
         storage.set(fingerprint, forKey: Self.fingerprintKey)
     }
 
-    /// Signing out must not leave the last account's reminders behind.
+    /// Signing out must not leave the last account's reminders behind, nor
+    /// what the delivered ones said in Notification Centre.
     func clear() async {
-        await removeOwnPending()
+        center.removeAllPendingNotificationRequests()
+        center.removeAllDeliveredNotifications()
         storage.set(nil as String?, forKey: Self.fingerprintKey)
     }
 

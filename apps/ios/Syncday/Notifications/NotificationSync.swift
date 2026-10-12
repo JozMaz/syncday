@@ -34,9 +34,7 @@ private struct NotificationSync: ViewModifier {
     private func refresh() async {
         WidgetCenter.shared.reloadAllTimelines()
         await environment.notifications.refresh()
-        if await UNUserNotificationCenter.current().notificationSettings().authorizationStatus == .authorized {
-            UIApplication.shared.registerForRemoteNotifications()
-        }
+        await PushRegistration.registerIfAllowed()
     }
 
     private func watchChanges() async {

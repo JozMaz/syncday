@@ -14,4 +14,9 @@ extension Error {
             return message ?? String(localized: "Something went wrong. Try again.")
         }
     }
+
+    /// The server turned down a password or Apple code asked for as proof.
+    var isRefusedProof: Bool {
+        [401, 403].contains((self as? APIError)?.status)
+    }
 }

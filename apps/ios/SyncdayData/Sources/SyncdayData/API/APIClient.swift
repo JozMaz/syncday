@@ -15,9 +15,12 @@ public actor APIClient {
     private let tokens: any TokenStore
     private let onSignedOut: @Sendable () -> Void
     private var refreshing: Task<String?, Never>?
+    /// Moves on every sign-in and sign-out, so an answer to a request made for
+    /// one session is never applied to the next.
+    private var generation = 0
 
     public init(
-        baseURL: URL = productionURL, session: URLSession = .shared, tokens: any TokenStore,
+        baseURL: URL = productionURL, session: URLSession = uncachedSession(), tokens: any TokenStore,
         onSignedOut: @escaping @Sendable () -> Void = {}
     ) {
         self.baseURL = baseURL
@@ -26,13 +29,26 @@ public actor APIClient {
         self.onSignedOut = onSignedOut
     }
 
+    /// Account data must never land in a cache on disk, whatever the headers say.
+    public static func uncachedSession() -> URLSession {
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.urlCache = nil
+        configuration.requestCachePolicy = .reloadIgnoringLocalCacheData
+        return URLSession(configuration: configuration)
+    }
+
     public nonisolated var hasSession: Bool { tokens.read() != nil }
 
+    /// Known to have no session, rather than unable to tell yet.
+    public nonisolated var isSignedOut: Bool { tokens.canRead && tokens.read() == nil }
+
     public func store(_ next: Tokens) {
+        generation += 1
         tokens.write(next)
     }
 
     public func forgetSession() {
+        generation += 1
         tokens.clear()
     }
 
@@ -73,13 +89,18 @@ public actor APIClient {
         guard authenticated else {
             return try await perform(method, path, query, payload, token: nil)
         }
-        guard let access = tokens.read()?.accessToken else { throw APIError.signedOut }
+        guard let access = tokens.read()?.accessToken else {
+            if tokens.canRead { onSignedOut() }
+            throw APIError.signedOut
+        }
+        let started = generation
         do {
             return try await perform(method, path, query, payload, token: access)
         } catch APIError.http(status: 401, _, _, _) {
+            guard generation == started else { throw APIError.signedOut }
             let latest = tokens.read()?.accessToken
             let fresh = latest != nil && latest != access ? latest : await refreshAccessToken()
-            guard let fresh else { throw APIError.signedOut }
+            guard let fresh, generation == started else { throw APIError.signedOut }
             return try await perform(method, path, query, payload, token: fresh)
         }
     }
@@ -89,13 +110,17 @@ public actor APIClient {
         let task = Task { () -> String? in
             defer { refreshing = nil }
             guard let current = tokens.read() else { return nil }
+            let started = generation
             do {
                 let data = try await perform(.post, "/v1/auth/refresh", [], try JSONEncoder().encode(["refreshToken": current.refreshToken]), token: nil)
                 let next = try JSONDecoder().decode(Tokens.self, from: data)
+                // Signed out, or into another account, while it was in flight.
+                guard generation == started else { return nil }
                 tokens.write(next)
                 return next.accessToken
             } catch APIError.http(status: 401, _, _, _) {
                 // Only a refusal ends the session; a failure to ask leaves it be.
+                guard generation == started else { return nil }
                 tokens.clear()
                 onSignedOut()
                 return nil
@@ -110,7 +135,7 @@ public actor APIClient {
     private func perform(_ method: HTTPMethod, _ path: String, _ query: [URLQueryItem], _ body: Data?, token: String?) async throws -> Data {
         var components = URLComponents(url: baseURL.appending(path: path), resolvingAgainstBaseURL: false)!
         if !query.isEmpty { components.queryItems = query }
-        var request = URLRequest(url: components.url!)
+        var request = URLRequest(url: components.url!, cachePolicy: .reloadIgnoringLocalCacheData)
         request.httpMethod = method.rawValue
         request.httpBody = body
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")

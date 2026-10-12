@@ -1,3 +1,4 @@
+import SyncdayCore
 import SyncdayUI
 import SwiftUI
 
@@ -7,11 +8,12 @@ struct NameField: View {
     let editable: Bool
     let onCommit: (String) -> Void
     @State private var draft = ""
-    @FocusState private var focused: Bool
+    @SwiftUI.FocusState private var focused: Bool
 
     var body: some View {
         Section("Group settings") {
             TextField("Family, Team, Flatmates…", text: $draft)
+                .characterLimit(TextLimit.groupName, of: $draft)
                 .textInputAutocapitalization(.words)
                 .submitLabel(.done)
                 .focused($focused)

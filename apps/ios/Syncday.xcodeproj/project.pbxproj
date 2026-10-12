@@ -153,6 +153,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 03DFDCF2306EFFBB008B16E8 /* Build configuration list for PBXNativeTarget "Syncday" */;
 			buildPhases = (
+				5C0FFEE1A1B2C3D4E5F60010 /* Check RevenueCat key */,
 				03DFDCCD306EFFBA008B16E8 /* Sources */,
 				03DFDCCE306EFFBA008B16E8 /* Frameworks */,
 				03DFDCCF306EFFBA008B16E8 /* Resources */,
@@ -332,6 +333,29 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		5C0FFEE1A1B2C3D4E5F60010 /* Check RevenueCat key */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Check RevenueCat key";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 1;
+			shellPath = /bin/sh;
+			shellScript = "if [ \"$CONFIGURATION\" = \"Release\" ] && [ -z \"$REVENUECAT_IOS_KEY\" ]; then\n  echo \"error: REVENUECAT_IOS_KEY is empty. Set the RevenueCat public iOS key in the Syncday target's Release build settings before archiving: without it the store build cannot sell Pro.\"\n  exit 1\nfi\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		03DFDCCD306EFFBA008B16E8 /* Sources */ = {

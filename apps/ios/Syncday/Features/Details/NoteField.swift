@@ -1,3 +1,4 @@
+import SyncdayCore
 import SyncdayUI
 import SwiftUI
 
@@ -12,13 +13,14 @@ struct NoteField: View {
             .textVariant(.body)
             .lineLimit(5...)
             .disabled(!editable)
+            .characterLimit(TextLimit.notes, of: $text)
     }
 }
 
 /// A note written to the store once the person is done with it, rather than on
 /// every keystroke: on leaving the field, or the screen.
 struct SavedNoteField: View {
-    @FocusState private var focused: Bool
+    @SwiftUI.FocusState private var focused: Bool
     @State private var draft: String
     let value: String
     let editable: Bool

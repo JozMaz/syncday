@@ -1,3 +1,4 @@
+import SyncdayCore
 import SyncdayUI
 import SwiftUI
 
@@ -5,7 +6,7 @@ import SwiftUI
 /// stays ready for the next one.
 struct ChecklistAddRow: View {
     @Environment(\.theme) private var theme
-    @FocusState private var focused: Bool
+    @SwiftUI.FocusState private var focused: Bool
     @State private var draft = ""
     let add: (String) -> Void
 
@@ -17,6 +18,7 @@ struct ChecklistAddRow: View {
                 .frame(minWidth: 30, minHeight: 30)
             TextField("Add item", text: $draft)
                 .textVariant(.body)
+                .characterLimit(TextLimit.checklistText, of: $draft)
                 .focused($focused)
                 .submitLabel(.next)
                 .onSubmit {

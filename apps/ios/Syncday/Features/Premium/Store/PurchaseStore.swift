@@ -11,33 +11,39 @@ final class PurchaseStore {
     /// Must match the entitlement id set up in RevenueCat and read by the webhook.
     static let proEntitlement = "pro"
 
-    /// What the store says right now, or nil before it has answered.
+    /// What the store last said, or nil before it has answered.
     private(set) var plan: Plan?
+    /// The RevenueCat user `plan` was said about.
+    private var owner: String?
     /// Off in any build without the RevenueCat key.
     var isEnabled: Bool { apiKey != nil }
 
     private let apiKey: String?
     private var packages: [String: Package] = [:]
     private var listener: Task<Void, Never>?
+    private var retry: Task<Void, Never>?
 
     init(apiKey: String? = StoreConfiguration.apiKey) {
         self.apiKey = apiKey
     }
 
+    /// The store's plan only while it speaks for this account: never one left
+    /// over from whoever was identified before, nor one from a failed log-in.
+    func plan(for accountId: Id?) -> Plan? {
+        guard let accountId, owner == accountId, purchases?.appUserID == accountId else { return nil }
+        return plan
+    }
+
     /// Follows the signed-in account: configures on first use, then logs in or
-    /// out as the account changes.
+    /// out as the account changes. A failure is tried again after a growing pause.
     func identify(_ accountId: Id?) async {
-        guard let apiKey else { return }
-        do {
-            if !Purchases.isConfigured {
-                Purchases.configure(with: Configuration.Builder(withAPIKey: apiKey).with(appUserID: accountId).build())
-                listen()
-            } else if let accountId {
-                update(try await Purchases.shared.logIn(accountId).customerInfo)
-            } else if !Purchases.shared.isAnonymous {
-                update(try await Purchases.shared.logOut())
-            }
-        } catch {}
+        retry?.cancel()
+        await identify(accountId, attempt: 0)
+    }
+
+    /// Five seconds, doubling to at most five minutes.
+    static func retryDelay(after attempt: Int) -> Duration {
+        .seconds(min(300, 5 << min(attempt, 6)))
     }
 
     /// The current offering, yearly first since that is the one to pitch.
@@ -84,6 +90,31 @@ final class PurchaseStore {
         update(info)
     }
 
+    private func identify(_ accountId: Id?, attempt: Int) async {
+        guard let apiKey else { return }
+        do {
+            if !Purchases.isConfigured {
+                Purchases.configure(with: Configuration.Builder(withAPIKey: apiKey)
+                    .with(appUserID: accountId)
+                    .with(entitlementVerificationMode: .informational)
+                    .build())
+                listen()
+            } else if let accountId {
+                update(try await Purchases.shared.logIn(accountId).customerInfo)
+            } else if !Purchases.shared.isAnonymous {
+                update(try await Purchases.shared.logOut())
+            }
+        } catch {
+            plan = nil
+            owner = nil
+            retry = Task { [weak self] in
+                try? await Task.sleep(for: Self.retryDelay(after: attempt))
+                guard !Task.isCancelled else { return }
+                await self?.identify(accountId, attempt: attempt + 1)
+            }
+        }
+    }
+
     /// Nil until `identify` has configured the SDK, which traps if used before.
     private var purchases: Purchases? {
         Purchases.isConfigured ? Purchases.shared : nil
@@ -95,7 +126,12 @@ final class PurchaseStore {
         }
     }
 
+    /// Entitlements whose signature RevenueCat could not verify count for
+    /// nothing, so a tampered response cannot unlock Pro.
     private func update(_ info: CustomerInfo) {
-        plan = info.entitlements.active[Self.proEntitlement] == nil ? .free : .pro
+        owner = Purchases.shared.appUserID
+        let pro = info.entitlements.active[Self.proEntitlement]
+        let verified = info.entitlements.verification != .failed && pro?.verification != .failed
+        plan = pro != nil && verified ? .pro : .free
     }
 }
