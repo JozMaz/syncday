@@ -4,31 +4,41 @@ import Foundation
 /// Signing in and out. The Apple and Google sheets live in the app; this only
 /// takes the tokens they hand back.
 public struct AuthService: Sendable {
+    /// How long signing out waits for edits still on their way to the server.
+    static let flushLimit: Duration = .seconds(5)
+
     private let database: AppDatabase
     private let api: APIClient
     private let syncEngine: SyncEngine
-    private let accounts: AccountStore
-    private let device: DeviceIdentity
+    private let storage: any KeyValueStore
     private let pushTokens: PushTokenEndpoints
 
     public init(
-        database: AppDatabase, api: APIClient, syncEngine: SyncEngine, accounts: AccountStore,
-        device: DeviceIdentity, pushTokens: PushTokenEndpoints
+        database: AppDatabase, api: APIClient, syncEngine: SyncEngine, storage: any KeyValueStore,
+        pushTokens: PushTokenEndpoints
     ) {
         self.database = database
         self.api = api
         self.syncEngine = syncEngine
-        self.accounts = accounts
-        self.device = device
+        self.storage = storage
         self.pushTokens = pushTokens
     }
 
+    private var accounts: AccountStore { AccountStore(storage) }
+    private var device: DeviceIdentity { DeviceIdentity(storage) }
+
+    /// Known to have no session, rather than unable to tell yet.
+    public var isSignedOut: Bool { api.isSignedOut }
+
     /// Apple hands the name over on the first authorization only, so it has to be
     /// forwarded now or it is lost for good.
-    public func signInWithApple(identityToken: String, firstName: String?, lastName: String?) async throws -> Account {
-        try await establish("/v1/auth/apple", AppleBody(
-            identityToken: identityToken, firstName: firstName, lastName: lastName, deviceId: device.id()
+    public func signInWithApple(_ apple: AppleSignIn) async throws -> Account {
+        let account = try await establish("/v1/auth/apple", AppleBody(
+            identityToken: apple.identityToken, nonce: apple.nonce, authorizationCode: apple.authorizationCode,
+            firstName: apple.firstName, lastName: apple.lastName, deviceId: device.id()
         ))
+        AppleUserStore(storage).write(apple.user)
+        return account
     }
 
     public func signInWithGoogle(idToken: String) async throws -> Account {
@@ -44,25 +54,34 @@ public struct AuthService: Sendable {
         try await establish("/v1/auth/login", CredentialsBody(email: normaliseEmail(email), password: password, deviceId: device.id()))
     }
 
-    /// The local rows stay: `AccountData.adopt` wipes them only when somebody else
-    /// signs in next, so signing back in to the same account loses nothing.
+    /// Edits not sent yet get one short chance to reach the server, then the
+    /// session ends and nothing of the account stays on the device.
     public func signOut() async {
+        await waitAtMost(Self.flushLimit) { [syncEngine] in _ = await syncEngine.syncNow() }
         await pushTokens.forget()
         if let refreshToken = await api.currentRefreshToken() {
             try? await api.send(.post, "/v1/auth/logout", body: ["refreshToken": refreshToken], authenticated: false)
         }
-        await api.forgetSession()
-        accounts.clear()
+        await endSession()
     }
 
     /// Irreversible. The server removes the account first; only once it has
-    /// does anything of it leave this device, so a failed request changes nothing.
-    public func deleteAccount() async throws {
-        await pushTokens.forget()
-        try await api.send(.delete, "/v1/me")
+    /// does anything of it leave this device, so a refused proof changes nothing.
+    public func deleteAccount(_ proof: DeletionProof) async throws {
+        try await api.send(.delete, "/v1/me", body: proof)
+        await endSession()
+    }
+
+    /// However the session ended, by choice or because the server refused it:
+    /// the tokens, the push registration and the account's data all go.
+    public func endSession() async {
+        pushTokens.forgetLocally()
         await api.forgetSession()
-        accounts.clear()
-        try await database.writer.write { try AccountData.wipe($0) }
+        let local = LocalAccountData(database: database, storage: storage)
+        await local.erase()
+        Task { [syncEngine] in
+            await syncEngine.duringAccountSwitch { await local.eraseUnowned() }
+        }
     }
 
     private func establish(_ path: String, _ body: some Encodable & Sendable) async throws -> Account {
@@ -82,6 +101,21 @@ public struct AuthService: Sendable {
     }
 }
 
+/// Waits for `work` no longer than `limit`; the work itself carries on.
+private func waitAtMost(_ limit: Duration, for work: @escaping @Sendable () async -> Void) async {
+    let (finished, signal) = AsyncStream.makeStream(of: Void.self)
+    Task {
+        await work()
+        signal.yield()
+    }
+    let timer = Task {
+        try? await Task.sleep(for: limit)
+        signal.yield()
+    }
+    defer { timer.cancel() }
+    for await _ in finished { break }
+}
+
 private struct SessionResponse: Decodable, Sendable {
     let accessToken: String
     let refreshToken: String
@@ -90,6 +124,8 @@ private struct SessionResponse: Decodable, Sendable {
 
 private struct AppleBody: Encodable, Sendable {
     let identityToken: String
+    let nonce: String
+    let authorizationCode: String?
     let firstName: String?
     let lastName: String?
     let deviceId: String

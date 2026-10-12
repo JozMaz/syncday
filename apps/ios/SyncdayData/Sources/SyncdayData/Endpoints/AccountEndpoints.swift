@@ -62,10 +62,10 @@ public struct AccountEndpoints: Sendable {
         try await api.send(.post, "/v1/auth/verify/send", as: SentResponse.self).sent
     }
 
-    /// Opened from a link, which may well be on a device nobody is signed in on,
-    /// so this deliberately carries no session.
+    /// Confirms the signed-in account's own address from the emailed link; the
+    /// server refuses a link sent to anyone else's.
     public func verifyEmail(token: String) async throws -> Account {
-        try await api.send(.post, "/v1/auth/verify", body: ["token": token], authenticated: false)
+        try await api.send(.post, "/v1/auth/verify", body: ["token": token])
     }
 
     /// Always succeeds, whether or not the address has an account behind it.

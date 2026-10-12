@@ -17,11 +17,15 @@ public struct Account: Codable, Hashable, Sendable {
     public var plan: Plan
     /// Nil until they have said how they will use the app.
     public var accountType: AccountType?
+    /// How they prove it is them before the account is deleted. Nil in an
+    /// account stored before the server said.
+    public var hasPassword: Bool?
+    public var signsInWithApple: Bool?
 
     public init(
         id: Id, email: String? = nil, firstName: String? = nil, lastName: String? = nil, avatarUrl: String? = nil,
         color: ColorKey, emailVerified: Bool = false, onboarded: Bool = false, plan: Plan = .free,
-        accountType: AccountType? = nil
+        accountType: AccountType? = nil, hasPassword: Bool? = nil, signsInWithApple: Bool? = nil
     ) {
         self.id = id
         self.email = email
@@ -33,6 +37,8 @@ public struct Account: Codable, Hashable, Sendable {
         self.onboarded = onboarded
         self.plan = plan
         self.accountType = accountType
+        self.hasPassword = hasPassword
+        self.signsInWithApple = signsInWithApple
     }
 
     /// The signed-in account seen as a profile, so it draws like anybody else's.

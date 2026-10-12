@@ -38,7 +38,8 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
     }
 
     func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
-        Task { try? await environment.pushTokens.save(deviceToken: deviceToken) }
+        guard let accountId = environment.session.viewerId else { return }
+        Task { try? await environment.pushTokens.save(deviceToken: deviceToken, accountId: accountId) }
     }
 
     /// A server notification means the account changed somewhere: pull it in.

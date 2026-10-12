@@ -1,7 +1,7 @@
 import SyncdayCore
 
-/// The last plan the app knew for sure, so a relaunch without a network does
-/// not briefly lock away what the person paid for.
+/// The signed-in account's plan as the app last knew it, for the widgets,
+/// which cannot ask the store or the server themselves.
 public struct PlanCache: Sendable {
     static let key = "entitlement.plan"
     private let storage: any KeyValueStore
@@ -16,5 +16,9 @@ public struct PlanCache: Sendable {
 
     public func write(_ plan: Plan) {
         storage.set(plan.rawValue, forKey: Self.key)
+    }
+
+    public func clear() {
+        storage.set(nil as String?, forKey: Self.key)
     }
 }

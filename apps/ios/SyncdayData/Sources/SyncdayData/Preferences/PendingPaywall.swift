@@ -17,7 +17,11 @@ public struct PendingPaywall: Sendable {
     /// True once per request.
     public func take() -> Bool {
         guard storage.data(forKey: Self.key) != nil else { return false }
-        storage.set(nil as Data?, forKey: Self.key)
+        clear()
         return true
+    }
+
+    public func clear() {
+        storage.set(nil as Data?, forKey: Self.key)
     }
 }

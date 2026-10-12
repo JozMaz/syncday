@@ -12,7 +12,15 @@ enum WidgetStore {
         PlanCache(AppGroup.storage).read() ?? .free
     }
 
+    /// Nothing of an account shows once it has signed out, even before the
+    /// app has finished clearing its rows.
+    static var isSignedIn: Bool {
+        AccountStore(AppGroup.storage).read() != nil
+    }
+
+    /// Nil while nobody is signed in.
     static func read<T: Sendable>(_ fetch: @escaping @Sendable (Database) throws -> T) async -> T? {
-        try? await database?.reader.read(fetch)
+        guard isSignedIn else { return nil }
+        return try? await database?.reader.read(fetch)
     }
 }

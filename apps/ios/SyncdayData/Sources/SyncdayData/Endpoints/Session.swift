@@ -9,12 +9,14 @@ public final class Session {
     private let accounts: AccountStore
     private let endpoints: AccountEndpoints
     private let auth: AuthService
+    private var isEnding = false
 
     public init(accounts: AccountStore, endpoints: AccountEndpoints, auth: AuthService) {
         self.accounts = accounts
         self.endpoints = endpoints
         self.auth = auth
-        account = accounts.read()
+        // An account whose session is gone never draws; `reconcile` clears it away.
+        account = auth.isSignedOut ? nil : accounts.read()
     }
 
     /// The signed-in account's id, or nil before sign-in completes.
@@ -34,18 +36,33 @@ public final class Session {
     }
 
     public func signOut() async {
-        await auth.signOut()
-        account = nil
+        await ending { await auth.signOut() }
     }
 
-    public func deleteAccount() async throws {
-        try await auth.deleteAccount()
-        account = nil
+    public func deleteAccount(_ proof: DeletionProof) async throws {
+        try await ending { try await auth.deleteAccount(proof) }
     }
 
-    /// For `APIClient`'s `onSignedOut`: the server refused the refresh token.
-    public func sessionEnded() {
-        accounts.clear()
+    /// For `APIClient`'s `onSignedOut`: the server refused the refresh token, or
+    /// a request found no session. Ignored while a sign-out is already under way
+    /// or once a sign-in has stored a new session.
+    public func sessionEnded() async {
+        guard !isEnding, auth.isSignedOut else { return }
+        await ending { await auth.endSession() }
+    }
+
+    /// The stored account and the Keychain session have to agree at launch:
+    /// tokens with no account (the Keychain outlives a reinstall) are dropped,
+    /// and an account whose tokens are gone is signed out.
+    public func reconcile() async {
+        guard !isEnding, account == nil || auth.isSignedOut else { return }
+        await ending { await auth.endSession() }
+    }
+
+    private func ending(_ work: () async throws -> Void) async rethrows {
+        isEnding = true
+        defer { isEnding = false }
+        try await work()
         account = nil
     }
 }
