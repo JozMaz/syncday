@@ -1,5 +1,5 @@
 import { newId } from '@syncday/core';
-import { and, eq } from 'drizzle-orm';
+import { and, desc, eq, notInArray } from 'drizzle-orm';
 import { Hono } from 'hono';
 import { z } from 'zod';
 import { requireAuth } from '../auth/middleware';
@@ -16,6 +16,9 @@ const deviceToken = z
   .regex(/^[0-9a-f]{64,200}$/);
 
 const putBody = z.object({ token: deviceToken, platform: z.enum(['ios']) });
+
+/** Nobody has more phones than this; older registrations beyond it are dropped. */
+const MAX_TOKENS_PER_USER = 10;
 const deleteBody = z.object({ token: deviceToken });
 
 export const pushTokenRoutes = new Hono<AppBindings>()
@@ -38,6 +41,14 @@ export const pushTokenRoutes = new Hono<AppBindings>()
         target: pushTokens.token,
         set: { userId, platform: body.data.platform, updatedAt: now },
       });
+
+    const keep = db
+      .select({ id: pushTokens.id })
+      .from(pushTokens)
+      .where(eq(pushTokens.userId, userId))
+      .orderBy(desc(pushTokens.updatedAt))
+      .limit(MAX_TOKENS_PER_USER);
+    await db.delete(pushTokens).where(and(eq(pushTokens.userId, userId), notInArray(pushTokens.id, keep)));
 
     return c.body(null, 204);
   })

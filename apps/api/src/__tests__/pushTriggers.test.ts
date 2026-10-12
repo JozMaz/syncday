@@ -42,7 +42,7 @@ async function makeActor(firstName: string): Promise<Actor> {
   const device = (id + newId()).replace(/-/g, '').slice(0, 64);
   await db.insert(users).values({ id, email, firstName, emailVerified: true });
   await db.insert(pushTokens).values({ id: newId(), userId: id, token: device, platform: 'ios' });
-  const token = await signAccessToken('test-secret', { sub: id, plan: 'free' });
+  const token = await signAccessToken('test-secret', { sub: id });
   return { id, email, device, token };
 }
 

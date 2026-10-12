@@ -1,10 +1,10 @@
 import { Hono } from 'hono';
-import { eq } from 'drizzle-orm';
+import { and, eq, isNull } from 'drizzle-orm';
 import { requireAuth } from '../auth/middleware';
 import { createDb } from '../db/client';
 import { users } from '../db/schema';
 import type { AppBindings } from '../lib/env';
-import { badRequest, notFound } from '../lib/errors';
+import { badRequest, conflict, notFound } from '../lib/errors';
 import { parseImagePayload } from '../lib/imagePayload';
 import { toAccount } from './auth';
 
@@ -39,6 +39,8 @@ export const avatarRoutes = new Hono<AppBindings>()
       headers: {
         'Content-Type': object.httpMetadata?.contentType ?? 'application/octet-stream',
         'Cache-Control': 'public, max-age=31536000, immutable',
+        'X-Content-Type-Options': 'nosniff',
+        'Content-Security-Policy': "default-src 'none'; sandbox",
         ETag: object.httpEtag,
       },
     });
@@ -59,11 +61,23 @@ export const avatarRoutes = new Hono<AppBindings>()
       httpMetadata: { contentType: image.contentType },
     });
 
+    // Only if nothing changed the photo meanwhile: two uploads racing would
+    // otherwise leave one picture stored that no account points at.
     const [updated] = await db
       .update(users)
       .set({ avatarUrl: objectPath(key), updatedAt: new Date() })
-      .where(eq(users.id, userId))
+      .where(
+        and(
+          eq(users.id, userId),
+          isNull(users.deletedAt),
+          existing.avatarUrl === null ? isNull(users.avatarUrl) : eq(users.avatarUrl, existing.avatarUrl),
+        ),
+      )
       .returning();
+    if (!updated) {
+      await c.env.AVATARS.delete(`avatars/${key}`).catch(() => undefined);
+      throw conflict('Your photo changed meanwhile. Try again.');
+    }
 
     // Only once the new one is safely in place, and only if we own the old one:
     // a provider's photo lives on their servers, not in the bucket.
@@ -72,5 +86,5 @@ export const avatarRoutes = new Hono<AppBindings>()
       await c.env.AVATARS.delete(`avatars/${previous}`).catch(() => undefined);
     }
 
-    return c.json(toAccount(updated!));
+    return c.json(toAccount(updated));
   });

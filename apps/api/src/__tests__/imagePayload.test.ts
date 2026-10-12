@@ -2,29 +2,40 @@ import { describe, expect, it } from 'vitest';
 import { parseImagePayload } from '../lib/imagePayload';
 
 const encode = (text: string) => Buffer.from(text, 'binary').toString('base64');
+const JPEG = '\xff\xd8\xff\xe0hello';
+const PNG = '\x89PNG\r\n\x1a\nhello';
 
 describe('parseImagePayload', () => {
   it('decodes a supported image', () => {
-    const result = parseImagePayload('image/jpeg', encode('hello'));
+    const result = parseImagePayload('image/jpeg', encode(JPEG));
     expect(result.ok).toBe(true);
     if (result.ok) {
       expect(result.contentType).toBe('image/jpeg');
-      expect(Buffer.from(result.bytes).toString('binary')).toBe('hello');
+      expect(Buffer.from(result.bytes).toString('binary')).toBe(JPEG);
     }
   });
 
   it('accepts the charset suffix a client may append', () => {
-    expect(parseImagePayload('image/png; charset=binary', encode('x')).ok).toBe(true);
+    expect(parseImagePayload('image/png; charset=binary', encode(PNG)).ok).toBe(true);
   });
 
   it('is not fussy about case', () => {
-    expect(parseImagePayload('IMAGE/JPEG', encode('x')).ok).toBe(true);
+    expect(parseImagePayload('IMAGE/JPEG', encode(JPEG)).ok).toBe(true);
   });
 
   it('tolerates whitespace a JSON round trip introduces', () => {
-    const padded = `${encode('hello').slice(0, 4)}\n ${encode('hello').slice(4)}`;
+    const padded = `${encode(JPEG).slice(0, 4)}\n ${encode(JPEG).slice(4)}`;
     const result = parseImagePayload('image/jpeg', padded);
     expect(result.ok).toBe(true);
+  });
+
+  it('refuses bytes that are not the image type they claim to be', () => {
+    expect(parseImagePayload('image/png', encode(JPEG))).toMatchObject({ ok: false });
+    expect(parseImagePayload('image/jpeg', encode('<html><script>alert(1)</script>'))).toMatchObject({ ok: false });
+  });
+
+  it('refuses an oversized upload before decoding it', () => {
+    expect(parseImagePayload('image/jpeg', 'A'.repeat(4_000_000))).toMatchObject({ ok: false });
   });
 
   it('refuses a format that is not an image', () => {

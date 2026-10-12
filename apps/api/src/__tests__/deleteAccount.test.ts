@@ -1,10 +1,12 @@
 import { newId } from '@syncday/core';
 import { eq } from 'drizzle-orm';
 import { beforeEach, describe, expect, it } from 'vitest';
+import { hashPassword } from '../auth/password';
 import { signAccessToken } from '../auth/tokens';
 import { createDb } from '../db/client';
 import { groupMembers, groups, scheduleRules, sessions, users } from '../db/schema';
 import app from '../index';
+import { deleteAccount } from '../lib/deleteAccount';
 
 const DATABASE_URL =
   process.env.TEST_DATABASE_URL ?? 'postgres://postgres@localhost:55432/dayo_test';
@@ -13,7 +15,6 @@ const env = {
   DATABASE_URL,
   JWT_SECRET: 'test-secret',
   APPLE_CLIENT_ID: 'com.josh.Syncday',
-  GOOGLE_CLIENT_IDS: 'test-google',
 };
 
 const db = createDb(DATABASE_URL);
@@ -21,7 +22,7 @@ const db = createDb(DATABASE_URL);
 async function makeUser(firstName: string) {
   const id = newId();
   await db.insert(users).values({ id, email: `${id}@example.com`, firstName, emailVerified: true });
-  return { id, token: await signAccessToken(env.JWT_SECRET, { sub: id, plan: 'free' }) };
+  return { id, token: await signAccessToken(env.JWT_SECRET, { sub: id }) };
 }
 
 const deleteMe = (token: string) =>
@@ -72,7 +73,7 @@ describe('DELETE /v1/me', () => {
     expect((await deleteMe(alice.token)).status).toBe(204);
 
     const [row] = await db.select().from(users).where(eq(users.id, alice.id));
-    expect(row).toMatchObject({ email: null, firstName: null, passwordHash: null, plan: 'free' });
+    expect(row).toMatchObject({ email: null, firstName: null, passwordHash: null });
     expect(row?.deletedAt).toBeInstanceOf(Date);
     expect(await db.select().from(sessions).where(eq(sessions.userId, alice.id))).toHaveLength(0);
   });
@@ -109,9 +110,49 @@ describe('DELETE /v1/me', () => {
     expect(members.every((member) => member.deletedAt !== null)).toBe(true);
   });
 
-  it('can be sent again after an interrupted attempt', async () => {
+  it('finishes an interrupted deletion when run again', async () => {
+    const alice = await makeUser('Alice');
+    expect(await deleteAccount(db, alice.id)).toBe(true);
+    expect(await deleteAccount(db, alice.id)).toBe(true);
+  });
+
+  it('refuses anything more from a deleted account, even with a token still in date', async () => {
     const alice = await makeUser('Alice');
     expect((await deleteMe(alice.token)).status).toBe(204);
-    expect((await deleteMe(alice.token)).status).toBe(204);
+    expect((await deleteMe(alice.token)).status).toBe(401);
+    const patch = await app.request(
+      '/v1/me',
+      {
+        method: 'PATCH',
+        headers: { Authorization: `Bearer ${alice.token}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ firstName: 'Back' }),
+      },
+      env,
+    );
+    expect(patch.status).toBe(401);
+  });
+
+  it('asks a password account for its password', async () => {
+    const id = newId();
+    await db.insert(users).values({
+      id,
+      email: `${id}@example.com`,
+      passwordHash: await hashPassword('correct horse battery'),
+    });
+    const token = await signAccessToken(env.JWT_SECRET, { sub: id });
+    const remove = (body?: unknown) =>
+      app.request(
+        '/v1/me',
+        {
+          method: 'DELETE',
+          headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+          body: body ? JSON.stringify(body) : undefined,
+        },
+        env,
+      );
+
+    expect((await remove()).status).toBe(403);
+    expect((await remove({ password: 'not the password' })).status).toBe(403);
+    expect((await remove({ password: 'correct horse battery' })).status).toBe(204);
   });
 });

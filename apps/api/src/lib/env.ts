@@ -3,12 +3,25 @@ export interface Env {
   JWT_SECRET: string;
   /** Bundle ids Sign in with Apple tokens may be issued for, comma-separated. */
   APPLE_CLIENT_ID: string;
-  GOOGLE_CLIENT_IDS: string;
+  /**
+   * Optional: a Sign in with Apple key (.p8 contents) and its id. With them the
+   * server can revoke a person's Apple authorization when they delete their
+   * account, and check the fresh authorization the app sends for it.
+   */
+  APPLE_SIGNIN_KEY?: string;
+  APPLE_SIGNIN_KEY_ID?: string;
+  /** The Apple Developer team id; falls back to APNS_TEAM_ID. */
+  APPLE_TEAM_ID?: string;
+  /**
+   * Optional but recommended: a long random secret mixed into every password
+   * hash, so a copy of the database alone is not enough to crack them.
+   */
+  PASSWORD_PEPPER?: string;
   /** Optional: without it invitations are delivered by share link alone. */
   RESEND_API_KEY?: string;
   /** Sender address; must be on a domain verified in Resend. */
   INVITE_FROM_EMAIL?: string;
-  /** Deep-link scheme the invite links are built with. */
+  /** Superseded by universal links; still read by the group invite route. */
   INVITE_LINK_SCHEME?: string;
   /** The Authorization header RevenueCat sends with each webhook. */
   REVENUECAT_WEBHOOK_AUTH?: string;
@@ -35,11 +48,16 @@ export interface Env {
   APNS_TOPIC?: string;
   /** Profile photos. Objects are keyed randomly, never by user id. */
   AVATARS: R2Bucket;
+  /** Rate limiting bindings (wrangler.jsonc). Absent in tests, where nothing is limited. */
+  API_LIMITER?: RateLimit;
+  AUTH_LIMITER?: RateLimit;
+  LOGIN_LIMITER?: RateLimit;
+  UPLOAD_LIMITER?: RateLimit;
+  INVITE_LIMITER?: RateLimit;
 }
 
 export interface AuthedUser {
   id: string;
-  plan: 'free' | 'pro';
 }
 
 export interface AppBindings {

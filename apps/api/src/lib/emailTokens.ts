@@ -1,5 +1,5 @@
 import { newId } from '@syncday/core';
-import { and, eq, isNull } from 'drizzle-orm';
+import { and, count, eq, gt, isNull } from 'drizzle-orm';
 import { createOpaqueToken, sha256Hex } from '../auth/tokens';
 import type { Database } from '../db/client';
 import { emailTokens, type EmailTokenKind, type EmailTokenRow } from '../db/schema';
@@ -10,6 +10,9 @@ const TTL_MINUTES: Record<EmailTokenKind, number> = {
   reset: 60,
 };
 
+/** At most this many links of one kind per account per hour, so nobody can mail-bomb an address. */
+const MAX_PER_HOUR = 3;
+
 export interface IssuedToken {
   token: string;
   expiresAt: Date;
@@ -17,14 +20,26 @@ export interface IssuedToken {
 
 /**
  * Issues a one-shot link token, retiring any earlier one of the same kind so a
- * resend cannot leave two live links behind.
+ * resend cannot leave two live links behind. Null when the hourly cap is used up.
  */
 export async function issueEmailToken(
   db: Database,
   userId: string,
   kind: EmailTokenKind,
   now: Date = new Date(),
-): Promise<IssuedToken> {
+): Promise<IssuedToken | null> {
+  const [recent] = await db
+    .select({ n: count() })
+    .from(emailTokens)
+    .where(
+      and(
+        eq(emailTokens.userId, userId),
+        eq(emailTokens.kind, kind),
+        gt(emailTokens.createdAt, new Date(now.getTime() - 3_600_000)),
+      ),
+    );
+  if ((recent?.n ?? 0) >= MAX_PER_HOUR) return null;
+
   await db
     .update(emailTokens)
     .set({ usedAt: now })
@@ -44,11 +59,15 @@ export async function issueEmailToken(
   return { token, expiresAt };
 }
 
-/** Returns the row only if it is the right kind, unused and unexpired. */
+/**
+ * Returns the row only if it is the right kind, unused, unexpired and, when
+ * `forUserId` is given, issued to that account.
+ */
 export async function claimEmailToken(
   db: Database,
   token: string,
   kind: EmailTokenKind,
+  forUserId?: string,
   now: Date = new Date(),
 ): Promise<EmailTokenRow | null> {
   const [row] = await db
@@ -58,6 +77,7 @@ export async function claimEmailToken(
     .limit(1);
 
   if (!row || row.kind !== kind || row.usedAt || row.expiresAt <= now) return null;
+  if (forUserId && row.userId !== forUserId) return null;
 
   // Marked used before anything acts on it, so a link cannot be spent twice.
   const claimed = await db
@@ -67,8 +87,4 @@ export async function claimEmailToken(
     .returning();
 
   return claimed.length > 0 ? row : null;
-}
-
-export function emailLink(scheme: string, path: 'verify' | 'reset', token: string): string {
-  return `${scheme}://${path}/${token}`;
 }

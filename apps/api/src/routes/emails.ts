@@ -1,41 +1,60 @@
-import { hasErrors, normaliseEmail, validateNewPassword } from '@syncday/core';
-import { and, eq, isNull, sql } from 'drizzle-orm';
+import { MAX_EMAIL_LENGTH, PASSWORD_MAX_LENGTH, hasErrors, validateNewPassword } from '@syncday/core';
+import { and, eq, isNull } from 'drizzle-orm';
 import { Hono } from 'hono';
 import { z } from 'zod';
 import { requireAuth } from '../auth/middleware';
 import { hashPassword } from '../auth/password';
 import { createDb, type Database } from '../db/client';
-import { sessions, users } from '../db/schema';
+import { pushTokens, sessions, users } from '../db/schema';
+import { appLink } from '../http/links';
+import { inBackground } from '../lib/background';
 import { senderFor } from '../lib/email';
-import { claimEmailToken, emailLink, issueEmailToken } from '../lib/emailTokens';
+import { claimEmailToken, issueEmailToken } from '../lib/emailTokens';
 import { badRequest, conflict, notFound } from '../lib/errors';
 import type { AppBindings } from '../lib/env';
+import { byEmail } from '../lib/users';
 import { toAccount } from './auth';
 
-const tokenBody = z.object({ token: z.string().min(8) });
-const forgotBody = z.object({ email: z.string() });
-const resetBody = z.object({ token: z.string().min(8), password: z.string() });
-
-const byEmail = (email: string) => sql`lower(${users.email}) = ${normaliseEmail(email)}`;
-
-const scheme = (env: { INVITE_LINK_SCHEME?: string }) => env.INVITE_LINK_SCHEME ?? 'syncday';
+const token = z.string().min(8).max(128);
+const tokenBody = z.object({ token });
+const forgotBody = z.object({ email: z.string().max(MAX_EMAIL_LENGTH) });
+const resetBody = z.object({ token, password: z.string().max(PASSWORD_MAX_LENGTH) });
 
 /** Delivery is best effort: a link that cannot be sent must not fail the call. */
 async function deliver(action: Promise<void>): Promise<boolean> {
   try {
     await action;
     return true;
-  } catch (error) {
-    console.error('email delivery failed', error);
+  } catch {
+    console.error('email delivery failed');
     return false;
   }
 }
 
-async function sendVerification(db: Database, env: AppBindings['Bindings'], userId: string, email: string) {
-  const { token } = await issueEmailToken(db, userId, 'verify');
-  const link = emailLink(scheme(env), 'verify', token);
+async function sendVerification(
+  db: Database,
+  env: AppBindings['Bindings'],
+  origin: string,
+  userId: string,
+  email: string,
+) {
+  const issued = await issueEmailToken(db, userId, 'verify');
+  if (!issued) return { sent: false, limited: true };
+  const link = appLink(origin, 'verify', issued.token);
   const sent = await deliver(senderFor(env).sendVerification({ to: email, link }));
-  return { link, sent: sent && Boolean(env.RESEND_API_KEY) };
+  return { sent: sent && Boolean(env.RESEND_API_KEY), limited: false };
+}
+
+async function sendReset(db: Database, env: AppBindings['Bindings'], origin: string, address: string) {
+  const [user] = await db.select().from(users).where(byEmail(address)).limit(1);
+  // Only an account that has a password can have one reset; the rest sign in
+  // through Apple and have nothing to change.
+  if (!user?.email || !user.passwordHash || user.deletedAt) return;
+  const issued = await issueEmailToken(db, user.id, 'reset');
+  if (!issued) return;
+  await deliver(
+    senderFor(env).sendPasswordReset({ to: user.email, link: appLink(origin, 'reset', issued.token) }),
+  );
 }
 
 export const emailRoutes = new Hono<AppBindings>()
@@ -47,17 +66,28 @@ export const emailRoutes = new Hono<AppBindings>()
     if (!user?.email) throw badRequest('This account has no address to confirm');
     if (user.emailVerified) throw conflict('That address is already confirmed');
 
-    const { sent } = await sendVerification(db, c.env, user.id, user.email);
+    const { sent, limited } = await sendVerification(
+      db,
+      c.env,
+      new URL(c.req.url).origin,
+      user.id,
+      user.email,
+    );
+    if (limited) throw conflict('A link was sent a moment ago. Check your inbox, or try again in an hour.');
     return c.json({ sent });
   })
 
-  .post('/verify', async (c) => {
+  /**
+   * Only confirms the signed-in account's own address: a link that reached the
+   * wrong inbox, or was opened on somebody else's phone, confirms nothing.
+   */
+  .post('/verify', requireAuth, async (c) => {
     const body = tokenBody.safeParse(await c.req.json().catch(() => null));
     if (!body.success) throw badRequest('A confirmation token is required');
 
     const db = createDb(c.env.DATABASE_URL);
-    const claimed = await claimEmailToken(db, body.data.token, 'verify');
-    if (!claimed) throw conflict('That link has expired or was already used');
+    const claimed = await claimEmailToken(db, body.data.token, 'verify', c.get('user').id);
+    if (!claimed) throw conflict('That link has expired, was already used, or belongs to another account');
 
     const [updated] = await db
       .update(users)
@@ -70,28 +100,17 @@ export const emailRoutes = new Hono<AppBindings>()
   })
 
   /**
-   * Always answers the same way. Saying whether an address has an account would
-   * turn this into a way of finding out who is registered here.
+   * Always answers the same way and at once, the sending done afterwards.
+   * Saying whether an address has an account, or taking longer when it does,
+   * would turn this into a way of finding out who is registered here.
    */
   .post('/password/forgot', async (c) => {
     const body = forgotBody.safeParse(await c.req.json().catch(() => null));
     if (!body.success) throw badRequest('An email address is required');
 
     const db = createDb(c.env.DATABASE_URL);
-    const [user] = await db.select().from(users).where(byEmail(body.data.email)).limit(1);
-
-    // Only an account that has a password can have one reset; the rest sign in
-    // through Apple or Google and have nothing to change.
-    if (user?.email && user.passwordHash) {
-      const { token } = await issueEmailToken(db, user.id, 'reset');
-      await deliver(
-        senderFor(c.env).sendPasswordReset({
-          to: user.email,
-          link: emailLink(scheme(c.env), 'reset', token),
-        }),
-      );
-    }
-
+    const work = sendReset(db, c.env, new URL(c.req.url).origin, body.data.email).catch(() => undefined);
+    if (!inBackground(c, work)) await work;
     return c.body(null, 204);
   })
 
@@ -115,15 +134,22 @@ export const emailRoutes = new Hono<AppBindings>()
     const now = new Date();
     await db
       .update(users)
-      .set({ passwordHash: await hashPassword(body.data.password), updatedAt: now })
+      .set({
+        passwordHash: await hashPassword(body.data.password, c.env.PASSWORD_PEPPER),
+        // Opening the link proved the address is theirs.
+        emailVerified: true,
+        updatedAt: now,
+      })
       .where(eq(users.id, claimed.userId));
 
     // Whoever prompted this may already be signed in somewhere; changing the
-    // password has to end those sessions too.
+    // password has to end those sessions, and stop their phones hearing about
+    // this account.
     await db
       .update(sessions)
       .set({ revokedAt: now })
       .where(and(eq(sessions.userId, claimed.userId), isNull(sessions.revokedAt)));
+    await db.delete(pushTokens).where(eq(pushTokens.userId, claimed.userId));
 
     return c.body(null, 204);
   });

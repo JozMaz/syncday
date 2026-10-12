@@ -6,15 +6,21 @@ export const REFRESH_TTL_DAYS = 60;
 
 const encoder = new TextEncoder();
 
+/** Pinned on both sides, so no other token signed with this secret can pass for an access token. */
+const ISSUER = 'syncday-api';
+const AUDIENCE = 'syncday-app';
+const TYPE = 'at+jwt';
+
 export interface AccessClaims {
   sub: string;
-  plan: 'free' | 'pro';
 }
 
 export async function signAccessToken(secret: string, claims: AccessClaims): Promise<string> {
-  return new SignJWT({ plan: claims.plan })
-    .setProtectedHeader({ alg: 'HS256' })
+  return new SignJWT({})
+    .setProtectedHeader({ alg: 'HS256', typ: TYPE })
     .setSubject(claims.sub)
+    .setIssuer(ISSUER)
+    .setAudience(AUDIENCE)
     .setIssuedAt()
     .setExpirationTime(`${ACCESS_TTL_SECONDS}s`)
     .sign(encoder.encode(secret));
@@ -25,9 +31,15 @@ export async function verifyAccessToken(
   token: string,
 ): Promise<AccessClaims | null> {
   try {
-    const { payload } = await jwtVerify(token, encoder.encode(secret));
-    if (!payload.sub) return null;
-    return { sub: payload.sub, plan: payload.plan === 'pro' ? 'pro' : 'free' };
+    const { payload } = await jwtVerify(token, encoder.encode(secret), {
+      algorithms: ['HS256'],
+      issuer: ISSUER,
+      audience: AUDIENCE,
+      typ: TYPE,
+      requiredClaims: ['sub', 'iat', 'exp'],
+      maxTokenAge: `${ACCESS_TTL_SECONDS}s`,
+    });
+    return payload.sub ? { sub: payload.sub } : null;
   } catch {
     return null;
   }

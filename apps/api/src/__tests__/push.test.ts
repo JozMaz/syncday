@@ -29,7 +29,7 @@ interface Actor {
 async function makeActor(): Promise<Actor> {
   const id = newId();
   await db.insert(users).values({ id, email: `${id}@example.com` });
-  return { id, token: await signAccessToken(env.JWT_SECRET, { sub: id, plan: 'free' }) };
+  return { id, token: await signAccessToken(env.JWT_SECRET, { sub: id }) };
 }
 
 /** A plausible APNs device token: 64 hex characters. */

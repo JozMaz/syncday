@@ -1,13 +1,14 @@
-import { eq } from 'drizzle-orm';
+import { and, eq, isNull } from 'drizzle-orm';
 import { Hono } from 'hono';
-import { ACCOUNT_TYPES, COLOR_KEYS, THEME_IDS } from '@syncday/core';
+import { ACCOUNT_TYPES, COLOR_KEYS, PASSWORD_MAX_LENGTH, THEME_IDS } from '@syncday/core';
 import { z } from 'zod';
 import { requireAuth } from '../auth/middleware';
 import { createDb } from '../db/client';
 import { userSettings, users } from '../db/schema';
 import type { AppBindings } from '../lib/env';
+import { confirmIdentity } from '../auth/reauth';
 import { deleteAccount } from '../lib/deleteAccount';
-import { badRequest, notFound } from '../lib/errors';
+import { badRequest, forbidden, notFound } from '../lib/errors';
 import { toAccount } from './auth';
 
 const profilePatch = z.object({
@@ -19,10 +20,16 @@ const profilePatch = z.object({
   onboarded: z.literal(true).optional(),
 });
 
+/** Proof that the person deleting the account is its owner, not whoever holds a token for it. */
+const deleteBody = z.object({
+  password: z.string().max(PASSWORD_MAX_LENGTH).optional(),
+  appleAuthorizationCode: z.string().max(2048).optional(),
+});
+
 const settingsPatch = z.object({
   themeMode: z.enum(['system', 'light', 'dark']).optional(),
-  accentLight: z.string().optional(),
-  accentDark: z.string().optional(),
+  accentLight: z.enum(COLOR_KEYS).optional(),
+  accentDark: z.enum(COLOR_KEYS).optional(),
   weekStart: z.number().int().min(0).max(6).optional(),
   quietHoursEnabled: z.boolean().optional(),
   quietHoursFrom: z.number().int().min(0).max(1439).optional(),
@@ -56,18 +63,30 @@ export const meRoutes = new Hono<AppBindings>()
         ...(onboarded ? { onboardedAt: new Date() } : {}),
         updatedAt: new Date(),
       })
-      .where(eq(users.id, c.get('user').id))
+      .where(and(eq(users.id, c.get('user').id), isNull(users.deletedAt)))
       .returning();
 
     if (!updated) throw notFound('User not found');
     return c.json(toAccount(updated));
   })
 
-  /** Irreversible. The app asks for confirmation; the server takes the request as meant. */
+  /**
+   * Irreversible, so a bearer token alone is not enough: the person signs in
+   * again — their password, or Sign in with Apple once more, whose fresh code
+   * also lets the server revoke the app's access to their Apple ID.
+   */
   .delete('/', async (c) => {
+    const body = deleteBody.safeParse(await c.req.json().catch(() => ({})));
+    if (!body.success) throw badRequest('Invalid confirmation');
+
     const db = createDb(c.env.DATABASE_URL);
-    const deleted = await deleteAccount(db, c.get('user').id, c.env.AVATARS);
-    if (!deleted) throw notFound('User not found');
+    const [user] = await db.select().from(users).where(eq(users.id, c.get('user').id)).limit(1);
+    if (!user || user.deletedAt) throw notFound('User not found');
+
+    if (!(await confirmIdentity(c.env, user, body.data))) {
+      throw forbidden('Sign in again to delete your account');
+    }
+    await deleteAccount(db, user.id, c.env.AVATARS);
     return c.body(null, 204);
   })
 

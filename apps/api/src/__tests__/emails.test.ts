@@ -15,7 +15,6 @@ const env = {
   DATABASE_URL,
   JWT_SECRET: 'test-secret',
   APPLE_CLIENT_ID: 'com.josh.Syncday',
-  GOOGLE_CLIENT_IDS: 'test-google',
 };
 
 const db = createDb(DATABASE_URL);
@@ -59,24 +58,35 @@ describe('confirming an address', () => {
   });
 
   it('refuses a token that was never issued', async () => {
-    expect((await post('/v1/auth/verify', { token: 'x'.repeat(20) })).status).toBe(409);
+    const account = await register();
+    expect((await post('/v1/auth/verify', { token: 'x'.repeat(20) }, account.accessToken)).status).toBe(409);
+  });
+
+  it('needs the signed-in account the link was sent to', async () => {
+    const account = await register();
+    const stranger = await register();
+    const { token } = (await issueEmailToken(db, account.user.id, 'verify'))!;
+
+    expect((await post('/v1/auth/verify', { token })).status).toBe(401);
+    expect((await post('/v1/auth/verify', { token }, stranger.accessToken)).status).toBe(409);
+    expect((await post('/v1/auth/verify', { token }, account.accessToken)).status).toBe(200);
   });
 
   it('confirms the address when the link is opened', async () => {
     const account = await register();
-    const { token } = await issueEmailToken(db, account.user.id, 'verify');
+    const { token } = (await issueEmailToken(db, account.user.id, 'verify'))!;
 
-    const response = await post('/v1/auth/verify', { token });
+    const response = await post('/v1/auth/verify', { token }, account.accessToken);
     expect(response.status).toBe(200);
     expect(await response.json()).toMatchObject({ emailVerified: true });
   });
 
   it('spends the confirmation link too', async () => {
     const account = await register();
-    const { token } = await issueEmailToken(db, account.user.id, 'verify');
+    const { token } = (await issueEmailToken(db, account.user.id, 'verify'))!;
 
-    await post('/v1/auth/verify', { token });
-    expect((await post('/v1/auth/verify', { token })).status).toBe(409);
+    await post('/v1/auth/verify', { token }, account.accessToken);
+    expect((await post('/v1/auth/verify', { token }, account.accessToken)).status).toBe(409);
   });
 
   it('retires the previous link when another is asked for', async () => {
@@ -150,7 +160,7 @@ describe('resetting a password', () => {
 
   it('takes a fresh link and sets the new password', async () => {
     const account = await register();
-    const { token } = await issueEmailToken(db, account.user.id, 'reset');
+    const { token } = (await issueEmailToken(db, account.user.id, 'reset'))!;
 
     expect((await post('/v1/auth/password/reset', {
       token,
@@ -164,7 +174,7 @@ describe('resetting a password', () => {
 
   it('spends the link, so it cannot be used again', async () => {
     const account = await register();
-    const { token } = await issueEmailToken(db, account.user.id, 'reset');
+    const { token } = (await issueEmailToken(db, account.user.id, 'reset'))!;
 
     await post('/v1/auth/password/reset', { token, password: 'a whole new password' });
     expect((await post('/v1/auth/password/reset', {
@@ -175,7 +185,7 @@ describe('resetting a password', () => {
 
   it('will not let a confirmation link reset a password', async () => {
     const account = await register();
-    const { token } = await issueEmailToken(db, account.user.id, 'verify');
+    const { token } = (await issueEmailToken(db, account.user.id, 'verify'))!;
 
     // Confirmation links are far easier to come by than reset ones, so the two
     // must not be interchangeable.
@@ -187,13 +197,13 @@ describe('resetting a password', () => {
 
   it('will not let a reset link confirm an address', async () => {
     const account = await register();
-    const { token } = await issueEmailToken(db, account.user.id, 'reset');
-    expect((await post('/v1/auth/verify', { token })).status).toBe(409);
+    const { token } = (await issueEmailToken(db, account.user.id, 'reset'))!;
+    expect((await post('/v1/auth/verify', { token }, account.accessToken)).status).toBe(409);
   });
 
   it('refuses a password that is too short, leaving the link alone', async () => {
     const account = await register();
-    const { token } = await issueEmailToken(db, account.user.id, 'reset');
+    const { token } = (await issueEmailToken(db, account.user.id, 'reset'))!;
 
     expect((await post('/v1/auth/password/reset', { token, password: 'short' })).status).toBe(400);
     // Still usable: a rejected password must not cost somebody their only link.
@@ -221,7 +231,7 @@ describe('resetting a password', () => {
     const before = await db.select().from(sessions).where(eq(sessions.userId, account.user.id));
     expect(before.length).toBeGreaterThan(0);
 
-    const { token } = await issueEmailToken(db, account.user.id, 'reset');
+    const { token } = (await issueEmailToken(db, account.user.id, 'reset'))!;
     await post('/v1/auth/password/reset', { token, password: 'a whole new password' });
 
     const after = await db.select().from(sessions).where(eq(sessions.userId, account.user.id));
@@ -241,7 +251,7 @@ describe('password storage after a reset', () => {
 describe('access tokens still work alongside all this', () => {
   it('lets a freshly registered account call an authenticated route', async () => {
     const account = await register();
-    const token = await signAccessToken(env.JWT_SECRET, { sub: account.user.id, plan: 'free' });
+    const token = await signAccessToken(env.JWT_SECRET, { sub: account.user.id });
     const response = await app.request('/v1/me', { headers: { Authorization: `Bearer ${token}` } }, env);
     expect(response.status).toBe(200);
   });

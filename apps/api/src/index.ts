@@ -1,9 +1,11 @@
 import { Hono } from 'hono';
-import { cors } from 'hono/cors';
+import { bodyLimit } from 'hono/body-limit';
 import { logger } from 'hono/logger';
 import { HTTPException } from 'hono/http-exception';
+import { linkRoutes } from './http/links';
 import type { AppBindings } from './lib/env';
 import { checkHealth } from './lib/health';
+import { limitByIp } from './lib/rateLimit';
 import { adminRoutes } from './routes/admin';
 import { authRoutes } from './routes/auth';
 import { avatarRoutes } from './routes/avatars';
@@ -19,15 +21,51 @@ import { webhookRoutes } from './routes/webhooks';
 
 const app = new Hono<AppBindings>();
 
-app.use('*', logger());
-app.use('/v1/*', cors());
+/** Paths only: a query string can carry an email or a search term. */
+app.use('*', logger((line) => console.log(line.replace(/\?\S*/, ''))));
+
+const capped = (maxSize: number) =>
+  bodyLimit({ maxSize, onError: (c) => c.json({ error: 'That request is too large' }, 413) });
+const avatarCap = capped(3 * 1024 * 1024);
+const syncCap = capped(4 * 1024 * 1024);
+const defaultCap = capped(64 * 1024);
+
+app.use('/v1/*', (c, next) => {
+  if (c.req.path === '/v1/me/avatar') return avatarCap(c, next);
+  if (c.req.path.startsWith('/v1/sync')) return syncCap(c, next);
+  return defaultCap(c, next);
+});
+
+/** Everything under /v1 is personal; nothing may be kept by a cache on the way or on the device. */
+app.use('/v1/*', async (c, next) => {
+  await next();
+  if (!c.res.headers.has('Cache-Control')) c.header('Cache-Control', 'no-store');
+  c.header('X-Content-Type-Options', 'nosniff');
+});
+
+app.use('/v1/auth/*', limitByIp((env) => env.AUTH_LIMITER, 'auth'));
+app.use('/v1/invites/*', limitByIp((env) => env.INVITE_LIMITER, 'invites'));
+app.post('/v1/groups/:id/invites', limitByIp((env) => env.INVITE_LIMITER, 'invites'));
+app.put('/v1/me/avatar', limitByIp((env) => env.UPLOAD_LIMITER, 'avatar'));
+app.use('/v1/*', limitByIp((env) => env.API_LIMITER, 'api'));
 
 app.onError((error, c) => {
   if (error instanceof HTTPException) {
     const code = (error.cause as { code?: string } | undefined)?.code;
     return c.json(code ? { error: error.message, code } : { error: error.message }, error.status);
   }
-  console.error(error);
+  // Never the error itself: a failed query's message carries its parameters,
+  // which can be addresses, names or hashes.
+  const cause = (error as { cause?: { code?: string; constraint_name?: string } }).cause;
+  console.error(
+    JSON.stringify({
+      name: error.name,
+      code: cause?.code,
+      constraint: cause?.constraint_name,
+      method: c.req.method,
+      path: c.req.path,
+    }),
+  );
   return c.json({ error: 'Internal error' }, 500);
 });
 
@@ -35,6 +73,7 @@ app.get('/v1/health', async (c) =>
   c.json({ ok: true, ...(await checkHealth(c.env.DATABASE_URL)), time: new Date().toISOString() }),
 );
 
+app.route('/', linkRoutes);
 app.route('/v1/auth', authRoutes);
 app.route('/v1/auth', emailRoutes);
 app.route('/v1/sync', syncRoutes);
