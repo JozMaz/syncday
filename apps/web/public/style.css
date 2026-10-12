@@ -12,3 +12,4 @@ a { color: var(--accent); }
 .card { background: var(--card); border-radius: 18px; padding: 1.25rem 1.5rem; margin: 1.5rem 0; }
 footer { margin-top: 3rem; font-size: 0.9rem; color: var(--muted); }
 footer a { color: var(--muted); margin-right: 1rem; }
+footer p { margin: 1rem 0 0; color: var(--muted); }
