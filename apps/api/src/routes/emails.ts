@@ -124,7 +124,7 @@ export const emailRoutes = new Hono<AppBindings>()
     });
     delete errors.confirmPassword;
     if (hasErrors(errors)) {
-      return c.json({ error: 'That password will not do', fields: errors }, 400);
+      return c.json({ error: 'Choose a different password', fields: errors }, 400);
     }
 
     const db = createDb(c.env.DATABASE_URL);

@@ -1,3 +1,5 @@
+import { emailHtml, emailText, type EmailContent } from './emailLayout';
+
 export interface InviteEmail {
   to: string;
   groupName: string;
@@ -16,44 +18,24 @@ export interface EmailSender {
   sendPasswordReset(message: LinkEmail): Promise<void>;
 }
 
-/**
- * Everything a person typed — a group name, their own name — is escaped
- * before it goes into a message sent from our address, so nobody can use an
- * invitation to send their own links or markup to strangers.
- */
-const escapeHtml = (value: string) =>
-  value.replace(/[&<>"']/g, (character) => `&#${character.charCodeAt(0)};`);
-
 /** A subject is one line; anything that could start a new header goes. */
 const oneLine = (value: string) => value.replace(/[\r\n]+/g, ' ').trim();
 
-const inviteLead = ({ groupName, invitedBy }: InviteEmail) =>
-  `${invitedBy ? `${invitedBy} invited you` : 'You have been invited'} to the "${groupName}" schedule on Syncday.`;
+const openOnIphone = 'Open this email on the iPhone where Syncday is installed.';
 
-function inviteHtml(message: InviteEmail): string {
-  const link = escapeHtml(message.link);
-  return `<p>${escapeHtml(inviteLead(message))}</p>
-<p><a href="${link}">Open the invitation</a></p>
-<p>Open this message on the iPhone where Syncday is installed.</p>`;
-}
-
-const inviteText = (message: InviteEmail) =>
-  `${inviteLead(message)}\n\nOpen the invitation: ${message.link}\n\nOpen this message on the iPhone where Syncday is installed.`;
+const inviteContent = ({ groupName, invitedBy, link }: InviteEmail): EmailContent => ({
+  heading: invitedBy ? `${invitedBy} invited you to "${groupName}"` : `You're invited to "${groupName}"`,
+  lead: `Join the group on Syncday to see its schedule next to your own. ${openOnIphone}`,
+  action: 'Open invitation',
+  link,
+  footnote: "Don't have Syncday yet? Install it from the App Store, then open this email again.",
+});
 
 /**
  * Cloudflare Workers have no mail transport of their own, so delivery goes
  * through Resend. Everything else in the invite flow works without it: the app
  * always gets a link back and can send it through the system share sheet.
  */
-function linkHtml(lead: string, link: string, ignore: string): string {
-  const href = escapeHtml(link);
-  return `<p>${escapeHtml(lead)}</p>
-<p><a href="${href}">${href}</a></p>
-<p>${escapeHtml(ignore)}</p>`;
-}
-
-const linkText = (lead: string, link: string, ignore: string) => `${lead}\n\n${link}\n\n${ignore}`;
-
 export function resendSender(apiKey: string, from: string): EmailSender {
   const send = async (to: string, subject: string, html: string, text: string) => {
     const response = await fetch('https://api.resend.com/emails', {
@@ -67,31 +49,29 @@ export function resendSender(apiKey: string, from: string): EmailSender {
     }
   };
 
+  const deliver = (to: string, subject: string, content: EmailContent) =>
+    send(to, subject, emailHtml(content), emailText(content));
+
   return {
-    sendInvite: (message) =>
-      send(message.to, `Join "${message.groupName}" on Syncday`, inviteHtml(message), inviteText(message)),
+    sendInvite: (message) => deliver(message.to, `Join "${message.groupName}" on Syncday`, inviteContent(message)),
 
-    sendVerification: (message) => {
-      const lead = 'Open this link on your iPhone to confirm this address belongs to you.';
-      const ignore = 'If you did not create a Syncday account, ignore this message.';
-      return send(
-        message.to,
-        'Confirm your email for Syncday',
-        linkHtml(lead, message.link, ignore),
-        linkText(lead, message.link, ignore),
-      );
-    },
+    sendVerification: ({ to, link }) =>
+      deliver(to, 'Confirm your email for Syncday', {
+        heading: 'Confirm your email',
+        lead: `Confirm this address for your Syncday account. ${openOnIphone}`,
+        action: 'Confirm email',
+        link,
+        footnote: "If you didn't create a Syncday account, you can ignore this email.",
+      }),
 
-    sendPasswordReset: (message) => {
-      const lead = 'Open this link on your iPhone to choose a new password. It works once and expires in an hour.';
-      const ignore = 'If you did not ask for this, ignore this message — your password has not changed.';
-      return send(
-        message.to,
-        'Reset your Syncday password',
-        linkHtml(lead, message.link, ignore),
-        linkText(lead, message.link, ignore),
-      );
-    },
+    sendPasswordReset: ({ to, link }) =>
+      deliver(to, 'Reset your Syncday password', {
+        heading: 'Reset your password',
+        lead: `Choose a new password for your Syncday account. ${openOnIphone} The link works once and expires in an hour.`,
+        action: 'Choose a new password',
+        link,
+        footnote: "If you didn't ask for this, you can ignore this email. Your password hasn't changed.",
+      }),
   };
 }
 
@@ -107,5 +87,5 @@ export function senderFor(env: {
   INVITE_FROM_EMAIL?: string;
 }): EmailSender {
   if (!env.RESEND_API_KEY) return noopSender;
-  return resendSender(env.RESEND_API_KEY, env.INVITE_FROM_EMAIL ?? 'invites@syncday.app');
+  return resendSender(env.RESEND_API_KEY, env.INVITE_FROM_EMAIL ?? 'Syncday <no-reply@getsyncday.com>');
 }

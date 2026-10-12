@@ -11,7 +11,7 @@ export async function loadGroup(db: Database, groupId: string): Promise<GroupRow
     .where(and(eq(groups.id, groupId), isNull(groups.deletedAt)))
     .limit(1);
 
-  if (!group) throw notFound('Group not found');
+  if (!group) throw notFound('This group no longer exists');
   return group;
 }
 
@@ -44,7 +44,7 @@ export async function requireMember(
 ): Promise<GroupContext> {
   const group = await loadGroup(db, groupId);
   const member = await loadMembership(db, groupId, userId);
-  if (!member) throw notFound('Group not found');
+  if (!member) throw notFound('This group no longer exists');
 
   return {
     group,

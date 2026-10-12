@@ -76,7 +76,7 @@ export const avatarRoutes = new Hono<AppBindings>()
       .returning();
     if (!updated) {
       await c.env.AVATARS.delete(`avatars/${key}`).catch(() => undefined);
-      throw conflict('Your photo changed meanwhile. Try again.');
+      throw conflict('Your photo was just changed on another device. Try again.');
     }
 
     // Only once the new one is safely in place, and only if we own the old one:

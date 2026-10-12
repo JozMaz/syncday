@@ -103,7 +103,7 @@ export const teamRoutes = new Hono<AppBindings>()
     const db = createDb(c.env.DATABASE_URL);
     const groupId = c.req.param('id');
     const { group, access } = await requireMember(db, groupId, c.get('user').id);
-    if (access.role === 'member') throw forbidden('Only those who run the group see its progress');
+    if (access.role === 'member') throw forbidden('Only the people who run this group can see its progress');
     await requireGroupPro(db, group);
 
     const members = await activeMembers(db, groupId);

@@ -48,8 +48,8 @@ async function byTokenHash(db: Database, tokenHash: string) {
 /** Why a claim found nothing, in the order the checks have always answered. */
 async function refusal(db: Database, inviteId: string, email: string | null) {
   const [invite] = await db.select().from(groupInvites).where(eq(groupInvites.id, inviteId)).limit(1);
-  if (!invite) return notFound('That invitation does not exist');
-  if (!email || email !== invite.email) return forbidden('That invitation is for someone else');
+  if (!invite) return notFound('This invitation no longer exists');
+  if (!email || email !== invite.email) return forbidden('This invitation was sent to a different email address');
   return conflict(USED);
 }
 
@@ -107,7 +107,7 @@ export const inviteRoutes = new Hono<AppBindings>()
     if (!invite) {
       throw (await byTokenHash(db, tokenHash))
         ? conflict(USED)
-        : notFound('That invitation does not exist');
+        : notFound('This invitation no longer exists');
     }
     return join(c, db, invite);
   })
@@ -129,7 +129,7 @@ export const inviteRoutes = new Hono<AppBindings>()
   .post('/:id/decline', async (c) => {
     const db = createDb(c.env.DATABASE_URL);
     const email = await currentEmail(db, c.get('user').id);
-    if (!email) throw forbidden('That invitation is for someone else');
+    if (!email) throw forbidden('This invitation was sent to a different email address');
 
     await db
       .update(groupInvites)

@@ -39,7 +39,7 @@ export const groupRoutes = new Hono<AppBindings>()
 
   .post('/', async (c) => {
     const body = createBody.safeParse(await c.req.json().catch(() => null));
-    if (!body.success) throw badRequest('A group needs a name');
+    if (!body.success) throw badRequest('Give the group a name');
 
     const db = createDb(c.env.DATABASE_URL);
     // Both rows go back so the app can show the group at once, rather than
@@ -92,7 +92,7 @@ export const groupRoutes = new Hono<AppBindings>()
     const { access } = await requireMember(db, groupId, userId);
 
     if (access.role === 'owner') {
-      throw conflict('The owner cannot leave; delete the group instead');
+      throw conflict("As the owner, you can't leave the group. Delete it instead.");
     }
 
     const now = new Date();
@@ -114,8 +114,8 @@ export const groupRoutes = new Hono<AppBindings>()
 
     const target = c.req.param('userId');
     const member = await loadMembership(db, groupId, target);
-    if (!member) throw notFound('Member not found');
-    if (member.role === 'owner') throw forbidden('The owner keeps their role');
+    if (!member) throw notFound('That person is no longer in the group');
+    if (member.role === 'owner') throw forbidden("The group's owner always keeps their role");
 
     const [updated] = await db
       .update(groupMembers)
@@ -133,8 +133,8 @@ export const groupRoutes = new Hono<AppBindings>()
 
     const target = c.req.param('userId');
     const member = await loadMembership(db, groupId, target);
-    if (!member) throw notFound('Member not found');
-    if (member.role === 'owner') throw forbidden('The owner cannot be removed');
+    if (!member) throw notFound('That person is no longer in the group');
+    if (member.role === 'owner') throw forbidden("The group's owner can't be removed");
 
     const now = new Date();
     await db
@@ -170,7 +170,7 @@ export const groupRoutes = new Hono<AppBindings>()
     if (!body.success) throw badRequest('An invitation needs an email address');
 
     const email = normaliseEmail(body.data.email);
-    if (!isEmail(email)) throw badRequest('That does not look like an email address');
+    if (!isEmail(email)) throw badRequest('Enter a valid email address');
 
     const db = createDb(c.env.DATABASE_URL);
     const groupId = c.req.param('id');

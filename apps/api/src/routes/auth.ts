@@ -69,7 +69,7 @@ export const authRoutes = new Hono<AppBindings>()
 
     const clientIds = c.env.APPLE_CLIENT_ID.split(',').map((id) => id.trim()).filter(Boolean);
     const verified = await verifyAppleToken(body.data.identityToken, clientIds, body.data.nonce);
-    if (!verified) throw unauthorized('Apple token rejected');
+    if (!verified) throw unauthorized("Sign in with Apple didn't work. Try again.");
 
     const db = createDb(c.env.DATABASE_URL);
     const user = await upsertAppleUser(db, {
