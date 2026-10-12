@@ -11,7 +11,7 @@ import { badRequest, conflict, forbidden, notFound } from '../lib/errors';
 import type { AppBindings } from '../lib/env';
 import { notifyJoined } from '../lib/groupNotices';
 import { admit, claimInvite } from '../lib/inviteClaims';
-import { describeInvite } from '../lib/invitePreview';
+import { describeInvite, previewInvite } from '../lib/invitePreview';
 import { requireLiveAccount } from '../lib/liveAccount';
 
 const tokenBody = z.object({ token: z.string().min(8) });
@@ -88,6 +88,15 @@ export const inviteRoutes = new Hono<AppBindings>()
     );
 
     return c.json({ invites: await Promise.all(usable.map((invite) => describeInvite(db, invite))) });
+  })
+
+  /** What a share link leads to, so the app can ask before joining. Joins nothing. */
+  .post('/inspect', async (c) => {
+    const db = createDb(c.env.DATABASE_URL);
+    const invite = await byTokenHash(db, await tokenHashOf(c));
+    const preview = invite ? await previewInvite(db, invite) : null;
+    if (!preview) throw notFound(USED);
+    return c.json(preview);
   })
 
   /** Opened from a share link; the token is proof enough on its own. */
