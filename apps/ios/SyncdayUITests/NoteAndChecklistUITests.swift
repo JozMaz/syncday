@@ -62,6 +62,16 @@ final class NoteAndChecklistUITests: XCTestCase {
         parent.coordinate(withNormalizedOffset: CGVector(dx: 0, dy: 0.5)).withOffset(CGVector(dx: -26, dy: 0)).tap()
         sleep(1)
         keep(app, "6-ticked")
+
+        let add = app.textFields["Add item"]
+        add.tap()
+        add.typeText("Water\n")
+        XCTAssertTrue(app.keyboards.firstMatch.exists, "the field stays ready for the next line")
+        keep(app, "7-adding")
+        add.typeText("\n")
+        let closed = expectation(for: NSPredicate(format: "exists == false"), evaluatedWith: app.keyboards.firstMatch)
+        wait(for: [closed], timeout: 3)
+        XCTAssertTrue(app.textFields.matching(NSPredicate(format: "value == %@", "Water")).firstMatch.exists)
     }
 
     @MainActor

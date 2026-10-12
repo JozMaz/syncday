@@ -3,7 +3,8 @@ import SyncdayUI
 import SwiftUI
 
 /// The last line of a checklist: type and press return to add, and the field
-/// stays ready for the next one.
+/// stays ready for the next one, as in Reminders. Return on an empty field, or
+/// Done above the keyboard, finishes.
 struct ChecklistAddRow: View {
     @Environment(\.theme) private var theme
     @SwiftUI.FocusState private var focused: Bool
@@ -22,17 +23,27 @@ struct ChecklistAddRow: View {
                 .focused($focused)
                 .submitLabel(.next)
                 .onSubmit {
-                    commit()
-                    focused = true
+                    let added = commit()
+                    focused = added
                 }
         }
         .onChange(of: focused) { _, isFocused in if !isFocused { commit() } }
+        .toolbar {
+            if focused {
+                ToolbarItemGroup(placement: .keyboard) {
+                    Spacer()
+                    Button("Done", systemImage: "checkmark") { focused = false }
+                }
+            }
+        }
     }
 
-    private func commit() {
+    @discardableResult
+    private func commit() -> Bool {
         let trimmed = draft.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty else { return }
+        guard !trimmed.isEmpty else { return false }
         add(trimmed)
         draft = ""
+        return true
     }
 }
