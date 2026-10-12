@@ -4,7 +4,7 @@ import SwiftUI
 
 /// The last line of a checklist: type and press return to add, and the field
 /// stays ready for the next one, as in Reminders. Return on an empty field, or
-/// Done above the keyboard, finishes.
+/// Done at the end of the row, finishes.
 struct ChecklistAddRow: View {
     @Environment(\.theme) private var theme
     @SwiftUI.FocusState private var focused: Bool
@@ -26,16 +26,17 @@ struct ChecklistAddRow: View {
                     let added = commit()
                     focused = added
                 }
-        }
-        .onChange(of: focused) { _, isFocused in if !isFocused { commit() } }
-        .toolbar {
             if focused {
-                ToolbarItemGroup(placement: .keyboard) {
-                    Spacer()
-                    Button("Done", systemImage: "checkmark") { focused = false }
-                }
+                Button("Done") { focused = false }
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(theme.accent)
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Done adding items")
+                    .transition(.opacity.combined(with: .scale(scale: 0.9)))
             }
         }
+        .animation(.snappy, value: focused)
+        .onChange(of: focused) { _, isFocused in if !isFocused { commit() } }
     }
 
     @discardableResult

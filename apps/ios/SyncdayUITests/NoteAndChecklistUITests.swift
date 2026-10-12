@@ -71,6 +71,13 @@ final class NoteAndChecklistUITests: XCTestCase {
         add.typeText("\n")
         let closed = expectation(for: NSPredicate(format: "exists == false"), evaluatedWith: app.keyboards.firstMatch)
         wait(for: [closed], timeout: 3)
+
+        add.tap()
+        let done = app.buttons["Done adding items"]
+        XCTAssertTrue(done.waitForExistence(timeout: 3))
+        done.tap()
+        let closedAgain = expectation(for: NSPredicate(format: "exists == false"), evaluatedWith: app.keyboards.firstMatch)
+        wait(for: [closedAgain], timeout: 3)
         XCTAssertTrue(app.textFields.matching(NSPredicate(format: "value == %@", "Water")).firstMatch.exists)
     }
 
