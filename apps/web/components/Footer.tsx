@@ -1,6 +1,5 @@
 import { Brand } from './Brand';
 import { Container } from './Container';
-import { Operator } from './Operator';
 import { SupportEmail } from './SupportEmail';
 import { site } from '@/lib/site';
 
@@ -8,6 +7,7 @@ const links = [
   { href: '/support', label: 'Support' },
   { href: '/privacy', label: 'Privacy' },
   { href: '/terms', label: 'Terms' },
+  { href: '/legal', label: 'Legal' },
 ];
 
 export function Footer() {
@@ -26,10 +26,7 @@ export function Footer() {
           ))}
           <SupportEmail className="text-ink-2 hover:text-ink" />
         </nav>
-        <p className="text-[13px] leading-relaxed md:col-span-2">
-          <Operator />.
-          <br />© 2026 {site.operator.name}. Apple, iPhone, App Store and Dynamic Island are trademarks of Apple Inc.
-        </p>
+        <p className="text-[13px] md:col-span-2">© 2026 {site.name}</p>
       </Container>
     </footer>
   );
