@@ -1,0 +1,147 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --color-ink: #0f1016;
+  --color-ink-2: #4b4d57;
+  --color-ink-3: #8a8c96;
+  --color-paper: #fbfbfd;
+  --color-paper-2: #f2f2f7;
+  --color-line: rgb(15 16 22 / 0.08);
+  --color-night: #07080b;
+  --color-brand: #0a72f0;
+  --color-brand-soft: #e5f0ff;
+
+  /* The pastel blocks of the app's own timeline. */
+  --color-lavender: #dcd8ff;
+  --color-peach: #ffdcc2;
+  --color-sky: #d4e6ff;
+  --color-aqua: #c6eef8;
+  --color-mint: #cdf2e2;
+  --color-rose: #ffd9e6;
+
+  --ease-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  --animate-rise: rise 1s var(--ease-soft) both;
+  --animate-phone-in: phone-in 1.3s var(--ease-soft) both;
+  --animate-block-in: block-in 1.1s var(--ease-soft) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+  }
+
+  @keyframes phone-in {
+    from {
+      opacity: 0;
+      transform: translateY(60px) rotate(-2deg);
+    }
+  }
+
+  @keyframes block-in {
+    from {
+      opacity: 0;
+      transform: translateX(-24px) scale(0.98);
+    }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  @apply bg-paper text-ink antialiased;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+/* Revealed as it scrolls in, once scripts run; RevealObserver sets data-shown. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.9s var(--ease-soft),
+    transform 0.9s var(--ease-soft);
+  transition-delay: var(--delay, 0ms);
+}
+
+.js [data-reveal][data-shown] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Progress bars fill once their section is in view. */
+.js [data-reveal] [data-fill] {
+  width: 0 !important;
+  transition: width 1.4s var(--ease-soft) 0.3s;
+}
+
+.js [data-reveal][data-shown] [data-fill] {
+  width: var(--fill) !important;
+}
+
+@layer components {
+  /* The iPhone around screenshots and mock screens, sized by --w. */
+  .phone {
+    --w: 320px;
+    position: relative;
+    width: var(--w);
+    padding: calc(var(--w) * 0.035);
+    border-radius: calc(var(--w) * 0.165);
+    background: linear-gradient(145deg, #2b2d33, #0d0e11 40%, #1c1d22);
+    box-shadow:
+      inset 0 0 0 1.5px rgb(255 255 255 / 0.12),
+      0 1px 1px rgb(16 24 40 / 0.06),
+      0 30px 60px -18px rgb(16 24 40 / 0.35),
+      0 60px 120px -40px rgb(16 24 40 / 0.3);
+  }
+
+  .phone::after {
+    content: '';
+    position: absolute;
+    top: calc(var(--w) * 0.058);
+    left: 50%;
+    width: calc(var(--w) * 0.27);
+    height: calc(var(--w) * 0.08);
+    border-radius: 999px;
+    background: #000;
+    transform: translateX(-50%);
+  }
+
+  .phone-screen {
+    position: relative;
+    aspect-ratio: 1320 / 2868;
+    border-radius: calc(var(--w) * 0.13);
+    overflow: hidden;
+    background: var(--color-paper-2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .js [data-reveal] [data-fill] {
+    width: var(--fill) !important;
+  }
+}

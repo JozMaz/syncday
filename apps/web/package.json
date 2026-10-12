@@ -2,11 +2,26 @@
   "name": "@syncday/web",
   "version": "0.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "wrangler pages dev",
-    "deploy": "wrangler pages deploy"
+    "dev": "next dev -p 5181",
+    "build": "next build",
+    "typecheck": "next typegen && tsc --noEmit",
+    "deploy": "next build && wrangler pages deploy"
+  },
+  "dependencies": {
+    "next": "^16.4.0",
+    "react": "19.2.3",
+    "react-dom": "19.2.3"
   },
   "devDependencies": {
+    "@syncday/tsconfig": "workspace:*",
+    "@tailwindcss/postcss": "^4.3.3",
+    "@types/react": "~19.2.18",
+    "@types/react-dom": "^19.3.0",
+    "postcss": "^8.5.28",
+    "tailwindcss": "^4.3.3",
+    "typescript": "~6.0.3",
     "wrangler": "^4.125.0"
   }
 }

@@ -208,7 +208,7 @@ jobs:
 
   deploy-web:
     name: Deploy the website
-    # Static pages only, so it waits for the checks but not for the Worker.
+    # A static Next.js export, so it waits for the checks but not for the Worker.
     needs: check
     if: >-
       github.ref == 'refs/heads/dev' &&
@@ -228,6 +228,10 @@ jobs:
           cache: pnpm
 
       - run: pnpm install --frozen-lockfile
+
+      - name: Build
+        working-directory: apps/web
+        run: pnpm build
 
       - name: wrangler pages deploy
         working-directory: apps/web
