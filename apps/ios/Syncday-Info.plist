@@ -24,6 +24,8 @@
 			</array>
 		</dict>
 	</array>
+	<key>NSHealthShareUsageDescription</key>
+	<string>Syncday reads your step count from Apple Health to fill in your step goals on its own.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>RevenueCatAPIKey</key>

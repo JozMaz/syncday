@@ -38,6 +38,12 @@ export default function Privacy() {
           sign-ins apart.
         </li>
         <li>
+          <strong>Steps from Apple Health</strong> — only if you turn it on for a step goal: your daily step count, read
+          from Apple Health and kept as that goal&apos;s progress. Syncday never writes to Apple Health, reads nothing else
+          from it, and never uses Health data for advertising. If the goal is shared with a group, its members see your
+          daily total. Turn it off in the goal&apos;s settings or in the Health app at any time.
+        </li>
+        <li>
           <strong>Subscription</strong> — whether you have Syncday Pro. Payment is handled by Apple; we never see your card details.
         </li>
         <li>

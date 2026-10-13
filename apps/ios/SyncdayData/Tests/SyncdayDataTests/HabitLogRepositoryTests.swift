@@ -29,6 +29,28 @@ struct HabitLogRepositoryTests {
         #expect(try since("2026-08-26").isEmpty)
     }
 
+    @Test func healthStepsKeepOneLogADayThatFollowsTheCount() async throws {
+        let habit = try await HabitRepository(database).create(waterDraft(), audience: HabitAudience(groupId: "g1"), sortOrder: 0)
+        try await logs.recordHealthSteps(habit, on: "2026-08-25", steps: 3000, viewerId: "me", minute: 600)
+        try await logs.recordHealthSteps(habit, on: "2026-08-25", steps: 5200, viewerId: "me", minute: 720)
+
+        let day = try since("2026-08-25")
+        #expect(day.count == 1)
+        #expect(day[0].id == healthStepsLogId(userId: "me", habitId: habit.id, date: "2026-08-25"))
+        #expect(day[0].amount == 5200)
+        #expect(day[0].groupId == "g1")
+    }
+
+    @Test func healthStepsTopUpWhatWasLoggedByHand() async throws {
+        let habit = try await HabitRepository(database).create(waterDraft(), audience: HabitAudience(), sortOrder: 0)
+        try await logs.log(habit, on: "2026-08-25", minute: 600, amount: 2000)
+        try await logs.recordHealthSteps(habit, on: "2026-08-25", steps: 5200, viewerId: "me", minute: 720)
+        #expect(try since("2026-08-25").map(\.amount).reduce(0, +) == 5200)
+
+        try await logs.recordHealthSteps(habit, on: "2026-08-25", steps: 0, viewerId: "me", minute: 730)
+        #expect(try since("2026-08-25").map(\.amount).reduce(0, +) == 2000)
+    }
+
     @Test func undoTakesBackTheViewersLatestLogOnly() async throws {
         try seed("mine-old", author: "me", createdAt: "2026-08-25T08:00:00.000Z")
         try seed("mine-new", author: "me", createdAt: "2026-08-25T09:00:00.000Z")

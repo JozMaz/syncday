@@ -26,6 +26,38 @@ public struct HabitLogRepository: Sendable {
         }
     }
 
+    /// Brings a day's Apple Health step count into a habit as one log of its
+    /// own, topping up whatever the person logged by hand that day.
+    public func recordHealthSteps(_ habit: Habit, on date: LocalDate, steps: Int, viewerId: Id, minute: Minutes) async throws {
+        try await database.writer.write { db in
+            let id = healthStepsLogId(userId: viewerId, habitId: habit.id, date: date)
+            let authorId = Column("authorId")
+            let byHand = try HabitLog.all().live()
+                .filter(Column("habitId") == habit.id && Column("date") == date && Column("id") != id)
+                .filter(authorId == nil || authorId == viewerId)
+                .fetchAll(db)
+                .reduce(0) { $0 + $1.amount }
+            let amount = healthStepsTopUp(steps: steps, loggedByHand: byHand)
+            let now = timestamp()
+            if let existing = try HabitLog.fetchOne(db, key: id) {
+                guard existing.amount != amount || existing.deletedAt != nil else { return }
+                try db.edit(HabitLog.self, id, now: now) { log in
+                    log.amount = amount
+                    log.minute = minute
+                    log.deletedAt = nil
+                }
+            } else if amount > 0 {
+                try db.savePending(
+                    HabitLog(
+                        id: id, habitId: habit.id, date: date, amount: amount, minute: minute, groupId: habit.groupId,
+                        createdAt: now, updatedAt: now
+                    ),
+                    now: now
+                )
+            }
+        }
+    }
+
     /// Takes back the most recent log of the day; a no-op when there is none.
     /// Only the viewer's own logs, or ones the server has not stamped yet.
     public func undoLast(_ habitId: Id, on date: LocalDate, viewerId: Id?) async throws {

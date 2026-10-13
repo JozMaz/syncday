@@ -29,7 +29,12 @@ struct MainTabs: View {
             environment.directory.update(people, viewerId: viewer)
         }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .active { Task { await sync.syncNow() } }
+            if phase == .active {
+                Task {
+                    await sync.syncNow()
+                    await environment.healthSteps.update()
+                }
+            }
         }
     }
 

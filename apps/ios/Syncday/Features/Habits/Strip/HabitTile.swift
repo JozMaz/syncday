@@ -13,9 +13,11 @@ struct HabitTile: View {
     let date: LocalDate
 
     private var habit: Habit { day.habit }
+    /// Counted by Apple Health, so a tap fetches the latest count instead of adding to it.
+    private var fromHealth: Bool { countsHealthSteps(habit) && environment.healthSteps.isOn }
 
     var body: some View {
-        TileFrame(feedback: day.met ? .selection : .impact(weight: .light), action: log) {
+        TileFrame(feedback: day.met ? .selection : .impact(weight: .light), action: fromHealth ? refresh : log) {
             ring
             TileLabel(title: Text(verbatim: habit.name), detail: amount)
             StreakFlame(streak: day.streak)
@@ -24,8 +26,8 @@ struct HabitTile: View {
         .sensoryFeedback(.success, trigger: day.met) { was, now in !was && now }
         .animation(.smooth, value: day)
         .accessibilityElement(children: .combine)
-        .accessibilityHint(habit.kind == .check ? Text("Marks it done") : Text("Adds \(formatAmount(habit.step, habit.unit))"))
-        .accessibilityAction(named: "Undo last", undo)
+        .accessibilityHint(hint)
+        .accessibilityAction(named: fromHealth ? "Update from Apple Health" : "Undo last", fromHealth ? refresh : undo)
     }
 
     private var ring: some View {
@@ -51,8 +53,12 @@ struct HabitTile: View {
     @ViewBuilder
     private var menu: some View {
         Section(menuTitle) {
-            Button("Undo last", systemImage: "arrow.uturn.backward", action: undo)
-                .disabled(day.total == 0)
+            if fromHealth {
+                Button("Update from Apple Health", systemImage: "heart.fill", action: refresh)
+            } else {
+                Button("Undo last", systemImage: "arrow.uturn.backward", action: undo)
+                    .disabled(day.total == 0)
+            }
             if canEditHabit(habit, directory.viewerId, habit.groupId.flatMap { directory.access($0) }) {
                 Button("Edit habit", systemImage: "pencil") { router.present(.habit(habit.id)) }
             }
@@ -68,6 +74,15 @@ struct HabitTile: View {
         let logs = HabitLogRepository(environment.database)
         let (habit, date, minute) = (habit, date, minuteOfDay(in: .current))
         Task { try? await logs.log(habit, on: date, minute: minute, amount: habit.step) }
+    }
+
+    private var hint: Text {
+        if fromHealth { return Text("Updates from Apple Health") }
+        return habit.kind == .check ? Text("Marks it done") : Text("Adds \(formatAmount(habit.step, habit.unit))")
+    }
+
+    private func refresh() {
+        Task { await environment.healthSteps.update() }
     }
 
     private func undo() {

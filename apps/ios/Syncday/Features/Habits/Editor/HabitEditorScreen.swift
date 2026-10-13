@@ -35,6 +35,9 @@ struct HabitEditorScreen: View {
                 .themedRows()
                 HabitAudienceField(audience: $form.audience)
                 HabitGoalFields(draft: $form.draft)
+                if form.draft.unit == .steps, form.draft.kind == .counter {
+                    HealthStepsField()
+                }
                 HabitDaysField(byWeekday: $form.draft.byWeekday, weekStart: settings.weekStart).id("middle")
                 HabitReminderFields(draft: $form.draft)
                 HabitLookFields(draft: $form.draft).id("end")

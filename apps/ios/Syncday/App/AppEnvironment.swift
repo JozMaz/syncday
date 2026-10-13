@@ -20,6 +20,7 @@ final class AppEnvironment {
     let entitlements: Entitlements
     let pushTokens: PushTokenEndpoints
     let notifications: NotificationScheduler
+    let healthSteps: HealthSteps
     let router = Router()
     let directory = Directory()
 
@@ -40,7 +41,8 @@ final class AppEnvironment {
         self.api = api
         self.syncEngine = syncEngine
         self.session = session
-        self.sync = SyncCoordinator(engine: syncEngine, database: database, isEnabled: syncs)
+        let sync = SyncCoordinator(engine: syncEngine, database: database, isEnabled: syncs)
+        self.sync = sync
         self.auth = auth
         self.accountEndpoints = accountEndpoints
         self.groupEndpoints = GroupEndpoints(api: api, database: database)
@@ -51,6 +53,7 @@ final class AppEnvironment {
             database: database, session: session, entitlements: entitlements, storage: storage
         )
         self.notifications = notifications
+        self.healthSteps = HealthSteps(database: database, storage: storage, session: session, sync: sync)
 
         Task { [session] in
             for await _ in signedOut { await session.sessionEnded() }
