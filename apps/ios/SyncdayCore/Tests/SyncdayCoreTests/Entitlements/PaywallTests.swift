@@ -4,7 +4,10 @@ import Testing
 
 struct PaywallBenefitsTests {
     @Test func ordersByAccountTypeWithPersonalAsTheDefault() {
-        #expect(paywallBenefits(for: nil, leading: nil) == [.habits, .smartPlanning, .focus, .themes, .advancedInsights, .largeGroups])
+        #expect(paywallBenefits(for: nil, leading: nil) == [
+            .smartPlanning, .dayTemplates, .habits, .focus, .themes, .advancedInsights, .largeGroups,
+        ])
+        #expect(paywallBenefits(for: .family, leading: nil).first == .largeGroups)
         #expect(paywallBenefits(for: .business, leading: nil).first == .largeGroups)
     }
 

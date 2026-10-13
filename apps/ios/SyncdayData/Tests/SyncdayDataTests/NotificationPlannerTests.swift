@@ -26,15 +26,22 @@ struct NotificationPlannerTests {
         #expect(planned.first?.fireAt == toInstant("2026-10-05", 535, in: .current))
     }
 
-    @Test func keepsPersonalHabitRemindersForPro() async throws {
-        let draft = HabitDraft(
-            name: "Water", symbol: "drop", color: .blue, kind: .water, unit: .ml, target: 2000, step: 250, windowFrom: 480,
-            windowTo: 1320
-        )
-        let habit = try await HabitRepository(database).create(draft, audience: HabitAudience(), sortOrder: 0)
-        try await HabitRepository(database).update(habit.id) { $0.remindEveryMin = 60 }
-        #expect(try await plan(.free).allSatisfy { $0.kind != .habit })
-        #expect(try await plan(.pro).contains { $0.kind == .habit })
+    @Test func remindsAboutTheFreeFewPersonalHabitsAndEveryOneOnPro() async throws {
+        var ids: [Id] = []
+        for (index, name) in ["Water", "Stretch", "Read", "Journal"].enumerated() {
+            let draft = HabitDraft(
+                name: name, symbol: "drop", color: .blue, kind: .water, unit: .ml, target: 2000, step: 250, windowFrom: 480,
+                windowTo: 1320
+            )
+            let habit = try await HabitRepository(database).create(draft, audience: HabitAudience(), sortOrder: index)
+            try await HabitRepository(database).update(habit.id) { $0.remindEveryMin = 60 }
+            ids.append(habit.id)
+        }
+        let reminded = { (planned: [PlannedNotification]) in Set(planned.filter { $0.kind == .habit }.compactMap { $0.data["habitId"] }) }
+        let free = reminded(try await plan(.free))
+        #expect(free.count == freeHabitLimit)
+        #expect(free.isSubset(of: Set(ids)))
+        #expect(reminded(try await plan(.pro)) == Set(ids))
     }
 
     @Test func leavesTheRecapsToPro() async throws {
