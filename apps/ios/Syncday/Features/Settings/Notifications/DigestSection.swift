@@ -9,9 +9,11 @@ struct DigestSection: View {
     private static let reviewDefault: Minutes = 1260
 
     @Binding var settings: UserSettings
+    @State private var blocked: SystemPermission?
 
     var body: some View {
         Section {
+            PermissionNote(permission: .notifications)
             PremiumGate(.smartPlanning, label: "Daily recap") {
                 OptionalTimeRows(
                     title: "Morning briefing", minute: $settings.briefingMinute, defaultMinute: Self.briefingDefault,
@@ -28,10 +30,18 @@ struct DigestSection: View {
             Text("A morning look at the day ahead and an evening check-in on how it went.")
         }
         .themedRows()
+        .permissionAlert($blocked)
     }
 
-    /// A recap is a notification, so turning one on is the moment to ask.
+    /// A recap is a notification, so turning one on is the moment to ask, or,
+    /// after a no, to say where to change it.
     private func askForNotifications() {
-        Task { await environment.notifications.refresh(asking: true) }
+        Task {
+            if await SystemPermission.notifications.isOn(asking: true) {
+                await environment.notifications.refresh()
+            } else {
+                blocked = .notifications
+            }
+        }
     }
 }

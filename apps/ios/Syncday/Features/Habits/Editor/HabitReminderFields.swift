@@ -5,6 +5,7 @@ import SwiftUI
 /// the notifications are planned from them elsewhere.
 struct HabitReminderFields: View {
     @Binding var draft: HabitDraft
+    @State private var blocked: SystemPermission?
 
     private static let intervals = [30, 60, 90, 120, 180]
     private static let defaultInterval = 90
@@ -28,12 +29,17 @@ struct HabitReminderFields: View {
             Text("Reminders count from your last log and stop once the goal is met.")
         }
         .themedRows()
+        .permissionAlert($blocked)
     }
 
     private var reminding: Binding<Bool> {
         Binding(
             get: { draft.remindEveryMin != nil },
-            set: { draft.remindEveryMin = $0 ? Self.defaultInterval : nil }
+            set: { isOn in
+                draft.remindEveryMin = isOn ? Self.defaultInterval : nil
+                guard isOn else { return }
+                Task { if await !SystemPermission.notifications.isOn(asking: true) { blocked = .notifications } }
+            }
         )
     }
 

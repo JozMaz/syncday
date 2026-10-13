@@ -6,6 +6,7 @@ import SwiftUI
 /// Lead times before the start, any number of them, or none at all.
 struct ReminderField: View {
     @Binding var reminders: [ReminderSpec]
+    @State private var blocked: SystemPermission?
 
     var body: some View {
         let selected = Set(reminders.filter { $0.anchor == .start }.map(\.offsetMin))
@@ -25,9 +26,12 @@ struct ReminderField: View {
             Text("Reminders are timed from when the event starts.")
         }
         .themedRows()
+        .permissionAlert($blocked)
     }
 
     private func emit(_ offsets: Set<Int>) {
         reminders = offsets.sorted().map { ReminderSpec(anchor: .start, offsetMin: $0) }
+        guard !offsets.isEmpty else { return }
+        Task { if await !SystemPermission.notifications.isOn(asking: true) { blocked = .notifications } }
     }
 }

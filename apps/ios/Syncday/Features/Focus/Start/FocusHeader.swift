@@ -22,6 +22,7 @@ struct FocusHeader: View {
             Text("Work in focused rounds with short breaks, or in one stretch. The timer keeps running on your Lock Screen.")
                 .textVariant(.callout)
                 .foregroundStyle(theme.textSecondary)
+            PermissionNote(permission: .liveActivities)
         }
         .multilineTextAlignment(.center)
         .frame(maxWidth: .infinity)
