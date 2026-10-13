@@ -28,6 +28,13 @@ nonisolated struct LiveTimers: FocusLiveActivity, LockScreenTimers {
         await show(TimerActivityAttributes.Kind(kind), timer.map(FocusTimer.init))
     }
 
+    func endIfOver(_ kind: LockScreenTimerKind) async {
+        guard let activity = activity(for: TimerActivityAttributes.Kind(kind)),
+              activity.content.state.pausedLabel == nil, activity.content.state.endsAt <= .now
+        else { return }
+        await activity.end(nil, dismissalPolicy: .immediate)
+    }
+
     /// Every timer on the Lock Screen, whatever it is for, as the account signs out.
     func endAll() async {
         for activity in ActivityKit.Activity<TimerActivityAttributes>.activities {

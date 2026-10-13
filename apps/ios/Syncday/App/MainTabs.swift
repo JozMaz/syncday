@@ -19,6 +19,7 @@ struct MainTabs: View {
         .tabBarMinimizeBehavior(.onScrollDown)
         .pendingPaywall()
         .notificationSync()
+        .pinnedEventWatch()
         .demoLaunch()
         .task { await sync.run() }
         .live($people, PeopleSnapshot.fetch)

@@ -7,8 +7,7 @@ struct NowActions: View {
     @Environment(Router.self) private var router
     @Environment(Entitlements.self) private var entitlements
     @Environment(\.lockScreenTimers) private var timers
-    @Environment(\.scenePhase) private var scenePhase
-    @State private var pinned = false
+    @AppStorage(PinnedEvent.key) private var pinnedId = ""
     @State private var blocked: SystemPermission?
     let segment: DaySegment
     let activity: Activity?
@@ -27,11 +26,10 @@ struct NowActions: View {
             }
         }
         .permissionAlert($blocked)
-        .task(id: segment.key) { pinned = timers.isShowing(.event) }
-        .onChange(of: scenePhase) { _, phase in
-            if phase == .active { pinned = timers.isShowing(.event) }
-        }
     }
+
+    /// Only this event's timer lights the pill; one pinned for an earlier event does not.
+    private var pinned: Bool { pinnedId == PinnedEvent.id(segment) }
 
     /// Taking it off always works; putting it on needs Live Activities allowed.
     private func toggle() async {
@@ -48,7 +46,7 @@ struct NowActions: View {
             color: activity?.color ?? .graphite, startsAt: instant(segment.startMinute), endsAt: instant(segment.endMinute)
         )
         await timers.show(.event, pinned ? nil : timer)
-        pinned = timers.isShowing(.event)
+        pinnedId = !pinned && timers.isShowing(.event) ? PinnedEvent.id(segment) : ""
     }
 
     private func instant(_ minute: Minutes) -> Date {

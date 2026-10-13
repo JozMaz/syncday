@@ -43,6 +43,7 @@ public struct Pill: View {
             .overlay(Capsule().strokeBorder(Color(active ? ramp.base : ramp.border)))
         }
         .buttonStyle(PillPress(feedback: feedback))
+        .accessibilityAddTraits(active ? .isSelected : [])
     }
 }
 
