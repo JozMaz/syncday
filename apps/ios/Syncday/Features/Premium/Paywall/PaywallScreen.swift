@@ -28,6 +28,7 @@ struct PaywallScreen: View {
                             .foregroundStyle(theme.accent)
                             .transition(.scale.combined(with: .opacity))
                     } else {
+                        SharedProNote(accountType: session.account?.accountType)
                         PurchaseSection()
                     }
                 }

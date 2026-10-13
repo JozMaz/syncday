@@ -19,11 +19,7 @@ struct FocusSheet: View {
 
     var body: some View {
         NavigationStack {
-            PremiumGate(feature: .focus) {
-                content
-            } fallback: {
-                FocusLocked(meta: FocusMeta(seed: seed, activity: activity))
-            }
+            content
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .themedBackground()
             .navigationTitle("Focus")

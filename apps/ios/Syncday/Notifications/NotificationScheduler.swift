@@ -10,8 +10,9 @@ import UserNotifications
 @MainActor
 final class NotificationScheduler {
     private static let fingerprintKey = "notifications.fingerprint"
-    /// Requests this scheduler does not own, such as an announcement shown at once.
-    private static let foreignPrefixes = ["note:"]
+    /// Requests this scheduler does not own, such as an announcement shown at
+    /// once or the reminder before a free trial ends.
+    private static let foreignPrefixes = ["note:", "trial:"]
 
     private let database: AppDatabase
     private let session: Session

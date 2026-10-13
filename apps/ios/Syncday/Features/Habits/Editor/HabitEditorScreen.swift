@@ -1,5 +1,6 @@
 import SyncdayCore
 import SyncdayData
+import GRDB
 import SwiftUI
 
 /// Sets up a new goal or changes one. Saving a goal the plan does not cover
@@ -14,6 +15,7 @@ struct HabitEditorScreen: View {
     @State private var showingPaywall = false
     @State private var confirmingDelete = false
     @State private var saved = false
+    @State private var personalCount = 0
 
     init(habitId: Id?, groupId: Id? = nil) {
         _form = State(initialValue: HabitForm(habitId: habitId, groupId: groupId))
@@ -61,6 +63,9 @@ struct HabitEditorScreen: View {
         }
         .task { await form.load(environment.database) }
         .live($settings, SettingsRepository.fetch)
+        .live($personalCount) { db in
+            try HabitRepository.active().filter(Column("groupId") == nil && Column("isArchived") == false).fetchCount(db)
+        }
         .sheet(isPresented: $showingPaywall) { PaywallScreen(feature: .habits) }
         .sensoryFeedback(.success, trigger: saved) { _, now in now }
     }
@@ -77,7 +82,7 @@ struct HabitEditorScreen: View {
     }
 
     private func save() {
-        guard entitlements.canSaveHabit(for: form.audience, directory) else {
+        guard entitlements.canSaveHabit(for: form.audience, directory, isNew: form.isNew, personalCount: personalCount) else {
             showingPaywall = true
             return
         }

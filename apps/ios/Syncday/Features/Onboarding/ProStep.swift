@@ -4,7 +4,9 @@ import SwiftUI
 
 /// The last step: what Pro adds for the chosen type, with a way past it.
 struct ProStep: View {
+    @Environment(Entitlements.self) private var entitlements
     @Environment(\.theme) private var theme
+    @State private var trial: TrialLength?
     let type: AccountType
     let onTryPro: () -> Void
     let onDone: () -> Void
@@ -31,9 +33,18 @@ struct ProStep: View {
             .background(theme.surface, in: .rect(cornerRadius: Radius.xl))
             .environment(\.theme, theme.accented(type.profile.color))
         } footer: {
-            FilledButton("See Pro plans", action: onTryPro)
+            FilledButton(trial.map { "Try Pro free for \($0.span)" } ?? "See Pro plans", action: onTryPro)
                 .environment(\.theme, theme.accented(type.profile.color))
+                .contentTransition(.opacity)
+                .animation(.smooth, value: trial)
+            if let trial {
+                Text("Nothing to pay for \(trial.span). Cancel any time in Settings.")
+                    .textVariant(.caption)
+                    .foregroundStyle(theme.textSecondary)
+                    .multilineTextAlignment(.center)
+            }
             TextLink("Maybe later", emphasis: .quiet, action: onDone)
         }
+        .task { trial = await entitlements.availableTrial() }
     }
 }

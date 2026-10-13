@@ -27,8 +27,8 @@ extension AccountType {
             AccountTypeCopy(
                 title: "Personal", tagline: "Plan your own days, one block at a time.",
                 features: [
-                    .init(symbol: "sparkles", text: "Smart planning that fills your free time", isPro: false),
-                    .init(symbol: "drop.fill", text: "Habits and daily goals with streaks", isPro: true),
+                    .init(symbol: "sparkles", text: "Smart planning that fills your free time", isPro: true),
+                    .init(symbol: "drop.fill", text: "Habits and daily goals with streaks", isPro: false),
                     .init(symbol: "timer", text: "A focus timer on your Lock Screen", isPro: true),
                 ],
                 proTitle: "Get more out of every day", groupTitle: "Name your group", groupPlaceholder: nil

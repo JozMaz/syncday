@@ -133,5 +133,7 @@ final class PurchaseStore {
         let pro = info.entitlements.active[Self.proEntitlement]
         let verified = info.entitlements.verification != .failed && pro?.verification != .failed
         plan = pro != nil && verified ? .pro : .free
+        let trialEnd = pro.flatMap { $0.periodType == .trial && $0.willRenew ? $0.expirationDate : nil }
+        Task { await TrialReminder.schedule(endingAt: trialEnd) }
     }
 }

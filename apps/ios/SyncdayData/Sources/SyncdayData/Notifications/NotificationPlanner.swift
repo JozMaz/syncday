@@ -86,9 +86,11 @@ public enum NotificationPlanner {
         _ context: NotificationContext
     ) throws -> [PlannedNotification] {
         let proGroups = Set(groups.filter { $0.ownerPlan == .pro }.map(\.id))
-        let personalAllowed = isFeatureAllowed(context.plan, .habits)
-        let due = try habits(db).filter { habit in
-            isMyHabit(habit, context.viewerId) && (habit.groupId.map(proGroups.contains) ?? personalAllowed)
+        let all = try habits(db)
+        let personalAllowed = isFeatureAllowed(context.plan, .habits) ? nil : freePersonalHabitIds(all)
+        let due = all.filter { habit in
+            isMyHabit(habit, context.viewerId)
+                && (habit.groupId.map(proGroups.contains) ?? personalAllowed.map { $0.contains(habit.id) } ?? true)
         }
         guard !due.isEmpty else { return [] }
         let logs = try HabitLogRepository.since(today.adding(days: -1)).fetchAll(db)

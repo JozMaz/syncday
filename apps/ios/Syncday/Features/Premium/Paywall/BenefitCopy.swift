@@ -11,14 +11,20 @@ struct BenefitCopy {
     init(_ feature: PremiumFeature) {
         switch feature.benefit {
         case .habits:
-            self.init("drop.fill", .sky, "Habits and water", "Daily goals like 2 L of water, with gentle reminders and streaks.")
+            self.init(
+                "drop.fill", .sky, "Unlimited habits",
+                "Three goals such as water and steps are free. Pro adds as many as you like, each with its reminders."
+            )
         case .smartPlanning:
             self.init(
                 "sparkles", .violet, "Smart day planning",
                 "Suggestions for free time, unfinished plans carried over, and morning and evening recaps."
             )
         case .focus:
-            self.init("timer", .coral, "Focus sessions", "A focus timer with breaks, on your Lock Screen and in the Dynamic Island.")
+            self.init(
+                "lock.iphone", .coral, "Timers on your Lock Screen",
+                "Your focus timer and what's on now, on the Lock Screen and in the Dynamic Island."
+            )
         case .largeGroups:
             self.init(
                 "person.3.fill", .teal, "Bigger groups",

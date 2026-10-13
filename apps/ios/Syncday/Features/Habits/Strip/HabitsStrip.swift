@@ -3,7 +3,7 @@ import SyncdayUI
 import SwiftUI
 
 /// Daily goals under the now card. After a subscription lapses the habits
-/// stay and still log; only adding new ones and the reminders are locked.
+/// stay and still log; only adding more than the free few and their reminders are locked.
 struct HabitsStrip: View {
     @Environment(Directory.self) private var directory
     @Environment(Entitlements.self) private var entitlements
@@ -11,9 +11,11 @@ struct HabitsStrip: View {
     /// Only the goals due today.
     let days: [HabitDay]
     let today: LocalDate
+    /// Personal goals already set up, counted against the free plan's few.
+    let personalCount: Int
 
     var body: some View {
-        let allowed = entitlements.canAddHabits(directory)
+        let allowed = entitlements.canAddHabits(directory, personalCount: personalCount)
 
         ScrollView(.horizontal) {
             HStack(alignment: .top, spacing: Spacing.xs) {
@@ -33,6 +35,6 @@ struct HabitsStrip: View {
     }
 
     private func add() {
-        router.present(entitlements.canAddHabits(directory) ? .newHabit(groupId: nil) : .paywall(.habits))
+        router.present(entitlements.canAddHabits(directory, personalCount: personalCount) ? .newHabit(groupId: nil) : .paywall(.habits))
     }
 }

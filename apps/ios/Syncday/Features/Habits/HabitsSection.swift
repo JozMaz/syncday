@@ -15,7 +15,8 @@ struct HabitsSection: View {
         VStack(spacing: Spacing.lg) {
             HabitsStrip(
                 days: habitDays(snapshot.habits, snapshot.logs, viewerId: directory.viewerId, on: today).filter(\.due),
-                today: today
+                today: today,
+                personalCount: personalHabitCount
             )
             SharedGoalsCard(
                 goals: sharedGoals(
@@ -26,5 +27,9 @@ struct HabitsSection: View {
         }
         .live($snapshot, id: today) { [today] db in try HabitSnapshot.fetch(db, on: today) }
         .id("habits")
+    }
+
+    private var personalHabitCount: Int {
+        snapshot.habits.count { $0.groupId == nil && !$0.isArchived }
     }
 }

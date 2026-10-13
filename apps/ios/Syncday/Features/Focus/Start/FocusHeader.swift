@@ -1,8 +1,10 @@
+import SyncdayCore
 import SyncdayUI
 import SwiftUI
 
 /// The activity's symbol in a soft disc, its name, and what focus does.
 struct FocusHeader: View {
+    @Environment(Entitlements.self) private var entitlements
     @Environment(\.theme) private var theme
     let meta: FocusMeta
 
@@ -19,10 +21,17 @@ struct FocusHeader: View {
                 .overlay(Circle().strokeBorder(Color(ramp.border)))
                 .glow(Color(ramp.base), opacity: 0.25, radius: 16, y: 6)
             Text(meta.title).textVariant(.title).foregroundStyle(theme.text)
-            Text("Work in focused rounds with short breaks, or in one stretch. The timer keeps running on your Lock Screen.")
-                .textVariant(.callout)
-                .foregroundStyle(theme.textSecondary)
-            PermissionNote(permission: .liveActivities)
+            if entitlements.can(.liveActivity) {
+                Text("Work in focused rounds with short breaks, or in one stretch. The timer keeps running on your Lock Screen.")
+                    .textVariant(.callout)
+                    .foregroundStyle(theme.textSecondary)
+                PermissionNote(permission: .liveActivities)
+            } else {
+                Text("Work in focused rounds with short breaks, or in one stretch.")
+                    .textVariant(.callout)
+                    .foregroundStyle(theme.textSecondary)
+                LockScreenUpsell()
+            }
         }
         .multilineTextAlignment(.center)
         .frame(maxWidth: .infinity)

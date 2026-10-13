@@ -28,6 +28,18 @@ public enum TrialLength: Hashable, Sendable {
     case months(Int)
 }
 
+extension BillingPeriod {
+    /// Roughly how long, for picking the longest of several trials.
+    public var days: Int {
+        switch unit {
+        case .day: value
+        case .week: value * 7
+        case .month: value * 30
+        case .year: value * 365
+        }
+    }
+}
+
 /// What a year saves over twelve months, as a whole percentage; nil when the
 /// saving is too small to be worth a badge.
 public func yearlySaving(yearly: Decimal, monthly: Decimal) -> Int? {
