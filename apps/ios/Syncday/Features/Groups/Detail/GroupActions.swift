@@ -21,7 +21,7 @@ struct GroupActions: View {
                 action("person.badge.plus", "Invite", ramp) { asking = true }
             }
             if canPlan {
-                action("calendar.badge.plus", "Plan", ramp) {
+                action("calendar.badge.plus", "Add event", ramp) {
                     router.present(.newEvent(NewEventSeed(date: today(in: .current), groupId: group.id)))
                 }
             }

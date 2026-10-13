@@ -35,31 +35,42 @@ private struct DigestEntry {
     var categoryId: String?
 }
 
-private func plural(_ count: Int, _ word: String) -> String {
-    "\(count) \(word)\(count == 1 ? "" : "s")"
-}
-
 private func briefingBody(_ segments: [DaySegment], _ activities: [Id: Activity]) -> String {
     let own = segments.filter { !$0.continuesFromPrevDay }
-    guard let first = own.first else { return "Nothing planned yet. Take a minute to plan your day." }
+    guard let first = own.first else {
+        return String(localized: "Nothing planned yet. Take a minute to plan your day.", comment: "Morning briefing")
+    }
 
-    let name = first.title ?? activities[first.activityId]?.name ?? "your first plan"
+    let name = first.title ?? activities[first.activityId]?.name ?? String(localized: "your first plan", comment: "Morning briefing, when the first plan has no name")
+    let time = formatMinutes(first.startMinute)
     let important = own.filter { $0.priority == .high }.count
-    var parts = [
-        "\(plural(own.count, "plan")) today",
-        "first up: \(name) at \(formatMinutes(first.startMinute))",
-    ]
-    if important > 0 { parts.append("\(important) important") }
-    return "\(parts.joined(separator: " · "))."
+    let summary = own.count == 1
+        ? String(localized: "1 plan today: \(name) at \(time).", comment: "Morning briefing with a single plan: its name and start time")
+        : String(
+            localized: "\(own.count) plans today. First up: \(name) at \(time).",
+            comment: "Morning briefing: how many plans, then the first one's name and start time"
+        )
+    guard important > 0 else { return summary }
+    let marked = important == 1
+        ? String(localized: "1 marked important.", comment: "Morning briefing: one plan is high priority")
+        : String(localized: "\(important) marked important.", comment: "Morning briefing: how many plans are high priority")
+    return summary + " " + marked
 }
 
 private func reviewBody(_ segments: [DaySegment], _ marks: MarkIndex) -> String {
     let completion = completionOf(segments, marks)
     let total = completion.total
-    if total == 0 { return "How did today go? Take a minute to plan tomorrow." }
+    if total == 0 { return String(localized: "How did today go? Take a minute to plan tomorrow.", comment: "Evening review") }
     let open = total - completion.done - completion.missed
-    if open == 0 { return "All \(plural(total, "plan")) settled. Nicely done." }
-    return "\(completion.done) of \(total) done so far. Tick off the rest or carry them to tomorrow."
+    if open == 0 {
+        return total == 1
+            ? String(localized: "Today's plan is settled. Nicely done.", comment: "Evening review: the only plan was done or skipped")
+            : String(localized: "All \(total) plans settled. Nicely done.", comment: "Evening review: every plan was done or skipped")
+    }
+    return String(
+        localized: "\(completion.done) of \(total) done so far. Tick off the rest or carry them to tomorrow.",
+        comment: "Evening review"
+    )
 }
 
 /// A morning briefing and an evening review, today and tomorrow. They are
@@ -73,13 +84,13 @@ public func planDigests(_ input: DigestInput) -> [PlannedNotification] {
         let entries: [DigestEntry?] = [
             input.briefingMinute.map {
                 DigestEntry(
-                    id: "digest:briefing:\(date)", minute: $0, title: "Good morning",
+                    id: "digest:briefing:\(date)", minute: $0, title: String(localized: "Good morning", comment: "Morning briefing title"),
                     body: briefingBody(segments, input.activities)
                 )
             },
             input.reviewMinute.map {
                 DigestEntry(
-                    id: "digest:review:\(date)", minute: $0, title: "Evening review",
+                    id: "digest:review:\(date)", minute: $0, title: String(localized: "Evening review", comment: "Evening review title"),
                     body: reviewBody(segments, input.marks), categoryId: "digest.review"
                 )
             },

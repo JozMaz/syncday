@@ -36,10 +36,25 @@ private func groupReminders(_ reminders: [Reminder]) -> [Id: [Reminder]] {
 
 private func describe(_ offsetMin: Int, _ anchor: ReminderAnchor) -> String {
     let magnitude = abs(offsetMin)
-    let unit = magnitude >= 60 ? "\(jsRound(Double(magnitude) / 60)) h" : "\(magnitude) min"
-    if offsetMin == 0 { return anchor == .start ? "Starting now" : "Ending now" }
-    if offsetMin < 0 { return anchor == .start ? "Starts in \(unit)" : "Ends in \(unit)" }
-    return anchor == .start ? "Started \(unit) ago" : "Ended \(unit) ago"
+    if offsetMin == 0 {
+        return anchor == .start
+            ? String(localized: "Starting now", comment: "Event reminder") : String(localized: "Ending now", comment: "Event reminder")
+    }
+    if magnitude >= 60 {
+        let hours = jsRound(Double(magnitude) / 60)
+        switch (offsetMin < 0, anchor) {
+        case (true, .start): return String(localized: "Starts in \(hours) h", comment: "Event reminder, hours")
+        case (true, .end): return String(localized: "Ends in \(hours) h", comment: "Event reminder, hours")
+        case (false, .start): return String(localized: "Started \(hours) h ago", comment: "Event reminder, hours")
+        case (false, .end): return String(localized: "Ended \(hours) h ago", comment: "Event reminder, hours")
+        }
+    }
+    switch (offsetMin < 0, anchor) {
+    case (true, .start): return String(localized: "Starts in \(magnitude) min", comment: "Event reminder, minutes")
+    case (true, .end): return String(localized: "Ends in \(magnitude) min", comment: "Event reminder, minutes")
+    case (false, .start): return String(localized: "Started \(magnitude) min ago", comment: "Event reminder, minutes")
+    case (false, .end): return String(localized: "Ended \(magnitude) min ago", comment: "Event reminder, minutes")
+    }
 }
 
 public func planNotifications(_ input: PlanInput) -> [PlannedNotification] {

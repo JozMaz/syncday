@@ -1,3 +1,4 @@
+import Foundation
 /// Minute of the day. May run below 0 or past 1440 for blocks that cross midnight.
 public typealias Minutes = Int
 public typealias DurationMinutes = Int
@@ -35,9 +36,9 @@ public func formatDuration(_ minutes: DurationMinutes) -> String {
     let total = max(0, minutes)
     let hours = total / 60
     let mins = total % 60
-    if hours == 0 { return "\(mins)m" }
-    if mins == 0 { return "\(hours)h" }
-    return "\(hours)h \(mins)m"
+    if hours == 0 { return String(localized: "\(mins)m", comment: "A duration in minutes, compact, e.g. 45m") }
+    if mins == 0 { return String(localized: "\(hours)h", comment: "A duration in whole hours, compact, e.g. 2h") }
+    return String(localized: "\(hours)h \(mins)m", comment: "A duration in hours and minutes, compact, e.g. 1h 30m")
 }
 
 public func formatRange(_ start: Minutes, _ end: Minutes) -> String {

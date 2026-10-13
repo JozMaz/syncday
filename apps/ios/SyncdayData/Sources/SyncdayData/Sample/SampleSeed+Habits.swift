@@ -10,7 +10,9 @@ extension SampleSeed {
         let existing = Dictionary(personal.map { ($0.name, $0) }, uniquingKeysWith: { first, _ in first })
         var created: [Id] = []
         for (order, sample) in sampleHabits.enumerated() {
-            guard let preset = habitPresets.first(where: { $0.name == sample.name }) else { continue }
+            // Found by symbol, since preset names are in the person's language and the sample is in English.
+            guard var preset = habitPresets.first(where: { $0.symbol == sample.symbol }) else { continue }
+            preset.name = sample.name
             let habit = try existing[sample.name] ?? createHabit(preset, sortOrder: order)
             if existing[sample.name] == nil { created.append(habit.id) }
 

@@ -1,10 +1,22 @@
 import Foundation
 
 private func message(_ next: FocusStep?) -> (title: String, body: String) {
-    guard let next else { return ("Session complete", "Nice work. Time to step away for a bit.") }
-    if next.phase == .focus { return ("Break over", "Round \(next.round): back to it.") }
-    let kind = next.phase == .longBreak ? "long break" : "break"
-    return ("Focus done", "Take a \(next.minutes) min \(kind).")
+    guard let next else {
+        return (
+            String(localized: "Session complete", comment: "Focus notification title"),
+            String(localized: "Nice work. Time to step away for a bit.", comment: "Focus notification")
+        )
+    }
+    if next.phase == .focus {
+        return (
+            String(localized: "Break over", comment: "Focus notification title"),
+            String(localized: "Round \(next.round): back to it.", comment: "Focus notification; the number of the focus round starting")
+        )
+    }
+    let body = next.phase == .longBreak
+        ? String(localized: "Take a \(next.minutes) min long break.", comment: "Focus notification")
+        : String(localized: "Take a \(next.minutes) min break.", comment: "Focus notification")
+    return (String(localized: "Focus done", comment: "Focus notification title"), body)
 }
 
 /// The next step changes of a running session; nothing while it is paused.

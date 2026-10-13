@@ -35,7 +35,7 @@ extension RunningFocus {
             color: color,
             startsAt: state.stepStartedAt,
             endsAt: state.stepEndsAt,
-            pausedLabel: state.pausedRemaining.map { "Paused · \(formatClock($0))" }
+            pausedLabel: state.pausedRemaining.map { String(localized: "Paused · \(formatClock($0))", comment: "Lock Screen timer while paused, with the time left") }
         )
     }
 }

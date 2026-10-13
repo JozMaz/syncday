@@ -67,7 +67,12 @@ struct ChoiceChip<Label: View>: View {
 }
 
 extension ChoiceChip where Label == Text {
-    init(_ title: String, selected: Bool, look: Look = .soft, action: @escaping () -> Void) {
+    /// A label already worked out in code, such as "45m".
+    init(verbatim title: String, selected: Bool, look: Look = .soft, action: @escaping () -> Void) {
+        self.init(selected: selected, look: look, action: action) { Text(verbatim: title) }
+    }
+
+    init(_ title: LocalizedStringKey, selected: Bool, look: Look = .soft, action: @escaping () -> Void) {
         self.init(selected: selected, look: look, action: action) { Text(title) }
     }
 }

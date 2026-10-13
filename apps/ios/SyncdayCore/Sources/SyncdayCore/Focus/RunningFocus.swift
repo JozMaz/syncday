@@ -38,12 +38,14 @@ public struct RunningFocus: Codable, Hashable, Sendable {
     /// Small capitals over the title on the Lock Screen, e.g. "FOCUS · 2 OF 4".
     public var stepLabel: String {
         let step = state.currentStep
-        switch step.phase {
-        case .focus where state.config.isContinuous: return "FOCUS"
-        case .focus: return "FOCUS · \(step.round) OF \(state.config.rounds)"
-        case .break: return "BREAK"
-        case .longBreak: return "LONG BREAK"
+        let label = switch step.phase {
+        case .focus where state.config.isContinuous: String(localized: "Focus", comment: "Lock Screen timer label")
+        case .focus:
+            String(localized: "Focus · \(step.round) of \(state.config.rounds)", comment: "Lock Screen timer label: focus round 2 of 4")
+        case .break: String(localized: "Break", comment: "Lock Screen timer label")
+        case .longBreak: String(localized: "Long break", comment: "Lock Screen timer label")
         }
+        return label.uppercased(with: .current)
     }
 
     /// Rounds fully behind; the one under way counts once its break begins.

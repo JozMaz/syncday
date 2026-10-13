@@ -1,3 +1,4 @@
+import Foundation
 /// The part of another person the app ever needs to draw.
 public struct Profile: Identifiable, Codable, Hashable, Sendable {
     public var id: Id
@@ -87,8 +88,8 @@ public func fullName(_ profile: Profile) -> String? {
 
 /// Falls back through name, then email, so a row never renders as blank.
 public func displayName(_ profile: Profile?) -> String {
-    guard let profile else { return "Someone" }
-    return fullName(profile) ?? profile.email ?? "Someone"
+    guard let profile else { return String(localized: "Someone", comment: "A person whose name is unknown") }
+    return fullName(profile) ?? profile.email ?? String(localized: "Someone", comment: "A person whose name is unknown")
 }
 
 public func initials(_ profile: Profile?) -> String {

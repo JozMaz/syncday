@@ -16,7 +16,7 @@ struct TimerLiveActivity: Widget {
                 DynamicIslandExpandedRegion(.leading) {
                     HStack(spacing: 6) {
                         TimerSymbol(timer: timer, size: 18)
-                        Caption(LocalizedStringKey(timer.label))
+                        Caption(verbatim: timer.label)
                     }
                     .padding(.leading, 6)
                 }

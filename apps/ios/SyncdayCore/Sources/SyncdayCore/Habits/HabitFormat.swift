@@ -1,3 +1,4 @@
+import Foundation
 /// Litres to at most two decimals, without trailing zeros, as `Math.round(v * 100) / 100` prints.
 private func litres(_ millilitres: Int) -> String {
     let hundredths = jsRound(Double(millilitres) / 10)
@@ -9,13 +10,17 @@ private func litres(_ millilitres: Int) -> String {
     return "\(whole).\(digits)"
 }
 
-public func formatAmount(_ amount: Int, _ unit: HabitUnit) -> String {
+public func formatAmount(_ amount: Int, _ unit: HabitUnit, locale: Locale = .current) -> String {
+    let number = amount.formatted(.number.locale(locale))
     switch unit {
-    case .ml: amount >= 1000 ? "\(litres(amount)) L" : "\(amount) ml"
-    case .steps: "\(amount) steps"
-    case .min: "\(amount) min"
-    case .pages: "\(amount) pages"
-    case .times: "\(amount)×"
+    case .ml:
+        guard amount >= 1000 else { return String(localized: "\(number) ml", comment: "A habit amount in millilitres") }
+        let value = litres(amount).replacingOccurrences(of: ".", with: locale.decimalSeparator ?? ".")
+        return String(localized: "\(value) L", comment: "A habit amount in litres, e.g. 1.5 L")
+    case .steps: return String(localized: "\(amount) steps", comment: "A habit amount")
+    case .min: return String(localized: "\(number) min", comment: "A habit amount in minutes")
+    case .pages: return String(localized: "\(amount) pages", comment: "A habit amount")
+    case .times: return "\(number)×"
     }
 }
 

@@ -64,7 +64,7 @@ struct InviteMessageTests {
     }
 
     @Test func staysSensibleWhenTheInviterHasNoNameYet() {
-        #expect(inviteMessage("Family", "link", from: nil).contains("You are invited"))
+        #expect(inviteMessage("Family", "link", from: nil).contains("You're invited"))
     }
 }
 

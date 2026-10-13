@@ -1,0 +1,60 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSCalendarsFullAccessUsageDescription": {
+      "comment": "Why the app asks for calendar access, shown in iOS's permission prompt",
+      "extractionState": "manual",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Syncday zobrazí události z kalendářů, které vyberete, vedle vašich plánů v sekci Dnes. Zůstávají jen v tomto iPhonu a nikdy se nesdílejí."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Syncday pokazuje wydarzenia z wybranych kalendarzy obok Twoich planów w widoku Dzisiaj. Zostają na tym iPhonie i nigdy nie są udostępniane."
+          }
+        }
+      }
+    },
+    "NSHealthShareUsageDescription": {
+      "comment": "Why the app asks to read steps from Apple Health, shown in iOS's permission prompt",
+      "extractionState": "manual",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Syncday čte počet vašich kroků z aplikace Zdraví, aby se vaše cíle v krocích plnily samy."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Syncday odczytuje liczbę Twoich kroków z aplikacji Zdrowie, aby cele krokowe uzupełniały się same."
+          }
+        }
+      }
+    },
+    "CFBundleDisplayName": {
+      "comment": "The app's name on the Home Screen",
+      "extractionState": "manual",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Syncday"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Syncday"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

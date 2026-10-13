@@ -1,34 +1,43 @@
+import Foundation
 private func required(_ value: String) -> Bool {
     !value.trimmed.isEmpty
 }
 
-private func nameError(_ value: String, _ label: String) -> String? {
-    if !required(value) { return "\(label) is required" }
-    if value.trimmed.utf16.count > nameMaxLength { return "\(label) is too long" }
+private enum NameField { case first, last }
+
+private func nameError(_ value: String, _ field: NameField) -> String? {
+    if !required(value) {
+        return field == .first
+            ? String(localized: "First name is required", comment: "Form error") : String(localized: "Last name is required", comment: "Form error")
+    }
+    if value.trimmed.utf16.count > nameMaxLength {
+        return field == .first
+            ? String(localized: "First name is too long", comment: "Form error") : String(localized: "Last name is too long", comment: "Form error")
+    }
     return nil
 }
 
 /// Lengths count UTF-16 units, as the server's JavaScript `length` does, so both
 /// sides reject the same input.
 private func passwordError(_ password: String) -> String? {
-    if password.isEmpty { return "Choose a password" }
-    if password.utf16.count < passwordMinLength { return "Use at least \(passwordMinLength) characters" }
-    if password.utf16.count > passwordMaxLength { return "That password is too long" }
+    if password.isEmpty { return String(localized: "Choose a password", comment: "Form error") }
+    if password.utf16.count < passwordMinLength { return String(localized: "Use at least \(passwordMinLength) characters", comment: "Form error about password length") }
+    if password.utf16.count > passwordMaxLength { return String(localized: "That password is too long", comment: "Form error") }
     // A password of nothing but spaces passes a length check and then cannot be
     // typed back reliably.
-    if password.trimmed.isEmpty { return "Choose a password" }
+    if password.trimmed.isEmpty { return String(localized: "Choose a password", comment: "Form error") }
     return nil
 }
 
 private func emailError(_ email: String) -> String? {
-    if !required(email) { return "Email is required" }
-    if !isEmail(email) { return "Enter a valid email address" }
+    if !required(email) { return String(localized: "Email is required", comment: "Form error") }
+    if !isEmail(email) { return String(localized: "Enter a valid email address", comment: "Form error") }
     return nil
 }
 
 private func confirmationError(_ confirmPassword: String, _ password: String) -> String? {
-    if confirmPassword.isEmpty { return "Repeat the password" }
-    if confirmPassword != password { return "The passwords don't match" }
+    if confirmPassword.isEmpty { return String(localized: "Repeat the password", comment: "Form error") }
+    if confirmPassword != password { return String(localized: "The passwords don't match", comment: "Form error") }
     return nil
 }
 
@@ -55,15 +64,15 @@ public func validateNewPassword(_ input: NewPasswordInput) -> NewPasswordErrors 
 /// The second step: who the person is, once the account exists.
 public func validateProfile(_ input: ProfileInput) -> ProfileErrors {
     var errors: ProfileErrors = [:]
-    errors[.firstName] = nameError(input.firstName, "First name")
-    errors[.lastName] = nameError(input.lastName, "Last name")
+    errors[.firstName] = nameError(input.firstName, .first)
+    errors[.lastName] = nameError(input.lastName, .last)
     return errors
 }
 
 public func validateCredentials(_ input: CredentialsInput) -> CredentialsErrors {
     var errors: CredentialsErrors = [:]
     errors[.email] = emailError(input.email)
-    if input.password.isEmpty { errors[.password] = "Enter your password" }
+    if input.password.isEmpty { errors[.password] = String(localized: "Enter your password", comment: "Form error") }
     return errors
 }
 

@@ -14,7 +14,7 @@ struct ReminderField: View {
             WrapLayout {
                 ChoiceChip("None", selected: selected.isEmpty) { emit([]) }
                 ForEach(visibleReminderOffsets(Array(selected)), id: \.self) { offset in
-                    ChoiceChip(formatReminderOffset(offset), selected: selected.contains(offset)) {
+                    ChoiceChip(verbatim: formatReminderOffset(offset), selected: selected.contains(offset)) {
                         emit(selected.symmetricDifference([offset]))
                     }
                 }

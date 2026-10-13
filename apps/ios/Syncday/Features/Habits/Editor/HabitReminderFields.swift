@@ -44,9 +44,9 @@ struct HabitReminderFields: View {
     }
 
     private static func label(_ minutes: Int) -> String {
-        if minutes < 60 { return "\(minutes)m" }
-        let hours = Double(minutes) / 60
-        return "\(hours.formatted(.number.precision(.fractionLength(0...1))))h"
+        if minutes < 60 { return formatDuration(minutes) }
+        let hours = (Double(minutes) / 60).formatted(.number.precision(.fractionLength(0...1)))
+        return String(localized: "\(hours)h", comment: "Every so many hours, compact, e.g. 1.5h")
     }
 }
 

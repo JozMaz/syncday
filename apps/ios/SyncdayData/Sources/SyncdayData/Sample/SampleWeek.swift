@@ -24,10 +24,10 @@ public let sampleWeek: [SampleEvent] = [
 ]
 
 /// Share of past days each habit hit its goal, so streaks and misses both show.
-public let sampleHabits: [(name: String, hitRate: Double)] = [
-    ("Water", 0.85),
-    ("Steps", 0.6),
-    ("Reading", 0.7),
+public let sampleHabits: [(name: String, symbol: String, hitRate: Double)] = [
+    ("Water", "drop.fill", 0.85),
+    ("Steps", "figure.walk", 0.6),
+    ("Reading", "book.fill", 0.7),
 ]
 
 let workdays: [Weekday] = [.monday, .tuesday, .wednesday, .thursday, .friday]

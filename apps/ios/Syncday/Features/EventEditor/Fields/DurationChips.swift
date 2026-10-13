@@ -11,7 +11,7 @@ struct DurationChips: View {
         ScrollView(.horizontal) {
             HStack(spacing: Spacing.sm) {
                 ForEach(Self.presets, id: \.self) { minutes in
-                    ChoiceChip(formatDuration(minutes), selected: minutes == duration, look: .filled) {
+                    ChoiceChip(verbatim: formatDuration(minutes), selected: minutes == duration, look: .filled) {
                         duration = minutes
                     }
                 }

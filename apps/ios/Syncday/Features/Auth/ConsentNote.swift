@@ -6,7 +6,10 @@ struct ConsentNote: View {
     @Environment(\.theme) private var theme
 
     private var note: AttributedString {
-        let markdown = "By continuing, you agree to the [Terms of Use](\(LegalLink.terms.url.absoluteString)) and the [Privacy Policy](\(LegalLink.privacy.url.absoluteString))."
+        let markdown = String(
+            localized: "By continuing, you agree to the [Terms of Use](\(LegalLink.terms.url.absoluteString)) and the [Privacy Policy](\(LegalLink.privacy.url.absoluteString)).",
+            comment: "Under the sign-up buttons. Keep the Markdown links: [text](%@)"
+        )
         return (try? AttributedString(markdown: markdown)) ?? AttributedString(markdown)
     }
 

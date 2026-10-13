@@ -8,7 +8,7 @@ struct CalendarChoices: View {
     var body: some View {
         let accounts = accountsInOrder(feed.choices)
         ForEach(accounts, id: \.key) { account, choices in
-            Section(account.isEmpty ? "On my iPhone" : account) {
+            Section(account.isEmpty ? String(localized: "On my iPhone") : account) {
                 ForEach(choices) { choice in
                     CalendarChoiceRow(choice: choice) { feed.setShown(choice.id, !choice.isShown) }
                 }

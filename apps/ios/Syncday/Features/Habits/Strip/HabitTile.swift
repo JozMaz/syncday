@@ -45,9 +45,13 @@ struct HabitTile: View {
 
     private var amount: String {
         if habit.kind == .check { return day.met ? String(localized: "Done") : String(localized: "Not yet") }
-        let target = formatAmount(habit.target, habit.unit)
+        switch habit.unit {
         // Millilitres turn into litres partway, so only they need the unit twice.
-        return habit.unit == .ml ? "\(formatAmount(day.total, .ml)) / \(target)" : "\(day.total) / \(target)"
+        case .ml: return "\(formatAmount(day.total, .ml)) / \(formatAmount(habit.target, .ml))"
+        // The walking figure says what is counted; the word would not fit beside two big numbers.
+        case .steps: return "\(day.total.formatted()) / \(habit.target.formatted())"
+        default: return "\(day.total.formatted()) / \(formatAmount(habit.target, habit.unit))"
+        }
     }
 
     @ViewBuilder

@@ -1,3 +1,4 @@
+import Foundation
 /// A viewer's standing in one group: the policy it runs under and their role.
 public struct GroupAccess: Hashable, Sendable {
     public var groupId: Id
@@ -73,9 +74,9 @@ public func canMoveShared(
 
 public func policySummary(_ policy: EventPolicy) -> String {
     switch policy {
-    case .owner: "Only the owner can add events"
-    case .editors: "The owner and chosen members can add events"
-    case .everyone: "Everyone can add events"
+    case .owner: String(localized: "Only the owner can add events", comment: "Who can add events to a group")
+    case .editors: String(localized: "The owner and chosen members can add events", comment: "Who can add events to a group")
+    case .everyone: String(localized: "Everyone can add events", comment: "Who can add events to a group")
     }
 }
 
@@ -96,7 +97,9 @@ public func describeAccess(_ access: GroupAccess?) -> AccessDescription {
     return AccessDescription(
         canWrite: canWrite,
         canManage: canManageGroup(access),
-        summary: canWrite ? "You can add and edit events" : "You can view events"
+        summary: canWrite
+            ? String(localized: "You can add and edit events", comment: "Your role in a group")
+            : String(localized: "You can view events", comment: "Your role in a group")
     )
 }
 

@@ -29,7 +29,7 @@ struct PlanOption: View {
                     HStack(spacing: Spacing.sm) {
                         Text(offer.title).textVariant(.headline).foregroundStyle(theme.text)
                         if let trial {
-                            PlanBadge(text: String(localized: "\(trial.length) free trial"))
+                            PlanBadge(text: String(localized: "Free for \(trial.span)", comment: "Badge on a plan with a free trial, e.g. Free for 7 days"))
                         } else if let saving {
                             PlanBadge(text: String(localized: "Save \(saving)%"))
                         }

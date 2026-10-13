@@ -34,7 +34,7 @@ struct PlanChooser: View {
                     withAnimation(.snappy) { selection = offer.id }
                 }
             }
-            FilledButton(trial.map { "Start \($0.length) free trial" } ?? "Continue", isBusy: actions.isBusy) {
+            FilledButton(trial == nil ? "Continue" : "Start free trial", isBusy: actions.isBusy) {
                 Task {
                     if await actions.buy(chosen, store: entitlements.store, session: session) { dismiss() }
                 }

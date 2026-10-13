@@ -1,0 +1,3016 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%@ at %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ at %2$@"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ v %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ o %@"
+          }
+        }
+      }
+    },
+    "%@ invited you to the “%@” schedule on Syncday.": {
+      "comment": "Invite message shared by text; the inviter's name and the group's name",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ invited you to the “%2$@” schedule on Syncday."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ vás zve do rozvrhu „%2$@“ v aplikaci Syncday."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ zaprasza Cię do harmonogramu „%@” w Syncday."
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "%@ L": {
+      "comment": "A habit amount in litres, e.g. 1.5 L",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ l"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ l"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "%@ left": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zbývá %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pozostało %@"
+          }
+        }
+      }
+    },
+    "%@ min": {
+      "comment": "A habit amount in minutes",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ min"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ min"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "%@ ml": {
+      "comment": "A habit amount in millilitres",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ml"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ml"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "%@ of %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ of %2$@"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ z %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ z %@"
+          }
+        }
+      }
+    },
+    "%@ of %@ so far.": {
+      "comment": "Habit reminder: amount done of today's goal, e.g. 500 ml of 2 L so far.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ of %2$@ so far."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zatím %@ z %@."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na razie %@ z %@."
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "%@ until %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ until %2$@"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ do %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ do %@"
+          }
+        }
+      }
+    },
+    "%lld": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld"
+          }
+        }
+      }
+    },
+    "%lld days": {
+      "comment": "A reminder lead time",
+      "localizations": {
+        "cs": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld den"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dny"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dní"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dní"
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dzień"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dni"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dni"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dni"
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld day"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld days"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld marked important.": {
+      "comment": "Morning briefing: how many plans are high priority",
+      "localizations": {
+        "cs": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld plán je označený jako důležitý."
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld plány jsou označené jako důležité."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld plánů je označeno jako důležité."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld plánů je označeno jako důležité."
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld plan jest oznaczony jako ważny."
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld plany są oznaczone jako ważne."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld planów jest oznaczonych jako ważne."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld planów jest oznaczonych jako ważne."
+                }
+              }
+            }
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "%lld of %lld done so far. Tick off the rest or carry them to tomorrow.": {
+      "comment": "Evening review",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$lld of %2$lld done so far. Tick off the rest or carry them to tomorrow."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zatím hotovo %lld z %lld. Zbytek odškrtněte, nebo ho přesuňte na zítřek."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na razie gotowe: %lld z %lld. Odhacz resztę albo przenieś ją na jutro."
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "%lld pages": {
+      "comment": "A habit amount",
+      "localizations": {
+        "cs": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld strana"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld strany"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld stran"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld stran"
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld strona"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld strony"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld stron"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld stron"
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld page"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld pages"
+                }
+              }
+            }
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "%lld plans today. First up: %@ at %@.": {
+      "comment": "Morning briefing: how many plans, then the first one's name and start time",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$lld plans today. First up: %2$@ at %3$@."
+          }
+        },
+        "cs": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Dnes máte %lld plán. Jako první: %@ v %@."
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Dnes máte %lld plány. Jako první: %@ v %@."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Dnes máte %lld plánů. Jako první: %@ v %@."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Dnes máte %lld plánů. Jako první: %@ v %@."
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Masz dziś %lld plan. Na początek: %@ o %@."
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Masz dziś %lld plany. Na początek: %@ o %@."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Masz dziś %lld planów. Na początek: %@ o %@."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Masz dziś %lld planów. Na początek: %@ o %@."
+                }
+              }
+            }
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "%lld steps": {
+      "comment": "A habit amount",
+      "localizations": {
+        "cs": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld krok"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld kroky"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld kroků"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld kroků"
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld krok"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld kroki"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld kroków"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld kroków"
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld step"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld steps"
+                }
+              }
+            }
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "%lld weeks": {
+      "comment": "A reminder lead time",
+      "localizations": {
+        "cs": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld týden"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld týdny"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld týdnů"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld týdnů"
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld tydzień"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld tygodnie"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld tygodni"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld tygodni"
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld week"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld weeks"
+                }
+              }
+            }
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "%lldh": {
+      "comment": "A duration in whole hours, compact, e.g. 2h",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld h"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld h"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "%lldh %lldm": {
+      "comment": "A duration in hours and minutes, compact, e.g. 1h 30m",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$lldh %2$lldm"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld h %lld min"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld h %lld min"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "%lldm": {
+      "comment": "A duration in minutes, compact, e.g. 45m",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld min"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld min"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "1 day": {
+      "comment": "A reminder lead time",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 den"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 dzień"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "1 marked important.": {
+      "comment": "Morning briefing: one plan is high priority",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeden plán je označený jako důležitý."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeden plan jest oznaczony jako ważny."
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "1 plan today: %@ at %@.": {
+      "comment": "Morning briefing with a single plan: its name and start time",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "1 plan today: %1$@ at %2$@."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dnes máte 1 plán: %@ v %@."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masz dziś 1 plan: %@ o %@."
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "1 week": {
+      "comment": "A reminder lead time",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 týden"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 tydzień"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Add a habit in the app": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Přidejte návyk v aplikaci"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dodaj nawyk w aplikacji"
+          }
+        }
+      }
+    },
+    "All %lld plans settled. Nicely done.": {
+      "comment": "Evening review: every plan was done or skipped",
+      "localizations": {
+        "cs": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld plán vyřízen. Skvělá práce."
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Všechny %lld plány vyřízeny. Skvělá práce."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Všech %lld plánů vyřízeno. Skvělá práce."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Všech %lld plánů vyřízeno. Skvělá práce."
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Odhaczono %lld plan. Świetna robota."
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Odhaczono wszystkie %lld plany. Świetna robota."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Odhaczono wszystkie %lld planów. Świetna robota."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Odhaczono wszystkie %lld planów. Świetna robota."
+                }
+              }
+            }
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Amber": {
+      "comment": "Colour name, read by VoiceOver",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jantarová"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bursztynowy"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "At time": {
+      "comment": "A reminder at the moment the event starts or ends",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "V daný čas"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "W momencie wydarzenia"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Blue": {
+      "comment": "Colour name, read by VoiceOver",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modrá"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niebieski"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Break": {
+      "comment": "A starter activity's name, saved for a new account\nLock Screen timer label",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pauza"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przerwa"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Break over": {
+      "comment": "Focus notification title",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konec pauzy"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koniec przerwy"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Breakfast": {
+      "comment": "A starter activity's name, saved for a new account",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snídaně"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Śniadanie"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Brown": {
+      "comment": "Colour name, read by VoiceOver",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hnědá"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brązowy"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Choose a password": {
+      "comment": "Form error",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zvolte heslo"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ustaw hasło"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Classic": {
+      "comment": "A colour theme's name",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klasika"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klasyka"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Coral": {
+      "comment": "Colour name, read by VoiceOver",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Korálová"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koralowy"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Current activity": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktuální aktivita"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bieżąca aktywność"
+          }
+        }
+      }
+    },
+    "Cyan": {
+      "comment": "Colour name, read by VoiceOver",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Azurová"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cyjanowy"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Dinner": {
+      "comment": "A starter activity's name, saved for a new account",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Večeře"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kolacja"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Drive": {
+      "comment": "A starter activity's name, saved for a new account",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cesta autem"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jazda autem"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Email is required": {
+      "comment": "Form error",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vyplňte e-mail"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podaj adres e-mail"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Ended %lld h ago": {
+      "comment": "Event reminder, hours",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konec před %lld h"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skończyło się %lld h temu"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Ended %lld min ago": {
+      "comment": "Event reminder, minutes",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konec před %lld min"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skończyło się %lld min temu"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Ending now": {
+      "comment": "Event reminder",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Končí teď"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kończy się teraz"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Ends in %lld h": {
+      "comment": "Event reminder, hours",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Končí za %lld h"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kończy się za %lld h"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Ends in %lld min": {
+      "comment": "Event reminder, minutes",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Končí za %lld min"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kończy się za %lld min"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Enter a valid email address": {
+      "comment": "Form error",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zadejte platnou e-mailovou adresu"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wpisz prawidłowy adres e-mail"
+          }
+        }
+      }
+    },
+    "Enter your password": {
+      "comment": "Form error",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zadejte heslo"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wpisz hasło"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Evening review": {
+      "comment": "Evening review title",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Večerní ohlédnutí"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wieczorne podsumowanie"
+          }
+        }
+      }
+    },
+    "Every day": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Každý den"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Codziennie"
+          }
+        }
+      }
+    },
+    "Everyone can add events": {
+      "comment": "Who can add events to a group",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Události může přidávat každý"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Każdy może dodawać wydarzenia"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "First name is required": {
+      "comment": "Form error",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vyplňte jméno"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podaj imię"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "First name is too long": {
+      "comment": "Form error",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jméno je příliš dlouhé"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imię jest za długie"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Focus": {
+      "comment": "A starter activity's name, saved for a new account\nLock Screen timer label",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soustředění"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skupienie"
+          }
+        }
+      }
+    },
+    "Focus done": {
+      "comment": "Focus notification title",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kolo dokončeno"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koniec skupienia"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Focus · %lld of %lld": {
+      "comment": "Lock Screen timer label: focus round 2 of 4",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Focus · %1$lld of %2$lld"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soustředění · %lld z %lld"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skupienie · %lld z %lld"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Food": {
+      "comment": "A shelf of icons in the icon picker",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jídlo"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jedzenie"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Forest": {
+      "comment": "A colour theme's name",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Good morning": {
+      "comment": "Morning briefing title",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dobré ráno"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dzień dobry"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Graphite": {
+      "comment": "Colour name, read by VoiceOver",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grafitová"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grafitowy"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Green": {
+      "comment": "Colour name, read by VoiceOver",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zelená"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zielony"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Gym": {
+      "comment": "A starter activity's name, saved for a new account",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posilovna"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siłownia"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Habits": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Návyky"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nawyki"
+          }
+        }
+      }
+    },
+    "Health": {
+      "comment": "A shelf of icons in the icon picker",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zdraví"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zdrowie"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Home": {
+      "comment": "A shelf of icons in the icon picker",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Domácnost"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dom"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "How did today go? Take a minute to plan tomorrow.": {
+      "comment": "Evening review",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jaký byl dnešek? Najděte si chvilku a naplánujte zítřek."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jak minął dzień? Poświęć chwilę na zaplanowanie jutra."
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Indigo": {
+      "comment": "Colour name, read by VoiceOver",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indigová"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indygo"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Last name is required": {
+      "comment": "Form error",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vyplňte příjmení"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podaj nazwisko"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Last name is too long": {
+      "comment": "Form error",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Příjmení je příliš dlouhé"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazwisko jest za długie"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Leisure": {
+      "comment": "A shelf of icons in the icon picker",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volný čas"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Czas wolny"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Lime": {
+      "comment": "Colour name, read by VoiceOver",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limetková"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limonkowy"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Long break": {
+      "comment": "Lock Screen timer label",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dlouhá pauza"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Długa przerwa"
+          }
+        }
+      }
+    },
+    "Lunch": {
+      "comment": "A starter activity's name, saved for a new account",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oběd"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obiad"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Magenta": {
+      "comment": "Colour name, read by VoiceOver",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Purpurová"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amarantowy"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Meditation": {
+      "comment": "A habit preset's name, saved as the new habit's name",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meditace"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Medytacja"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Meeting": {
+      "comment": "A starter activity's name, saved for a new account",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schůzka"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spotkanie"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Midnight": {
+      "comment": "A colour theme's name",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Půlnoc"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Północ"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Mint": {
+      "comment": "Colour name, read by VoiceOver",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mátová"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Miętowy"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Money": {
+      "comment": "A shelf of icons in the icon picker",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peníze"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pieniądze"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Nature": {
+      "comment": "A shelf of icons in the icon picker",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Příroda"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przyroda"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "NEXT": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DALŠÍ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "POTEM"
+          }
+        }
+      }
+    },
+    "Nice work. Time to step away for a bit.": {
+      "comment": "Focus notification",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skvělá práce. Teď si na chvíli odpočiňte."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Świetna robota. Teraz odpocznij chwilę."
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Not done yet today.": {
+      "comment": "Reminder for a yes/no habit",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dnes ještě není splněno."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dziś jeszcze niezrobione."
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Nothing planned yet. Take a minute to plan your day.": {
+      "comment": "Morning briefing",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zatím nemáte nic naplánováno. Najděte si chvilku a naplánujte si den."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na razie nic nie masz w planach. Poświęć chwilę na zaplanowanie dnia."
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Nothing scheduled": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nic v plánu"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brak planów"
+          }
+        }
+      }
+    },
+    "NOW": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TEĎ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TERAZ"
+          }
+        }
+      }
+    },
+    "Only the owner can add events": {
+      "comment": "Who can add events to a group",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Události může přidávat jen vlastník"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tylko właściciel może dodawać wydarzenia"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Orange": {
+      "comment": "Colour name, read by VoiceOver",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oranžová"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pomarańczowy"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Other": {
+      "comment": "A shelf of icons in the icon picker",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ostatní"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inne"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Paper": {
+      "comment": "A colour theme's name",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Papír"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Papier"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Paused · %@": {
+      "comment": "Lock Screen timer while paused, with the time left",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pozastaveno · %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wstrzymano · %@"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Pink": {
+      "comment": "Colour name, read by VoiceOver",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Růžová"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Różowy"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "PRO": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PRO"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PRO"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Purple": {
+      "comment": "Colour name, read by VoiceOver",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fialová"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Purpurowy"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Reading": {
+      "comment": "A habit preset's name, saved as the new habit's name",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Čtení"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Czytanie"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Red": {
+      "comment": "Colour name, read by VoiceOver",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Červená"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Czerwony"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Repeat the password": {
+      "comment": "Form error",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zadejte heslo znovu"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Powtórz hasło"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Rose": {
+      "comment": "A colour theme's name\nColour name, read by VoiceOver",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Růže"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Róż"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Round %lld: back to it.": {
+      "comment": "Focus notification; the number of the focus round starting",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kolo %lld: jdeme na to."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Runda %lld: do dzieła."
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Run": {
+      "comment": "A starter activity's name, saved for a new account",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Běh"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bieganie"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Sand": {
+      "comment": "Colour name, read by VoiceOver",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Písková"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Piaskowy"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Session complete": {
+      "comment": "Focus notification title",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soustředění dokončeno"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesja zakończona"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Shows what you are doing now and what comes next.": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ukazuje, co právě děláte a co vás čeká."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokazuje, co teraz robisz i co Cię czeka."
+          }
+        }
+      }
+    },
+    "Sky blue": {
+      "comment": "Colour name, read by VoiceOver",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blankytná"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Błękitny"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Slate": {
+      "comment": "Colour name, read by VoiceOver",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Břidlicová"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Łupkowy"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Sleep": {
+      "comment": "A starter activity's name, saved for a new account",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spánek"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sen"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Social": {
+      "comment": "A shelf of icons in the icon picker",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lidé"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ludzie"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Someone": {
+      "comment": "A person whose name is unknown",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Někdo"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ktoś"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Started %lld h ago": {
+      "comment": "Event reminder, hours",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Začátek před %lld h"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaczęło się %lld h temu"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Started %lld min ago": {
+      "comment": "Event reminder, minutes",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Začátek před %lld min"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaczęło się %lld min temu"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Starting now": {
+      "comment": "Event reminder",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Začíná teď"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaczyna się teraz"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Starts in %lld h": {
+      "comment": "Event reminder, hours",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Začíná za %lld h"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaczyna się za %lld h"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Starts in %lld min": {
+      "comment": "Event reminder, minutes",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Začíná za %lld min"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaczyna się za %lld min"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Steps": {
+      "comment": "A habit preset's name, saved as the new habit's name",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kroky"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kroki"
+          }
+        }
+      }
+    },
+    "Stretch": {
+      "comment": "A habit preset's name, saved as the new habit's name",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protažení"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rozciąganie"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Study": {
+      "comment": "A shelf of icons in the icon picker\nA starter activity's name, saved for a new account",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Učení"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nauka"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Take a %lld min break.": {
+      "comment": "Focus notification",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dejte si pauzu na %lld min."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zrób sobie przerwę na %lld min."
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Take a %lld min long break.": {
+      "comment": "Focus notification",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dejte si dlouhou pauzu na %lld min."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zrób sobie długą przerwę na %lld min."
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Teal": {
+      "comment": "Colour name, read by VoiceOver",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modrozelená"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Morski"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "That password is too long": {
+      "comment": "Form error",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heslo je příliš dlouhé"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hasło jest za długie"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "The owner and chosen members can add events": {
+      "comment": "Who can add events to a group",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Události mohou přidávat vlastník a vybraní členové"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Właściciel i wybrani członkowie mogą dodawać wydarzenia"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "The passwords don't match": {
+      "comment": "Form error",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hesla se neshodují"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hasła nie są zgodne"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Time for some water": {
+      "comment": "Water reminder title",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Čas se napít"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Czas na łyk wody"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Today's goal: %@.": {
+      "comment": "Habit reminder, e.g. Today's goal: 2 L.",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dnešní cíl: %@."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dzisiejszy cel: %@."
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Today's plan is settled. Nicely done.": {
+      "comment": "Evening review: the only plan was done or skipped",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dnešní plán je vyřízený. Skvělá práce."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dzisiejszy plan odhaczony. Świetna robota."
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Track water and habits with Pro": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sledujte pitný režim a návyky s Pro"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Śledź picie wody i nawyki z Pro"
+          }
+        }
+      }
+    },
+    "Travel": {
+      "comment": "A shelf of icons in the icon picker",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cestování"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podróże"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "until %@": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "do %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "do %@"
+          }
+        }
+      }
+    },
+    "Untitled": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bez názvu"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bez tytułu"
+          }
+        }
+      }
+    },
+    "Use at least %lld characters": {
+      "comment": "Form error about password length",
+      "localizations": {
+        "cs": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Heslo musí mít alespoň %lld znak"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Heslo musí mít alespoň %lld znaky"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Heslo musí mít alespoň %lld znaků"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Heslo musí mít alespoň %lld znaků"
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Hasło musi mieć co najmniej %lld znak"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Hasło musi mieć co najmniej %lld znaki"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Hasło musi mieć co najmniej %lld znaków"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Hasło musi mieć co najmniej %lld znaków"
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Use at least %lld character"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Use at least %lld characters"
+                }
+              }
+            }
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Violet": {
+      "comment": "Colour name, read by VoiceOver",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modrofialová"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fioletowy"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Water": {
+      "comment": "A habit preset's name, saved as the new habit's name",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voda"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Woda"
+          }
+        }
+      }
+    },
+    "Weekdays": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pracovní dny"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dni robocze"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Weekends": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Víkendy"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekendy"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Work": {
+      "comment": "A shelf of icons in the icon picker\nA starter activity's name, saved for a new account",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Práce"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Praca"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "You can add and edit events": {
+      "comment": "Your role in a group",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Můžete přidávat a upravovat události"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Możesz dodawać i edytować wydarzenia"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "You can view events": {
+      "comment": "Your role in a group",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Můžete prohlížet události"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Możesz przeglądać wydarzenia"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "You're invited to the “%@” schedule on Syncday.": {
+      "comment": "Invite message shared by text; the group's name",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Máte pozvánku do rozvrhu „%@“ v aplikaci Syncday."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masz zaproszenie do harmonogramu „%@” w Syncday."
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "your first plan": {
+      "comment": "Morning briefing, when the first plan has no name",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "váš první plán"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twój pierwszy plan"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Your water and daily goals at a glance.": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pitný režim a denní cíle na první pohled."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Picie wody i dzienne cele na pierwszy rzut oka."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

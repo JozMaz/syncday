@@ -51,7 +51,7 @@ public struct ColorSwatches: View {
                 .opacity(locked ? 0.55 : 1)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(key.rawValue.capitalized)
+        .accessibilityLabel(key.spokenName)
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
 }

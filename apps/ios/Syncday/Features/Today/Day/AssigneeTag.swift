@@ -10,10 +10,15 @@ struct AssigneeTag: View {
 
     var body: some View {
         if let assigneeId {
-            let name = assigneeId == directory.viewerId ? String(localized: "you") : directory.name(of: assigneeId)
             HStack(spacing: Spacing.xs) {
                 PersonAvatar(userId: assigneeId, size: 14)
-                Text("For \(name)")
+                Group {
+                    if assigneeId == directory.viewerId {
+                        Text("For you")
+                    } else {
+                        Text("For \(directory.name(of: assigneeId))")
+                    }
+                }
                     .font(.caption2.weight(.medium))
                     .foregroundStyle(Color(theme.ramp(directory.colour(of: assigneeId)).text))
                     .lineLimit(1)

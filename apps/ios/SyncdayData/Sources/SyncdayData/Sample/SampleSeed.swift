@@ -53,10 +53,15 @@ struct SampleSeed {
     private func activityIds() throws -> [String: Id] {
         let personal = try ActivityRepository.active().filter(Column("groupId") == nil).fetchAll(db)
         var byName = Dictionary(personal.map { ($0.name, $0.id) }, uniquingKeysWith: { first, _ in first })
-        for (index, preset) in activityPresets.enumerated() where byName[preset.name] == nil {
-            byName[preset.name] = try ActivityRepository.create(
+        // Sample events name their activity in English; a starter activity already
+        // made in the person's language stands in for it rather than a second copy.
+        for preset in activityPresets where byName[preset.key] == nil {
+            if let local = byName[preset.name] { byName[preset.key] = local }
+        }
+        for (index, preset) in activityPresets.enumerated() where byName[preset.key] == nil {
+            byName[preset.key] = try ActivityRepository.create(
                 ActivityDraft(
-                    name: preset.name, symbol: preset.symbol, color: preset.color,
+                    name: preset.key, symbol: preset.symbol, color: preset.color,
                     defaultDurationMin: preset.defaultDurationMin, sortOrder: index
                 ),
                 db

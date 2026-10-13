@@ -5,7 +5,7 @@ extension PlanOffer {
     var title: String {
         switch kind {
         case .annual: String(localized: "Yearly")
-        case .monthly: String(localized: "Monthly")
+        case .monthly: String(localized: "plan.monthly", defaultValue: "Monthly", comment: "The title of the monthly subscription option")
         case .lifetime: String(localized: "Lifetime")
         case .other: storeTitle
         }
@@ -31,14 +31,6 @@ extension PlanOffer {
 }
 
 extension TrialLength {
-    /// Reads "7-day", for "Start 7-day free trial".
-    var length: String {
-        switch self {
-        case .days(let days): String(localized: "\(days)-day")
-        case .months(let months): String(localized: "\(months)-month")
-        }
-    }
-
     /// Reads "7 days", for "Free for 7 days".
     var span: String {
         switch self {

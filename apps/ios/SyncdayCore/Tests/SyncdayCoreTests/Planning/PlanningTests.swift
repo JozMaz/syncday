@@ -84,7 +84,7 @@ struct PlanDigestsTests {
         ]
         let result = digests(briefingMinute: 450, days: days, now: toInstant("2026-09-29", 420, in: tz))
         #expect(result.map(\.id) == ["digest:briefing:2026-09-29", "digest:briefing:2026-09-30"])
-        #expect(result.first?.body == "1 plan today · first up: Work at 09:00 · 1 important.")
+        #expect(result.first?.body == "1 plan today: Work at 09:00. 1 marked important.")
 
         let later = digests(briefingMinute: 450, days: days, now: toInstant("2026-09-29", 500, in: tz))
         #expect(later.map(\.id) == ["digest:briefing:2026-09-30"])

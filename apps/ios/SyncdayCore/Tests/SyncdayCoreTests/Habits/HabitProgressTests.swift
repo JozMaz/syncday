@@ -1,3 +1,4 @@
+import Foundation
 import Testing
 @testable import SyncdayCore
 
@@ -64,7 +65,12 @@ struct HabitFormattingTests {
     @Test func switchesMillilitresToLitresFromALitreUp() {
         #expect(formatAmount(250, .ml) == "250 ml")
         #expect(formatAmount(2000, .ml) == "2 L")
-        #expect(formatAmount(1250, .ml) == "1.25 L")
+        #expect(formatAmount(1250, .ml, locale: Locale(identifier: "en_US")) == "1.25 L")
         #expect(formatStep(250, .ml) == "+250 ml")
+    }
+
+    @Test func writesLitresWithTheLocalesDecimalComma() {
+        #expect(formatAmount(1500, .ml, locale: Locale(identifier: "cs_CZ")) == "1,5 L")
+        #expect(formatAmount(1500, .ml, locale: Locale(identifier: "pl_PL")) == "1,5 L")
     }
 }

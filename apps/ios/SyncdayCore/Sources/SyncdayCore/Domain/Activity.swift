@@ -1,3 +1,4 @@
+import Foundation
 /// What makes two activities look the same to a person.
 public protocol ActivityLook {
     var name: String { get }
@@ -59,25 +60,29 @@ public struct Activity: Identifiable, SyncMeta, ActivityLook, Codable, Hashable,
 }
 
 public struct ActivityPreset: ActivityLook, Hashable, Sendable {
+    /// The English name, the same in every language, for code that has to find a preset.
+    public let key: String
     public let name: String
     public let symbol: String
     public let color: ColorKey
     public let defaultDurationMin: DurationMinutes
 }
 
+/// The starter activities a new account gets, named in the person's language,
+/// since they are saved as that person's own activities.
 public let activityPresets: [ActivityPreset] = [
-    ActivityPreset(name: "Sleep", symbol: "moon.fill", color: .indigo, defaultDurationMin: 480),
-    ActivityPreset(name: "Work", symbol: "laptopcomputer", color: .blue, defaultDurationMin: 480),
-    ActivityPreset(name: "Meeting", symbol: "person.2.fill", color: .purple, defaultDurationMin: 30),
-    ActivityPreset(name: "Lunch", symbol: "fork.knife", color: .amber, defaultDurationMin: 45),
-    ActivityPreset(name: "Breakfast", symbol: "cup.and.saucer.fill", color: .orange, defaultDurationMin: 30),
-    ActivityPreset(name: "Dinner", symbol: "takeoutbag.and.cup.and.straw.fill", color: .brown, defaultDurationMin: 60),
-    ActivityPreset(name: "Drive", symbol: "car.fill", color: .cyan, defaultDurationMin: 30),
-    ActivityPreset(name: "Gym", symbol: "figure.strengthtraining.traditional", color: .red, defaultDurationMin: 90),
-    ActivityPreset(name: "Run", symbol: "figure.run", color: .green, defaultDurationMin: 45),
-    ActivityPreset(name: "Study", symbol: "book.fill", color: .teal, defaultDurationMin: 60),
-    ActivityPreset(name: "Focus", symbol: "brain.head.profile", color: .pink, defaultDurationMin: 90),
-    ActivityPreset(name: "Break", symbol: "pause.circle.fill", color: .graphite, defaultDurationMin: 15),
+    ActivityPreset(key: "Sleep", name: String(localized: "Sleep", comment: "A starter activity's name, saved for a new account"), symbol: "moon.fill", color: .indigo, defaultDurationMin: 480),
+    ActivityPreset(key: "Work", name: String(localized: "Work", comment: "A starter activity's name, saved for a new account"), symbol: "laptopcomputer", color: .blue, defaultDurationMin: 480),
+    ActivityPreset(key: "Meeting", name: String(localized: "Meeting", comment: "A starter activity's name, saved for a new account"), symbol: "person.2.fill", color: .purple, defaultDurationMin: 30),
+    ActivityPreset(key: "Lunch", name: String(localized: "Lunch", comment: "A starter activity's name, saved for a new account"), symbol: "fork.knife", color: .amber, defaultDurationMin: 45),
+    ActivityPreset(key: "Breakfast", name: String(localized: "Breakfast", comment: "A starter activity's name, saved for a new account"), symbol: "cup.and.saucer.fill", color: .orange, defaultDurationMin: 30),
+    ActivityPreset(key: "Dinner", name: String(localized: "Dinner", comment: "A starter activity's name, saved for a new account"), symbol: "takeoutbag.and.cup.and.straw.fill", color: .brown, defaultDurationMin: 60),
+    ActivityPreset(key: "Drive", name: String(localized: "Drive", comment: "A starter activity's name, saved for a new account"), symbol: "car.fill", color: .cyan, defaultDurationMin: 30),
+    ActivityPreset(key: "Gym", name: String(localized: "Gym", comment: "A starter activity's name, saved for a new account"), symbol: "figure.strengthtraining.traditional", color: .red, defaultDurationMin: 90),
+    ActivityPreset(key: "Run", name: String(localized: "Run", comment: "A starter activity's name, saved for a new account"), symbol: "figure.run", color: .green, defaultDurationMin: 45),
+    ActivityPreset(key: "Study", name: String(localized: "Study", comment: "A starter activity's name, saved for a new account"), symbol: "book.fill", color: .teal, defaultDurationMin: 60),
+    ActivityPreset(key: "Focus", name: String(localized: "Focus", comment: "A starter activity's name, saved for a new account"), symbol: "brain.head.profile", color: .pink, defaultDurationMin: 90),
+    ActivityPreset(key: "Break", name: String(localized: "Break", comment: "A starter activity's name, saved for a new account"), symbol: "pause.circle.fill", color: .graphite, defaultDurationMin: 15),
 ]
 
 /// Two activities look the same to a person when the name, icon and colour

@@ -7,7 +7,7 @@ struct PlanBadge: View {
     let text: String
 
     var body: some View {
-        Text(text.uppercased())
+        Text(text.uppercased(with: .current))
             .font(.caption2.weight(.bold))
             .foregroundStyle(theme.onAccent)
             .padding(.horizontal, 7)

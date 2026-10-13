@@ -16,7 +16,7 @@ public enum SymbolCatalogue {
     public static let defaultSymbol = "star.fill"
 
     public static let groups: [SymbolGroup] = [
-        SymbolGroup(title: "Work", symbols: [
+        SymbolGroup(title: String(localized: "Work", comment: "A shelf of icons in the icon picker"), symbols: [
             "laptopcomputer", "desktopcomputer", "briefcase.fill",
             "building.2.fill", "person.2.fill", "person.3.fill",
             "video.fill", "phone.fill", "envelope.fill",
@@ -27,7 +27,7 @@ public enum SymbolCatalogue {
             "hammer.fill", "wrench.and.screwdriver.fill", "ruler.fill",
             "pencil.and.outline", "signature",
         ]),
-        SymbolGroup(title: "Study", symbols: [
+        SymbolGroup(title: String(localized: "Study", comment: "A shelf of icons in the icon picker"), symbols: [
             "book.fill", "books.vertical.fill", "graduationcap.fill",
             "brain.head.profile", "lightbulb.fill", "magnifyingglass",
             "globe", "character.book.closed.fill", "text.book.closed.fill",
@@ -35,7 +35,7 @@ public enum SymbolCatalogue {
             "function", "sum", "testtube.2",
             "atom",
         ]),
-        SymbolGroup(title: "Health", symbols: [
+        SymbolGroup(title: String(localized: "Health", comment: "A shelf of icons in the icon picker"), symbols: [
             "figure.run", "figure.walk", "figure.strengthtraining.traditional",
             "figure.yoga", "figure.pool.swim", "figure.outdoor.cycle",
             "figure.hiking", "figure.mind.and.body", "figure.dance",
@@ -46,34 +46,34 @@ public enum SymbolCatalogue {
             "bed.double.fill", "moon.fill", "zzz",
             "powersleep",
         ]),
-        SymbolGroup(title: "Food", symbols: [
+        SymbolGroup(title: String(localized: "Food", comment: "A shelf of icons in the icon picker"), symbols: [
             "fork.knife", "takeoutbag.and.cup.and.straw.fill", "cup.and.saucer.fill",
             "mug.fill", "carrot.fill", "birthday.cake.fill",
             "wineglass.fill", "waterbottle.fill", "cart.fill",
             "basket.fill", "refrigerator.fill", "oven.fill",
             "frying.pan.fill", "popcorn.fill", "fish.fill",
         ]),
-        SymbolGroup(title: "Home", symbols: [
+        SymbolGroup(title: String(localized: "Home", comment: "A shelf of icons in the icon picker"), symbols: [
             "house.fill", "sofa.fill", "bathtub.fill",
             "shower.fill", "washer.fill", "dryer.fill",
             "dishwasher.fill", "lamp.desk.fill", "sink.fill",
             "trash.fill", "key.fill", "lightswitch.on",
             "humidifier.fill", "chair.fill", "window.awning",
         ]),
-        SymbolGroup(title: "Travel", symbols: [
+        SymbolGroup(title: String(localized: "Travel", comment: "A shelf of icons in the icon picker"), symbols: [
             "car.fill", "bus.fill", "tram.fill",
             "airplane", "bicycle", "scooter",
             "ferry.fill", "fuelpump.fill", "map.fill",
             "location.fill", "signpost.right.fill", "suitcase.fill",
             "beach.umbrella.fill", "tent.fill", "binoculars.fill",
         ]),
-        SymbolGroup(title: "Social", symbols: [
+        SymbolGroup(title: String(localized: "Social", comment: "A shelf of icons in the icon picker"), symbols: [
             "bubble.left.and.bubble.right.fill", "person.crop.circle.fill", "hand.wave.fill",
             "heart.text.square.fill", "gift.fill", "party.popper.fill",
             "figure.2", "figure.and.child.holdinghands", "hands.clap.fill",
             "theatermasks.fill",
         ]),
-        SymbolGroup(title: "Leisure", symbols: [
+        SymbolGroup(title: String(localized: "Leisure", comment: "A shelf of icons in the icon picker"), symbols: [
             "gamecontroller.fill", "music.note", "headphones",
             "guitars.fill", "pianokeys", "mic.fill",
             "camera.fill", "photo.fill", "film.fill",
@@ -81,20 +81,20 @@ public enum SymbolCatalogue {
             "scissors", "puzzlepiece.fill", "dice.fill",
             "trophy.fill",
         ]),
-        SymbolGroup(title: "Money", symbols: [
+        SymbolGroup(title: String(localized: "Money", comment: "A shelf of icons in the icon picker"), symbols: [
             "creditcard.fill", "banknote.fill", "wallet.pass.fill",
             "chart.pie.fill", "building.columns.fill", "doc.plaintext.fill",
             "archivebox.fill", "shippingbox.fill", "tag.fill",
             "percent",
         ]),
-        SymbolGroup(title: "Nature", symbols: [
+        SymbolGroup(title: String(localized: "Nature", comment: "A shelf of icons in the icon picker"), symbols: [
             "leaf.fill", "tree.fill", "sun.max.fill",
             "cloud.fill", "cloud.rain.fill", "snowflake",
             "wind", "flame.fill", "pawprint.fill",
             "dog.fill", "cat.fill", "bird.fill",
             "ladybug.fill", "camera.macro", "mountain.2.fill",
         ]),
-        SymbolGroup(title: "Other", symbols: [
+        SymbolGroup(title: String(localized: "Other", comment: "A shelf of icons in the icon picker"), symbols: [
             "star.fill", "flag.fill", "bell.fill",
             "clock.fill", "hourglass", "timer",
             "target", "sparkles", "bolt.fill",

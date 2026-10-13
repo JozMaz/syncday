@@ -84,7 +84,7 @@ private struct CalendarStepChoices: View {
                 let accounts = accountsInOrder(feed.choices)
                 ForEach(accounts, id: \.key) { account, choices in
                     VStack(alignment: .leading, spacing: Spacing.xs) {
-                        SectionLabel(account.isEmpty ? "On my iPhone" : "\(account)")
+                        SectionLabel(verbatim: account.isEmpty ? String(localized: "On my iPhone") : account)
                             .padding(.leading, Spacing.lg)
                         OnboardingCard {
                             ForEach(choices) { choice in

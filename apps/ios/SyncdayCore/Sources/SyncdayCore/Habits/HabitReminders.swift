@@ -35,11 +35,13 @@ public func habitCategoryId(_ habit: Habit) -> String {
 
 private func reminderText(_ habit: Habit, _ total: Int?) -> (title: String, body: String) {
     if habit.kind == .check {
-        return (habit.name, "Not done yet today.")
+        return (habit.name, String(localized: "Not done yet today.", comment: "Reminder for a yes/no habit"))
     }
-    let title = habit.kind == .water ? "Time for some water" : habit.name
+    let title = habit.kind == .water ? String(localized: "Time for some water", comment: "Water reminder title") : habit.name
     let goal = formatAmount(habit.target, habit.unit)
-    let body = total.map { "\(formatAmount($0, habit.unit)) of \(goal) so far." } ?? "Today's goal: \(goal)."
+    let body = total.map {
+        String(localized: "\(formatAmount($0, habit.unit)) of \(goal) so far.", comment: "Habit reminder: amount done of today's goal, e.g. 500 ml of 2 L so far.")
+    } ?? String(localized: "Today's goal: \(goal).", comment: "Habit reminder, e.g. Today's goal: 2 L.")
     return (title, body)
 }
 

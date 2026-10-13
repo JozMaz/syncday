@@ -9,7 +9,7 @@ struct TimerBanner: View {
             HStack(spacing: 10) {
                 TimerSymbol(timer: timer, size: 22)
                 VStack(alignment: .leading, spacing: 2) {
-                    Caption(LocalizedStringKey(timer.label))
+                    Caption(verbatim: timer.label)
                     Text(timer.title).font(.system(size: 17, weight: .bold)).lineLimit(1)
                 }
                 Spacer(minLength: 8)

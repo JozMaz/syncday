@@ -78,13 +78,18 @@ struct DayRow: View {
 }
 
 struct Caption: View {
-    let text: LocalizedStringKey
+    let text: Text
 
     init(_ text: LocalizedStringKey) {
-        self.text = text
+        self.text = Text(text)
+    }
+
+    /// Text the app already put in the person's language, such as a timer's label.
+    init(verbatim text: String) {
+        self.text = Text(verbatim: text)
     }
 
     var body: some View {
-        Text(text).font(.system(size: 11, weight: .semibold)).foregroundStyle(.secondary)
+        text.font(.system(size: 11, weight: .semibold)).foregroundStyle(.secondary)
     }
 }
