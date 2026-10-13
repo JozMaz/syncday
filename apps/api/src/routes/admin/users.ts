@@ -1,3 +1,4 @@
+import { isPro } from '@syncday/core';
 import { and, count, desc, eq, ilike, isNull, lt, or, sql, sum, type SQL } from 'drizzle-orm';
 import type { Database } from '../../db/client';
 import {
@@ -34,8 +35,8 @@ export function toAdminUser(user: UserRow, groupCount: number) {
     signInMethod: signInMethod(user),
     accountType: user.accountType,
     plan,
-    planSource: plan === 'pro' ? user.planSource : null,
-    planExpiresAt: plan === 'pro' ? user.planExpiresAt : null,
+    planSource: isPro(plan) ? user.planSource : null,
+    planExpiresAt: isPro(plan) ? user.planExpiresAt : null,
     role: user.role,
     groups: groupCount,
     createdAt: user.createdAt,

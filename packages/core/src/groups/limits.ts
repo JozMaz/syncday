@@ -10,10 +10,13 @@ export interface GroupLimits {
 }
 
 const FREE: GroupLimits = { maxOwnedGroups: 1, maxMembers: 3 };
-const PRO: GroupLimits = { maxOwnedGroups: Number.POSITIVE_INFINITY, maxMembers: 25 };
+/** Room for a family; a team or a club grows into Team. */
+const PRO: GroupLimits = { maxOwnedGroups: Number.POSITIVE_INFINITY, maxMembers: 8 };
+const TEAM: GroupLimits = { maxOwnedGroups: Number.POSITIVE_INFINITY, maxMembers: 50 };
 
 /** Always the owner's plan: joining a group is free, running one is what is paid for. */
 export function groupLimits(plan: Plan): GroupLimits {
+  if (plan === 'team') return TEAM;
   return isPro(plan) ? PRO : FREE;
 }
 

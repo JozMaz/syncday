@@ -8,7 +8,7 @@ nonisolated extension DemoResponder {
     func availability(_ groupId: Id, on date: LocalDate) throws -> DemoReply {
         let group = try GroupState.read(groupId, database)
         guard let owner = group.group else { return try refusal(404, "Group not found", code: "not_found") }
-        guard owner.ownerPlan == Plan.pro else { return try refusal(402, "Team views need Pro", code: "pro_required") }
+        guard isPro(owner.ownerPlan) else { return try refusal(402, "Team views need Pro", code: "pro_required") }
 
         let day: DaySnapshot = try database.reader.read { db in try DaySnapshot.fetch(db, on: date) }
         let shared = day.segments.filter { $0.groupId == groupId }
@@ -29,7 +29,7 @@ nonisolated extension DemoResponder {
         guard group.members.first(where: { $0.userId == viewer.id })?.role != GroupRole.member else {
             return try refusal(403, "Only those who run the group see its progress", code: "forbidden")
         }
-        guard owner.ownerPlan == Plan.pro else { return try refusal(402, "Team views need Pro", code: "pro_required") }
+        guard isPro(owner.ownerPlan) else { return try refusal(402, "Team views need Pro", code: "pro_required") }
 
         let until = min(to, today(in: .current))
         let occurrences = from <= until ? expandRules(group.rules, group.overrides, in: DateRange(from: from, to: until)) : []

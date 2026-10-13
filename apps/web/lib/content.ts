@@ -95,23 +95,38 @@ export const plans = {
   free: [
     'Your day in blocks, with repeats and reminders',
     'Notes and checklists with sub-tasks',
+    'Events from your iPhone calendars',
+    'Three habits, with steps from Apple Health',
+    'A focus timer with breaks',
     'One shared group of up to 3 people',
     "Widgets for what's on now and next",
-    'Light and dark',
   ],
   pro: [
     'Everything in Free',
-    'Habits and water, with reminders and streaks',
-    'Focus timer on the Lock Screen and in the Dynamic Island',
+    'Unlimited habits with reminders and streaks',
+    'Day templates you lay onto any day',
+    'Timers on the Lock Screen and in the Dynamic Island',
     'Fill free time, carry over unfinished plans, daily recaps',
-    'Any number of groups, up to 25 people each',
+    'Any number of groups, up to 8 people each',
     "Who's coming, announcements and team availability",
-    'Reviews and streak history',
-    'Themes and any accent colour',
+    'Family Sharing: up to five family members get Pro too',
+    'Themes, any accent colour, reviews and streaks',
+  ],
+  team: [
+    'Everything in Pro',
+    'Groups of up to 50 people each',
+    'Made for teams, classes and clubs',
+    'Everyone in your groups gets the group features',
   ],
   prices: {
-    year: { amount: '999 Kč', per: 'a year', note: "That's 83 Kč a month." },
-    month: { amount: '119 Kč', per: 'a month', note: 'Billed monthly. Cancel any time.' },
+    pro: {
+      year: { amount: '999 Kč', per: 'a year', note: "That's 83 Kč a month." },
+      month: { amount: '119 Kč', per: 'a month', note: 'Billed monthly. Cancel any time.' },
+    },
+    team: {
+      year: { amount: '2 490 Kč', per: 'a year', note: "That's 208 Kč a month." },
+      month: { amount: '299 Kč', per: 'a month', note: 'Billed monthly. Cancel any time.' },
+    },
   },
 };
 
@@ -119,12 +134,12 @@ export const faqs: { question: string; answer: string }[] = [
   {
     question: 'Is Syncday free?',
     answer:
-      'Yes. Planning your day, notes, checklists, widgets and one group of up to three people are free for good. Pro adds habits, Lock Screen focus, smarter planning and bigger groups.',
+      'Yes. Planning your day, notes, checklists, your iPhone calendars, three habits, the focus timer, widgets and one group of up to three people are free for good. Pro adds unlimited habits, day templates, Lock Screen timers, smarter planning and bigger groups.',
   },
   {
     question: 'Does everyone in my group need Pro?',
     answer:
-      "No. The person who owns the group pays, and everyone in it gets the group's Pro features, like who's coming, announcements and team availability.",
+      "No. The person who owns the group pays, and everyone in it gets the group's Pro features, like who's coming, announcements and team availability. With Family Sharing, up to five people in your Apple family get all of Pro too. Groups bigger than eight people need Team.",
   },
   {
     question: 'Is there a version for Android or the web?',

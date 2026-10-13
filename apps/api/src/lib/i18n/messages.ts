@@ -158,6 +158,14 @@ const MESSAGES: Record<string, Translations> = {
   'The image is empty': { cs: 'Obrázek je prázdný.', pl: 'Obraz jest pusty.' },
   'The image could not be read': { cs: 'Obrázek se nepodařilo načíst.', pl: 'Nie udało się odczytać obrazu.' },
   'That file is not the image it claims to be': { cs: 'Tento soubor není platný obrázek.', pl: 'Ten plik nie jest prawidłowym obrazem.' },
+  'You have sent a lot of invitations today. Please try again tomorrow.': {
+    cs: 'Dnes jste poslali hodně pozvánek. Zkuste to prosím zítra.',
+    pl: 'Wysłano dziś dużo zaproszeń. Spróbuj ponownie jutro.',
+  },
+  'That address has had enough invitations for today. Please try again tomorrow.': {
+    cs: 'Na tuto adresu už dnes odešlo dost pozvánek. Zkuste to prosím zítra.',
+    pl: 'Na ten adres wysłano już dziś wystarczająco dużo zaproszeń. Spróbuj ponownie jutro.',
+  },
   // Form fields, checked again on the server with the app's own rules.
   'Choose a password': { cs: 'Zvolte heslo', pl: 'Wybierz hasło' },
   'That password is too long': { cs: 'Heslo je příliš dlouhé', pl: 'Hasło jest za długie' },

@@ -1,4 +1,4 @@
-import { aliasedTable, and, desc, eq, gt, isNull, or, sql } from 'drizzle-orm';
+import { aliasedTable, and, desc, eq, gt, isNull, or, sql, inArray } from 'drizzle-orm';
 import type { Database } from '../../db/client';
 import { adminAudit, users } from '../../db/schema';
 import { promoHistory } from './history';
@@ -20,7 +20,7 @@ export async function listPromos(db: Database) {
       .from(users)
       .where(
         and(
-          eq(users.plan, 'pro'),
+          inArray(users.plan, ['pro', 'team']),
           eq(users.planSource, 'promo'),
           or(isNull(users.planExpiresAt), gt(users.planExpiresAt, sql`now()`)),
         ),

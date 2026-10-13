@@ -22,14 +22,15 @@ struct PaywallScreen: View {
                             BenefitRow(feature: benefit).appear(index: index + 2, stagger: 0.06)
                         }
                     }
-                    if entitlements.isPro {
-                        Text("You have Pro. Thank you!")
-                            .textVariant(.headline)
-                            .foregroundStyle(theme.accent)
-                            .transition(.scale.combined(with: .opacity))
-                    } else {
+                    switch entitlements.plan {
+                    case .team:
+                        thanks("You have Team. Thank you!")
+                    case .pro:
+                        thanks("You have Pro. Thank you!")
+                        TeamUpgrade()
+                    case .free:
                         SharedProNote(accountType: session.account?.accountType)
-                        PurchaseSection()
+                        PurchaseSection(initial: initialTier)
                     }
                 }
                 .padding(.horizontal, Spacing.gutter)
@@ -37,13 +38,28 @@ struct PaywallScreen: View {
             }
             .demoScroll()
             .themedBackground()
-            .animation(.spring, value: entitlements.isPro)
-            .sensoryFeedback(.success, trigger: entitlements.isPro) { wasPro, isPro in !wasPro && isPro }
+            .animation(.spring, value: entitlements.plan)
+            .sensoryFeedback(.success, trigger: entitlements.plan) { before, after in after.rank > before.rank }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Close", systemImage: "xmark") { dismiss() }
                 }
             }
         }
+    }
+
+    /// Teams and clubs outgrow a family-sized group first.
+    private var initialTier: PlanOffer.Tier {
+        switch session.account?.accountType {
+        case .business, .group: .team
+        default: .pro
+        }
+    }
+
+    private func thanks(_ text: LocalizedStringKey) -> some View {
+        Text(text)
+            .textVariant(.headline)
+            .foregroundStyle(theme.accent)
+            .transition(.scale.combined(with: .opacity))
     }
 }

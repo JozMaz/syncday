@@ -71,6 +71,22 @@ describe('RevenueCat webhook', () => {
     expect(await planOf(id)).toBe('pro');
   });
 
+  it('upgrades to team when the team entitlement is active too', async () => {
+    const id = await makeUser('pro');
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () =>
+        new Response(
+          JSON.stringify({
+            subscriber: { entitlements: { pro: { expires_date: future }, team: { expires_date: future } } },
+          }),
+        ),
+      ),
+    );
+    await post({ type: 'PRODUCT_CHANGE', app_user_id: id });
+    expect(await planOf(id)).toBe('team');
+  });
+
   it('treats a lifetime entitlement as pro', async () => {
     const id = await makeUser();
     stubRevenueCat({ [id]: null });

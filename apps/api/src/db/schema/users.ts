@@ -1,4 +1,4 @@
-import type { AccountType, ColorKey } from '@syncday/core';
+import type { AccountType, ColorKey, Plan } from '@syncday/core';
 import { sql } from 'drizzle-orm';
 import { boolean, index, pgTable, text, timestamp, uniqueIndex } from 'drizzle-orm/pg-core';
 
@@ -28,7 +28,7 @@ export const users = pgTable(
      * have an account but have not chosen a name or a photo yet.
      */
     onboardedAt: timestamp('onboarded_at', { withTimezone: true }),
-    plan: text('plan').$type<'free' | 'pro'>().notNull().default('free'),
+    plan: text('plan').$type<Plan>().notNull().default('free'),
     /** When the current Pro entitlement lapses; null for free or a lifetime purchase. */
     planExpiresAt: timestamp('plan_expires_at', { withTimezone: true }),
     /** How Pro was got: bought, on a free trial, or granted from the admin. Null when free. */

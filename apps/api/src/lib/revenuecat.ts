@@ -1,11 +1,14 @@
+import type { Plan } from '@syncday/core';
 import type { PlanSource } from '../db/schema';
 
 export const PRO_ENTITLEMENT = 'pro';
+/** Team products unlock this as well as Pro: groups of up to 50. */
+export const TEAM_ENTITLEMENT = 'team';
 
 export const SUBSCRIBERS_API = 'https://api.revenuecat.com/v1/subscribers';
 
 export interface Entitlement {
-  plan: 'free' | 'pro';
+  plan: Plan;
   expiresAt: Date | null;
   source: PlanSource | null;
 }
@@ -44,13 +47,20 @@ export async function fetchEntitlement(
   if (!response.ok) throw new Error(`RevenueCat answered ${response.status}`);
 
   const body = (await response.json()) as SubscriberResponse;
-  const entitlement = body.subscriber?.entitlements?.[PRO_ENTITLEMENT];
-  if (!entitlement) return FREE;
-
-  const expiresAt = entitlement.expires_date ? new Date(entitlement.expires_date) : null;
-  const active = expiresAt === null || expiresAt.getTime() > now.getTime();
-  if (!active) return FREE;
-  return { plan: 'pro', expiresAt, source: sourceOf(body, entitlement.product_identifier) };
+  const active = (name: string) => {
+    const entitlement = body.subscriber?.entitlements?.[name];
+    if (!entitlement) return null;
+    const expiresAt = entitlement.expires_date ? new Date(entitlement.expires_date) : null;
+    return expiresAt === null || expiresAt.getTime() > now.getTime() ? { entitlement, expiresAt } : null;
+  };
+  const team = active(TEAM_ENTITLEMENT);
+  const found = team ?? active(PRO_ENTITLEMENT);
+  if (!found) return FREE;
+  return {
+    plan: team ? 'team' : 'pro',
+    expiresAt: found.expiresAt,
+    source: sourceOf(body, found.entitlement.product_identifier),
+  };
 }
 
 /** Compares without leaking, through timing, how much of the secret matched. */

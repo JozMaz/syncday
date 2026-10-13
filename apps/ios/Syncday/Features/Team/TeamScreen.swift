@@ -15,7 +15,7 @@ struct TeamScreen: View {
 
     var body: some View {
         let summary = directory.group(teamId)
-        let locked = model.locked || summary.map { $0.group.ownerPlan != .pro } == true
+        let locked = model.locked || summary.map { !isPro($0.group.ownerPlan) } == true
         NavigationStack {
             Form {
                 if locked {

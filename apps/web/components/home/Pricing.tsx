@@ -7,11 +7,10 @@ import { SectionHeading } from '@/components/SectionHeading';
 import { plans } from '@/lib/content';
 import { cn } from '@/lib/cn';
 
-type Billing = keyof typeof plans.prices;
+type Billing = keyof typeof plans.prices.pro;
 
 export function Pricing() {
   const [billing, setBilling] = useState<Billing>('year');
-  const price = plans.prices[billing];
 
   return (
     <Section id="pricing" tone="gray">
@@ -42,14 +41,15 @@ export function Pricing() {
         </div>
       </Reveal>
 
-      <div className="mx-auto grid max-w-[900px] gap-5 md:grid-cols-2">
+      <div className="mx-auto grid max-w-[1180px] gap-5 lg:grid-cols-3">
         <PlanCard name="Free" amount="0 Kč" note="Everything you need to plan your own day." features={plans.free} step={0} />
-        <PlanCard name="Pro" amount={price.amount} per={price.per} note={price.note} features={plans.pro} featured step={1} />
+        <PlanCard name="Pro" {...plans.prices.pro[billing]} features={plans.pro} featured step={1} />
+        <PlanCard name="Team" {...plans.prices.team[billing]} features={plans.team} step={2} />
       </div>
 
       <Reveal as="p" className="mt-9 text-center text-[15px] text-ink-3">
         Prices in Czech crowns; the App Store shows yours in your own currency. A group&apos;s owner pays, and everyone in the group gets
-        its Pro features.
+        its Pro features. Pro groups hold up to eight people; Team takes them to fifty.
       </Reveal>
     </Section>
   );

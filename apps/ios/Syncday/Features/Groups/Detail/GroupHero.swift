@@ -16,7 +16,7 @@ struct GroupHero: View {
             VStack(alignment: .leading, spacing: Spacing.xs) {
                 HStack(spacing: Spacing.sm) {
                     Text("Group").textCase(.uppercase).textVariant(.caption).foregroundStyle(onBase.opacity(0.8))
-                    if group.ownerPlan == .pro { ProBadge() }
+                    if isPro(group.ownerPlan) { ProBadge() }
                 }
                 Text(group.name).textVariant(.display).foregroundStyle(onBase).lineLimit(2)
                 Text(subtitle).textVariant(.callout).foregroundStyle(onBase.opacity(0.85))

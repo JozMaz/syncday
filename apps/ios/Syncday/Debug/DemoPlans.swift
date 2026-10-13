@@ -11,6 +11,8 @@ enum DemoPlans {
         return [
             offer("yearly", .annual, price: 999, trial: hasTrial ? BillingPeriod(value: 1, unit: .week) : nil),
             offer("monthly", .monthly, price: 119, trial: nil),
+            offer("team.yearly", .annual, price: 2490, trial: nil),
+            offer("team.monthly", .monthly, price: 299, trial: nil),
         ]
     }
 
@@ -21,7 +23,7 @@ enum DemoPlans {
     private static func offer(_ name: String, _ kind: PlanOffer.Kind, price: Decimal, trial: BillingPeriod?) -> PlanOffer {
         let locale = Locale(identifier: "cs_CZ")
         return PlanOffer(
-            id: name, productId: "syncday.pro.\(name)", kind: kind, storeTitle: name, price: price,
+            id: name, productId: name.hasPrefix("team") ? "syncday.\(name)" : "syncday.pro.\(name)", kind: kind, storeTitle: name, price: price,
             priceString: price.formatted(.currency(code: "CZK").locale(locale).precision(.fractionLength(0))),
             currencyCode: "CZK", priceLocale: locale, freeTrial: trial
         )

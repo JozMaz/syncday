@@ -37,7 +37,7 @@ struct GroupCard: View {
             VStack(alignment: .leading, spacing: Spacing.xs) {
                 HStack(spacing: Spacing.sm) {
                     Text(summary.group.name).textVariant(.title).foregroundStyle(onBase).lineLimit(1)
-                    if summary.group.ownerPlan == .pro { ProBadge() }
+                    if isPro(summary.group.ownerPlan) { ProBadge() }
                 }
                 Text(people).textVariant(.callout).foregroundStyle(onBase.opacity(0.85)).lineLimit(1)
             }

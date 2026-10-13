@@ -45,7 +45,7 @@ final class Entitlements {
         return known ?? .free
     }
 
-    var isPro: Bool { plan == .pro }
+    var isPro: Bool { SyncdayCore.isPro(plan) }
 
     func can(_ feature: PremiumFeature) -> Bool {
         isFeatureAllowed(plan, feature)
@@ -53,7 +53,8 @@ final class Entitlements {
 
     /// The stored account carries its plan across a relaunch without a network.
     private var known: Plan? {
-        if storePlan == .pro || session.account?.plan == .pro { return .pro }
+        let best = [storePlan, session.account?.plan].compactMap { $0 }.max { $0.rank < $1.rank }
+        if let best, SyncdayCore.isPro(best) { return best }
         return session.account?.plan ?? storePlan
     }
 
@@ -68,7 +69,7 @@ final class Entitlements {
                 // The widgets read the plan from here, so they follow it too.
                 cache.write(plan)
                 // The store has the purchase but the account has not caught up.
-                if storePlan == .pro && accountPlan == .free { await session.refresh() }
+                if let storePlan, SyncdayCore.isPro(storePlan), accountPlan != storePlan { await session.refresh() }
             }
         }
     }

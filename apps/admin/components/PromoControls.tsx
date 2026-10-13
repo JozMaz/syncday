@@ -34,7 +34,7 @@ export function PromoControls({ user }: { user: AdminUser }) {
           </Button>
         ) : null}
       </div>
-      {user.plan === 'pro' && user.planSource === 'store' ? (
+      {user.plan !== 'free' && user.planSource === 'store' ? (
         <p className="mt-2 text-sm text-zinc-500">Má zaplacené předplatné. Pro zdarma se k němu přičte a nic nezruší.</p>
       ) : null}
       {error ? <p className="mt-2 text-sm text-red-600 dark:text-red-400">{error.message}</p> : null}

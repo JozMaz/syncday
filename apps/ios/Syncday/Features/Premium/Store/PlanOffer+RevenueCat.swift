@@ -9,7 +9,7 @@ extension PlanOffer {
         self.init(
             id: package.identifier,
             productId: product.productIdentifier,
-            kind: Kind(package.packageType),
+            kind: Kind(package.packageType, period: product.subscriptionPeriod),
             storeTitle: product.localizedTitle,
             price: product.price,
             priceString: product.localizedPriceString,
@@ -21,12 +21,18 @@ extension PlanOffer {
 }
 
 private extension PlanOffer.Kind {
-    init(_ type: PackageType) {
+    /// Team packages are custom ones, so their length comes from the product itself.
+    init(_ type: PackageType, period: SubscriptionPeriod?) {
         switch type {
         case .annual: self = .annual
         case .monthly: self = .monthly
         case .lifetime: self = .lifetime
-        default: self = .other
+        default:
+            switch (period?.unit, period?.value) {
+            case (.year, 1): self = .annual
+            case (.month, 1): self = .monthly
+            default: self = .other
+            }
         }
     }
 }

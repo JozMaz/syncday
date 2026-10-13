@@ -30,5 +30,6 @@ export const DURATION_LABEL: Record<PromoDuration, string> = {
 
 export function planLabel(user: Pick<AdminUser, 'plan' | 'planSource'>): string {
   if (user.plan === 'free') return 'Free';
-  return user.planSource ? `Pro · ${SOURCE_LABEL[user.planSource]}` : 'Pro';
+  const name = user.plan === 'team' ? 'Team' : 'Pro';
+  return user.planSource ? `${name} · ${SOURCE_LABEL[user.planSource]}` : name;
 }

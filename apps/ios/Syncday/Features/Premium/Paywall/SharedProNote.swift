@@ -26,7 +26,9 @@ struct SharedProNote: View {
                     .frame(width: 28)
                 VStack(alignment: .leading, spacing: Spacing.xs) {
                     Text(title).textVariant(.headline).foregroundStyle(theme.text)
-                    Text("Only you subscribe. Everyone in the groups you own gets the Pro group features, at no cost to them.")
+                    Text(accountType == .family
+                        ? LocalizedStringKey("Only you subscribe. Everyone in your groups gets the Pro group features, and through Family Sharing up to five family members get all of Pro too.")
+                        : "Only you subscribe. Everyone in the groups you own gets the Pro group features, at no cost to them.")
                         .textVariant(.caption)
                         .foregroundStyle(theme.textSecondary)
                 }

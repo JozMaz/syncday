@@ -10,6 +10,8 @@ import RevenueCat
 final class PurchaseStore {
     /// Must match the entitlement id set up in RevenueCat and read by the webhook.
     static let proEntitlement = "pro"
+    /// Team products unlock this as well as Pro: groups of up to 50.
+    static let teamEntitlement = "team"
 
     /// What the store last said, or nil before it has answered.
     private(set) var plan: Plan?
@@ -81,7 +83,7 @@ final class PurchaseStore {
         guard let purchases else { return false }
         let info = try await purchases.restorePurchases()
         update(info)
-        return plan == .pro
+        return plan.map(isPro) == true
     }
 
     /// Asks the store again, e.g. after an offer code was redeemed in Apple's sheet.
@@ -130,9 +132,10 @@ final class PurchaseStore {
     /// nothing, so a tampered response cannot unlock Pro.
     private func update(_ info: CustomerInfo) {
         owner = Purchases.shared.appUserID
-        let pro = info.entitlements.active[Self.proEntitlement]
+        let team = info.entitlements.active[Self.teamEntitlement]
+        let pro = team ?? info.entitlements.active[Self.proEntitlement]
         let verified = info.entitlements.verification != .failed && pro?.verification != .failed
-        plan = pro != nil && verified ? .pro : .free
+        plan = pro != nil && verified ? (team != nil ? .team : .pro) : .free
         let trialEnd = pro.flatMap { $0.periodType == .trial && $0.willRenew ? $0.expirationDate : nil }
         Task { await TrialReminder.schedule(endingAt: trialEnd) }
     }

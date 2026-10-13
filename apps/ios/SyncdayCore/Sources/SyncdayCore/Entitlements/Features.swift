@@ -4,7 +4,7 @@ public enum PremiumFeature: String, CaseIterable, Codable, Hashable, Sendable {
 }
 
 public func isPro(_ plan: Plan) -> Bool {
-    plan == .pro
+    plan != .free
 }
 
 public func isFeatureAllowed(_ plan: Plan, _ feature: PremiumFeature) -> Bool {

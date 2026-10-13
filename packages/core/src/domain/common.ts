@@ -63,4 +63,7 @@ export const PRIORITIES = ['none', 'high'] as const;
 
 export type Priority = (typeof PRIORITIES)[number];
 
-export type Plan = 'free' | 'pro';
+export const PLANS = ['free', 'pro', 'team'] as const;
+
+/** Team is Pro with room for big groups, so everything Pro unlocks it unlocks too. */
+export type Plan = (typeof PLANS)[number];

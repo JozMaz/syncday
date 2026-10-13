@@ -28,7 +28,7 @@ struct BenefitCopy {
         case .largeGroups:
             self.init(
                 "person.3.fill", .teal, "Bigger groups",
-                "As many groups as you like, up to 25 people each. Everyone in them gets Pro group features."
+                "As many groups as you like, up to 8 people each, or 50 with Team. Everyone in them gets Pro group features."
             )
         case .dayTemplates:
             self.init(

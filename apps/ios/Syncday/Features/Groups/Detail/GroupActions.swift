@@ -15,7 +15,7 @@ struct GroupActions: View {
 
     var body: some View {
         let ramp = theme.ramp(groupColour(group))
-        let pro = group.ownerPlan == .pro
+        let pro = isPro(group.ownerPlan)
         HStack(spacing: Spacing.sm) {
             if canInvite {
                 action("person.badge.plus", "Invite", ramp) { asking = true }

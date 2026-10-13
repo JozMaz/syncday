@@ -16,7 +16,7 @@ struct GroupNotesSection: View {
     @State private var draft = ""
     @State private var posted = 0
 
-    private var canPost: Bool { summary.group.ownerPlan == .pro && canWriteEvents(summary.access) }
+    private var canPost: Bool { isPro(summary.group.ownerPlan) && canWriteEvents(summary.access) }
 
     var body: some View {
         if canPost || !notes.isEmpty {

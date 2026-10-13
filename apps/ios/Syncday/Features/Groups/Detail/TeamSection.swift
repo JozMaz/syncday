@@ -23,7 +23,7 @@ struct TeamSection: View {
         let hours = keepsHours ?? (group.workFrom != nil && group.workTo != nil)
         Section {
             DisclosureRow(label: String(localized: "Team availability"), action: { router.present(.team(group.id)) }) {
-                if group.ownerPlan == .pro {
+                if isPro(group.ownerPlan) {
                     Image(systemName: "person.3.sequence.fill")
                         .font(.system(size: 15))
                         .foregroundStyle(theme.accent)

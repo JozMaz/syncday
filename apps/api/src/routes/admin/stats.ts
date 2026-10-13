@@ -1,4 +1,4 @@
-import { and, count, countDistinct, eq, gt, gte, isNull, or, sql, sum } from 'drizzle-orm';
+import { and, count, countDistinct, eq, gt, gte, isNull, or, sql, sum, inArray } from 'drizzle-orm';
 import type { Database } from '../../db/client';
 import { focusSessions, groups, habits, pushTokens, users } from '../../db/schema';
 import type { Env } from '../../lib/env';
@@ -8,7 +8,7 @@ const DAY_MS = 86_400_000;
 const daysAgo = (days: number) => new Date(Date.now() - days * DAY_MS);
 
 const activePro = and(
-  eq(users.plan, 'pro'),
+  inArray(users.plan, ['pro', 'team']),
   or(isNull(users.planExpiresAt), gt(users.planExpiresAt, sql`now()`)),
 );
 

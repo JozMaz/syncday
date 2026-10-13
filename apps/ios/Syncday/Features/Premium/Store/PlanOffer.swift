@@ -10,6 +10,18 @@ struct PlanOffer: Identifiable, Hashable {
         static func < (lhs: Kind, rhs: Kind) -> Bool { lhs.rawValue < rhs.rawValue }
     }
 
+    /// Pro, or Team: Pro with groups of up to 50.
+    enum Tier: Hashable {
+        case pro, team
+
+        /// Team products are named `syncday.team.…` in the App Store.
+        init(productId: String) {
+            self = productId.contains(".team.") ? .team : .pro
+        }
+
+        var plan: Plan { self == .team ? .team : .pro }
+    }
+
     let id: String
     let productId: String
     let kind: Kind
@@ -23,6 +35,8 @@ struct PlanOffer: Identifiable, Hashable {
     /// A free introductory period on the product, whether or not this person
     /// can still take it.
     let freeTrial: BillingPeriod?
+
+    var tier: Tier { Tier(productId: productId) }
 }
 
 extension PlanOffer {

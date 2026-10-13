@@ -85,7 +85,7 @@ public enum NotificationPlanner {
         _ db: Database, _ groups: [ScheduleGroup], _ settings: UserSettings, _ timeZone: TimeZone, _ today: LocalDate,
         _ context: NotificationContext
     ) throws -> [PlannedNotification] {
-        let proGroups = Set(groups.filter { $0.ownerPlan == .pro }.map(\.id))
+        let proGroups = Set(groups.filter { isPro($0.ownerPlan) }.map(\.id))
         let all = try habits(db)
         let personalAllowed = isFeatureAllowed(context.plan, .habits) ? nil : freePersonalHabitIds(all)
         let due = all.filter { habit in

@@ -31,7 +31,7 @@ export interface AdminUser {
   name: string | null;
   signInMethod: 'apple' | 'google' | 'email';
   accountType: string | null;
-  plan: 'free' | 'pro';
+  plan: 'free' | 'pro' | 'team';
   planSource: PlanSource | null;
   planExpiresAt: string | null;
   role: 'user' | 'admin';

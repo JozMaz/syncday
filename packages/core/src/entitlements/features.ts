@@ -17,7 +17,7 @@ export const PREMIUM_FEATURES = [
 export type PremiumFeature = (typeof PREMIUM_FEATURES)[number];
 
 export function isPro(plan: Plan): boolean {
-  return plan === 'pro';
+  return plan === 'pro' || plan === 'team';
 }
 
 export function isFeatureAllowed(plan: Plan, _feature: PremiumFeature): boolean {

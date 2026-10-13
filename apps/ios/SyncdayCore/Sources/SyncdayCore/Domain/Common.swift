@@ -36,6 +36,22 @@ public enum Priority: String, CaseIterable, Codable, Hashable, Sendable {
     case none, high
 }
 
+/// Team is Pro with room for big groups, so everything Pro unlocks it unlocks too.
 public enum Plan: String, CaseIterable, Codable, Hashable, Sendable {
-    case free, pro
+    case free, pro, team
+
+    /// Higher is more: when two sources disagree, the better plan wins.
+    public var rank: Int {
+        switch self {
+        case .free: 0
+        case .pro: 1
+        case .team: 2
+        }
+    }
+
+    /// A plan from a newer server than this app counts as paid rather than failing the row.
+    public init(from decoder: any Decoder) throws {
+        let raw = try decoder.singleValueContainer().decode(String.self)
+        self = Plan(rawValue: raw) ?? .pro
+    }
 }

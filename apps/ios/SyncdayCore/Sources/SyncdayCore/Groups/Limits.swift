@@ -15,12 +15,18 @@ public struct GroupLimits: Hashable, Sendable {
     }
 
     static let free = GroupLimits(maxOwnedGroups: 1, maxMembers: 3)
-    static let pro = GroupLimits(maxOwnedGroups: .max, maxMembers: 25)
+    /// Room for a family; a team or a club grows into Team.
+    static let pro = GroupLimits(maxOwnedGroups: .max, maxMembers: 8)
+    static let team = GroupLimits(maxOwnedGroups: .max, maxMembers: 50)
 }
 
 /// Always the owner's plan: joining a group is free, running one is what is paid for.
 public func groupLimits(_ plan: Plan) -> GroupLimits {
-    isPro(plan) ? .pro : .free
+    switch plan {
+    case .free: .free
+    case .pro: .pro
+    case .team: .team
+    }
 }
 
 public struct Seats: Hashable, Sendable {

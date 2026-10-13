@@ -16,7 +16,7 @@ struct RsvpSection: View {
     var body: some View {
         if let groupId = rule.groupId {
             Section("Who is coming") {
-                if directory.group(groupId)?.group.ownerPlan == .pro {
+                if directory.group(groupId).map({ isPro($0.group.ownerPlan) }) == true {
                     answers(groupId)
                 } else {
                     LockedRow(feature: .largeGroups, label: "See who is coming")

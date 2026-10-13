@@ -18,6 +18,14 @@ struct PurchaseSection: View {
     @Environment(\.theme) private var theme
     @State private var phase = Phase.loading
     @State private var actions = PurchaseActions()
+    @State private var tier: PlanOffer.Tier
+    /// The tiers on offer here: both, or only Team for someone who has Pro.
+    let tiers: [PlanOffer.Tier]
+
+    init(tiers: [PlanOffer.Tier] = [.pro, .team], initial: PlanOffer.Tier = .pro) {
+        self.tiers = tiers
+        _tier = State(initialValue: tiers.contains(initial) ? initial : tiers[0])
+    }
 
     var body: some View {
         Group {
@@ -28,8 +36,14 @@ struct PurchaseSection: View {
                 case .loading:
                     ProgressView().frame(maxWidth: .infinity, minHeight: 120)
                 case .loaded(let offers, let eligible):
+                    let shown = offers.filter { tiers.contains($0.tier) }
+                    let available = tiers.filter { tier in shown.contains { $0.tier == tier } }
                     VStack(spacing: Spacing.lg) {
-                        PlanChooser(offers: offers, eligible: eligible, actions: actions)
+                        if available.count > 1 { TierPicker(tier: $tier) }
+                        let current = shown.filter { $0.tier == (available.contains(tier) ? tier : available.first) }
+                        if !current.isEmpty {
+                            PlanChooser(offers: current, eligible: eligible, actions: actions).id(current.first?.tier)
+                        }
                         PurchaseLinks(actions: actions)
                     }
                     .transition(.opacity)

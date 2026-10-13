@@ -17,7 +17,7 @@ struct InsightsList: View {
     var body: some View {
         let range = DateRange(period, around: today)
         let viewerId = directory.viewerId
-        let led = directory.groups.filter { $0.access.role != .member && $0.group.ownerPlan == .pro }
+        let led = directory.groups.filter { $0.access.role != .member && isPro($0.group.ownerPlan) }
 
         List {
             PeriodPicker(period: $period)

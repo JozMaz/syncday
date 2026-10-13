@@ -1,4 +1,4 @@
-import type { Plan } from '@syncday/core';
+import { isPro, type Plan } from '@syncday/core';
 import type { Ownership } from './authorize';
 import type { IncomingRow, TableName } from './tables';
 
@@ -16,5 +16,5 @@ export function lacksGroupPro(
   plans: Map<string, Plan>,
 ): boolean {
   const groupId = ownership.groupId;
-  return PRO_TABLES.has(name) && !!groupId && !row.deletedAt && plans.get(groupId) !== 'pro';
+  return PRO_TABLES.has(name) && !!groupId && !row.deletedAt && !isPro(plans.get(groupId) ?? 'free');
 }

@@ -22,8 +22,10 @@ export function StructuredData() {
       publisher,
       offers: [
         { '@type': 'Offer', name: 'Free', price: '0', priceCurrency: 'CZK' },
-        { '@type': 'Offer', name: 'Syncday Pro, yearly', price: amount(plans.prices.year.amount), priceCurrency: 'CZK' },
-        { '@type': 'Offer', name: 'Syncday Pro, monthly', price: amount(plans.prices.month.amount), priceCurrency: 'CZK' },
+        { '@type': 'Offer', name: 'Syncday Pro, yearly', price: amount(plans.prices.pro.year.amount), priceCurrency: 'CZK' },
+        { '@type': 'Offer', name: 'Syncday Pro, monthly', price: amount(plans.prices.pro.month.amount), priceCurrency: 'CZK' },
+        { '@type': 'Offer', name: 'Syncday Team, yearly', price: amount(plans.prices.team.year.amount), priceCurrency: 'CZK' },
+        { '@type': 'Offer', name: 'Syncday Team, monthly', price: amount(plans.prices.team.month.amount), priceCurrency: 'CZK' },
       ],
     },
     {
