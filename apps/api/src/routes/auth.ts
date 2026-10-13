@@ -21,6 +21,8 @@ import type { AppBindings } from '../lib/env';
 import { badRequest, conflict, unauthorized } from '../lib/errors';
 import { effectivePlan } from '../lib/planSync';
 import { allow, tooManyRequests } from '../lib/rateLimit';
+import { langOf } from '../lib/i18n/lang';
+import { translate, translateFields } from '../lib/i18n/messages';
 import { byEmail } from '../lib/users';
 import { sendVerification } from './emails';
 
@@ -89,7 +91,10 @@ export const authRoutes = new Hono<AppBindings>()
     const errors = validateRegistration({ ...body.data, confirmPassword: body.data.password });
     delete errors.confirmPassword;
     if (hasErrors(errors)) {
-      return c.json({ error: 'Some details need fixing', fields: errors }, 400);
+      return c.json(
+        { error: translate('Some details need fixing', langOf(c)), fields: translateFields(errors, langOf(c)) },
+        400,
+      );
     }
 
     const db = createDb(c.env.DATABASE_URL);
@@ -116,7 +121,7 @@ export const authRoutes = new Hono<AppBindings>()
 
     // Best effort: an address that cannot be confirmed yet still gets an
     // account, it simply cannot accept invitations sent to it.
-    await sendVerification(db, c.env, new URL(c.req.url).origin, user.id, address);
+    await sendVerification(db, c.env, new URL(c.req.url).origin, user.id, address, langOf(c));
 
     const tokens = await issueSession(db, c.env.JWT_SECRET, user.id, body.data.deviceId);
     return c.json({ ...tokens, user: toAccount(user) }, 201);
@@ -128,7 +133,10 @@ export const authRoutes = new Hono<AppBindings>()
 
     const errors = validateCredentials(body.data);
     if (hasErrors(errors)) {
-      return c.json({ error: 'Some details need fixing', fields: errors }, 400);
+      return c.json(
+        { error: translate('Some details need fixing', langOf(c)), fields: translateFields(errors, langOf(c)) },
+        400,
+      );
     }
 
     // Per address as well as per client, so spreading guesses over many

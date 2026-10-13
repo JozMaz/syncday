@@ -175,6 +175,22 @@ describe('building the APNs payload', () => {
       aps: { alert: { title: 'Family', body: 'Hi' }, sound: 'default' },
     });
   });
+
+  it('lets each device word the body in its own language', () => {
+    const payload = JSON.parse(
+      buildPayload({
+        title: 'Family',
+        body: 'Anna added Swim',
+        localized: { key: '%@ added %@', args: ['Anna', 'Swim'] },
+      }),
+    );
+    expect(payload.aps.alert).toEqual({
+      title: 'Family',
+      body: 'Anna added Swim',
+      'loc-key': '%@ added %@',
+      'loc-args': ['Anna', 'Swim'],
+    });
+  });
 });
 
 describe('notifying users', () => {

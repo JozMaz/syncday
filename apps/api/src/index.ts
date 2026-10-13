@@ -18,6 +18,8 @@ import { scheduleRoutes } from './routes/schedule';
 import { syncRoutes } from './routes/sync';
 import { teamRoutes } from './routes/team';
 import { webhookRoutes } from './routes/webhooks';
+import { langOf } from './lib/i18n/lang';
+import { translate } from './lib/i18n/messages';
 
 const app = new Hono<AppBindings>();
 
@@ -52,7 +54,8 @@ app.use('/v1/*', limitByIp((env) => env.API_LIMITER, 'api'));
 app.onError((error, c) => {
   if (error instanceof HTTPException) {
     const code = (error.cause as { code?: string } | undefined)?.code;
-    return c.json(code ? { error: error.message, code } : { error: error.message }, error.status);
+    const message = translate(error.message, langOf(c));
+    return c.json(code ? { error: message, code } : { error: message }, error.status);
   }
   // Never the error itself: a failed query's message carries its parameters,
   // which can be addresses, names or hashes.
@@ -66,7 +69,7 @@ app.onError((error, c) => {
       path: c.req.path,
     }),
   );
-  return c.json({ error: 'Internal error' }, 500);
+  return c.json({ error: translate('Internal error', langOf(c)) }, 500);
 });
 
 app.get('/v1/health', async (c) =>

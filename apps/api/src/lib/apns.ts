@@ -18,7 +18,13 @@ export interface ApnsConfig {
 
 export interface PushMessage {
   title: string;
+  /** English, for a device without the app's strings. */
   body: string;
+  /**
+   * The body as a key in the app's own strings with its values, so each device
+   * shows it in its own language: members of one group need not share one.
+   */
+  localized?: { key: string; args: string[] };
   data?: Record<string, unknown>;
 }
 
@@ -51,7 +57,14 @@ export async function providerToken(config: ApnsConfig, now = Date.now()): Promi
 export function buildPayload(message: PushMessage): string {
   return JSON.stringify({
     ...message.data,
-    aps: { alert: { title: message.title, body: message.body }, sound: 'default' },
+    aps: {
+      alert: {
+        title: message.title,
+        body: message.body,
+        ...(message.localized && { 'loc-key': message.localized.key, 'loc-args': message.localized.args }),
+      },
+      sound: 'default',
+    },
   });
 }
 

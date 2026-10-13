@@ -56,6 +56,9 @@ export async function notifyInvitee(db: Database, env: PushEnv, notice: InviteNo
     await notifyUsers(db, env, [invitee.id], {
       title: notice.groupName,
       body: `${notice.inviterName ?? 'Someone'} invited you to join`,
+      localized: notice.inviterName
+        ? { key: '%@ invited you to join', args: [notice.inviterName] }
+        : { key: "You're invited to join", args: [] },
       data: { type: 'invite' },
     });
   } catch (error) {
@@ -69,11 +72,15 @@ export async function notifyJoined(db: Database, env: PushEnv, groupId: string, 
     if (!group || group.ownerId === userId) return;
 
     const [joiner] = await db.select().from(users).where(eq(users.id, userId)).limit(1);
-    const name = (joiner && fullNameOf(joiner)) ?? 'Someone';
+    const known = joiner ? fullNameOf(joiner) : null;
+    const name = known ?? 'Someone';
 
     await notifyUsers(db, env, [group.ownerId], {
       title: group.name,
       body: `${name} joined ${group.name}`,
+      localized: known
+        ? { key: '%@ joined %@', args: [known, group.name] }
+        : { key: 'Someone new joined %@', args: [group.name] },
       data: { type: 'member', groupId },
     });
   } catch (error) {

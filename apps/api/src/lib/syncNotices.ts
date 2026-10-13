@@ -79,13 +79,21 @@ function eventMessage(author: string, groupId: string, groupName: string, rules:
   return {
     title: groupName,
     body: only ? `${author} added ${title}` : `${author} added ${rules.length} events`,
+    localized: only
+      ? { key: '%@ added %@', args: [author, title] }
+      : { key: '%@ added %@ events', args: [author, String(rules.length)] },
     data: only ? { type: 'event', groupId, ruleId: only.id } : { type: 'event', groupId },
   };
 }
 
 function noteMessage(author: string, groupId: string, groupName: string, bodies: string[]): PushMessage {
-  const body = bodies.length === 1 ? `${author}: ${clip(bodies[0]!)}` : `${author} posted ${bodies.length} announcements`;
-  return { title: groupName, body, data: { type: 'note', groupId } };
+  if (bodies.length === 1) return { title: groupName, body: `${author}: ${clip(bodies[0]!)}`, data: { type: 'note', groupId } };
+  return {
+    title: groupName,
+    body: `${author} posted ${bodies.length} announcements`,
+    localized: { key: '%@ posted %@ announcements', args: [author, String(bodies.length)] },
+    data: { type: 'note', groupId },
+  };
 }
 
 /**

@@ -17,12 +17,12 @@ export const escapeHtml = (value: string) =>
 const footer = 'Syncday · getsyncday.com · support@getsyncday.com';
 
 /** Inline styles only: most mail clients drop style sheets. */
-export function emailHtml({ heading, lead, action, footnote }: EmailContent): string {
+export function emailHtml({ heading, lead, action, footnote }: EmailContent, lang = 'en'): string {
   const button = action
     ? `<tr><td style="padding-bottom:24px;"><a href="${escapeHtml(action.link)}" style="display:inline-block;background:#3a7be0;color:#ffffff;text-decoration:none;font-size:16px;font-weight:600;padding:13px 22px;border-radius:12px;">${escapeHtml(action.label)}</a></td></tr>\n`
     : '';
   return `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head>
+<html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head>
 <body style="margin:0;padding:0;background:#f2f2f7;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f2f2f7;padding:32px 16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:#12131a;">
 <tr><td align="center">

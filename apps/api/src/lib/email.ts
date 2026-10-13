@@ -1,4 +1,6 @@
 import { emailHtml, emailText, type EmailContent } from './emailLayout';
+import { EMAIL_COPY } from './i18n/emailCopy';
+import type { Lang } from './i18n/lang';
 
 export interface InviteEmail {
   to: string;
@@ -34,21 +36,13 @@ export const maskEmail = (email: string) => {
 /** A subject is one line; anything that could start a new header goes. */
 const oneLine = (value: string) => value.replace(/[\r\n]+/g, ' ').trim();
 
-const openOnIphone = 'Open this email on the iPhone where Syncday is installed.';
-
-const inviteContent = ({ groupName, invitedBy, link }: InviteEmail): EmailContent => ({
-  heading: invitedBy ? `${invitedBy} invited you to "${groupName}"` : `You're invited to "${groupName}"`,
-  lead: `Join the group on Syncday to see its schedule next to your own. ${openOnIphone}`,
-  action: { label: 'Open invitation', link },
-  footnote: "Don't have Syncday yet? Install it from the App Store, then open this email again.",
-});
-
 /**
  * Cloudflare Workers have no mail transport of their own, so delivery goes
  * through Resend. Everything else in the invite flow works without it: the app
  * always gets a link back and can send it through the system share sheet.
  */
-export function resendSender(apiKey: string, from: string): EmailSender {
+export function resendSender(apiKey: string, from: string, lang: Lang = 'en'): EmailSender {
+  const copy = EMAIL_COPY[lang];
   const send = async (to: string, subject: string, html: string, text: string) => {
     const response = await fetch('https://api.resend.com/emails', {
       method: 'POST',
@@ -61,42 +55,15 @@ export function resendSender(apiKey: string, from: string): EmailSender {
     }
   };
 
-  const deliver = (to: string, subject: string, content: EmailContent) =>
-    send(to, subject, emailHtml(content), emailText(content));
+  const deliver = (to: string, { subject, content }: { subject: string; content: EmailContent }) =>
+    send(to, subject, emailHtml(content, lang), emailText(content));
 
   return {
-    sendInvite: (message) => deliver(message.to, `Join "${message.groupName}" on Syncday`, inviteContent(message)),
-
-    sendVerification: ({ to, link }) =>
-      deliver(to, 'Confirm your email for Syncday', {
-        heading: 'Confirm your email',
-        lead: `Confirm this address for your Syncday account. ${openOnIphone}`,
-        action: { label: 'Confirm email', link },
-        footnote: "If you didn't create a Syncday account, you can ignore this email.",
-      }),
-
-    sendPasswordReset: ({ to, link }) =>
-      deliver(to, 'Reset your Syncday password', {
-        heading: 'Reset your password',
-        lead: `Choose a new password for your Syncday account. ${openOnIphone} The link works once and expires in an hour.`,
-        action: { label: 'Choose a new password', link },
-        footnote: "If you didn't ask for this, you can ignore this email. Your password hasn't changed.",
-      }),
-
-    sendEmailChange: ({ to, link }) =>
-      deliver(to, 'Confirm your new email for Syncday', {
-        heading: 'Confirm your new email',
-        lead: `Make this the email for your Syncday account. ${openOnIphone}`,
-        action: { label: 'Confirm new email', link },
-        footnote: "If you didn't ask for this, you can ignore this email. Nothing changes until the link is opened.",
-      }),
-
-    sendEmailChanged: ({ to, newEmail }) =>
-      deliver(to, 'Your Syncday email was changed', {
-        heading: 'Your email was changed',
-        lead: `Your Syncday account now uses ${maskEmail(newEmail)}. This address no longer receives its emails.`,
-        footnote: "If you didn't do this, write to support@getsyncday.com straight away.",
-      }),
+    sendInvite: (message) => deliver(message.to, copy.invite(message)),
+    sendVerification: ({ to, link }) => deliver(to, copy.verification({ link })),
+    sendPasswordReset: ({ to, link }) => deliver(to, copy.passwordReset({ link })),
+    sendEmailChange: ({ to, link }) => deliver(to, copy.emailChange({ link })),
+    sendEmailChanged: ({ to, newEmail }) => deliver(to, copy.emailChanged({ maskedEmail: maskEmail(newEmail) })),
   };
 }
 
@@ -109,10 +76,14 @@ export const noopSender: EmailSender = {
   async sendEmailChanged() {},
 };
 
-export function senderFor(env: {
-  RESEND_API_KEY?: string;
-  INVITE_FROM_EMAIL?: string;
-}): EmailSender {
+/** Emails go out in the language of the request that caused them. */
+export function senderFor(
+  env: {
+    RESEND_API_KEY?: string;
+    INVITE_FROM_EMAIL?: string;
+  },
+  lang: Lang = 'en',
+): EmailSender {
   if (!env.RESEND_API_KEY) return noopSender;
-  return resendSender(env.RESEND_API_KEY, env.INVITE_FROM_EMAIL ?? 'Syncday <no-reply@getsyncday.com>');
+  return resendSender(env.RESEND_API_KEY, env.INVITE_FROM_EMAIL ?? 'Syncday <no-reply@getsyncday.com>', lang);
 }

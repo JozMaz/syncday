@@ -13,6 +13,8 @@ import { senderFor } from '../lib/email';
 import { claimEmailToken, issueEmailToken } from '../lib/emailTokens';
 import { badRequest, conflict, forbidden, notFound } from '../lib/errors';
 import type { AppBindings } from '../lib/env';
+import { langOf, type Lang } from '../lib/i18n/lang';
+import { translate, translateFields } from '../lib/i18n/messages';
 import { byEmail } from '../lib/users';
 import { toAccount } from './auth';
 
@@ -49,15 +51,22 @@ async function sendVerification(
   origin: string,
   userId: string,
   email: string,
+  lang: Lang,
 ) {
   const issued = await issueEmailToken(db, userId, 'verify');
   if (!issued) return { sent: false, limited: true };
   const link = appLink(origin, 'verify', issued.token);
-  const sent = await deliver(senderFor(env).sendVerification({ to: email, link }));
+  const sent = await deliver(senderFor(env, lang).sendVerification({ to: email, link }));
   return { sent: sent && Boolean(env.RESEND_API_KEY), limited: false };
 }
 
-async function sendReset(db: Database, env: AppBindings['Bindings'], origin: string, address: string) {
+async function sendReset(
+  db: Database,
+  env: AppBindings['Bindings'],
+  origin: string,
+  address: string,
+  lang: Lang,
+) {
   const [user] = await db.select().from(users).where(byEmail(address)).limit(1);
   // Only an account that has a password can have one reset; the rest sign in
   // through Apple and have nothing to change.
@@ -65,7 +74,7 @@ async function sendReset(db: Database, env: AppBindings['Bindings'], origin: str
   const issued = await issueEmailToken(db, user.id, 'reset');
   if (!issued) return;
   await deliver(
-    senderFor(env).sendPasswordReset({ to: user.email, link: appLink(origin, 'reset', issued.token) }),
+    senderFor(env, lang).sendPasswordReset({ to: user.email, link: appLink(origin, 'reset', issued.token) }),
   );
 }
 
@@ -84,6 +93,7 @@ export const emailRoutes = new Hono<AppBindings>()
       new URL(c.req.url).origin,
       user.id,
       user.email,
+      langOf(c),
     );
     if (limited) throw conflict('A link was sent a moment ago. Check your inbox, or try again in an hour.');
     return c.json({ sent });
@@ -136,7 +146,7 @@ export const emailRoutes = new Hono<AppBindings>()
     const issued = await issueEmailToken(db, user.id, 'email', new Date(), address);
     if (!issued) throw conflict('A link was sent a moment ago. Check your inbox, or try again in an hour.');
     const link = appLink(new URL(c.req.url).origin, 'email', issued.token);
-    const sent = await deliver(senderFor(c.env).sendEmailChange({ to: address, link }));
+    const sent = await deliver(senderFor(c.env, langOf(c)).sendEmailChange({ to: address, link }));
     return c.json({ sent: sent && Boolean(c.env.RESEND_API_KEY) });
   })
 
@@ -178,7 +188,7 @@ export const emailRoutes = new Hono<AppBindings>()
     // Only an address that was confirmed is known to be theirs; an unconfirmed
     // one may be the very typo being fixed, and a stranger's inbox.
     if (before.email && before.emailVerified) {
-      const notice = deliver(senderFor(c.env).sendEmailChanged({ to: before.email, newEmail }));
+      const notice = deliver(senderFor(c.env, langOf(c)).sendEmailChanged({ to: before.email, newEmail }));
       if (!inBackground(c, notice)) await notice;
     }
     return c.json(toAccount(updated[0]!));
@@ -194,7 +204,7 @@ export const emailRoutes = new Hono<AppBindings>()
     if (!body.success) throw badRequest('An email address is required');
 
     const db = createDb(c.env.DATABASE_URL);
-    const work = sendReset(db, c.env, new URL(c.req.url).origin, body.data.email).catch(() => undefined);
+    const work = sendReset(db, c.env, new URL(c.req.url).origin, body.data.email, langOf(c)).catch(() => undefined);
     if (!inBackground(c, work)) await work;
     return c.body(null, 204);
   })
@@ -209,7 +219,8 @@ export const emailRoutes = new Hono<AppBindings>()
     });
     delete errors.confirmPassword;
     if (hasErrors(errors)) {
-      return c.json({ error: 'Choose a different password', fields: errors }, 400);
+      const lang = langOf(c);
+      return c.json({ error: translate('Choose a different password', lang), fields: translateFields(errors, lang) }, 400);
     }
 
     const db = createDb(c.env.DATABASE_URL);
