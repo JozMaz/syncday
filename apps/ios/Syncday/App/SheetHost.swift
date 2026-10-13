@@ -38,6 +38,8 @@ private struct SheetContent: View {
         case .resetPassword(let token): ResetPasswordScreen(token: token)
         case .verifyEmail(let token): VerifyEmailScreen(token: token)
         case .changeEmail(let token): ConfirmEmailChangeScreen(token: token)
+        case .saveTemplate(let date): SaveTemplateScreen(date: date)
+        case .templates(let date): TemplatesScreen(date: date)
         }
     }
 }

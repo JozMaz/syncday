@@ -23,6 +23,8 @@ enum Sheet: Identifiable, Hashable {
     case resetPassword(token: String)
     case verifyEmail(token: String)
     case changeEmail(token: String)
+    case saveTemplate(LocalDate)
+    case templates(LocalDate)
 
     var id: Self { self }
 }

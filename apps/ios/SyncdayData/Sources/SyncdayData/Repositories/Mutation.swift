@@ -21,6 +21,7 @@ extension HabitLog: EditableRecord {}
 extension FocusSession: EditableRecord {}
 extension EventResponse: EditableRecord {}
 extension GroupNote: EditableRecord {}
+extension DayTemplate: EditableRecord {}
 
 extension Database {
     /// Writes a row as it stands, stamped with `now`, and queues it for push.

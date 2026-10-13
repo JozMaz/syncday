@@ -20,6 +20,7 @@ import {
   resetSync,
   ruleRow,
   settingsRow,
+  templateRow,
   type Actor,
 } from './support/sync';
 
@@ -48,15 +49,25 @@ describe('rows the app sends', () => {
       userSettings: [settingsRow(alice.id, { briefingMinute: 420 })],
       occurrenceMarks: [markRow(rule.id as string, { outcome: 'skipped' })],
       focusSessions: [focusRow({ ruleId: rule.id })],
+      dayTemplates: [templateRow()],
     };
 
     const reply = await push(alice, changes);
     expect(reply.status).toBe(200);
     expect(reply.rejected).toEqual({});
-    expect(Object.values(reply.applied)).toEqual(Array(12).fill(1));
+    expect(Object.values(reply.applied)).toEqual(Array(13).fill(1));
 
     const line = changes.checklistItems[0]!;
     expect(await pulled(alice, 'checklistItems', line.id as string)).toMatchObject({ indent: 2 });
+
+    const template = changes.dayTemplates[0]!;
+    expect(await pulled(alice, 'dayTemplates', template.id as string)).toMatchObject({
+      name: 'Workday',
+      items: [
+        { title: 'Deep work', startMinute: 540, durationMin: 180, priority: 'high', groupId: null },
+        { title: null, startMinute: 1080, durationMin: 60, priority: 'none', groupId: null },
+      ],
+    });
   });
 
   it('drop fields the server owns and anything unknown', async () => {
@@ -97,6 +108,9 @@ describe('a row out of shape', () => {
     ['a weekday past Saturday', 'userSettings', () => settingsRow(alice.id, { weekStart: 7 })],
     ['an unknown outcome', 'occurrenceMarks', () => markRow(newId(), { outcome: 'half' })],
     ['a start that is not a time', 'focusSessions', () => focusRow({ startedAt: 'yesterday' })],
+    ['a template plan that lasts no time', 'dayTemplates', () => templateRow({ items: [{ activityId: newId(), startMinute: 540, durationMin: 0 }] })],
+    ['a template with too many plans', 'dayTemplates', () => templateRow({ items: Array.from({ length: 61 }, () => ({ activityId: newId(), startMinute: 540, durationMin: 30 })) })],
+    ['a template plan with a made-up activity', 'dayTemplates', () => templateRow({ items: [{ activityId: 'gym', startMinute: 540, durationMin: 30 }] })],
   ];
 
   it.each(cases)('is refused for %s', async (_, table, make) => {

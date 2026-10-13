@@ -2,7 +2,7 @@ extension PremiumFeature {
     /// The features the paywall gives a row of their own. The others ride along
     /// on one of these.
     public static let benefits: [PremiumFeature] = [
-        .habits, .smartPlanning, .focus, .themes, .largeGroups, .advancedInsights,
+        .habits, .smartPlanning, .dayTemplates, .focus, .themes, .largeGroups, .advancedInsights,
     ]
 
     /// The paywall row that explains this feature.
@@ -19,10 +19,10 @@ extension AccountType {
     /// What this kind of account cares about most, pitched in that order.
     var benefitOrder: [PremiumFeature] {
         switch self {
-        case .personal: [.habits, .smartPlanning, .focus, .themes, .advancedInsights, .largeGroups]
-        case .family: [.habits, .largeGroups, .smartPlanning, .themes, .focus, .advancedInsights]
-        case .business: [.largeGroups, .advancedInsights, .focus, .smartPlanning, .habits, .themes]
-        case .group: [.largeGroups, .smartPlanning, .advancedInsights, .themes, .habits, .focus]
+        case .personal: [.smartPlanning, .dayTemplates, .habits, .focus, .themes, .advancedInsights, .largeGroups]
+        case .family: [.largeGroups, .habits, .dayTemplates, .smartPlanning, .themes, .focus, .advancedInsights]
+        case .business: [.largeGroups, .advancedInsights, .dayTemplates, .focus, .smartPlanning, .habits, .themes]
+        case .group: [.largeGroups, .smartPlanning, .advancedInsights, .dayTemplates, .themes, .habits, .focus]
         }
     }
 }

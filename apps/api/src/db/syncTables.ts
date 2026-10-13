@@ -1,6 +1,7 @@
 import {
   activities,
   checklistItems,
+  dayTemplates,
   eventResponses,
   focusSessions,
   groupNotes,
@@ -32,4 +33,5 @@ export const PRIVATE_TABLES = {
   userSettings,
   occurrenceMarks,
   focusSessions,
+  dayTemplates,
 } as const;

@@ -204,6 +204,13 @@
       "when": 1791830768103,
       "tag": "0028_checklist_indent",
       "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1791894153322,
+      "tag": "0029_day_templates",
+      "breakpoints": true
     }
   ]
 }

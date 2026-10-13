@@ -11,6 +11,7 @@ export const PREMIUM_FEATURES = [
   'extraWidgets',
   'advancedInsights',
   'largeGroups',
+  'dayTemplates',
 ] as const;
 
 export type PremiumFeature = (typeof PREMIUM_FEATURES)[number];

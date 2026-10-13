@@ -1,6 +1,6 @@
 public enum PremiumFeature: String, CaseIterable, Codable, Hashable, Sendable {
     case customAccent, themes, habits, smartPlanning, focus, liveActivity, appIcons, extraWidgets
-    case advancedInsights, largeGroups
+    case advancedInsights, largeGroups, dayTemplates
 }
 
 public func isPro(_ plan: Plan) -> Bool {

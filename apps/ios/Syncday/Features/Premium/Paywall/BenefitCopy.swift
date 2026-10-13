@@ -30,6 +30,11 @@ struct BenefitCopy {
                 "person.3.fill", .teal, "Bigger groups",
                 "As many groups as you like, up to 25 people each. Everyone in them gets Pro group features."
             )
+        case .dayTemplates:
+            self.init(
+                "square.on.square", .indigo, "Day templates",
+                "Save a day that works, like a workday or a weekend with the kids, and lay it onto any other day in one tap."
+            )
         case .advancedInsights:
             self.init(
                 "chart.line.uptrend.xyaxis", .green, "Deeper insights", "Weekly reviews, completion rates and your streak history."

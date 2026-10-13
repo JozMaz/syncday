@@ -194,6 +194,16 @@ export const markRow = (ruleId: string, overrides: Record<string, unknown> = {})
 export const focusRow = (overrides: Record<string, unknown> = {}) =>
   meta({ activityId: null, ruleId: null, date: '2026-10-02', startedAt: iso(-1_500_000), minutes: 25, ...overrides });
 
+export const templateRow = (overrides: Record<string, unknown> = {}) =>
+  meta({
+    name: 'Workday',
+    items: [
+      { activityId: newId(), title: 'Deep work', startMinute: 540, durationMin: 180, priority: 'high', groupId: null },
+      { activityId: newId(), startMinute: 1080, durationMin: 60 },
+    ],
+    ...overrides,
+  });
+
 export const settingsRow = (id: string, overrides: Record<string, unknown> = {}) =>
   meta({
     id,

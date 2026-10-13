@@ -59,6 +59,11 @@ extension FocusSession: SyncedRecord, @retroactive FetchableRecord, @retroactive
     public static let databaseTableName = "focusSessions"
 }
 
+extension DayTemplate: SyncedRecord, @retroactive FetchableRecord, @retroactive PersistableRecord, @retroactive MutablePersistableRecord,
+    @retroactive EncodableRecord, @retroactive TableRecord {
+    public static let databaseTableName = "dayTemplates"
+}
+
 extension EventResponse: SyncedRecord, @retroactive FetchableRecord, @retroactive PersistableRecord, @retroactive MutablePersistableRecord,
     @retroactive EncodableRecord, @retroactive TableRecord {
     public static let databaseTableName = "eventResponses"
@@ -91,7 +96,7 @@ public enum SyncTables {
     public static let synced: [any SyncedRecord.Type] = [
         Activity.self, ScheduleRule.self, OccurrenceOverride.self, Reminder.self, ChecklistItem.self,
         SettingsRecord.self, OccurrenceMark.self, Habit.self, HabitLog.self, FocusSession.self,
-        EventResponse.self, GroupNote.self,
+        EventResponse.self, GroupNote.self, DayTemplate.self,
     ]
 
     public static let mirrored: [any MirroredRecord.Type] = [ScheduleGroup.self, GroupMember.self, Profile.self]

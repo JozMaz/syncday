@@ -25,6 +25,9 @@ export const TEXT_LIMITS = {
   checklistText: 500,
 } as const;
 
+/** The most plans one day template holds, as the app caps it. */
+export const DAY_TEMPLATE_ITEMS = 60;
+
 /** Any UUID: the apps mint v7, and nothing gains from refusing an older version. */
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -181,6 +184,22 @@ const SCHEMAS = {
     date: localDate,
     startedAt: instant,
     minutes: minute,
+  }),
+  dayTemplates: z.object({
+    ...meta,
+    name: text(TEXT_LIMITS.name),
+    items: z
+      .array(
+        z.object({
+          activityId: id,
+          title: nullable(text(TEXT_LIMITS.title)),
+          startMinute: int(0, 1439),
+          durationMin: int(1, 1440),
+          priority: z.enum(PRIORITIES).default('none'),
+          groupId: nullable(id),
+        }),
+      )
+      .max(DAY_TEMPLATE_ITEMS),
   }),
 } satisfies Record<TableName, z.ZodType>;
 

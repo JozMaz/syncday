@@ -11,6 +11,14 @@ enum Schema {
         migrator.registerMigration("v2-checklist-indent") { db in
             try db.alter(table: "checklistItems") { t in t.add(column: "indent", .integer) }
         }
+        migrator.registerMigration("v3-day-templates") { db in
+            try db.create(table: "dayTemplates") { t in
+                t.primaryKey("id", .text)
+                t.column("name", .text).notNull()
+                t.column("items", .text).notNull()
+                synced(t)
+            }
+        }
         return migrator
     }
 
