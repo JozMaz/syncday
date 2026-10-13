@@ -41,10 +41,12 @@ struct DayHeader: View {
 
     private var nowCard: some View {
         let visible = day.segments.filter(scope.includes)
+        let dayComplete = isDayComplete(completionOf(visible, day.marks))
         return NowCard(
             snapshot: buildNowSnapshot((day.segments + day.nextDay).filter(scope.includes), moment),
             day: day,
-            dayComplete: isDayComplete(completionOf(visible, day.marks))
+            dayComplete: dayComplete
         )
+        .reviewPrompt(dayComplete: dayComplete, today: moment.date)
     }
 }
