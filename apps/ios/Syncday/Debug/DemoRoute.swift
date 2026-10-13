@@ -4,7 +4,7 @@ import Foundation
 
 /// `SYNCDAY_DEMO_ROUTE` starts demo mode short of the app proper, so the screens
 /// before it can be seen: `auth` (signed out), `profileSetup`, `accountType`,
-/// or a later onboarding step, `groupSetup:<type>` or `pro:<type>`.
+/// or a later onboarding step, `groupSetup:<type>`, `calendar:<type>` or `pro:<type>`.
 enum DemoRoute: Equatable {
     case auth
     case profileSetup
@@ -19,6 +19,7 @@ enum DemoRoute: Equatable {
         case "profileSetup": return .profileSetup
         case "accountType": return .onboarding(.type, type)
         case "groupSetup": return .onboarding(.group, type)
+        case "calendar": return .onboarding(.calendar, type)
         case "pro": return .onboarding(.pro, type)
         default: return nil
         }

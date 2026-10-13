@@ -8,7 +8,7 @@ import Observation
 /// last step is through.
 @Observable
 final class AccountTypeFlowModel {
-    enum Step { case type, group, pro }
+    enum Step { case type, group, calendar, pro }
 
     var type: AccountType
     private(set) var step = Step.type
@@ -29,7 +29,7 @@ final class AccountTypeFlowModel {
     func chooseType(_ environment: AppEnvironment) async {
         await attempt {
             saved = try await environment.accountEndpoints.updateProfile(ProfilePatch(accountType: type))
-            step = type.profile.createsGroup ? .group : .pro
+            step = type.profile.createsGroup ? .group : afterGroup(environment)
         }
     }
 
@@ -39,13 +39,22 @@ final class AccountTypeFlowModel {
             try await service.create(setup) { invite in
                 await ShareSheet.present(inviteMessage(invite.groupName, invite.link, from: invite.invitedByName))
             }
-            step = .pro
+            step = afterGroup(environment)
         }
     }
 
-    func skipGroup() {
+    func skipGroup(_ environment: AppEnvironment) {
         error = nil
+        step = afterGroup(environment)
+    }
+
+    func calendarDone() {
         step = .pro
+    }
+
+    /// The calendar is offered once; whoever has answered goes straight on.
+    private func afterGroup(_ environment: AppEnvironment) -> Step {
+        environment.calendar.hasAsked ? .pro : .calendar
     }
 
     func finish(_ session: Session) {

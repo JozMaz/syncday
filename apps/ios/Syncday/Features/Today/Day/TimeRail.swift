@@ -4,14 +4,18 @@ import SwiftUI
 
 struct TimeRail: View {
     @Environment(\.theme) private var theme
-    let segment: DaySegment
+    let start: Minutes
+    let end: Minutes
+    /// Faded when the time is only where the day cuts the event off.
+    var startFaded = false
+    var endFaded = false
     let tint: Color
 
     var body: some View {
         VStack(alignment: .leading) {
-            label(segment.startMinute, faded: segment.continuesFromPrevDay)
+            label(start, faded: startFaded)
             Spacer(minLength: 0)
-            label(segment.endMinute, faded: segment.continuesToNextDay)
+            label(end, faded: endFaded)
         }
         .padding(.vertical, 2)
         .frame(width: CardLayout.railWidth, alignment: .leading)
@@ -28,5 +32,14 @@ struct TimeRail: View {
         Text(formatMinutes(minute))
             .textVariant(.mono)
             .foregroundStyle(faded ? theme.textTertiary : theme.textSecondary)
+    }
+}
+
+extension TimeRail {
+    init(segment: DaySegment, tint: Color) {
+        self.init(
+            start: segment.startMinute, end: segment.endMinute, startFaded: segment.continuesFromPrevDay,
+            endFaded: segment.continuesToNextDay, tint: tint
+        )
     }
 }

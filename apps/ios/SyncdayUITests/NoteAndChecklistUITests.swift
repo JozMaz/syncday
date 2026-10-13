@@ -3,6 +3,12 @@ import XCTest
 /// Drives the note editor and the checklist the way a person would, on the demo data, keeping a
 /// screenshot of each step.
 final class NoteAndChecklistUITests: XCTestCase {
+    /// The sample's quarterly review is on Thursday of this week, counted from today.
+    private static var reviewDay: String {
+        let weekday = Calendar(identifier: .gregorian).component(.weekday, from: Date())
+        return String(3 - (weekday + 5) % 7)
+    }
+
     override func setUp() {
         continueAfterFailure = false
     }
@@ -11,7 +17,7 @@ final class NoteAndChecklistUITests: XCTestCase {
     func testListsContinueAndEndAndTheFormattingPanelOpens() throws {
         let app = XCUIApplication()
         app.launchEnvironment = [
-            "SYNCDAY_DEMO": "1", "SYNCDAY_DEMO_DAY": "3", "SYNCDAY_DEMO_SHEET": "event:Quarterly review",
+            "SYNCDAY_DEMO": "1", "SYNCDAY_DEMO_DAY": Self.reviewDay, "SYNCDAY_DEMO_SHEET": "event:Quarterly review",
             "SYNCDAY_DEMO_SCROLL": "end",
         ]
         app.launch()
@@ -44,7 +50,7 @@ final class NoteAndChecklistUITests: XCTestCase {
     func testSwipingALineRightMakesItASubTaskThatTicksWithItsParent() throws {
         let app = XCUIApplication()
         app.launchEnvironment = [
-            "SYNCDAY_DEMO": "1", "SYNCDAY_DEMO_DAY": "3", "SYNCDAY_DEMO_SHEET": "event:Quarterly review",
+            "SYNCDAY_DEMO": "1", "SYNCDAY_DEMO_DAY": Self.reviewDay, "SYNCDAY_DEMO_SHEET": "event:Quarterly review",
             "SYNCDAY_DEMO_SCROLL": "end",
         ]
         app.launch()

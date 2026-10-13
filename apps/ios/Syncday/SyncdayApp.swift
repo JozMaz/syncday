@@ -16,6 +16,7 @@ struct SyncdayApp: App {
                 .environment(environment.router)
                 .environment(environment.entitlements)
                 .environment(environment.directory)
+                .environment(environment.calendar)
         }
     }
 }

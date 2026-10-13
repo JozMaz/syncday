@@ -28,9 +28,12 @@ struct AccountTypeFlow: View {
                 GroupSetupStep(type: flow.type, isBusy: flow.isBusy, error: flow.error) { setup in
                     Task { await flow.createGroup(setup, environment) }
                 } onSkip: {
-                    flow.skipGroup()
+                    flow.skipGroup(environment)
                 }
                 .transition(.push(from: .trailing))
+            case .calendar:
+                CalendarStep(type: flow.type) { flow.calendarDone() }
+                    .transition(.push(from: .trailing))
             case .pro:
                 ProStep(type: flow.type) {
                     entitlements.pendingPaywall.request()

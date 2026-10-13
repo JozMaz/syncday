@@ -15,6 +15,7 @@ struct SettingsScreen: View {
                 ProfileSection()
                 SubscriptionSection()
                 GroupsSection()
+                CalendarSection()
                 AppearanceSection(settings: saved).id("middle")
                 DigestSection(settings: saved)
                 QuietHoursSection(settings: saved)

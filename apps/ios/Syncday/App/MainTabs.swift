@@ -30,6 +30,7 @@ struct MainTabs: View {
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {
+                environment.calendar.refresh()
                 Task {
                     await sync.syncNow()
                     await environment.healthSteps.update()

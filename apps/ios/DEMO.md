@@ -24,12 +24,13 @@ All are environment variables (or `-KEY value` launch arguments, except `SYNCDAY
 | `SYNCDAY_DEMO_MINUTE` | pins the clock of Today and the event detail to this minute past midnight, e.g. `1350` (nothing on now) |
 | `SYNCDAY_DEMO_EMPTY` | `activities`, `habits`, `events`, comma-separated: removes them from the sample, for their empty states |
 | `SYNCDAY_DEMO_SCROLL` | `end` starts the Today list scrolled to the bottom and the Activities list at its last group, `habits` scrolls it to the habits strip; `middle` or `end` scrolls the event editor and event detail to the rows tagged with that id; on Settings `middle` scrolls to Appearance and `end` to About, on the profile page `end` to the account actions, on a group `middle` to its people and `end` to its settings, on the new group form `middle` to who can add events and `end` to the invitations, and on the paywall `end` scrolls to the plans |
-| `SYNCDAY_DEMO_ROUTE` | starts short of the app: `auth` (signed out), `profileSetup`, `accountType`, `groupSetup:<type>` or `pro:<type>` (`personal`, `family`, `business`, `group`) |
+| `SYNCDAY_DEMO_ROUTE` | starts short of the app: `auth` (signed out), `profileSetup`, `accountType`, `groupSetup:<type>`, `calendar:<type>` or `pro:<type>` (`personal`, `family`, `business`, `group`) |
 | `SYNCDAY_DEMO_PUSH` | `profile` pushes the profile page, `changeEmail` the change of email, `newGroup` or `newGroup:family\|business\|group` the new group form (use with `SYNCDAY_DEMO_TAB=settings`) |
 | `SYNCDAY_DEMO_INVITES` | `1` puts an invitation to "Book club" in Settings, answered as if the server took it |
 | `SYNCDAY_DEMO_UNVERIFIED` | `1` leaves the demo account's address unconfirmed |
 | `SYNCDAY_DEMO_PERIOD` | `day`, `week` or `month`: the period Insights opens on |
 | `SYNCDAY_DEMO_FOCUS` | with `SYNCDAY_DEMO_SHEET=focus…`: `running`, `paused`, `break` or `noBreaks` starts a session first, `pickNoBreaks` opens the start screen on "No breaks"; without it any stored session is cleared |
+| `SYNCDAY_DEMO_CALENDAR` | `on` stands in sample iPhone calendars (Work, Personal, Birthdays) with today's events; `offer` shows the one-time calendar offer in Today; without it the offer counts as answered |
 | `SYNCDAY_DEMO_PLANS` | the paywall always shows 999 Kč a year and 119 Kč a month in demo mode; `trial` gives the yearly plan a 7-day free trial |
 
 Sheets: `newEvent`, `event:first` (next event today), `event:<title or activity>`

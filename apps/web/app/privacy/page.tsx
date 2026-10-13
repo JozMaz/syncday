@@ -51,6 +51,11 @@ export default function Privacy() {
           used to keep the service running and secure.
         </li>
       </ul>
+      <p>
+        <strong>Your iPhone&apos;s calendars</strong> — if you turn on calendar events, Syncday reads the calendars you choose to show
+        them in Today. They are read on your iPhone only: never sent to us, never synced and never shared with your groups. Turn it off
+        in Syncday&apos;s settings or in the iPhone&apos;s Settings at any time.
+      </p>
 
       <h2>Why we keep it</h2>
       <p>

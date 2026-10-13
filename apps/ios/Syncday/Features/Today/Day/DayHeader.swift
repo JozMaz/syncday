@@ -4,7 +4,8 @@ import SyncdayUI
 import SwiftUI
 
 /// Everything above the day's list: the scope, the week, and on today the
-/// announcements, yesterday's leftovers, what is on now, and the habits.
+/// announcements, yesterday's leftovers, what is on now, and the habits; then
+/// any all-day calendar events.
 struct DayHeader: View {
     @State private var notes: [GroupNote] = []
     @State private var unfinished: [DaySegment] = []
@@ -12,6 +13,8 @@ struct DayHeader: View {
     let moment: Moment
     let day: DaySnapshot
     let scope: TodayScope
+    /// The day's all-day calendar events, already left out for a single group.
+    let allDay: [CalendarAllDay]
     let select: (LocalDate) -> Void
 
     var body: some View {
@@ -23,10 +26,13 @@ struct DayHeader: View {
                 RolloverBanner(today: moment.date, unfinished: unfinished)
                 nowCard
                 HabitsSection(today: moment.date)
+                CalendarOffer()
             }
+            AllDayStrip(events: allDay)
         }
         .animation(.smooth, value: notes)
         .animation(.smooth, value: unfinished)
+        .animation(.smooth, value: allDay)
         .live($notes) { db in try ClubQuery.notes(db) }
         .live($unfinished, id: moment.date) { [yesterday = moment.date.adding(days: -1)] db in
             try UnfinishedQuery.fetch(db, on: yesterday)

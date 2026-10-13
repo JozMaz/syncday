@@ -21,6 +21,7 @@ final class AppEnvironment {
     let pushTokens: PushTokenEndpoints
     let notifications: NotificationScheduler
     let healthSteps: HealthSteps
+    let calendar: CalendarFeed
     let router = Router()
     let directory = Directory()
 
@@ -54,6 +55,7 @@ final class AppEnvironment {
         )
         self.notifications = notifications
         self.healthSteps = HealthSteps(database: database, storage: storage, session: session, sync: sync)
+        self.calendar = CalendarFeed(storage: storage)
 
         Task { [session] in
             for await _ in signedOut { await session.sessionEnded() }
