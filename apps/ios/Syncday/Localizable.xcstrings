@@ -14562,6 +14562,22 @@
           }
         }
       }
+    },
+    "Pick the colours, then tap Save. iOS confirms the change with a short message, and the new icon shows on the Home Screen, in the App Library and in Settings.": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vyberte barvy a klepněte na Uložit. iOS změnu potvrdí krátkou zprávou a nová ikona se ukáže na ploše, v knihovně aplikací i v Nastavení."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz kolory i stuknij Zapisz. iOS potwierdzi zmianę krótkim komunikatem, a nowa ikona pojawi się na ekranie początkowym, w bibliotece aplikacji i w Ustawieniach."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

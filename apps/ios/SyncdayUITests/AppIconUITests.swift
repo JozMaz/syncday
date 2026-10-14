@@ -19,18 +19,25 @@ final class AppIconUITests: XCTestCase {
         row.tap()
         let orange = app.buttons["Orange"]
         XCTAssertTrue(orange.waitForExistence(timeout: 5))
+        let save = app.buttons["save-app-icon"]
+        XCTAssertFalse(save.isEnabled)
         orange.tap()
-        acceptIconAlert()
         app.buttons["Mint"].tap()
-        acceptIconAlert()
         XCTAssertTrue(app.buttons["Mint"].isSelected)
+        XCTAssertTrue(save.isEnabled)
         keep(app, "1-orange-mint")
+        save.tap()
+        acceptIconAlert()
+        XCTAssertTrue(row.waitForExistence(timeout: 5))
 
+        row.tap()
+        XCTAssertTrue(app.buttons["Orange"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Orange"].isSelected)
         app.buttons["Blue"].tap()
-        acceptIconAlert()
         app.buttons["Same as background"].tap()
+        app.buttons["save-app-icon"].tap()
         acceptIconAlert()
-        XCTAssertTrue(app.buttons["Blue"].isSelected)
+        XCTAssertTrue(row.waitForExistence(timeout: 5))
     }
 
     /// iOS says the icon changed in an alert of its own, from SpringBoard.
