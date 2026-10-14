@@ -40,7 +40,7 @@ struct BenefitCopy {
                 "chart.line.uptrend.xyaxis", .green, "Deeper insights", "Weekly reviews, completion rates and your streak history."
             )
         default:
-            self.init("paintpalette.fill", .pink, "Themes and colours", "Any accent colour and extra themes.")
+            self.init("paintpalette.fill", .pink, "Themes and colours", "Any accent colour, extra themes, and an app icon in your colours.")
         }
     }
 

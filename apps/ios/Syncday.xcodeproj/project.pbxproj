@@ -534,6 +534,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "AppIcon-blue-coral AppIcon-blue-amber AppIcon-blue-mint AppIcon-indigo-match AppIcon-indigo-coral AppIcon-indigo-amber AppIcon-indigo-mint AppIcon-pink-match AppIcon-pink-coral AppIcon-pink-amber AppIcon-pink-mint AppIcon-orange-match AppIcon-orange-coral AppIcon-orange-amber AppIcon-orange-mint AppIcon-green-match AppIcon-green-coral AppIcon-green-amber AppIcon-green-mint AppIcon-graphite-match AppIcon-graphite-coral AppIcon-graphite-amber AppIcon-graphite-mint";
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 4;
@@ -570,6 +571,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "AppIcon-blue-coral AppIcon-blue-amber AppIcon-blue-mint AppIcon-indigo-match AppIcon-indigo-coral AppIcon-indigo-amber AppIcon-indigo-mint AppIcon-pink-match AppIcon-pink-coral AppIcon-pink-amber AppIcon-pink-mint AppIcon-orange-match AppIcon-orange-coral AppIcon-orange-amber AppIcon-orange-mint AppIcon-green-match AppIcon-green-coral AppIcon-green-amber AppIcon-green-mint AppIcon-graphite-match AppIcon-graphite-coral AppIcon-graphite-amber AppIcon-graphite-mint";
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 4;

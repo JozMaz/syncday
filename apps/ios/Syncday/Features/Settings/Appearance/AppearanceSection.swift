@@ -21,6 +21,11 @@ struct AppearanceSection: View {
             .padding(.vertical, Spacing.xs)
             labelled("Theme") { ThemePicker(settings: $settings) }
             labelled("Accent colour") { AccentPicker(settings: $settings) }
+            if entitlements.can(.appIcons) {
+                NavigationLink("App icon") { AppIconScreen() }
+            } else {
+                LockedRow(feature: .appIcons, label: "App icon")
+            }
         } header: {
             Text("Appearance")
         } footer: {

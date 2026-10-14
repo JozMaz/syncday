@@ -110,7 +110,8 @@ export const plans = {
     'Any number of groups, up to 8 people each',
     "Who's coming, announcements and team availability",
     'Family Sharing: up to five family members get Pro too',
-    'Themes, any accent colour, reviews and streaks',
+    'Themes, any accent colour and an app icon in your colours',
+    'Reviews and streak history',
   ],
   team: [
     'Everything in Pro',
