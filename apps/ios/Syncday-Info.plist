@@ -26,6 +26,8 @@
 	</array>
 	<key>NSCalendarsFullAccessUsageDescription</key>
 	<string>Syncday shows events from the calendars you choose beside your plans in Today. They stay on this iPhone and are never shared.</string>
+	<key>NSHealthUpdateUsageDescription</key>
+	<string>Syncday never writes to Apple Health. It only reads your step count to fill in your step goals.</string>
 	<key>NSHealthShareUsageDescription</key>
 	<string>Syncday reads your step count from Apple Health to fill in your step goals on its own.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>

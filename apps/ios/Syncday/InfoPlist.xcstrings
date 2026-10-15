@@ -16,6 +16,12 @@
             "state": "translated",
             "value": "Syncday pokazuje wydarzenia z wybranych kalendarzy obok Twoich planów w widoku Dzisiaj. Zostają na tym iPhonie i nigdy nie są udostępniane."
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Syncday shows events from the calendars you choose beside your plans in Today. They stay on this iPhone and are never shared."
+          }
         }
       }
     },
@@ -34,6 +40,12 @@
             "state": "translated",
             "value": "Syncday odczytuje liczbę Twoich kroków z aplikacji Zdrowie, aby cele krokowe uzupełniały się same."
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Syncday reads your step count from Apple Health to fill in your step goals on its own."
+          }
         }
       }
     },
@@ -51,6 +63,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Syncday"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Syncday"
+          }
+        }
+      }
+    },
+    "NSHealthUpdateUsageDescription": {
+      "comment": "Shown if iOS asks about writing to Apple Health; the app only reads steps",
+      "extractionState": "manual",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Syncday do aplikace Zdraví nikdy nic nezapisuje. Jen čte počet vašich kroků, aby se plnily vaše cíle v krocích."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Syncday nigdy nie zapisuje niczego w aplikacji Zdrowie. Odczytuje tylko liczbę Twoich kroków, aby uzupełniać cele krokowe."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Syncday never writes to Apple Health. It only reads your step count to fill in your step goals."
           }
         }
       }
