@@ -16,14 +16,14 @@ enum DemoPlans {
         ]
     }
 
-    static var eligible: Set<String> { hasTrial ? ["syncday.pro.yearly"] : [] }
+    static var eligible: Set<String> { hasTrial ? ["syncday_pro_yearly"] : [] }
 
     private static var hasTrial: Bool { DemoMode.value("SYNCDAY_DEMO_PLANS") == "trial" }
 
     private static func offer(_ name: String, _ kind: PlanOffer.Kind, price: Decimal, trial: BillingPeriod?) -> PlanOffer {
         let locale = Locale(identifier: "cs_CZ")
         return PlanOffer(
-            id: name, productId: name.hasPrefix("team") ? "syncday.\(name)" : "syncday.pro.\(name)", kind: kind, storeTitle: name, price: price,
+            id: name, productId: name.hasPrefix("team") ? "syncday.\(name)" : "syncday_pro_\(name)", kind: kind, storeTitle: name, price: price,
             priceString: price.formatted(.currency(code: "CZK").locale(locale).precision(.fractionLength(0))),
             currencyCode: "CZK", priceLocale: locale, freeTrial: trial
         )

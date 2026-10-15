@@ -14,9 +14,10 @@ struct PlanOffer: Identifiable, Hashable {
     enum Tier: Hashable {
         case pro, team
 
-        /// Team products are named `syncday.team.…` in the App Store.
+        /// Team products have "team" in their App Store id (`syncday.team.monthly`);
+        /// Pro's are `syncday_pro_…`.
         init(productId: String) {
-            self = productId.contains(".team.") ? .team : .pro
+            self = productId.localizedCaseInsensitiveContains("team") ? .team : .pro
         }
 
         var plan: Plan { self == .team ? .team : .pro }
