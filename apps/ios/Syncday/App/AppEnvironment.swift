@@ -51,7 +51,8 @@ final class AppEnvironment {
         self.entitlements = entitlements
         self.pushTokens = pushTokens
         let notifications = NotificationScheduler(
-            database: database, session: session, entitlements: entitlements, storage: storage
+            database: database, session: session, entitlements: entitlements, storage: storage,
+            pushTokens: pushTokens, reminders: ReminderEndpoints(api: api)
         )
         self.notifications = notifications
         self.healthSteps = HealthSteps(database: database, storage: storage, session: session, sync: sync)

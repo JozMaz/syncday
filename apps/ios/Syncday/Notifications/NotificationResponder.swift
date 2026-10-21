@@ -25,7 +25,8 @@ final class NotificationResponder: NSObject, UNUserNotificationCenterDelegate {
         let action = response.actionIdentifier
         let data = (response.notification.request.content.userInfo as? [String: Any] ?? [:])
             .compactMapValues { $0 as? String }
-        let remote = response.notification.request.trigger is UNPushNotificationTrigger
+        // Reminders the server relays carry the same data as ones the phone schedules.
+        let remote = response.notification.request.trigger is UNPushNotificationTrigger && data["kind"] == nil
         await handle(action: action, data: data, remote: remote)
     }
 

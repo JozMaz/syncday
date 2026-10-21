@@ -38,9 +38,13 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
         try? BGTaskScheduler.shared.submit(request)
     }
 
+    /// Once the server knows the token it can take over the reminders that replace each other.
     func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
         guard let accountId = environment.session.viewerId else { return }
-        Task { try? await environment.pushTokens.save(deviceToken: deviceToken, accountId: accountId) }
+        Task { [environment] in
+            try? await environment.pushTokens.save(deviceToken: deviceToken, accountId: accountId)
+            await environment.notifications.refresh()
+        }
     }
 
     /// A server notification means the account changed somewhere: pull it in.

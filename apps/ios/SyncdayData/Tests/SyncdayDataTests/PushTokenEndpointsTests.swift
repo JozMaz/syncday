@@ -17,6 +17,14 @@ struct PushTokenEndpointsTests {
         #expect(push.registered == "u1:0aff10")
     }
 
+    @Test func knowsTheTokenOnlyForTheAccountItWasRegisteredTo() async throws {
+        let server = StubServer { _ in (204, nil) }
+        let push = PushTokenEndpoints(api: server.api(), storage: MemoryKeyValueStore())
+        try await push.save(token: "0aff10", accountId: "u1")
+        #expect(push.token(for: "u1") == "0aff10")
+        #expect(push.token(for: "u2") == nil)
+    }
+
     @Test func anotherAccountAlwaysRegistersTheSameToken() async throws {
         let server = StubServer { _ in (204, nil) }
         let push = PushTokenEndpoints(api: server.api(), storage: MemoryKeyValueStore())

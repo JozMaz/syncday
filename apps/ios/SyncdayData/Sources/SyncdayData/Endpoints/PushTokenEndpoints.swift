@@ -18,6 +18,12 @@ public struct PushTokenEndpoints: Sendable {
         storage.string(forKey: Self.key)
     }
 
+    /// The token the server knows for this account, if it was told.
+    public func token(for accountId: Id) -> String? {
+        guard let registered, registered.hasPrefix("\(accountId):") else { return nil }
+        return String(registered.dropFirst(accountId.count + 1))
+    }
+
     /// The raw token from `didRegisterForRemoteNotificationsWithDeviceToken`, sent as hex.
     public func save(deviceToken: Data, accountId: Id) async throws {
         try await save(token: deviceToken.map { String(format: "%02x", $0) }.joined(), accountId: accountId)

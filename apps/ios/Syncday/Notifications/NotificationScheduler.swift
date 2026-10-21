@@ -4,9 +4,14 @@ import Foundation
 import GRDB
 import UserNotifications
 
-/// Keeps the device's pending notifications in step with the plan. iOS holds
-/// at most 64, so the plan is a rolling window and is redone whenever the data
+/// Keeps the device's notifications in step with the plan. iOS holds at most
+/// 64 pending, so the plan is a rolling window and is redone whenever the data
 /// behind it changes, on foreground, and from the background refresh.
+///
+/// Reminders that replace each other (the day's plan, each habit) go to the
+/// server, which sends them as pushes: only a push can take the place of the
+/// one before it. Without a push token, or when the server cannot take them,
+/// the phone schedules them itself.
 @MainActor
 final class NotificationScheduler {
     private static let fingerprintKey = "notifications.fingerprint"
@@ -19,22 +24,29 @@ final class NotificationScheduler {
     private let entitlements: Entitlements
     private let focus: RunningFocusStore
     private let storage: any KeyValueStore
+    private let pushTokens: PushTokenEndpoints
+    private let reminders: ReminderEndpoints
     private let center = UNUserNotificationCenter.current()
 
-    init(database: AppDatabase, session: Session, entitlements: Entitlements, storage: any KeyValueStore) {
+    init(
+        database: AppDatabase, session: Session, entitlements: Entitlements, storage: any KeyValueStore,
+        pushTokens: PushTokenEndpoints, reminders: ReminderEndpoints
+    ) {
         self.database = database
         self.session = session
         self.entitlements = entitlements
         self.focus = RunningFocusStore(storage)
         self.storage = storage
+        self.pushTokens = pushTokens
+        self.reminders = reminders
     }
 
     /// Asks for permission only when `asking`, which callers pass from an
     /// explicit choice such as saving reminders; a launch-time prompt reads as spam.
     func refresh(asking: Bool = false, now: Date = .now) async {
-        guard session.viewerId != nil else { return }
+        guard let viewerId = session.viewerId else { return }
         let context = NotificationContext(
-            viewerId: session.viewerId, plan: entitlements.plan, focus: focus.read(), now: now
+            viewerId: viewerId, plan: entitlements.plan, focus: focus.read(), now: now
         )
         guard let (plan, habits) = try? await database.reader.read({ db in
             (try NotificationPlanner.plan(db, context), try NotificationPlanner.habits(db))
@@ -42,14 +54,18 @@ final class NotificationScheduler {
         guard await isAllowed(asking: asking) else { return }
 
         center.setNotificationCategories(NotificationCategories.all(for: habits))
-        let fingerprint = planFingerprint(plan)
+        await pruneDelivered()
+        let token = pushTokens.token(for: viewerId)
+        let fingerprint = "\(planFingerprint(plan)):\(token ?? "phone")"
         guard storage.string(forKey: Self.fingerprintKey) != fingerprint else { return }
 
+        let onServer = await send(plan, token: token)
         await removeOwnPending()
-        for item in plan {
+        for item in plan where !(onServer && item.slot != nil) {
             try? await center.add(request(for: item))
         }
-        storage.set(fingerprint, forKey: Self.fingerprintKey)
+        // A plan the server could not take is offered again on the next refresh.
+        if onServer || token == nil { storage.set(fingerprint, forKey: Self.fingerprintKey) }
     }
 
     /// Signing out must not leave the last account's reminders behind, nor
@@ -70,6 +86,26 @@ final class NotificationScheduler {
         }
     }
 
+    private func send(_ plan: [PlannedNotification], token: String?) async -> Bool {
+        guard let token else { return false }
+        return (try? await reminders.upload(plan, token: token, deviceId: DeviceIdentity(storage).id())) != nil
+    }
+
+    /// Keeps only the newest delivered notification in each slot. Pushes
+    /// replace each other by themselves; this catches the ones the phone
+    /// scheduled, whenever the app gets a moment.
+    private func pruneDelivered() async {
+        var kept = Set<String>()
+        let stale = await center.deliveredNotifications()
+            .sorted { $0.date > $1.date }
+            .filter { note in
+                guard let slot = note.request.content.userInfo["slot"] as? String else { return false }
+                return !kept.insert(slot).inserted
+            }
+            .map(\.request.identifier)
+        if !stale.isEmpty { center.removeDeliveredNotifications(withIdentifiers: stale) }
+    }
+
     private func removeOwnPending() async {
         let ids = await center.pendingNotificationRequests().map(\.identifier).filter { id in
             !Self.foreignPrefixes.contains { id.hasPrefix($0) }
@@ -84,7 +120,9 @@ final class NotificationScheduler {
         content.sound = .default
         content.threadIdentifier = item.kind.rawValue
         if let category = item.categoryId { content.categoryIdentifier = category }
-        content.userInfo = item.data.merging(["kind": item.kind.rawValue]) { current, _ in current }
+        var info = item.data.merging(["kind": item.kind.rawValue]) { current, _ in current }
+        if let slot = item.slot { info["slot"] = slot }
+        content.userInfo = info
         let interval = max(1, item.fireAt.timeIntervalSinceNow)
         return UNNotificationRequest(
             identifier: item.id, content: content,
