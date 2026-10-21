@@ -1,3 +1,5 @@
+import type { ReminderQueue } from '../reminders/ReminderQueue';
+
 export interface Env {
   DATABASE_URL: string;
   JWT_SECRET: string;
@@ -44,6 +46,8 @@ export interface Env {
   APNS_TEAM_ID?: string;
   /** The app's bundle id; defaults to com.josh.Syncday. */
   APNS_TOPIC?: string;
+  /** One queue of upcoming reminders per device. Absent in tests unless one is passed in. */
+  REMINDERS?: DurableObjectNamespace<ReminderQueue>;
   /** Profile photos. Objects are keyed randomly, never by user id. */
   AVATARS: R2Bucket;
   /** Rate limiting bindings (wrangler.jsonc). Absent in tests, where nothing is limited. */

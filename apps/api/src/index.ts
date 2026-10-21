@@ -14,6 +14,7 @@ import { groupRoutes } from './routes/groups';
 import { inviteRoutes } from './routes/invites';
 import { meRoutes } from './routes/me';
 import { pushTokenRoutes } from './routes/pushTokens';
+import { reminderRoutes } from './routes/reminders';
 import { scheduleRoutes } from './routes/schedule';
 import { syncRoutes } from './routes/sync';
 import { teamRoutes } from './routes/team';
@@ -30,11 +31,13 @@ const capped = (maxSize: number) =>
   bodyLimit({ maxSize, onError: (c) => c.json({ error: 'That request is too large' }, 413) });
 const avatarCap = capped(3 * 1024 * 1024);
 const syncCap = capped(4 * 1024 * 1024);
+const reminderCap = capped(256 * 1024);
 const defaultCap = capped(64 * 1024);
 
 app.use('/v1/*', (c, next) => {
   if (c.req.path === '/v1/me/avatar') return avatarCap(c, next);
   if (c.req.path.startsWith('/v1/sync')) return syncCap(c, next);
+  if (c.req.path === '/v1/me/reminders') return reminderCap(c, next);
   return defaultCap(c, next);
 });
 
@@ -82,6 +85,7 @@ app.route('/v1/auth', emailRoutes);
 app.route('/v1/sync', syncRoutes);
 app.route('/v1/me', meRoutes);
 app.route('/v1/me', pushTokenRoutes);
+app.route('/v1/me', reminderRoutes);
 app.route('/v1/groups', groupRoutes);
 app.route('/v1/groups', teamRoutes);
 app.route('/v1/invites', inviteRoutes);

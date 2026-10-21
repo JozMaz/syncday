@@ -26,6 +26,10 @@ export interface PushMessage {
    */
   localized?: { key: string; args: string[] };
   data?: Record<string, unknown>;
+  /** Groups the notification with others of its kind in Notification Centre. */
+  thread?: string;
+  /** Picks the action buttons the app registered under this id. */
+  category?: string;
 }
 
 /** Push stays off until all three APNs secrets are set, like email without Resend. */
@@ -64,6 +68,8 @@ export function buildPayload(message: PushMessage): string {
         ...(message.localized && { 'loc-key': message.localized.key, 'loc-args': message.localized.args }),
       },
       sound: 'default',
+      ...(message.thread && { 'thread-id': message.thread }),
+      ...(message.category && { category: message.category }),
     },
   });
 }
@@ -81,6 +87,7 @@ export async function deliver(
   config: ApnsConfig,
   jwt: string,
   fetcher: typeof fetch = fetch,
+  headers: Record<string, string> = {},
 ): Promise<Delivery> {
   for (const host of [APNS_PRODUCTION, APNS_SANDBOX]) {
     const response = await fetcher(`${host}/3/device/${token}`, {
@@ -91,6 +98,7 @@ export async function deliver(
         'apns-push-type': 'alert',
         'apns-priority': '10',
         'content-type': 'application/json',
+        ...headers,
       },
       body: payload,
     });

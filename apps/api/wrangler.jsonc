@@ -1,13 +1,17 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "syncday-api",
-  "main": "src/index.ts",
+  "main": "src/worker.ts",
   "compatibility_date": "2026-08-01",
   "compatibility_flags": ["nodejs_compat"],
   "workers_dev": true,
   // Every past version would otherwise stay reachable at its own URL, against
   // the production database, long after a fix shipped.
   "preview_urls": false,
+  "durable_objects": {
+    "bindings": [{ "name": "REMINDERS", "class_name": "ReminderQueue" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ReminderQueue"] }],
   "r2_buckets": [
     { "binding": "AVATARS", "bucket_name": "dayo-avatars" }
   ],

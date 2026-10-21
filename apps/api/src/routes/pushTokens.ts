@@ -6,14 +6,8 @@ import { requireAuth } from '../auth/middleware';
 import { createDb } from '../db/client';
 import { pushTokens } from '../db/schema';
 import type { AppBindings } from '../lib/env';
+import { deviceToken } from '../lib/deviceToken';
 import { badRequest } from '../lib/errors';
-
-/** An APNs device token as hex. Apple says not to assume a length, only an upper bound. */
-const deviceToken = z
-  .string()
-  .trim()
-  .toLowerCase()
-  .regex(/^[0-9a-f]{64,200}$/);
 
 const putBody = z.object({ token: deviceToken, platform: z.enum(['ios']) });
 
