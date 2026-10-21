@@ -30,6 +30,11 @@ struct PlanHabitRemindersTests {
         #expect(minutes(plan(), "2026-09-29") == [480, 570, 660, 750, 840, 930, 1020, 1110, 1200])
     }
 
+    @Test func eachHabitKeepsItsOwnLatestNudge() {
+        let water = makeHabit()
+        #expect(plan(habits: [water]).allSatisfy { $0.slot == habitSlot(water.id) })
+    }
+
     @Test func pacesTodayOffTheLastLog() {
         let logs = [makeLog(minute: 615)]
         let today = minutes(plan(logs: logs, now: at("2026-09-29", 620)), "2026-09-29")

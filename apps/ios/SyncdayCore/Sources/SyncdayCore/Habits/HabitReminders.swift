@@ -88,7 +88,8 @@ public func planHabitReminders(_ input: HabitReminderInput) -> [PlannedNotificat
                     title: text.title,
                     body: text.body,
                     categoryId: habitCategoryId(habit),
-                    data: ["habitId": habit.id, "amount": String(habit.step)]
+                    data: ["habitId": habit.id, "amount": String(habit.step)],
+                    slot: habitSlot(habit.id)
                 ))
             }
         }

@@ -102,6 +102,43 @@ struct PlanNotificationsTests {
     }
 }
 
+struct EventMomentTests {
+    private let lunch = makeActivity(id: "activity-lunch", name: "Lunch")
+
+    private func day(reminders: [Reminder] = [], defaults: [DefaultReminder] = []) -> [PlannedNotification] {
+        let rules = [
+            makeRule(id: "rule-work", activityId: "activity-work", startMinute: 540, durationMin: 180, freq: .daily),
+            makeRule(id: "rule-lunch", activityId: "activity-lunch", startMinute: 720, durationMin: 60, freq: .daily),
+        ]
+        return plan(
+            occurrences: expandRules(rules, [], in: DateRange(from: "2026-08-24", to: "2026-08-24")),
+            reminders: reminders, activities: [work.id: work, lunch.id: lunch], defaultReminders: defaults
+        )
+    }
+
+    @Test func mergesWhatFallsOnTheSameMomentIntoOne() {
+        let result = day(reminders: [
+            makeReminder(ruleId: "rule-work", anchor: .end, offsetMin: 0),
+            makeReminder(ruleId: "rule-lunch", anchor: .start, offsetMin: 0),
+        ])
+        #expect(result.count == 1)
+        #expect(result.first?.fireAt == iso("2026-08-24T10:00:00Z"))
+        #expect(result.first?.title == "Lunch")
+        #expect(result.first?.body == "Starting now · 12:00\nWork · Ending now")
+        #expect(result.first?.data["ruleId"] == "rule-lunch")
+    }
+
+    @Test func saysWhatComesNextThatDay() {
+        let result = day(defaults: [DefaultReminder(anchor: .start, offsetMin: -5)])
+        #expect(result.map(\.body) == ["Starts in 5 min · 09:00\nNext: Lunch · 12:00", "Starts in 5 min · 12:00"])
+    }
+
+    @Test func everyEventReminderSharesOneSlot() {
+        let result = day(defaults: [DefaultReminder(anchor: .start, offsetMin: -5)])
+        #expect(result.allSatisfy { $0.slot == eventSlot })
+    }
+}
+
 struct IosPendingCapTests {
     private func many() -> [Occurrence] {
         let rules = (0..<12).map { index in

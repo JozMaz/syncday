@@ -34,36 +34,19 @@ private func groupReminders(_ reminders: [Reminder]) -> [Id: [Reminder]] {
     return byRule
 }
 
-private func describe(_ offsetMin: Int, _ anchor: ReminderAnchor) -> String {
-    let magnitude = abs(offsetMin)
-    if offsetMin == 0 {
-        return anchor == .start
-            ? String(localized: "Starting now", comment: "Event reminder") : String(localized: "Ending now", comment: "Event reminder")
-    }
-    if magnitude >= 60 {
-        let hours = jsRound(Double(magnitude) / 60)
-        switch (offsetMin < 0, anchor) {
-        case (true, .start): return String(localized: "Starts in \(hours) h", comment: "Event reminder, hours")
-        case (true, .end): return String(localized: "Ends in \(hours) h", comment: "Event reminder, hours")
-        case (false, .start): return String(localized: "Started \(hours) h ago", comment: "Event reminder, hours")
-        case (false, .end): return String(localized: "Ended \(hours) h ago", comment: "Event reminder, hours")
-        }
-    }
-    switch (offsetMin < 0, anchor) {
-    case (true, .start): return String(localized: "Starts in \(magnitude) min", comment: "Event reminder, minutes")
-    case (true, .end): return String(localized: "Ends in \(magnitude) min", comment: "Event reminder, minutes")
-    case (false, .start): return String(localized: "Started \(magnitude) min ago", comment: "Event reminder, minutes")
-    case (false, .end): return String(localized: "Ended \(magnitude) min ago", comment: "Event reminder, minutes")
-    }
-}
-
 public func planNotifications(_ input: PlanInput) -> [PlannedNotification] {
     let budget = input.budget ?? scheduleBudget
     let remindersByRule = groupReminders(input.reminders)
-    var planned: [PlannedNotification] = []
+    var reminders: [EventReminder] = []
+    var starts: [EventStart] = []
 
     for occurrence in input.occurrences {
         guard let activity = input.activities[occurrence.activityId], !activity.isDeleted else { continue }
+        let title = occurrence.title ?? activity.name
+        let startAt = toInstant(occurrence.date, occurrence.startMinute, in: input.timeZone)
+        starts.append(EventStart(
+            key: occurrence.key, date: occurrence.date, title: title, startMinute: occurrence.startMinute, startAt: startAt
+        ))
 
         let specs = remindersByRule[occurrence.ruleId]?.map {
             DefaultReminder(anchor: $0.anchor, offsetMin: $0.offsetMin)
@@ -79,23 +62,15 @@ public func planNotifications(_ input: PlanInput) -> [PlannedNotification] {
             let fireAt = toInstant(occurrence.date, fireMinute, in: input.timeZone)
             if fireAt <= input.now { continue }
 
-            planned.append(PlannedNotification(
-                id: "\(occurrence.key):\(spec.anchor.rawValue):\(spec.offsetMin)",
-                kind: .event,
-                fireAt: fireAt,
-                title: occurrence.title ?? activity.name,
-                body: "\(describe(spec.offsetMin, spec.anchor)) · \(formatMinutes(occurrence.startMinute))",
-                data: [
-                    "ruleId": occurrence.ruleId,
-                    "date": occurrence.date.description,
-                    "occurrenceKey": occurrence.key,
-                    "activityId": occurrence.activityId,
-                ]
+            reminders.append(EventReminder(
+                occurrence: occurrence, title: title, startAt: startAt, anchor: spec.anchor,
+                offsetMin: spec.offsetMin, fireAt: fireAt
             ))
         }
     }
 
-    return Array(planned.sorted { $0.fireAt < $1.fireAt }.prefix(max(0, budget)))
+    let moments = mergeMoments(reminders, upcoming: starts)
+    return Array(moments.sorted { $0.fireAt < $1.fireAt }.prefix(max(0, budget)))
 }
 
 /// Lets the scheduler skip a rewrite when nothing changed, which otherwise

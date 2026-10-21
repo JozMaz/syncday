@@ -1886,6 +1886,29 @@
       },
       "extractionState": "manual"
     },
+    "Next: %@ · %@": {
+      "comment": "Event reminder: what follows, e.g. Next: Lunch · 12:00",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Potom: %1$@ · %2$@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Next: %1$@ · %2$@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Potem: %1$@ · %2$@"
+          }
+        }
+      }
+    },
     "NEXT": {
       "localizations": {
         "cs": {
