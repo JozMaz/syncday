@@ -36,11 +36,27 @@ export interface PushMessage {
 export function apnsConfig(env: ApnsEnv): ApnsConfig | null {
   if (!env.APNS_KEY || !env.APNS_KEY_ID || !env.APNS_TEAM_ID) return null;
   return {
-    key: env.APNS_KEY,
+    key: pemFrom(env.APNS_KEY),
     keyId: env.APNS_KEY_ID,
     teamId: env.APNS_TEAM_ID,
     topic: env.APNS_TOPIC || 'com.josh.Syncday',
   };
+}
+
+/** A key pasted into a prompt can arrive with escaped newlines or stray whitespace around it. */
+function pemFrom(raw: string): string {
+  return raw.replace(/\\n/g, '\n').trim();
+}
+
+/** Whether the key signs at all, so a broken one is caught before anything relies on it. */
+export async function canSign(config: ApnsConfig): Promise<boolean> {
+  return providerToken(config).then(
+    () => true,
+    (error: unknown) => {
+      console.error('the APNs key cannot sign', error);
+      return false;
+    },
+  );
 }
 
 /**

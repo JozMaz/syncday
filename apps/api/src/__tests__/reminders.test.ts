@@ -188,6 +188,15 @@ describe('sending a reminder', () => {
     expect(calls).toHaveLength(0);
   });
 
+  it('moves on when the key cannot sign, so later reminders are not held up', async () => {
+    const device = await signedInDevice();
+    const { fetcher, calls } = apns();
+    const broken = { ...apnsEnv, APNS_KEY: 'MIGTAgEAMBMGByqGSM49' };
+
+    expect(await sendReminders(db, broken, planFor(device, [reminder()]), [reminder()], fetcher)).toBe('continue');
+    expect(calls).toHaveLength(0);
+  });
+
   it('stops and forgets a token APNs says is gone', async () => {
     const device = await signedInDevice();
     const { fetcher } = apns(410, 'Unregistered');
@@ -250,6 +259,24 @@ describe('PUT /v1/me/reminders', () => {
 
     expect((await put(device, bodyFor(device), { REMINDERS: namespace })).status).toBe(503);
     expect((await put(device, bodyFor(device), apnsEnv)).status).toBe(503);
+  });
+
+  it('answers 503 while the APNs key cannot sign, so the phone schedules them itself', async () => {
+    const device = await signedInDevice();
+    const { namespace, plans } = queues();
+    const env = { ...apnsEnv, APNS_KEY: 'MIGTAgEAMBMGByqGSM49', REMINDERS: namespace };
+
+    expect((await put(device, bodyFor(device), env)).status).toBe(503);
+    expect(plans.size).toBe(0);
+  });
+
+  it('takes a key pasted with escaped newlines and spaces around it', async () => {
+    const device = await signedInDevice();
+    const { namespace, plans } = queues();
+    const pasted = ` ${apnsEnv.APNS_KEY.replace(/\n/g, '\\n')} `;
+
+    expect((await put(device, bodyFor(device), { ...apnsEnv, APNS_KEY: pasted, REMINDERS: namespace })).status).toBe(204);
+    expect(plans.size).toBe(1);
   });
 
   it('refuses a malformed plan', async () => {

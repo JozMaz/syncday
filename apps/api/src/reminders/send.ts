@@ -21,8 +21,12 @@ export async function sendReminders(
 ): Promise<SendOutcome> {
   const config = apnsConfig(env);
   if (!config || !(await ownedOrUnknown(db, plan))) return 'stop';
-
-  const jwt = await providerToken(config);
+  // A key that stopped working loses these, but must not hold up the ones after them.
+  const jwt = await providerToken(config).catch((error: unknown) => {
+    console.error('the APNs key cannot sign', error);
+    return null;
+  });
+  if (!jwt) return 'continue';
   for (const item of due) {
     const payload = buildPayload({
       title: item.title,
