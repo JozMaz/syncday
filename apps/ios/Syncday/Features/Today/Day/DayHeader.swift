@@ -44,6 +44,7 @@ struct DayHeader: View {
         let dayComplete = isDayComplete(completionOf(visible, day.marks))
         return NowCard(
             snapshot: buildNowSnapshot((day.segments + day.nextDay).filter(scope.includes), moment),
+            moment: moment,
             day: day,
             dayComplete: dayComplete
         )

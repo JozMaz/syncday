@@ -2883,6 +2883,23 @@
         }
       }
     },
+    "ALSO NOW": {
+      "comment": "Heading over the other events under way at the same time, in the Today card",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TAKÉ TEĎ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RÓWNIEŻ TERAZ"
+          }
+        }
+      }
+    },
     "Amber": {
       "comment": "Colour name, read by VoiceOver",
       "extractionState": "manual",

@@ -8,9 +8,11 @@ struct NowRunning: View {
     @Environment(\.theme) private var theme
     let snapshot: NowSnapshot
     let current: DaySegment
+    let moment: Moment
     let day: DaySnapshot
     let done: Bool
     let toggleDone: () -> Void
+    let choose: (DaySegment) -> Void
 
     var body: some View {
         let activity = day.activities[current.activityId]
@@ -53,6 +55,10 @@ struct NowRunning: View {
             }
 
             NowActions(segment: current, activity: activity, title: title, ramp: ramp)
+
+            if snapshot.running.count > 1 {
+                AlsoNow(segments: Array(snapshot.running.dropFirst()), moment: moment, day: day, choose: choose)
+            }
 
             if snapshot.next != nil { NextUp(snapshot: snapshot, day: day) }
         }

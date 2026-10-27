@@ -34,6 +34,33 @@ struct FindCurrentSegmentTests {
     }
 }
 
+struct FindRunningSegmentsTests {
+    @Test func listsEverythingUnderWayInnermostFirst() {
+        let blocks = [
+            makeSegment(key: "work", startMinute: 540, endMinute: 1020),
+            makeSegment(key: "call", startMinute: 600, endMinute: 660),
+            makeSegment(key: "gym", startMinute: 600, endMinute: 700),
+            makeSegment(key: "later", startMinute: 700, endMinute: 760),
+        ]
+        #expect(findRunningSegments(blocks, at(610)).map(\.key) == ["call", "gym", "work"])
+    }
+
+    @Test func bringsAPickedBlockToTheFrontWithItsOwnProgress() {
+        let blocks = [
+            makeSegment(key: "work", startMinute: 540, endMinute: 1020),
+            makeSegment(key: "call", startMinute: 600, endMinute: 660),
+        ]
+        let snapshot = buildNowSnapshot(blocks, at(630))
+        #expect(snapshot.current?.key == "call")
+
+        let focused = snapshot.focused(on: blocks[0], at: at(630))
+        #expect(focused.current?.key == "work")
+        #expect(focused.running.map(\.key) == ["work", "call"])
+        #expect(focused.remainingMin == 390)
+        #expect(focused.progress == 0.1875)
+    }
+}
+
 struct FindNextSegmentTests {
     let day = makeSegments([(540, 750), (780, 810)])
 
