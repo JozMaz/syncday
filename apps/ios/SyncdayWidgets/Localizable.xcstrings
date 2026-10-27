@@ -936,6 +936,23 @@
       },
       "extractionState": "manual"
     },
+    "At the same time: %@": {
+      "comment": "Event reminder: other blocks starting at the same moment, e.g. At the same time: Gym and Lunch",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Současně: %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Równocześnie: %@"
+          }
+        }
+      }
+    },
     "At time": {
       "comment": "A reminder at the moment the event starts or ends",
       "localizations": {

@@ -133,6 +133,32 @@ struct EventMomentTests {
         #expect(result.map(\.body) == ["Starts in 5 min · 09:00\nNext: Lunch · 12:00", "Starts in 5 min · 12:00"])
     }
 
+    @Test func blocksStartingTogetherReadAsOneCountdown() {
+        let names = ["Call", "Gym", "Lunch", "Walk"]
+        let activities = Dictionary(uniqueKeysWithValues: names.map { name in
+            let activity = makeActivity(id: "activity-\(name)", name: name)
+            return (activity.id, activity)
+        })
+        let rules = names.map { name in
+            makeRule(id: "rule-\(name)", activityId: "activity-\(name)", startMinute: name == "Walk" ? 900 : 840, freq: .daily)
+        }
+        let result = plan(
+            occurrences: expandRules(rules, [], in: DateRange(from: "2026-08-24", to: "2026-08-24")),
+            reminders: [
+                makeReminder(ruleId: "rule-Gym", offsetMin: -2),
+                makeReminder(ruleId: "rule-Lunch", offsetMin: -1),
+                makeReminder(ruleId: "rule-Call", offsetMin: 0),
+            ],
+            activities: activities, defaultReminders: []
+        )
+        #expect(result.map(\.title) == ["Call", "Call", "Call"])
+        #expect(result.map(\.body) == [
+            "Starts in 2 min · 14:00\nAt the same time: Gym and Lunch\nNext: Walk · 15:00",
+            "Starts in 1 min · 14:00\nAt the same time: Gym and Lunch\nNext: Walk · 15:00",
+            "Starting now · 14:00\nAt the same time: Gym and Lunch\nNext: Walk · 15:00",
+        ])
+    }
+
     @Test func everyEventReminderSharesOneSlot() {
         let result = day(defaults: [DefaultReminder(anchor: .start, offsetMin: -5)])
         #expect(result.allSatisfy { $0.slot == eventSlot })

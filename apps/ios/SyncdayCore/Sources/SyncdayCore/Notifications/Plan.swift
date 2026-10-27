@@ -44,9 +44,7 @@ public func planNotifications(_ input: PlanInput) -> [PlannedNotification] {
         guard let activity = input.activities[occurrence.activityId], !activity.isDeleted else { continue }
         let title = occurrence.title ?? activity.name
         let startAt = toInstant(occurrence.date, occurrence.startMinute, in: input.timeZone)
-        starts.append(EventStart(
-            key: occurrence.key, date: occurrence.date, title: title, startMinute: occurrence.startMinute, startAt: startAt
-        ))
+        starts.append(EventStart(occurrence: occurrence, title: title, startAt: startAt))
 
         let specs = remindersByRule[occurrence.ruleId]?.map {
             DefaultReminder(anchor: $0.anchor, offsetMin: $0.offsetMin)

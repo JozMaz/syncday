@@ -11,12 +11,10 @@ struct EventReminder {
     var fireAt: Date
 }
 
-/// When an occurrence begins, for saying what comes next.
+/// When an occurrence begins, for saying what starts with it and what comes next.
 struct EventStart {
-    var key: String
-    var date: LocalDate
+    var occurrence: Occurrence
     var title: String
-    var startMinute: Minutes
     var startAt: Date
 }
 
@@ -50,38 +48,61 @@ private func leadsBefore(_ a: EventReminder, _ b: EventReminder) -> Bool {
     return a.occurrence.key < b.occurrence.key
 }
 
+/// Blocks that start together in a steady order, so each reminder for that
+/// moment names the same one first.
+private func startsBefore(_ a: EventStart, _ b: EventStart) -> Bool {
+    if a.startAt != b.startAt { return a.startAt < b.startAt }
+    if a.title != b.title { return a.title < b.title }
+    return a.occurrence.key < b.occurrence.key
+}
+
 /// One notification per moment. Only the latest stays on the phone, so each
-/// says everything due then and what follows later that day.
+/// says everything due then and what follows later that day. Reminders for
+/// blocks that start together read as one countdown, whichever of them fired.
 func mergeMoments(_ reminders: [EventReminder], upcoming: [EventStart]) -> [PlannedNotification] {
-    let starts = upcoming.sorted { $0.startAt < $1.startAt }
-    return Dictionary(grouping: reminders, by: \.fireAt).values.map { group in
-        let ordered = group.sorted(by: leadsBefore)
-        let lead = ordered[0]
-        let keys = Set(group.map(\.occurrence.key))
+    let starts = upcoming.sorted(by: startsBefore)
+    return Dictionary(grouping: reminders, by: \.fireAt).values.map { moment($0, starts) }
+}
 
-        var lines = ["\(describe(lead.offsetMin, lead.anchor)) · \(formatMinutes(lead.occurrence.startMinute))"]
-        lines += ordered.dropFirst().map { "\($0.title) · \(describe($0.offsetMin, $0.anchor))" }
-        let next = starts.first {
-            $0.startAt >= lead.fireAt && $0.date == lead.occurrence.date && !keys.contains($0.key)
-        }
-        if let next {
-            let time = formatMinutes(next.startMinute)
-            lines.append(String(localized: "Next: \(next.title) · \(time)", comment: "Event reminder: what follows, e.g. Next: Lunch · 12:00"))
-        }
+private func moment(_ group: [EventReminder], _ starts: [EventStart]) -> PlannedNotification {
+    let ordered = group.sorted(by: leadsBefore)
+    let lead = ordered[0]
+    let together = lead.anchor == .start ? starts.filter { $0.startAt == lead.startAt } : []
+    let head = together.first ?? EventStart(occurrence: lead.occurrence, title: lead.title, startAt: lead.startAt)
+    let startingTogether = Set(together.map(\.occurrence.key))
 
-        return PlannedNotification(
-            id: "\(lead.occurrence.key):\(lead.anchor.rawValue):\(lead.offsetMin)",
-            kind: .event,
-            fireAt: lead.fireAt,
-            title: lead.title,
-            body: lines.joined(separator: "\n"),
-            data: [
-                "ruleId": lead.occurrence.ruleId,
-                "date": lead.occurrence.date.description,
-                "occurrenceKey": lead.occurrence.key,
-                "activityId": lead.occurrence.activityId,
-            ],
-            slot: eventSlot
-        )
+    var lines = ["\(describe(lead.offsetMin, lead.anchor)) · \(formatMinutes(lead.occurrence.startMinute))"]
+    lines += ordered.dropFirst()
+        .filter { !startingTogether.contains($0.occurrence.key) }
+        .map { "\($0.title) · \(describe($0.offsetMin, $0.anchor))" }
+    let alongside = together.dropFirst().map(\.title)
+    if !alongside.isEmpty {
+        let names = alongside.formatted(.list(type: .and))
+        lines.append(String(localized: "At the same time: \(names)", comment: "Event reminder: other blocks starting at the same moment, e.g. At the same time: Gym and Lunch"))
     }
+
+    let mentioned = startingTogether.union(group.map(\.occurrence.key))
+    let next = starts.first { start in
+        guard start.occurrence.date == lead.occurrence.date, !mentioned.contains(start.occurrence.key) else { return false }
+        return lead.anchor == .start ? start.startAt > lead.startAt : start.startAt >= lead.fireAt
+    }
+    if let next {
+        let time = formatMinutes(next.occurrence.startMinute)
+        lines.append(String(localized: "Next: \(next.title) · \(time)", comment: "Event reminder: what follows, e.g. Next: Lunch · 12:00"))
+    }
+
+    return PlannedNotification(
+        id: "\(lead.occurrence.key):\(lead.anchor.rawValue):\(lead.offsetMin)",
+        kind: .event,
+        fireAt: lead.fireAt,
+        title: head.title,
+        body: lines.joined(separator: "\n"),
+        data: [
+            "ruleId": head.occurrence.ruleId,
+            "date": head.occurrence.date.description,
+            "occurrenceKey": head.occurrence.key,
+            "activityId": head.occurrence.activityId,
+        ],
+        slot: eventSlot
+    )
 }
