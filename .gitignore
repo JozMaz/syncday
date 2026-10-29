@@ -25,6 +25,7 @@ apps/mobile/ios/
 *.p8
 *.mobileprovision
 *.keystore
+/keys/
 
 *.log
 .DS_Store
