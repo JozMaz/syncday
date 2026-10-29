@@ -10,7 +10,7 @@ enum DemoPlans {
         guard DemoMode.isOn else { return nil }
         return [
             offer("yearly", .annual, price: 999, trial: hasTrial ? BillingPeriod(value: 1, unit: .week) : nil),
-            offer("monthly", .monthly, price: 119, trial: nil),
+            offer("monthly", .monthly, price: 129, trial: nil),
             offer("team.yearly", .annual, price: 2490, trial: nil),
             offer("team.monthly", .monthly, price: 299, trial: nil),
         ]
