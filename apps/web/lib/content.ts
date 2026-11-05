@@ -1,39 +1,45 @@
+import type { Feature } from '@/components/FeatureGrid';
 import type { IconName } from '@/components/Icon';
-import type { BlockColor } from '@/components/TimeBlock';
 
-export interface StoryStep {
+export interface TodayFeature {
   title: string;
   body: string;
+  alt: string;
   pro?: boolean;
   image: string;
 }
 
-/** The tour of Today, one step per screenshot. */
-export const story: StoryStep[] = [
+/** What the Today section shows, one screenshot each. */
+export const today: TodayFeature[] = [
   {
     title: "Now, and what's next.",
-    body: "The top of Today always shows what's on, how much of it is left and what comes after. Mark it done, skip it, or start a focus session on it.",
+    body: "What's on, how much of it is left and what comes after. Mark it done, skip it or start a focus session.",
+    alt: 'Today, with Sprint planning on now and 40 minutes left.',
     image: '/img/today.webp',
   },
   {
     title: 'Free time you can actually see.',
-    body: "Gaps between plans show up as free time, sized to the minute. Tap Fill for what usually fits there, and move yesterday's unfinished plans into today in one go.",
+    body: "Gaps show up sized to the minute. Tap Fill for what usually fits, and carry over yesterday's unfinished plans.",
+    alt: 'A day in blocks, with 15 and 45 minutes of free time marked between plans.',
     pro: true,
     image: '/img/today-afternoon.webp',
   },
   {
     title: 'Notes worth reading.',
-    body: 'Give an event a proper brief, with headings, lists, colours and code, using the same formatting panel as Notes. Break the work into a checklist with sub-tasks, and tick a whole branch at once.',
+    body: 'A proper brief with headings, lists, colours and code, and a checklist with sub-tasks.',
+    alt: 'An event with a formatted agenda and a checklist.',
     image: '/img/detail.webp',
   },
   {
     title: 'Clashes, caught early.',
-    body: 'When plans overlap, the event shows exactly which ones and by how long, on a little timeline you can read at a glance.',
+    body: 'When plans overlap, the event shows which ones and by how long, on a little timeline.',
+    alt: 'An event showing that it overlaps three others, on a timeline.',
     image: '/img/detail-hero.webp',
   },
   {
     title: 'See how it went.',
-    body: 'How much of what you planned got done, your best day, time spent in focus, and a streak for every habit, from water to pages read.',
+    body: 'What got done, your best day, time spent in focus and a streak for every habit.',
+    alt: 'Insights for the month: 93 of 109 plans done, with a streak for each habit.',
     pro: true,
     image: '/img/insights-month.webp',
   },
@@ -75,14 +81,7 @@ export const groupKinds: GroupKind[] = [
   },
 ];
 
-export interface Detail {
-  title: string;
-  body: string;
-  pro?: boolean;
-  color: BlockColor;
-}
-
-export const details: Detail[] = [
+export const details: Feature[] = [
   { title: 'Reminders that fit', body: 'Before a plan starts, when it ends, or a week ahead. Quiet hours keep the nights silent.', color: 'peach' },
   { title: 'Morning briefing', body: 'What the day holds, over breakfast. In the evening, a check-in on how it went.', pro: true, color: 'lavender' },
   { title: 'Repeats, with exceptions', body: 'Daily, on weekdays, every other week or monthly, and change a single day without touching the rest.', color: 'aqua' },
@@ -158,6 +157,12 @@ export interface DayItem {
   icon: IconName;
   tint: string;
   range: string;
+}
+
+export interface DayPlan {
+  now: { title: string; icon: IconName; tint: string; left: string; progress: number };
+  next: DayItem;
+  later: DayItem[];
 }
 
 /** The day the mock widgets show, the same one as the screenshots. */

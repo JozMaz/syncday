@@ -16,11 +16,10 @@ export function ScrollLink({ href, onClick, ...rest }: AnchorHTMLAttributes<HTML
     const target = hash.length > 1 ? document.querySelector<HTMLElement>(hash) : null;
     if (!target || event.defaultPrevented) return;
     event.preventDefault();
-    const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
     if (lenis) {
-      lenis.scrollTo(target, { offset: -margin, duration: 1.2 });
+      lenis.scrollTo(target, { duration: 1.2 });
     } else {
-      window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - margin, behavior: 'smooth' });
+      target.scrollIntoView({ behavior: 'smooth' });
     }
     history.replaceState(null, '', hash);
   };

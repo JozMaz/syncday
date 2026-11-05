@@ -1,7 +1,8 @@
 import { faqs, plans } from '@/lib/content';
+import { numericPrice } from '@/lib/price';
 import { site } from '@/lib/site';
 
-const amount = (price: string) => price.replace(/[^\d]/g, '');
+const amount = (price: string) => String(numericPrice(price));
 
 /** What search engines read about the app: the app and its prices, the site, and the questions. */
 export function StructuredData() {

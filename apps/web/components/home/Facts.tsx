@@ -2,7 +2,7 @@ import { Container } from '@/components/Container';
 import { Reveal } from '@/components/Reveal';
 
 const facts = [
-  { title: 'One person, or twenty-five.', body: 'Plan just for you, or share the day with a whole group.' },
+  { title: 'One person, or fifty.', body: 'Plan just for you, or share the day with a whole group.' },
   { title: 'Not only in the app.', body: 'Widgets, the Lock Screen and the Dynamic Island.' },
   { title: 'No ads. No tracking.', body: 'Your plans are yours, and stay that way.' },
 ];

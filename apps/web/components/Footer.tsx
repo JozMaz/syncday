@@ -1,9 +1,11 @@
 import { Brand } from './Brand';
 import { Container } from './Container';
 import { SupportEmail } from './SupportEmail';
+import { audiences } from '@/lib/audiences';
 import { site } from '@/lib/site';
 
 const links = [
+  ...audiences.map((audience) => ({ href: `/for/${audience.slug}`, label: `For ${audience.name.toLowerCase()}` })),
   { href: '/support', label: 'Support' },
   { href: '/privacy', label: 'Privacy' },
   { href: '/terms', label: 'Terms' },

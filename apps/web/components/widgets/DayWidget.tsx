@@ -1,6 +1,6 @@
 import { Icon } from '@/components/Icon';
 import { ProgressBar } from '@/components/ProgressBar';
-import { day, type DayItem } from '@/lib/content';
+import { day, type DayItem, type DayPlan } from '@/lib/content';
 import { cn } from '@/lib/cn';
 import { WidgetCaption, WidgetCard, type WidgetSize } from './WidgetCard';
 
@@ -8,8 +8,16 @@ import { WidgetCaption, WidgetCard, type WidgetSize } from './WidgetCard';
  * The Current activity widget, laid out as the app draws it: what's on now,
  * then next on the bigger sizes, then the rest of the day on the largest.
  */
-export function DayWidget({ size = 'small', className }: { size?: WidgetSize; className?: string }) {
-  const { now, next, later } = day;
+export function DayWidget({
+  size = 'small',
+  plan = day,
+  className,
+}: {
+  size?: WidgetSize;
+  plan?: DayPlan;
+  className?: string;
+}) {
+  const { now, next, later } = plan;
   return (
     <WidgetCard size={size} className={className}>
       <WidgetCaption>

@@ -1,15 +1,15 @@
-import type { CSSProperties } from 'react';
 import { Container } from '@/components/Container';
+import { HourBlocks, type PlacedBlock } from '@/components/HourBlocks';
 import { Parallax } from '@/components/Parallax';
 import { PhoneShot } from '@/components/PhoneFrame';
+import { PushCard } from '@/components/PushCard';
 import { ScrollLink } from '@/components/ScrollLink';
 import { StoreBadge } from '@/components/StoreBadge';
-import { TimeBlock, type BlockColor } from '@/components/TimeBlock';
 import { DayWidget } from '@/components/widgets/DayWidget';
 
 const hours = ['07:00', '08:00', '09:00', '10:00', '11:00', '12:00'];
 
-const blocks: { color: BlockColor; label: string; time: string; align: 'left' | 'right'; style: CSSProperties }[] = [
+const blocks: PlacedBlock[] = [
   { color: 'peach', label: 'Breakfast', time: '07:15', align: 'left', style: { top: '6%', left: '7%', width: '36%', height: '8%' } },
   { color: 'aqua', label: 'School run', time: '07:45', align: 'right', style: { top: '16%', right: 0, width: '38%', height: '9%' } },
   { color: 'sky', label: 'Deep work', time: '09:00', align: 'left', style: { top: '38%', left: '4%', width: '40%', height: '24%' } },
@@ -42,24 +42,7 @@ export function Hero() {
         </div>
 
         <div className="relative flex items-start justify-center pt-6 sm:min-h-[760px]">
-          <div className="absolute inset-x-[-40px] inset-y-10 hidden sm:block lg:right-[-40px] lg:left-[-60px]" aria-hidden="true">
-            {hours.map((hour, index) => (
-              <div key={hour} className="absolute inset-x-0 border-t border-dashed border-ink/10" style={{ top: `${4 + index * 16}%` }}>
-                <span className="absolute -top-2.5 left-0 bg-paper pr-2 font-mono text-xs font-medium text-ink-3">{hour}</span>
-              </div>
-            ))}
-            {blocks.map((block, index) => (
-              <TimeBlock
-                key={block.label}
-                color={block.color}
-                label={block.label}
-                time={block.time}
-                align={block.align}
-                className="animate-block-in"
-                style={{ ...block.style, animationDelay: `${350 + index * 120}ms` }}
-              />
-            ))}
-          </div>
+          <HourBlocks hours={hours} blocks={blocks} />
 
           <PhoneShot
             src="/img/today.webp"
@@ -69,7 +52,7 @@ export function Hero() {
           />
 
           <Parallax speed={-0.12} className="absolute -top-6 -left-32 z-[3] hidden sm:block">
-            <Notification />
+            <PushCard title="Good morning" body="6 plans today · first up: Breakfast at 07:15." className="w-[300px]" />
           </Parallax>
           <Parallax speed={0.1} className="absolute -right-16 bottom-[40px] z-[3] hidden w-[170px] sm:block">
             <DayWidget size="small" className="h-[170px]" />
@@ -77,23 +60,5 @@ export function Hero() {
         </div>
       </Container>
     </section>
-  );
-}
-
-/** The morning briefing, as it arrives on the Lock Screen. */
-function Notification() {
-  return (
-    <div
-      aria-hidden="true"
-      className="w-[300px] rounded-[20px] bg-[#fafafc]/80 p-3 shadow-[0_18px_40px_-16px_rgb(16_24_40/0.35),inset_0_0_0_1px_rgb(255_255_255/0.7)] backdrop-blur-lg backdrop-saturate-200 sm:px-3.5"
-    >
-      <div className="flex items-center gap-2 text-xs text-ink-3">
-        <img src="/icon.svg" alt="" className="size-5" />
-        <span>SYNCDAY</span>
-        <span className="ml-auto">now</span>
-      </div>
-      <strong className="mt-1.5 block text-sm">Good morning</strong>
-      <p className="mt-0.5 text-sm leading-snug text-ink-2">6 plans today · first up: Breakfast at 07:15.</p>
-    </div>
   );
 }

@@ -3,7 +3,7 @@ import { cn } from '@/lib/cn';
 
 export type BlockColor = 'lavender' | 'peach' | 'sky' | 'aqua' | 'mint' | 'rose';
 
-const fills: Record<BlockColor, string> = {
+export const blockFills: Record<BlockColor, string> = {
   lavender: 'bg-lavender',
   peach: 'bg-peach',
   sky: 'bg-sky',
@@ -32,7 +32,7 @@ export function TimeBlock({
     <div
       className={cn(
         'absolute rounded-2xl px-3.5 py-2.5 text-[13px] leading-tight font-semibold text-ink/75',
-        fills[color],
+        blockFills[color],
         align === 'right' && 'text-right',
         className,
       )}
