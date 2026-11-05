@@ -8,6 +8,7 @@ import type { NextConfig } from 'next';
 const config: NextConfig =
   process.env.NODE_ENV === 'development'
     ? {
+        agentRules: false,
         async rewrites() {
           return [{ source: '/api/:path*', destination: 'http://localhost:8787/v1/:path*' }];
         },
