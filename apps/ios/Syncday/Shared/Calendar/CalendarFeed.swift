@@ -32,7 +32,7 @@ final class CalendarFeed {
     @ObservationIgnored private let store = EKEventStore()
     @ObservationIgnored private let storage: any KeyValueStore
     private(set) var isOn: Bool
-    /// Whether the person has been offered calendars, so the offer comes once.
+    /// Whether onboarding has offered calendars, so the step comes once.
     private(set) var hasAsked: Bool
     private(set) var hidden: Set<String>
     /// Bumped whenever events or the chosen calendars change, so what shows them reloads.
@@ -46,7 +46,7 @@ final class CalendarFeed {
         #if DEBUG
         if DemoMode.isOn {
             isOn = DemoCalendar.isOn
-            hasAsked = DemoCalendar.mode != "offer"
+            hasAsked = true
         }
         #endif
         NotificationCenter.default.addObserver(forName: .EKEventStoreChanged, object: store, queue: .main) { [weak self] _ in
@@ -68,18 +68,25 @@ final class CalendarFeed {
 
     var shownCount: Int { choices.filter(\.isShown).count }
 
-    /// Asks iOS the first time; turned down, it stays off and Settings is the way back.
-    func turnOn() async -> Bool {
+    /// Asks iOS the first time; turned down, it stays off. See `PermissionAnswer`.
+    func turnOn() async -> PermissionAnswer {
         markAsked()
         #if DEBUG
         if DemoMode.isOn { DemoCalendar.granted = true }
         #endif
-        let granted = Self.hasAccess ? true : ((try? await store.requestFullAccessToEvents()) ?? false)
-        guard granted else { return false }
+        let answer: PermissionAnswer
+        if Self.hasAccess {
+            answer = .granted
+        } else if EKEventStore.authorizationStatus(for: .event) == .notDetermined {
+            answer = (try? await store.requestFullAccessToEvents()) == true ? .granted : .declined
+        } else {
+            answer = .blocked
+        }
+        guard answer == .granted else { return answer }
         isOn = true
         storage.set("1", forKey: Self.enabledKey)
         revision += 1
-        return true
+        return answer
     }
 
     func turnOff() {

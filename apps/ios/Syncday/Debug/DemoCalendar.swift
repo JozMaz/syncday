@@ -3,13 +3,10 @@ import SyncdayCore
 import Foundation
 
 /// Demo mode cannot reach EventKit, so `SYNCDAY_DEMO_CALENDAR=on` stands in a
-/// few sample calendars and today's events, and `offer` shows the one-time
-/// offer in Today. Without it the offer counts as answered, so other demo
-/// screens stay as they were.
+/// few sample calendars and today's events.
 enum DemoCalendar {
-    static var mode: String? { DemoMode.isOn ? DemoMode.value("SYNCDAY_DEMO_CALENDAR") : nil }
-    static var isOn: Bool { mode == "on" }
-    /// Set once the offer is taken in demo mode, standing in for iOS's yes.
+    static var isOn: Bool { DemoMode.isOn && DemoMode.value("SYNCDAY_DEMO_CALENDAR") == "on" }
+    /// Set once calendars are turned on in demo mode, standing in for iOS's yes.
     static var granted = false
 
     private static let calendars: [(id: String, title: String, account: String, color: String)] = [

@@ -38,24 +38,30 @@ enum SystemPermission: String, Identifiable {
         }
     }
 
-    /// Whether it is on. Notifications are asked for the first time when
-    /// `asking`; after a no, only Settings can change the answer.
-    func isOn(asking: Bool = false) async -> Bool {
+    /// Whether it is on. One iOS hasn't asked about yet counts as on, so no
+    /// warning shows before the person has had the chance to answer.
+    func isOn() async -> Bool {
         switch self {
         case .liveActivities:
-            return ActivityAuthorizationInfo().areActivitiesEnabled
+            ActivityAuthorizationInfo().areActivitiesEnabled
         case .calendars:
-            let status = EKEventStore.authorizationStatus(for: .event)
-            return status == .fullAccess || (status == .notDetermined && !asking)
+            [.fullAccess, .notDetermined].contains(EKEventStore.authorizationStatus(for: .event))
         case .notifications:
-            let center = UNUserNotificationCenter.current()
-            switch await center.notificationSettings().authorizationStatus {
-            case .authorized, .provisional, .ephemeral: return true
-            case .notDetermined:
-                guard asking else { return true }
-                return (try? await center.requestAuthorization(options: [.alert, .sound])) ?? false
-            default: return false
-            }
+            await UNUserNotificationCenter.current().notificationSettings().authorizationStatus != .denied
+        }
+    }
+
+    /// Asks iOS for notifications the first time; see `PermissionAnswer`.
+    static func askForNotifications() async -> PermissionAnswer {
+        let center = UNUserNotificationCenter.current()
+        switch await center.notificationSettings().authorizationStatus {
+        case .authorized, .provisional, .ephemeral:
+            return .granted
+        case .notDetermined:
+            let granted = (try? await center.requestAuthorization(options: [.alert, .sound])) ?? false
+            return granted ? .granted : .declined
+        default:
+            return .blocked
         }
     }
 

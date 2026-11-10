@@ -10,7 +10,7 @@ struct CalendarSection: View {
         Section {
             Toggle("Show calendar events", isOn: Binding { feed.isOn } set: { next in
                 if next {
-                    Task { if !(await feed.turnOn()) { blocked = .calendars } }
+                    Task { if await feed.turnOn() == .blocked { blocked = .calendars } }
                 } else {
                     feed.turnOff()
                 }

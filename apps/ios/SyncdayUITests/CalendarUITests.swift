@@ -1,7 +1,7 @@
 import XCTest
 
 /// The iPhone's calendars in Today, on demo calendars standing in for EventKit:
-/// the offer, the events and all-day chips, Settings, and onboarding.
+/// the events and all-day chips, Settings, and onboarding.
 final class CalendarUITests: XCTestCase {
     override func setUp() {
         continueAfterFailure = false
@@ -25,31 +25,6 @@ final class CalendarUITests: XCTestCase {
         XCTAssertTrue(call.waitForNonExistence(timeout: 5))
         XCTAssertFalse(birthday.exists)
         keep(app, "3-group-view")
-    }
-
-    @MainActor
-    func testTheOfferTurnsCalendarsOnAndGoesAway() throws {
-        let app = launch(["SYNCDAY_DEMO_CALENDAR": "offer"])
-
-        let show = app.buttons["calendar-offer-on"]
-        XCTAssertTrue(reveal(show, in: app))
-        XCTAssertFalse(app.buttons["calendar-event"].exists)
-        keep(app, "4-offer")
-        show.tap()
-        XCTAssertTrue(show.waitForNonExistence(timeout: 5))
-        XCTAssertTrue(app.buttons["Emma's birthday, all day, Birthdays"].waitForExistence(timeout: 5))
-        keep(app, "5-offer-taken")
-    }
-
-    @MainActor
-    func testNotNowDismissesTheOfferForGood() throws {
-        let app = launch(["SYNCDAY_DEMO_CALENDAR": "offer"])
-
-        let later = app.buttons["calendar-offer-dismiss"]
-        XCTAssertTrue(reveal(later, in: app))
-        later.tap()
-        XCTAssertTrue(app.buttons["calendar-offer-on"].waitForNonExistence(timeout: 5))
-        XCTAssertFalse(app.buttons["calendar-event"].exists)
     }
 
     @MainActor
@@ -84,10 +59,11 @@ final class CalendarUITests: XCTestCase {
     }
 
     @MainActor
-    func testOnboardingAsksThenLetsCalendarsBeChosen() throws {
+    func testOnboardingGoesStraightToTheAskThenLetsCalendarsBeChosen() throws {
         let app = launch(["SYNCDAY_DEMO_ROUTE": "calendar:family"])
 
-        XCTAssertTrue(app.staticTexts["Bring in your calendar?"].waitForExistence(timeout: 15))
+        XCTAssertTrue(app.staticTexts["Bring in your calendar"].waitForExistence(timeout: 15))
+        XCTAssertFalse(app.buttons["Not now"].exists)
         keep(app, "8-onboarding")
         app.buttons["calendar-onboarding-on"].tap()
         XCTAssertTrue(app.staticTexts["Choose your calendars"].waitForExistence(timeout: 5))

@@ -2351,6 +2351,23 @@
         }
       }
     },
+    "ALSO NOW": {
+      "comment": "Heading over the other events under way at the same time, in the Today card",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TAKÉ TEĎ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RÓWNIEŻ TERAZ"
+          }
+        }
+      }
+    },
     "About": {
       "localizations": {
         "cs": {
@@ -2883,23 +2900,6 @@
         }
       }
     },
-    "ALSO NOW": {
-      "comment": "Heading over the other events under way at the same time, in the Today card",
-      "localizations": {
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "TAKÉ TEĎ"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "RÓWNIEŻ TERAZ"
-          }
-        }
-      }
-    },
     "Amber": {
       "comment": "Colour name, read by VoiceOver",
       "extractionState": "manual",
@@ -3377,18 +3377,18 @@
         }
       }
     },
-    "Bring in your calendar?": {
+    "Bring in your calendar": {
       "localizations": {
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Připojit kalendář?"
+            "value": "Připojte si kalendář"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Podłączyć kalendarz?"
+            "value": "Podłącz swój kalendarz"
           }
         }
       }
@@ -7892,22 +7892,6 @@
         }
       }
     },
-    "Meetings and birthdays from your iPhone's calendars, beside your plans. Read only, and never shared.": {
-      "localizations": {
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Schůzky a narozeniny z kalendářů v iPhonu hned vedle vašich plánů. Jen pro čtení a nikdy se nesdílí."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Spotkania i urodziny z kalendarzy na iPhonie, tuż obok Twoich planów. Tylko do odczytu i nigdy nieudostępniane."
-          }
-        }
-      }
-    },
     "Memoji or emoji": {
       "localizations": {
         "cs": {
@@ -9896,6 +9880,22 @@
         }
       }
     },
+    "Pick the colours, then tap Save. iOS confirms the change with a short message, and the new icon shows on the Home Screen, in the App Library and in Settings.": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vyberte barvy a klepněte na Uložit. iOS změnu potvrdí krátkou zprávou a nová ikona se ukáže na ploše, v knihovně aplikací i v Nastavení."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz kolory i stuknij Zapisz. iOS potwierdzi zmianę krótkim komunikatem, a nowa ikona pojawi się na ekranie początkowym, w bibliotece aplikacji i w Ustawieniach."
+          }
+        }
+      }
+    },
     "Pick up your plans right where you left them.": {
       "localizations": {
         "cs": {
@@ -10950,22 +10950,6 @@
         }
       }
     },
-    "See your calendar here": {
-      "localizations": {
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zobrazte si tu svůj kalendář"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zobacz tu swój kalendarz"
-          }
-        }
-      }
-    },
     "Send link": {
       "localizations": {
         "cs": {
@@ -11176,22 +11160,6 @@
         }
       }
     },
-    "Show calendars": {
-      "localizations": {
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zobrazit kalendáře"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pokaż kalendarze"
-          }
-        }
-      }
-    },
     "Show in picker": {
       "localizations": {
         "cs": {
@@ -11204,22 +11172,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pokazuj na liście wyboru"
-          }
-        }
-      }
-    },
-    "Show my calendars": {
-      "localizations": {
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zobrazit mé kalendáře"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pokaż moje kalendarze"
           }
         }
       }
@@ -12031,6 +11983,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Syncday nie może pokazać wydarzeń z Twoich kalendarzy, dopóki nie ma do nich pełnego dostępu. Możesz go przyznać w Ustawieniach."
+          }
+        }
+      }
+    },
+    "Syncday reads your step count from Apple Health to fill in goals counted in steps, and never writes to Health. If steps stay at 0, open Health, tap your picture, then Apps → Syncday, and allow Steps.": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Syncday čte počet kroků ze Zdraví a doplňuje jím cíle počítané v krocích. Do Zdraví nikdy nic nezapisuje. Pokud kroky zůstávají na 0, otevřete Zdraví, klepněte na svůj obrázek, pak na Aplikace → Syncday a povolte Kroky."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Syncday odczytuje liczbę kroków z aplikacji Zdrowie, by uzupełniać cele liczone w krokach, i nigdy niczego do niej nie zapisuje. Jeśli kroki wciąż pokazują 0, otwórz Zdrowie, stuknij swoje zdjęcie, potem Aplikacje → Syncday i zezwól na Kroki."
           }
         }
       }
@@ -14616,22 +14584,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Twój pierwszy plan"
-          }
-        }
-      }
-    },
-    "Pick the colours, then tap Save. iOS confirms the change with a short message, and the new icon shows on the Home Screen, in the App Library and in Settings.": {
-      "localizations": {
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vyberte barvy a klepněte na Uložit. iOS změnu potvrdí krátkou zprávou a nová ikona se ukáže na ploše, v knihovně aplikací i v Nastavení."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wybierz kolory i stuknij Zapisz. iOS potwierdzi zmianę krótkim komunikatem, a nowa ikona pojawi się na ekranie początkowym, w bibliotece aplikacji i w Ustawieniach."
           }
         }
       }

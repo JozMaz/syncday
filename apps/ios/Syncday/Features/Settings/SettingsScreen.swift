@@ -16,6 +16,7 @@ struct SettingsScreen: View {
                 SubscriptionSection()
                 GroupsSection()
                 CalendarSection()
+                HealthStepsField(footer: "Syncday reads your step count from Apple Health to fill in goals counted in steps, and never writes to Health. If steps stay at 0, open Health, tap your picture, then Apps → Syncday, and allow Steps.")
                 AppearanceSection(settings: saved).id("middle")
                 DigestSection(settings: saved)
                 QuietHoursSection(settings: saved)

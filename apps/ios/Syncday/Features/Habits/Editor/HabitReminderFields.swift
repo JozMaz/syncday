@@ -38,7 +38,7 @@ struct HabitReminderFields: View {
             set: { isOn in
                 draft.remindEveryMin = isOn ? Self.defaultInterval : nil
                 guard isOn else { return }
-                Task { if await !SystemPermission.notifications.isOn(asking: true) { blocked = .notifications } }
+                Task { if await SystemPermission.askForNotifications() == .blocked { blocked = .notifications } }
             }
         )
     }

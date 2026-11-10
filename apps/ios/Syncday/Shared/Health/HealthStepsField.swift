@@ -1,10 +1,11 @@
-import SyncdayCore
 import SwiftUI
 
-/// For a goal counted in steps: take the count from Apple Health instead of tapping.
+/// Apple Health's step count for goals counted in steps, instead of tapping.
+/// One switch for all of them, in Settings and in a steps goal's editor.
 struct HealthStepsField: View {
     @Environment(AppEnvironment.self) private var environment
     @State private var isOn = false
+    let footer: LocalizedStringKey
 
     var body: some View {
         if HealthSteps.isAvailable {
@@ -17,10 +18,11 @@ struct HealthStepsField: View {
                         environment.healthSteps.turnOff()
                     }
                 })
+                .accessibilityIdentifier("health-toggle")
             } header: {
                 Text("Apple Health")
             } footer: {
-                Text("Steps come from the Health app on this iPhone and update on their own. If they stay at 0, open Health, tap your picture, then Apps → Syncday, and allow Steps. People you share this goal with see your total.")
+                Text(footer)
             }
             .themedRows()
             .onAppear { isOn = environment.healthSteps.isOn }

@@ -34,13 +34,13 @@ struct DigestSection: View {
     }
 
     /// A recap is a notification, so turning one on is the moment to ask, or,
-    /// after a no, to say where to change it.
+    /// after an earlier no, to say where to change it.
     private func askForNotifications() {
         Task {
-            if await SystemPermission.notifications.isOn(asking: true) {
-                await environment.notifications.refresh()
-            } else {
-                blocked = .notifications
+            switch await SystemPermission.askForNotifications() {
+            case .granted: await environment.notifications.refresh()
+            case .declined: break
+            case .blocked: blocked = .notifications
             }
         }
     }

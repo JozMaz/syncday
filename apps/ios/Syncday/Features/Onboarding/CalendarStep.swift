@@ -2,13 +2,13 @@ import SyncdayCore
 import SyncdayUI
 import SwiftUI
 
-/// Offers the iPhone's calendars once, before Pro. After a yes, the calendars
-/// can be picked right here; a no is fine and Settings has it later.
+/// Explains the iPhone's calendars once, before Pro, and always goes on to
+/// iOS's own prompt, where the choice is made. After a yes, the calendars can
+/// be picked right here; a no moves on, and Settings has it later.
 struct CalendarStep: View {
     @Environment(CalendarFeed.self) private var feed
     @Environment(\.theme) private var theme
     @State private var isAsking = false
-    @State private var blocked: SystemPermission?
     let type: AccountType
     let onDone: () -> Void
 
@@ -17,7 +17,7 @@ struct CalendarStep: View {
         OnboardingFrame {
             OnboardingHero(
                 symbol: feed.isShowing ? "checkmark" : "calendar", color: type.profile.color,
-                title: feed.isShowing ? "Choose your calendars" : "Bring in your calendar?",
+                title: feed.isShowing ? "Choose your calendars" : "Bring in your calendar",
                 message: feed.isShowing
                     ? "Tap a calendar to hide it from Today. You can change this any time in Settings."
                     : "See meetings, appointments and birthdays from your iPhone's calendars right beside your plans."
@@ -38,19 +38,13 @@ struct CalendarStep: View {
                 if feed.isShowing {
                     FilledButton("Continue", action: onDone)
                 } else {
-                    FilledButton("Show my calendars", isBusy: isAsking, action: turnOn)
+                    FilledButton("Continue", isBusy: isAsking, action: ask)
                         .accessibilityIdentifier("calendar-onboarding-on")
-                    TextLink("Not now", emphasis: .quiet) {
-                        feed.markAsked()
-                        onDone()
-                    }
-                    .disabled(isAsking)
                 }
             }
             .environment(\.theme, theme.accented(type.profile.color))
         }
         .animation(.smooth, value: feed.isShowing)
-        .permissionAlert($blocked)
     }
 
     private static let points: [(text: LocalizedStringKey, symbol: String)] = [
@@ -60,11 +54,12 @@ struct CalendarStep: View {
         ("Read only, stays on this iPhone, never shared", "lock.fill"),
     ]
 
-    private func turnOn() {
+    private func ask() {
         isAsking = true
         Task {
-            if !(await feed.turnOn()) { blocked = .calendars }
+            let answer = await feed.turnOn()
             isAsking = false
+            if answer != .granted { onDone() }
         }
     }
 }

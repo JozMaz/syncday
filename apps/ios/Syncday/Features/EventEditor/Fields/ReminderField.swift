@@ -32,6 +32,6 @@ struct ReminderField: View {
     private func emit(_ offsets: Set<Int>) {
         reminders = offsets.sorted().map { ReminderSpec(anchor: .start, offsetMin: $0) }
         guard !offsets.isEmpty else { return }
-        Task { if await !SystemPermission.notifications.isOn(asking: true) { blocked = .notifications } }
+        Task { if await SystemPermission.askForNotifications() == .blocked { blocked = .notifications } }
     }
 }

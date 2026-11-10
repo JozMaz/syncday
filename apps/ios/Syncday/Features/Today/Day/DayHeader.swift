@@ -26,7 +26,6 @@ struct DayHeader: View {
                 RolloverBanner(today: moment.date, unfinished: unfinished)
                 nowCard
                 HabitsSection(today: moment.date)
-                CalendarOffer()
             }
             AllDayStrip(events: allDay)
         }
