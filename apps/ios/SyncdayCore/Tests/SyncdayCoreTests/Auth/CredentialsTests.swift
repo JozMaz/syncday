@@ -77,6 +77,8 @@ struct ValidateProfileTests {
     @Test func wantsBothHalves() {
         #expect(validateProfile(ProfileInput(firstName: "", lastName: "Mazur"))[.firstName] != nil)
         #expect(validateProfile(ProfileInput(firstName: "Josh", lastName: "  "))[.lastName] != nil)
+        #expect(validateProfile(ProfileInput(firstName: "", lastName: ""), namesRequired: false) == [:])
+        #expect(validateProfile(ProfileInput(firstName: String(repeating: "a", count: 200), lastName: ""), namesRequired: false)[.firstName] != nil)
     }
 
     @Test func rejectsAnAbsurdlyLongName() {

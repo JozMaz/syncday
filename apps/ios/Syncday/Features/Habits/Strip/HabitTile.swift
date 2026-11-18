@@ -20,6 +20,7 @@ struct HabitTile: View {
         TileFrame(feedback: day.met ? .selection : .impact(weight: .light), action: fromHealth ? refresh : log) {
             ring
             TileLabel(title: Text(verbatim: habit.name), detail: amount)
+            if fromHealth { HealthSource() }
             StreakFlame(streak: day.streak)
         }
         .contextMenu { menu }

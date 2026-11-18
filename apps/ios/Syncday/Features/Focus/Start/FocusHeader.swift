@@ -21,16 +21,15 @@ struct FocusHeader: View {
                 .overlay(Circle().strokeBorder(Color(ramp.border)))
                 .glow(Color(ramp.base), opacity: 0.25, radius: 16, y: 6)
             Text(meta.title).textVariant(.title).foregroundStyle(theme.text)
-            if entitlements.can(.liveActivity) {
+            if LiveActivitySupport.isAvailable, entitlements.can(.liveActivity) {
                 Text("Work in focused rounds with short breaks, or in one stretch. The timer keeps running on your Lock Screen.")
                     .textVariant(.callout)
                     .foregroundStyle(theme.textSecondary)
-                PermissionNote(permission: .liveActivities)
             } else {
                 Text("Work in focused rounds with short breaks, or in one stretch.")
                     .textVariant(.callout)
                     .foregroundStyle(theme.textSecondary)
-                LockScreenUpsell()
+                if LiveActivitySupport.isAvailable { LockScreenUpsell() }
             }
         }
         .multilineTextAlignment(.center)

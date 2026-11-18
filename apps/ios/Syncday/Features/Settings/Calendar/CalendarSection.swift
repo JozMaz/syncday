@@ -16,14 +16,11 @@ struct CalendarSection: View {
                 }
             })
             .accessibilityIdentifier("calendar-toggle")
-            if feed.isOn {
-                PermissionNote(permission: .calendars)
-                if feed.isShowing {
-                    NavigationLink {
-                        CalendarChoiceScreen()
-                    } label: {
-                        LabeledContent("Calendars", value: "\(feed.shownCount) of \(feed.choices.count)")
-                    }
+            if feed.isOn, feed.isShowing {
+                NavigationLink {
+                    CalendarChoiceScreen()
+                } label: {
+                    LabeledContent("Calendars", value: "\(feed.shownCount) of \(feed.choices.count)")
                 }
             }
         } header: {

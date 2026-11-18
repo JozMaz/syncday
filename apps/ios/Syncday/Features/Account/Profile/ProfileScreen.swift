@@ -95,7 +95,7 @@ struct ProfileScreen: View {
     }
 
     private func save() {
-        errors = validateProfile(name)
+        errors = validateProfile(name, namesRequired: session.account?.signsInWithApple != true)
         guard errors.isEmpty, let account = session.account, hasChanges(account) else { return }
         Task {
             if await send(ProfilePatch(firstName: .set(name.firstName.trimmed), lastName: .set(name.lastName.trimmed))) {

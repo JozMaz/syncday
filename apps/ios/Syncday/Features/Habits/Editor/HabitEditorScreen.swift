@@ -38,7 +38,7 @@ struct HabitEditorScreen: View {
                 HabitAudienceField(audience: $form.audience)
                 HabitGoalFields(draft: $form.draft)
                 if form.draft.unit == .steps, form.draft.kind == .counter {
-                    HealthStepsField(footer: "Steps come from the Health app on this iPhone and update on their own. If they stay at 0, open Health, tap your picture, then Apps → Syncday, and allow Steps. People you share this goal with see your total.")
+                    HealthStepsField(footer: "Steps come from Apple Health and update on their own. If they stay at 0, open Apple Health, tap your picture, then Apps → Syncday, and allow Steps. People you share this goal with see your daily total.")
                 }
                 HabitDaysField(byWeekday: $form.draft.byWeekday, weekStart: settings.weekStart).id("middle")
                 HabitReminderFields(draft: $form.draft)

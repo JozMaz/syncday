@@ -23,7 +23,9 @@ final class Directory {
     private(set) var viewerId: Id?
     private(set) var access: AccessLookup = { _ in nil }
 
-    func update(_ snapshot: PeopleSnapshot, viewerId: Id?) {
+    /// `viewerPlan` is what the viewer has right now, which their own groups
+    /// carry before the server's stamp arrives with the next pull.
+    func update(_ snapshot: PeopleSnapshot, viewerId: Id?, viewerPlan: Plan = .free) {
         self.viewerId = viewerId
         members = snapshot.members
         profiles = Dictionary(snapshot.profiles.map { ($0.id, $0) }, uniquingKeysWith: { _, last in last })
@@ -34,13 +36,20 @@ final class Directory {
         groups = snapshot.groups.compactMap { group in
             guard let membership = mine[group.id] else { return nil }
             return GroupSummary(
-                group: group,
+                group: caughtUp(group, viewerId: viewerId, viewerPlan: viewerPlan),
                 access: GroupAccess(groupId: group.id, policy: group.eventPolicy, role: membership.role),
                 memberCount: counts[group.id] ?? 1
             )
         }
         .sorted { $0.group.name.localizedCompare($1.group.name) == .orderedAscending }
         access = accessLookup(groups.map(\.access))
+    }
+
+    private func caughtUp(_ group: ScheduleGroup, viewerId: Id?, viewerPlan: Plan) -> ScheduleGroup {
+        guard group.ownerId == viewerId, viewerPlan.rank > group.ownerPlan.rank else { return group }
+        var group = group
+        group.ownerPlan = viewerPlan
+        return group
     }
 
     /// Only the groups the viewer may add events to.

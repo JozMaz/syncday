@@ -21,8 +21,10 @@ struct NowActions: View {
                     ruleId: segment.ruleId, activityId: segment.activityId, title: title, endsAt: instant(segment.endMinute)
                 )))
             }
-            Pill("On Lock Screen", symbol: "lock.iphone", ramp: ramp, active: pinned) {
-                router.gated(.liveActivity, entitlements) { Task { await toggle() } }
+            if LiveActivitySupport.isAvailable {
+                Pill("On Lock Screen", symbol: "lock.iphone", ramp: ramp, active: pinned) {
+                    router.gated(.liveActivity, entitlements) { Task { await toggle() } }
+                }
             }
         }
         .permissionAlert($blocked)

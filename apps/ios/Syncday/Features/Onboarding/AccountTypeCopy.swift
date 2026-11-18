@@ -29,7 +29,9 @@ extension AccountType {
                 features: [
                     .init(symbol: "sparkles", text: "Smart planning that fills your free time", isPro: true),
                     .init(symbol: "drop.fill", text: "Habits and daily goals with streaks", isPro: false),
-                    .init(symbol: "timer", text: "A focus timer on your Lock Screen", isPro: true),
+                    LiveActivitySupport.isAvailable
+                        ? .init(symbol: "timer", text: "A focus timer on your Lock Screen", isPro: true)
+                        : .init(symbol: "timer", text: "A focus timer with breaks", isPro: false),
                 ],
                 proTitle: "Get more out of every day", groupTitle: "Name your group", groupPlaceholder: nil
             )

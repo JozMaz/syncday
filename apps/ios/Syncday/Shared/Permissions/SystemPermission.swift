@@ -29,15 +29,6 @@ enum SystemPermission: String, Identifiable {
         }
     }
 
-    /// The one-line version, for a note that stays on screen.
-    var note: LocalizedStringKey {
-        switch self {
-        case .notifications: "Notifications for Syncday are off, so reminders won't arrive."
-        case .liveActivities: "Live Activities are off, so the timer stays in the app."
-        case .calendars: "Syncday can't read your calendars, so events won't show in Today."
-        }
-    }
-
     /// Whether it is on. One iOS hasn't asked about yet counts as on, so no
     /// warning shows before the person has had the chance to answer.
     func isOn() async -> Bool {

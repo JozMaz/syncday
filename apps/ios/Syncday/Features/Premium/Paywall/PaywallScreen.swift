@@ -18,6 +18,7 @@ struct PaywallScreen: View {
                     PaywallHero(accountType: session.account?.accountType).appear()
                     VStack(spacing: Spacing.lg) {
                         let benefits = paywallBenefits(for: session.account?.accountType, leading: feature)
+                            .filter { LiveActivitySupport.isAvailable || $0.benefit != .focus }
                         ForEach(Array(benefits.enumerated()), id: \.element) { index, benefit in
                             BenefitRow(feature: benefit).appear(index: index + 2, stagger: 0.06)
                         }
@@ -25,8 +26,10 @@ struct PaywallScreen: View {
                     switch entitlements.plan {
                     case .team:
                         thanks("You have Team. Thank you!")
+                        FilledButton("Done") { dismiss() }
                     case .pro:
                         thanks("You have Pro. Thank you!")
+                        FilledButton("Done") { dismiss() }
                         TeamUpgrade()
                     case .free:
                         SharedProNote(accountType: session.account?.accountType)

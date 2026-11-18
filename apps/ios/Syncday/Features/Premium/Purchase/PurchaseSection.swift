@@ -49,15 +49,21 @@ struct PurchaseSection: View {
                     .transition(.opacity)
                     .id("end")
                 case .unavailable(let message):
-                    Text(message ?? String(localized: "Plans are unavailable right now. Try again later."))
-                        .textVariant(.caption)
-                        .foregroundStyle(theme.textSecondary)
-                        .multilineTextAlignment(.center)
+                    VStack(spacing: Spacing.md) {
+                        Text(message ?? String(localized: "Plans are unavailable right now. Try again later."))
+                            .textVariant(.caption)
+                            .foregroundStyle(theme.textSecondary)
+                            .multilineTextAlignment(.center)
+                        TextLink("Try again") {
+                            phase = .loading
+                            Task { await load() }
+                        }
+                    }
                 }
             }
         }
         .animation(.default, value: phase.isLoading)
-        .purchaseFailureAlert(actions)
+        .purchaseNoticeAlert(actions)
         .task { await load() }
     }
 

@@ -1,5 +1,6 @@
 import GRDB
 import HealthKit
+import Observation
 import SyncdayCore
 import SyncdayData
 
@@ -7,27 +8,28 @@ import SyncdayData
 /// yesterday, since steps walked late at night land after midnight. Updates
 /// when the app opens and, through background delivery, about hourly when
 /// Health has new steps, so a shared steps goal moves without opening the app.
-@MainActor
+@MainActor @Observable
 final class HealthSteps {
     private static let preferenceKey = "health.steps"
-    private let store = HKHealthStore()
-    private let steps = HKQuantityType(.stepCount)
-    private let database: AppDatabase
-    private let storage: any KeyValueStore
-    private let session: Session
-    private let sync: SyncCoordinator
-    private var observing = false
+    @ObservationIgnored private let store = HKHealthStore()
+    @ObservationIgnored private let steps = HKQuantityType(.stepCount)
+    @ObservationIgnored private let database: AppDatabase
+    @ObservationIgnored private let storage: any KeyValueStore
+    @ObservationIgnored private let session: Session
+    @ObservationIgnored private let sync: SyncCoordinator
+    @ObservationIgnored private var observing = false
+    /// Whether step goals are filled from Apple Health; one switch for all of them.
+    private(set) var isOn: Bool
 
     init(database: AppDatabase, storage: any KeyValueStore, session: Session, sync: SyncCoordinator) {
         self.database = database
         self.storage = storage
         self.session = session
         self.sync = sync
+        isOn = storage.string(forKey: Self.preferenceKey) == "1"
     }
 
     static var isAvailable: Bool { HKHealthStore.isHealthDataAvailable() }
-
-    var isOn: Bool { storage.string(forKey: Self.preferenceKey) == "1" }
 
     /// Asks Health for steps, the first time with the system's own sheet.
     /// Health never says whether reading was refused; refused, steps stay at 0.
@@ -39,6 +41,7 @@ final class HealthSteps {
             return false
         }
         storage.set("1", forKey: Self.preferenceKey)
+        isOn = true
         observe()
         await update()
         return true
@@ -46,6 +49,7 @@ final class HealthSteps {
 
     func turnOff() {
         storage.set(nil as String?, forKey: Self.preferenceKey)
+        isOn = false
         store.disableBackgroundDelivery(for: steps) { _, _ in }
     }
 

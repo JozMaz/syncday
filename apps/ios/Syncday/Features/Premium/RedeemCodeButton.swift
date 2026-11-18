@@ -1,4 +1,3 @@
-import SyncdayData
 import StoreKit
 import SwiftUI
 
@@ -6,7 +5,6 @@ import SwiftUI
 /// code field of the app's would break App Review guideline 3.1.1.
 struct RedeemCodeButton: View {
     @Environment(Entitlements.self) private var entitlements
-    @Environment(Session.self) private var session
     @State private var isPresented = false
     /// A plain Settings row rather than a line of accent text.
     var asRow = false
@@ -20,10 +18,7 @@ struct RedeemCodeButton: View {
             }
         }
         .offerCodeRedemption(isPresented: $isPresented) { _ in
-            Task {
-                await entitlements.store.refresh()
-                await session.refresh()
-            }
+            Task { await entitlements.store.refresh() }
         }
     }
 }

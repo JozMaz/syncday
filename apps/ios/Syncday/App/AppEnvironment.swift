@@ -47,7 +47,7 @@ final class AppEnvironment {
         self.auth = auth
         self.accountEndpoints = accountEndpoints
         self.groupEndpoints = GroupEndpoints(api: api, database: database)
-        let entitlements = Entitlements(session: session, storage: storage)
+        let entitlements = Entitlements(session: session, storage: storage, sync: sync)
         self.entitlements = entitlements
         self.pushTokens = pushTokens
         let notifications = NotificationScheduler(

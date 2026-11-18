@@ -1,13 +1,10 @@
 import SyncdayCore
-import SyncdayData
 import SyncdayUI
 import SwiftUI
 
 /// The plans on offer, the button that buys the chosen one, and its terms.
 struct PlanChooser: View {
     @Environment(Entitlements.self) private var entitlements
-    @Environment(Session.self) private var session
-    @Environment(\.dismiss) private var dismiss
     @Environment(\.theme) private var theme
     @State private var selection: PlanOffer.ID?
     let offers: [PlanOffer]
@@ -35,9 +32,7 @@ struct PlanChooser: View {
                 }
             }
             FilledButton(trial == nil ? "Continue" : "Start free trial", isBusy: actions.isBusy) {
-                Task {
-                    if await actions.buy(chosen, store: entitlements.store, session: session) { dismiss() }
-                }
+                Task { _ = await actions.buy(chosen, store: entitlements.store) }
             }
             .padding(.top, Spacing.xs)
             if let trial {

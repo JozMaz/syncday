@@ -28,6 +28,14 @@ public final class Session {
         adopt(fresh)
     }
 
+    /// After a purchase, restore or redeemed code: the server asks the store at
+    /// once, so the account and its groups carry the new plan straight away.
+    /// If that cannot be done, the account is read back as it is.
+    public func syncPlan() async {
+        guard let fresh = try? await endpoints.syncPlan() else { return await refresh() }
+        adopt(fresh)
+    }
+
     /// Stored as well as held, so a step finished just before the app is closed
     /// does not come back on the next launch.
     public func adopt(_ next: Account) {

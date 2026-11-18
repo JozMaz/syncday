@@ -19,7 +19,7 @@ struct TeamScreen: View {
         NavigationStack {
             Form {
                 if locked {
-                    TeamLocked()
+                    TeamLocked(isOwner: summary?.group.ownerId == directory.viewerId)
                 } else {
                     Section {
                         AvailabilityBoard(groupId: teamId, members: model.members, loading: model.loading)

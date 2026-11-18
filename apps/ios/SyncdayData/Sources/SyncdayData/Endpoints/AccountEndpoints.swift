@@ -47,6 +47,12 @@ public struct AccountEndpoints: Sendable {
         try await api.send(.get, "/v1/me")
     }
 
+    /// The server reads the plan from RevenueCat now, instead of waiting for
+    /// the store's webhook, and answers with the account carrying it.
+    public func syncPlan() async throws -> Account {
+        try await api.send(.post, "/v1/me/plan/sync")
+    }
+
     public func updateProfile(_ patch: ProfilePatch) async throws -> Account {
         try await api.send(.patch, "/v1/me", body: patch)
     }

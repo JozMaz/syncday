@@ -2287,6 +2287,22 @@
         }
       }
     },
+    "A focus timer with breaks": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Časovač soustředění s přestávkami"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minutnik skupienia z przerwami"
+          }
+        }
+      }
+    },
     "A group shares one schedule with the people it involves.": {
       "localizations": {
         "cs": {
@@ -6842,6 +6858,22 @@
         }
       }
     },
+    "If steps stay at 0, open Apple Health, tap your picture, then Apps → Syncday, and allow Steps.": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokud kroky zůstávají na 0, otevřete aplikaci Zdraví, klepněte na svůj obrázek, pak na Aplikace → Syncday a povolte Kroky."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeśli kroki wciąż pokazują 0, otwórz aplikację Zdrowie, stuknij swoje zdjęcie, potem Aplikacje → Syncday i zezwól na Kroki."
+          }
+        }
+      }
+    },
     "If there's an account for that email, a reset link is on its way. It works once and expires in an hour.": {
       "localizations": {
         "cs": {
@@ -6936,6 +6968,22 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "In a goal shared with a group, its members see your daily total.": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "U cíle sdíleného se skupinou vidí její členové váš denní součet."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "W celu udostępnionym grupie jej członkowie widzą Twoją dzienną sumę."
           }
         }
       }
@@ -7604,22 +7652,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aktywności na żywo są wyłączone"
-          }
-        }
-      }
-    },
-    "Live Activities are off, so the timer stays in the app.": {
-      "localizations": {
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Živé aktivity jsou vypnuté, takže časovač zůstane jen v aplikaci."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aktywności na żywo są wyłączone, więc minutnik zostanie tylko w aplikacji."
           }
         }
       }
@@ -8332,6 +8364,22 @@
         }
       }
     },
+    "Never used for advertising, never sold and never shared with third parties.": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nikdy se nepoužívá k reklamě, neprodává se a nesdílí se s třetími stranami."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nigdy nie służy do reklam, nie jest sprzedawana ani udostępniana podmiotom trzecim."
+          }
+        }
+      }
+    },
     "New": {
       "localizations": {
         "cs": {
@@ -8921,6 +8969,22 @@
         }
       }
     },
+    "Nothing to restore": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Není co obnovit"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie ma czego przywrócić"
+          }
+        }
+      }
+    },
     "Nothing today": {
       "localizations": {
         "cs": {
@@ -8969,22 +9033,6 @@
         }
       }
     },
-    "Notifications for Syncday are off, so reminders won't arrive.": {
-      "localizations": {
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Oznámení pro Syncday jsou vypnutá, takže připomínky nepřijdou."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Powiadomienia dla Syncday są wyłączone, więc przypomnienia nie dotrą."
-          }
-        }
-      }
-    },
     "Numbered list": {
       "localizations": {
         "cs": {
@@ -9017,6 +9065,22 @@
         }
       }
     },
+    "Off": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vypnuto"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyłączone"
+          }
+        }
+      }
+    },
     "Offline — will retry": {
       "localizations": {
         "cs": {
@@ -9029,6 +9093,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Offline — spróbujemy ponownie"
+          }
+        }
+      }
+    },
+    "On": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapnuto"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Włączone"
           }
         }
       }
@@ -9255,6 +9335,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Płacisz tylko Ty. Wszyscy w Twoich grupach dostają grupowe funkcje Pro, a dzięki Chmurze rodzinnej pełne Pro dostaje też do pięciu członków rodziny."
+          }
+        }
+      }
+    },
+    "Only your step count, for today and yesterday.": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jen počet vašich kroků, za dnešek a včerejšek."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tylko liczbę Twoich kroków z dzisiaj i wczoraj."
           }
         }
       }
@@ -10565,6 +10661,22 @@
         }
       }
     },
+    "Restore failed": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obnovení se nezdařilo"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przywracanie nie powiodło się"
+          }
+        }
+      }
+    },
     "Restore purchases": {
       "localizations": {
         "cs": {
@@ -11759,18 +11871,34 @@
         }
       }
     },
-    "Steps come from the Health app on this iPhone and update on their own. If they stay at 0, open Health, tap your picture, then Apps → Syncday, and allow Steps. People you share this goal with see your total.": {
+    "Steps come from Apple Health and update on their own. If they stay at 0, open Apple Health, tap your picture, then Apps → Syncday, and allow Steps. People you share this goal with see your daily total.": {
       "localizations": {
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kroky se načítají z aplikace Zdraví na tomto iPhonu a aktualizují se samy. Pokud zůstávají na 0, otevřete Zdraví, klepněte na svůj obrázek, pak na Aplikace → Syncday a povolte Kroky. Lidé, se kterými tento cíl sdílíte, uvidí váš součet."
+            "value": "Kroky se načítají z aplikace Zdraví a aktualizují se samy. Pokud zůstávají na 0, otevřete Zdraví, klepněte na svůj obrázek, pak na Aplikace → Syncday a povolte Kroky. Lidé, se kterými cíl sdílíte, vidí váš denní součet."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kroki pochodzą z aplikacji Zdrowie na tym iPhonie i aktualizują się same. Jeśli wciąż widzisz 0, otwórz Zdrowie, stuknij swoje zdjęcie, potem Aplikacje → Syncday i zezwól na Kroki. Osoby, z którymi dzielisz ten cel, widzą Twoją sumę."
+            "value": "Kroki pochodzą z aplikacji Zdrowie i aktualizują się same. Jeśli wciąż pokazują 0, otwórz Zdrowie, stuknij swoje zdjęcie, potem Aplikacje → Syncday i zezwól na Kroki. Osoby, z którymi dzielisz ten cel, widzą Twoją dzienną sumę."
+          }
+        }
+      }
+    },
+    "Steps for your step goals": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kroky pro vaše cíle v krocích"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kroki do Twoich celów krokowych"
           }
         }
       }
@@ -11939,22 +12067,6 @@
         }
       }
     },
-    "Syncday can't read your calendars, so events won't show in Today.": {
-      "localizations": {
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Syncday nemá přístup k vašim kalendářům, takže se události na kartě Dnes nezobrazí."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Syncday nie może odczytać Twoich kalendarzy, więc wydarzenia nie pojawią się na karcie Dzisiaj."
-          }
-        }
-      }
-    },
     "Syncday can't show timers on the Lock Screen and in the Dynamic Island until Live Activities are on. You can turn them on in Settings.": {
       "localizations": {
         "cs": {
@@ -11987,18 +12099,50 @@
         }
       }
     },
-    "Syncday reads your step count from Apple Health to fill in goals counted in steps, and never writes to Health. If steps stay at 0, open Health, tap your picture, then Apps → Syncday, and allow Steps.": {
+    "Syncday never writes anything to Apple Health.": {
       "localizations": {
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Syncday čte počet kroků ze Zdraví a doplňuje jím cíle počítané v krocích. Do Zdraví nikdy nic nezapisuje. Pokud kroky zůstávají na 0, otevřete Zdraví, klepněte na svůj obrázek, pak na Aplikace → Syncday a povolte Kroky."
+            "value": "Syncday do aplikace Zdraví nikdy nic nezapisuje."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Syncday odczytuje liczbę kroków z aplikacji Zdrowie, by uzupełniać cele liczone w krokach, i nigdy niczego do niej nie zapisuje. Jeśli kroki wciąż pokazują 0, otwórz Zdrowie, stuknij swoje zdjęcie, potem Aplikacje → Syncday i zezwól na Kroki."
+            "value": "Syncday nigdy niczego nie zapisuje w aplikacji Zdrowie."
+          }
+        }
+      }
+    },
+    "Syncday works with Apple Health": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Syncday spolupracuje s aplikací Zdraví"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Syncday współpracuje z aplikacją Zdrowie"
+          }
+        }
+      }
+    },
+    "Syncday works with Apple Health: it can read your step count to fill in goals counted in steps.": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Syncday spolupracuje s aplikací Zdraví: může z ní číst počet vašich kroků a plnit jím cíle počítané v krocích."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Syncday współpracuje z aplikacją Zdrowie: może odczytywać z niej liczbę Twoich kroków, by uzupełniać cele liczone w krokach."
           }
         }
       }
@@ -12395,6 +12539,22 @@
         }
       }
     },
+    "The App Store took the payment, but Syncday hasn't received it yet. Wait a moment, then tap Restore purchases.": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App Store platbu přijal, ale Syncday ji zatím nedostal. Chvíli počkejte a pak klepněte na Obnovit nákupy."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App Store przyjął płatność, ale Syncday jeszcze jej nie otrzymał. Poczekaj chwilę, a potem stuknij Przywróć zakupy."
+          }
+        }
+      }
+    },
     "The email couldn't be sent right now. Try again later.": {
       "localizations": {
         "cs": {
@@ -12507,6 +12667,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nie udało się przesłać zdjęcia"
+          }
+        }
+      }
+    },
+    "The purchase is waiting for approval, for example from a parent through Ask to Buy. Pro turns on as soon as it's approved.": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nákup čeká na schválení, například od rodiče přes Žádost o koupi. Pro se zapne, jakmile ho schválí."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zakup czeka na zatwierdzenie, na przykład przez rodzica. Pro włączy się, gdy tylko zostanie zatwierdzony."
           }
         }
       }
@@ -12715,6 +12891,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "To imię i zdjęcie zobaczą osoby z Twoich grup przy wszystkim, co dodasz."
+          }
+        }
+      }
+    },
+    "This plan can't be bought right now. Close this screen and try again.": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tento tarif teď nejde koupit. Zavřete tuto obrazovku a zkuste to znovu."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tego planu subskrypcji nie można teraz kupić. Zamknij ten ekran i spróbuj ponownie."
           }
         }
       }
@@ -13015,6 +13207,22 @@
         }
       }
     },
+    "Try again": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zkusit znovu"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spróbuj ponownie"
+          }
+        }
+      }
+    },
     "Try again in a moment.": {
       "localizations": {
         "cs": {
@@ -13027,6 +13235,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Spróbuj ponownie za chwilę."
+          }
+        }
+      }
+    },
+    "Turn this on and your step count from Apple Health fills in goals counted in steps on its own, with nothing to tap.": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Po zapnutí se cíle počítané v krocích plní samy počtem kroků z aplikace Zdraví a nemusíte nic klepat."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Po włączeniu liczba Twoich kroków z aplikacji Zdrowie sama uzupełnia cele liczone w krokach – bez stukania."
           }
         }
       }
@@ -13405,6 +13629,22 @@
         }
       }
     },
+    "Waiting for approval": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Čeká na schválení"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Czeka na zatwierdzenie"
+          }
+        }
+      }
+    },
     "Water": {
       "comment": "A habit preset's name, saved as the new habit's name",
       "localizations": {
@@ -13564,6 +13804,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Witaj ponownie"
+          }
+        }
+      }
+    },
+    "What Syncday reads": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Co Syncday čte"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Co odczytuje Syncday"
           }
         }
       }

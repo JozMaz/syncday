@@ -1,4 +1,3 @@
-import SyncdayData
 import SyncdayUI
 import StoreKit
 import SwiftUI
@@ -7,7 +6,6 @@ import SwiftUI
 /// store's restore and redeem either way.
 struct SubscriptionSection: View {
     @Environment(Entitlements.self) private var entitlements
-    @Environment(Session.self) private var session
     @Environment(Router.self) private var router
     @Environment(\.theme) private var theme
     @State private var actions = PurchaseActions()
@@ -31,7 +29,7 @@ struct SubscriptionSection: View {
                     ActionRow("Manage subscription") { isManaging = true }
                 }
                 ActionRow("Restore purchases", showsChevron: false) {
-                    Task { _ = await actions.restore(store: entitlements.store, session: session) }
+                    Task { _ = await actions.restore(store: entitlements.store) }
                 }
                 .disabled(actions.isBusy)
                 RedeemCodeButton(asRow: true)
@@ -39,6 +37,6 @@ struct SubscriptionSection: View {
         }
         .themedRows()
         .manageSubscriptionsSheet(isPresented: $isManaging)
-        .purchaseFailureAlert(actions)
+        .purchaseNoticeAlert(actions)
     }
 }

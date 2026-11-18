@@ -13,7 +13,6 @@ struct DigestSection: View {
 
     var body: some View {
         Section {
-            PermissionNote(permission: .notifications)
             PremiumGate(.smartPlanning, label: "Daily recap") {
                 OptionalTimeRows(
                     title: "Morning briefing", minute: $settings.briefingMinute, defaultMinute: Self.briefingDefault,

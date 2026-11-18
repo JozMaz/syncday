@@ -66,15 +66,21 @@ final class PurchaseStore {
         return Set(ids.filter { answers[$0]?.status == .eligible })
     }
 
-    /// False when the person backed out of the App Store sheet.
-    func purchase(_ offer: PlanOffer) async throws -> Bool {
-        guard let purchases, let package = packages[offer.id] else { return false }
+    /// How the App Store sheet ended. A payment the store took but RevenueCat
+    /// has not granted yet is asked about again before it counts as a failure,
+    /// so nobody is left on the free plan without a word.
+    func purchase(_ offer: PlanOffer) async throws -> PurchaseOutcome {
+        guard let purchases, let package = packages[offer.id] else { throw PurchaseIssue.planUnavailable }
         do {
             let result = try await purchases.purchase(package: package)
             update(result.customerInfo)
-            return !result.userCancelled
+            if result.userCancelled { return .cancelled }
+            if !hasPro { try await confirm() }
+            return .purchased
         } catch ErrorCode.purchaseCancelledError {
-            return false
+            return .cancelled
+        } catch ErrorCode.paymentPendingError {
+            return .pending
         }
     }
 
@@ -83,13 +89,26 @@ final class PurchaseStore {
         guard let purchases else { return false }
         let info = try await purchases.restorePurchases()
         update(info)
-        return plan.map(isPro) == true
+        return hasPro
     }
 
     /// Asks the store again, e.g. after an offer code was redeemed in Apple's sheet.
     func refresh() async {
         guard let info = try? await purchases?.customerInfo(fetchPolicy: .fetchCurrent) else { return }
         update(info)
+    }
+
+    private var hasPro: Bool { plan.map(isPro) == true }
+
+    /// RevenueCat can answer a moment after the App Store; three more asks
+    /// over about seven seconds before the purchase is reported as unconfirmed.
+    private func confirm() async throws {
+        for pause in [1, 2, 4] {
+            try await Task.sleep(for: .seconds(pause))
+            await refresh()
+            if hasPro { return }
+        }
+        throw PurchaseIssue.notConfirmed
     }
 
     private func identify(_ accountId: Id?, attempt: Int) async {

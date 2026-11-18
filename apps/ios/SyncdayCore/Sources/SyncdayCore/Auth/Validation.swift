@@ -5,8 +5,8 @@ private func required(_ value: String) -> Bool {
 
 private enum NameField { case first, last }
 
-private func nameError(_ value: String, _ field: NameField) -> String? {
-    if !required(value) {
+private func nameError(_ value: String, _ field: NameField, isRequired: Bool) -> String? {
+    if isRequired, !required(value) {
         return field == .first
             ? String(localized: "First name is required", comment: "Form error") : String(localized: "Last name is required", comment: "Form error")
     }
@@ -61,11 +61,13 @@ public func validateNewPassword(_ input: NewPasswordInput) -> NewPasswordErrors 
     return errors
 }
 
-/// The second step: who the person is, once the account exists.
-public func validateProfile(_ input: ProfileInput) -> ProfileErrors {
+/// The second step: who the person is, once the account exists. Sign in with
+/// Apple has already shared whatever name the person chose to, so there the
+/// names are never demanded again, only kept within length.
+public func validateProfile(_ input: ProfileInput, namesRequired: Bool = true) -> ProfileErrors {
     var errors: ProfileErrors = [:]
-    errors[.firstName] = nameError(input.firstName, .first)
-    errors[.lastName] = nameError(input.lastName, .last)
+    errors[.firstName] = nameError(input.firstName, .first, isRequired: namesRequired)
+    errors[.lastName] = nameError(input.lastName, .last, isRequired: namesRequired)
     return errors
 }
 

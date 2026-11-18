@@ -24,10 +24,13 @@ struct MainTabs: View {
         .task { await sync.run() }
         .live($people, PeopleSnapshot.fetch)
         .onChange(of: people, initial: true) { _, next in
-            environment.directory.update(next, viewerId: session.viewerId)
+            environment.directory.update(next, viewerId: session.viewerId, viewerPlan: environment.entitlements.plan)
         }
         .onChange(of: session.viewerId) { _, viewer in
-            environment.directory.update(people, viewerId: viewer)
+            environment.directory.update(people, viewerId: viewer, viewerPlan: environment.entitlements.plan)
+        }
+        .onChange(of: environment.entitlements.plan) { _, plan in
+            environment.directory.update(people, viewerId: session.viewerId, viewerPlan: plan)
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {

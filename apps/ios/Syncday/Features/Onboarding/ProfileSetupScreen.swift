@@ -70,7 +70,8 @@ struct ProfileSetupScreen: View {
         focus = nil
         let input = ProfileInput(firstName: firstName, lastName: lastName)
         Task {
-            await form.run(validateProfile(input)) {
+            let namesRequired = session.account?.signsInWithApple != true
+            await form.run(validateProfile(input, namesRequired: namesRequired)) {
                 let payload = toProfilePayload(input)
                 session.adopt(try await environment.accountEndpoints.updateProfile(ProfilePatch(
                     firstName: .set(payload.firstName), lastName: .set(payload.lastName), onboarded: true
