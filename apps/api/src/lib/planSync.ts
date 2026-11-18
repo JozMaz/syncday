@@ -28,8 +28,14 @@ export async function syncPlanFromRevenueCat(
   return entitlement;
 }
 
+/**
+ * A renewal's webhook lands around the old expiry, and in the sandbox a month
+ * lasts five minutes, so a renewing plan gets this long before it lapses.
+ */
+export const RENEWAL_GRACE_MS = 15 * 60_000;
+
 /** A paid plan counts only until it lapses, whatever the row still says. */
-export function effectivePlan(user: { plan: Plan; planExpiresAt: Date | null }): Plan {
+export function effectivePlan(user: { plan: Plan; planExpiresAt: Date | null }, now = Date.now()): Plan {
   if (!isPro(user.plan)) return 'free';
-  return user.planExpiresAt && user.planExpiresAt.getTime() <= Date.now() ? 'free' : user.plan;
+  return user.planExpiresAt && user.planExpiresAt.getTime() + RENEWAL_GRACE_MS <= now ? 'free' : user.plan;
 }

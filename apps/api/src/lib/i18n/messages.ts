@@ -49,6 +49,10 @@ const MESSAGES: Record<string, Translations> = {
     pl: 'Zbyt wiele prób. Odczekaj chwilę i spróbuj ponownie.',
   },
   'That request is too large': { cs: 'Požadavek je příliš velký.', pl: 'Żądanie jest za duże.' },
+  'The App Store could not be reached. Try again in a moment.': {
+    cs: 'Nepodařilo se spojit s App Storem. Zkuste to za chvíli.',
+    pl: 'Nie udało się połączyć z App Store. Spróbuj za chwilę.',
+  },
   'Internal error': { cs: 'Na serveru došlo k chybě. Zkuste to za chvíli.', pl: 'Wystąpił błąd serwera. Spróbuj za chwilę.' },
   'Not found': { cs: 'Nenalezeno.', pl: 'Nie znaleziono.' },
   'Not allowed': { cs: 'Na tohle nemáte oprávnění.', pl: 'Nie masz do tego uprawnień.' },

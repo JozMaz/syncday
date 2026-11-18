@@ -3,6 +3,8 @@ import { eq } from 'drizzle-orm';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createDb } from '../db/client';
 import { users } from '../db/schema';
+import { signAccessToken } from '../auth/tokens';
+import { effectivePlan, RENEWAL_GRACE_MS } from '../lib/planSync';
 import { secretsMatch } from '../lib/revenuecat';
 import app from '../index';
 
@@ -115,6 +117,53 @@ describe('RevenueCat webhook', () => {
     await post({ type: 'TRANSFER', transferred_from: [from], transferred_to: [to] });
     expect(await planOf(from)).toBe('free');
     expect(await planOf(to)).toBe('pro');
+  });
+});
+
+describe('plan sync after a purchase', () => {
+  const sync = async (id: string, extra: Record<string, string> = {}) =>
+    app.request(
+      '/v1/me/plan/sync',
+      { method: 'POST', headers: { Authorization: `Bearer ${await signAccessToken(env.JWT_SECRET, { sub: id })}` } },
+      { ...env, ...extra },
+    );
+
+  it('needs a signed-in account', async () => {
+    const response = await app.request('/v1/me/plan/sync', { method: 'POST' }, env);
+    expect(response.status).toBe(401);
+  });
+
+  it('stores the plan RevenueCat reports and returns the account', async () => {
+    const id = await makeUser();
+    stubRevenueCat({ [id]: future });
+    const response = await sync(id);
+    expect(response.status).toBe(200);
+    expect(((await response.json()) as { plan: string }).plan).toBe('pro');
+    expect(await planOf(id)).toBe('pro');
+  });
+
+  it('says so when RevenueCat cannot be reached, and keeps the plan', async () => {
+    const id = await makeUser('pro');
+    vi.stubGlobal('fetch', vi.fn(async () => new Response('', { status: 500 })));
+    expect((await sync(id)).status).toBe(502);
+    expect(await planOf(id)).toBe('pro');
+  });
+});
+
+describe('effectivePlan', () => {
+  const now = Date.now();
+  const at = (offset: number) => new Date(now + offset);
+
+  it('keeps a renewing plan through the grace after its expiry', () => {
+    expect(effectivePlan({ plan: 'pro', planExpiresAt: at(-RENEWAL_GRACE_MS + 60_000) }, now)).toBe('pro');
+  });
+
+  it('lapses once the grace is over', () => {
+    expect(effectivePlan({ plan: 'team', planExpiresAt: at(-RENEWAL_GRACE_MS) }, now)).toBe('free');
+  });
+
+  it('never lapses a plan without an expiry', () => {
+    expect(effectivePlan({ plan: 'pro', planExpiresAt: null }, now)).toBe('pro');
   });
 });
 

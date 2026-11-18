@@ -56,6 +56,7 @@ export interface Env {
   LOGIN_LIMITER?: RateLimit;
   UPLOAD_LIMITER?: RateLimit;
   INVITE_LIMITER?: RateLimit;
+  PLAN_LIMITER?: RateLimit;
 }
 
 export interface AuthedUser {
