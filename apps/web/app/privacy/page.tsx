@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function Privacy() {
   return (
-    <LegalPage title="Privacy Policy" effective="12 October 2026">
+    <LegalPage title="Privacy Policy" effective="18 November 2026">
       <p>
         <Operator prefix="Syncday is run by" /> (&ldquo;we&rdquo;), who is the controller of your personal data. You can reach us at{' '}
         <SupportEmail />.
@@ -38,10 +38,12 @@ export default function Privacy() {
           sign-ins apart.
         </li>
         <li>
-          <strong>Steps from Apple Health</strong> — only if you turn it on for a step goal: your daily step count, read
-          from Apple Health and kept as that goal&apos;s progress. Syncday never writes to Apple Health, reads nothing else
-          from it, and never uses Health data for advertising. If the goal is shared with a group, its members see your
-          daily total. Turn it off in the goal&apos;s settings or in the Health app at any time.
+          <strong>Steps from Apple Health</strong> — only if you turn on &ldquo;Count steps from Apple Health&rdquo; (Settings
+          → Apple Health, or a step goal&apos;s settings): your daily step count for today and yesterday, read from Apple
+          Health and kept as the progress of your goals counted in steps. Syncday never writes to Apple Health and reads
+          nothing else from it. Health data is never used for advertising or marketing, never sold, and never shared with
+          third parties. If a step goal is shared with a group, its members see your daily total. It is deleted with your
+          account. Turn it off in the app at any time, or remove Syncday&apos;s access in the Apple Health app.
         </li>
         <li>
           <strong>Subscription</strong> — whether you have Syncday Pro. Payment is handled by Apple; we never see your card details.
