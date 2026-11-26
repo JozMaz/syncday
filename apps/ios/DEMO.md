@@ -31,7 +31,7 @@ All are environment variables (or `-KEY value` launch arguments, except `SYNCDAY
 | `SYNCDAY_DEMO_PERIOD` | `day`, `week` or `month`: the period Insights opens on |
 | `SYNCDAY_DEMO_FOCUS` | with `SYNCDAY_DEMO_SHEET=focus…`: `running`, `paused`, `break` or `noBreaks` starts a session first, `pickNoBreaks` opens the start screen on "No breaks"; without it any stored session is cleared |
 | `SYNCDAY_DEMO_CALENDAR` | `on` stands in sample iPhone calendars (Work, Personal, Birthdays) with today's events; `offer` shows the one-time calendar offer in Today; without it the offer counts as answered |
-| `SYNCDAY_DEMO_PLANS` | the paywall always shows 999 Kč a year and 119 Kč a month in demo mode; `trial` gives the yearly plan a 7-day free trial |
+| `SYNCDAY_DEMO_PLANS` | the paywall always shows Pro at 799 Kč a year and 99 Kč a month, Team at 1 990 Kč and 249 Kč, in demo mode; `trial` gives the yearly plan a 7-day free trial |
 
 Sheets: `newEvent`, `event:first` (next event today), `event:<title or activity>`
 (e.g. `event:Long run`), `editEvent:first`, `editEvent:<title>`, `activity:new`,

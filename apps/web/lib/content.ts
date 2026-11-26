@@ -120,12 +120,12 @@ export const plans = {
   ],
   prices: {
     pro: {
-      year: { amount: '999 Kč', per: 'a year', note: "That's 83 Kč a month." },
-      month: { amount: '129 Kč', per: 'a month', note: 'Billed monthly. Cancel any time.' },
+      year: { amount: '799 Kč', per: 'a year', note: "That's 67 Kč a month." },
+      month: { amount: '99 Kč', per: 'a month', note: 'Billed monthly. Cancel any time.' },
     },
     team: {
-      year: { amount: '2 490 Kč', per: 'a year', note: "That's 208 Kč a month." },
-      month: { amount: '299 Kč', per: 'a month', note: 'Billed monthly. Cancel any time.' },
+      year: { amount: '1 990 Kč', per: 'a year', note: "That's 166 Kč a month." },
+      month: { amount: '249 Kč', per: 'a month', note: 'Billed monthly. Cancel any time.' },
     },
   },
 };

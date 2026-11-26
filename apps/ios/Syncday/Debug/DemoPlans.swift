@@ -9,10 +9,10 @@ enum DemoPlans {
     static var offers: [PlanOffer]? {
         guard DemoMode.isOn else { return nil }
         return [
-            offer("yearly", .annual, price: 999, trial: hasTrial ? BillingPeriod(value: 1, unit: .week) : nil),
-            offer("monthly", .monthly, price: 129, trial: nil),
-            offer("team.yearly", .annual, price: 2490, trial: nil),
-            offer("team.monthly", .monthly, price: 299, trial: nil),
+            offer("yearly", .annual, price: 799, trial: hasTrial ? BillingPeriod(value: 1, unit: .week) : nil),
+            offer("monthly", .monthly, price: 99, trial: nil),
+            offer("team.yearly", .annual, price: 1990, trial: nil),
+            offer("team.monthly", .monthly, price: 249, trial: nil),
         ]
     }
 
