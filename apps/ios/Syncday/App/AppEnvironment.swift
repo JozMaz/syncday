@@ -19,6 +19,7 @@ final class AppEnvironment {
     let groupEndpoints: GroupEndpoints
     let entitlements: Entitlements
     let pushTokens: PushTokenEndpoints
+    let feedback: FeedbackEndpoints
     let notifications: NotificationScheduler
     let healthSteps: HealthSteps
     let calendar: CalendarFeed
@@ -50,6 +51,7 @@ final class AppEnvironment {
         let entitlements = Entitlements(session: session, storage: storage, sync: sync)
         self.entitlements = entitlements
         self.pushTokens = pushTokens
+        self.feedback = FeedbackEndpoints(api: api)
         let notifications = NotificationScheduler(
             database: database, session: session, entitlements: entitlements, storage: storage,
             pushTokens: pushTokens, reminders: ReminderEndpoints(api: api)

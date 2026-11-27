@@ -11,6 +11,8 @@ public enum TextLimit {
     /// A group announcement.
     public static let noteText = 2000
     public static let checklistText = 500
+    /// A message sent from Settings to help improve the app.
+    public static let feedback = 4000
 }
 
 extension String {

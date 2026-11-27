@@ -20,6 +20,7 @@ struct SettingsScreen: View {
                 AppearanceSection(settings: saved).id("middle")
                 DigestSection(settings: saved)
                 QuietHoursSection(settings: saved)
+                FeedbackSection()
                 AboutRow().id("end")
                 #if DEBUG
                 DeveloperSection()

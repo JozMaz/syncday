@@ -24,7 +24,7 @@ extension View {
     }
 
     /// Demo mode pushes the profile page when `SYNCDAY_DEMO_PUSH` is `profile`,
-    /// or the change of email when it is `changeEmail`.
+    /// the change of email when it is `changeEmail`, or the feedback form for `feedback`.
     func demoProfilePush() -> some View {
         #if DEBUG
         modifier(DemoProfilePush())
@@ -84,9 +84,13 @@ private struct DemoProfilePush: ViewModifier {
     func body(content: Content) -> some View {
         content
             .navigationDestination(isPresented: $isShown) {
-                if DemoMode.push == "changeEmail" { ChangeEmailScreen() } else { ProfileScreen() }
+                switch DemoMode.push {
+                case "changeEmail": ChangeEmailScreen()
+                case "feedback": FeedbackScreen()
+                default: ProfileScreen()
+                }
             }
-            .task { isShown = DemoMode.isOn && ["profile", "changeEmail"].contains(DemoMode.push) }
+            .task { isShown = DemoMode.isOn && ["profile", "changeEmail", "feedback"].contains(DemoMode.push) }
     }
 }
 #endif
