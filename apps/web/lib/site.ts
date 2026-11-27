@@ -9,6 +9,10 @@ export const site = {
   supportEmail: 'support@getsyncday.com',
   /** Apple sends each visitor on to their own country's store. */
   appStore: { id: '6819170599', url: 'https://apps.apple.com/app/syncday/id6819170599' },
+  socials: [
+    { name: 'Instagram', url: 'https://www.instagram.com/syncday.app/' },
+    { name: 'TikTok', url: 'https://www.tiktok.com/@syncday.app' },
+  ],
   operator: {
     name: 'Jozue Mazur',
     registry: 'a sole trader registered in the Czech Trade Licensing Register',

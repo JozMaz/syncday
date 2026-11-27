@@ -1,5 +1,6 @@
 import { Brand } from './Brand';
 import { Container } from './Container';
+import { Socials } from './Socials';
 import { SupportEmail } from './SupportEmail';
 import { audiences } from '@/lib/audiences';
 import { site } from '@/lib/site';
@@ -19,6 +20,7 @@ export function Footer() {
         <div>
           <Brand />
           <p className="mt-2.5 max-w-[34ch]">A day planner for iPhone, for you and the people in your day.</p>
+          <Socials className="mt-5" />
         </div>
         <nav aria-label="Footer" className="flex flex-wrap content-start gap-x-6 gap-y-2.5 md:justify-end">
           {links.map((link) => (

@@ -20,6 +20,7 @@ export function StructuredData() {
       downloadUrl: site.appStore.url,
       installUrl: site.appStore.url,
       applicationCategory: 'ProductivityApplication',
+      sameAs: site.socials.map((social) => social.url),
       inLanguage: 'en',
       author: publisher,
       publisher,
