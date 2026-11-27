@@ -1,0 +1,11 @@
+{
+  "drop": "tap",
+  "loops": [
+    { "file": "Feeling The Flow Synth Chords 01", "level": 0.6, "from": "tap", "to": "finish" },
+    { "file": "Feeling The Flow Electric Bass", "level": 0.85, "from": "tap", "to": "finish" },
+    { "file": "Feeling The Flow Percussion", "level": 0.55, "from": "tap", "to": "finish" },
+    { "file": "Feeling The Flow Guitar Chords", "level": 0.5, "from": "tap", "to": "finish" },
+    { "file": "Shuffling Snare Break", "level": 0.85, "from": "answers", "to": "finish" },
+    { "file": "Feeling The Flow Guitar Lead", "level": 0.5, "from": "end", "to": "finish" }
+  ]
+}

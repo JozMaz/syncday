@@ -1,0 +1,5 @@
+out/frames/
+out/preview/
+out/*.mp4
+out/screens/
+out/screens.json

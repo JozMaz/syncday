@@ -1,0 +1,47 @@
+[
+  { "id": "hook1", "type": "hook", "say": "You get twenty-four hours.", "big": "24 hours.", "bg": "linear-gradient(170deg, #0b1020, #141d3d)", "min": 1.5 },
+  { "id": "hook2", "type": "hook", "say": "Same as everyone else.", "mid": "Same as everyone else.", "bg": "linear-gradient(170deg, #141d3d, #1b2a5c)", "min": 1.3 },
+  { "id": "hook3", "type": "hook", "say": "The difference is the plan.", "mid": "The difference is", "mark": "the plan.", "bg": "linear-gradient(165deg, #0a5fd6, #1f7bff 55%, #5aa2ff)", "min": 1.7 },
+  {
+    "id": "today", "type": "feature", "say": "Your whole day, in blocks. Always know what's next.",
+    "kicker": "Your day", "headline": "Everything in one place", "shot": "en-1-today",
+    "callout": "Now · Pick up the kids", "dot": "#0fa292", "callX": 470, "callY": 1290,
+    "bg": "linear-gradient(165deg, #0a5fd6, #1f7bff 50%, #5aa2ff)"
+  },
+  {
+    "id": "family", "type": "feature", "say": "Share one plan with your whole family.",
+    "kicker": "Family", "headline": "One plan for everyone", "shot": "en-2-family",
+    "callout": "Morgan family · 3 people", "dot": "#8b5cf6", "callX": 60, "callY": 1060,
+    "bg": "linear-gradient(165deg, #e0452a, #f2643c 50%, #ff9a63)"
+  },
+  {
+    "id": "free", "type": "feature", "say": "See when everyone's free, at a glance.",
+    "kicker": "Free time", "headline": "When is everyone free?", "shot": "en-3-free",
+    "callout": "Everyone free · 11:00", "dot": "#2f6bff", "callX": 420, "callY": 1380,
+    "bg": "linear-gradient(165deg, #4a35e0, #6a55f5 50%, #9a86ff)"
+  },
+  {
+    "id": "coming", "type": "feature", "say": "Know who's coming.",
+    "kicker": "Invites", "headline": "Know who's coming", "shot": "en-4-coming",
+    "callout": "Going · Maybe · Not going", "dot": "#16a34a", "callX": 60, "callY": 1330,
+    "bg": "linear-gradient(165deg, #d62f67, #ec4f84 50%, #ff8fb0)"
+  },
+  {
+    "id": "clash", "type": "feature", "say": "Spot clashes before they happen.",
+    "kicker": "Clashes", "headline": "Spot clashes early", "shot": "en-5-clash",
+    "callout": "30 min overlap with work", "dot": "#ef4444", "callX": 380, "callY": 1330,
+    "bg": "linear-gradient(165deg, #087f74, #0fa292 50%, #3fcbb6)"
+  },
+  {
+    "id": "goals", "type": "feature", "say": "And build habits together.",
+    "kicker": "Habits", "headline": "Goals you share", "shot": "en-6-goals",
+    "callout": "Read together · 20 min", "dot": "#f59e0b", "callX": 60, "callY": 1200,
+    "bg": "linear-gradient(165deg, #d9560b, #ef7417 50%, #ffa64d)"
+  },
+  {
+    "id": "fan", "type": "fan", "say": "For families, teams and clubs.",
+    "kicker": "Built for", "headline": "Families. Teams. Clubs.", "shots": ["en-2-family", "en-1-today", "en-7-club"],
+    "bg": "linear-gradient(165deg, #0f7a43, #18995a 50%, #45c07f)"
+  },
+  { "id": "end", "type": "end", "say": "Syncday. Your day, in sync. Free on the App Store.", "min": 3.4, "hold": 1.2 }
+]

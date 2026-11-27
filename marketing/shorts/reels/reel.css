@@ -1,0 +1,40 @@
+/* What only the reels draw: the Lock Screen, chats, a day of the calendar and callouts. */
+.lock { position: absolute; inset: 0; }
+.lock .date { position: absolute; top: 560px; left: 0; right: 0; text-align: center; font-size: 46px; font-weight: 600; color: rgb(255 255 255 / 0.82); }
+.lock .time { position: absolute; top: 610px; left: 0; right: 0; text-align: center; font-size: 280px; font-weight: 700; line-height: 1; letter-spacing: -0.035em; color: rgb(255 255 255 / 0.93); }
+.vignette { position: absolute; inset: 0; background: radial-gradient(85% 65% at 50% 55%, rgb(255 45 45 / 0) 35%, rgb(255 45 45 / 0.5)); }
+
+.bubble { position: absolute; top: 0; max-width: 800px; padding: 26px 40px; border-radius: 52px; font-size: 48px; line-height: 1.18; font-weight: 500; color: #fff; white-space: nowrap; }
+.bubble.me { right: 60px; background: #0a84ff; border-bottom-right-radius: 16px; transform-origin: 100% 100%; }
+.bubble.them { left: 156px; background: #2c2c2e; border-bottom-left-radius: 16px; transform-origin: 0 100%; }
+.bubble .from { position: absolute; left: 40px; top: -46px; font-size: 30px; font-weight: 600; color: #98989f; }
+.bubble .face { position: absolute; left: -100px; bottom: 0; width: 80px; height: 80px; border-radius: 50%; display: grid; place-items: center; font-size: 32px; font-weight: 700; color: #fff; }
+
+.chat-shade { position: absolute; left: 0; right: 0; top: 0; height: 820px; z-index: 5; background: linear-gradient(#000 84%, rgb(0 0 0 / 0)); }
+.chat-head { position: absolute; left: 0; right: 0; top: 470px; z-index: 6; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.chat-head .faces { position: relative; display: flex; }
+.chat-head .faces span { width: 96px; height: 96px; margin-left: -26px; border-radius: 50%; border: 5px solid #000; display: grid; place-items: center; font-size: 36px; font-weight: 700; color: #fff; }
+.chat-head .faces span:first-child { margin-left: 0; }
+.chat-head .name { font-size: 38px; font-weight: 600; color: #fff; }
+.chat-head .back { position: absolute; left: 44px; top: 18px; display: flex; align-items: center; gap: 10px; color: #0a84ff; font-size: 64px; font-weight: 400; }
+.chat-head .count { min-width: 92px; padding: 6px 24px; border-radius: 999px; background: #ff3b30; color: #fff; font-size: 52px; font-weight: 800; text-align: center; font-variant-numeric: tabular-nums; }
+
+.cal-flip { position: absolute; left: 70px; right: 70px; top: 560px; height: 1180px; transform-style: preserve-3d; }
+.cal { position: absolute; inset: 0; border-radius: 56px; background: #1c1c1e; overflow: hidden; backface-visibility: hidden; box-shadow: 0 40px 100px -30px rgb(0 0 0 / 0.7); }
+.cal.back { transform: rotateY(180deg); }
+.cal .head { position: absolute; left: 48px; top: 40px; font-size: 42px; font-weight: 700; color: #fff; }
+.cal .head small { display: block; margin-top: 6px; font-size: 32px; font-weight: 600; color: #8e8e93; }
+.cal .hour { position: absolute; left: 44px; right: 44px; height: 0; border-top: 2px solid #3a3a3c; }
+.cal .hour span { position: absolute; top: -22px; left: 0; padding-right: 16px; background: #1c1c1e; font-size: 32px; font-weight: 600; color: #8e8e93; }
+.cal .ev { position: absolute; left: 190px; right: 44px; border-radius: 30px; padding: 22px 32px; font-size: 46px; font-weight: 700; color: #fff; }
+.cal .ev .sub { margin-top: 6px; font-size: 32px; font-weight: 500; color: rgb(255 255 255 / 0.78); }
+.cal .ev.play { background: #5a2140; border: 3px solid #ff5fa0; box-shadow: inset 12px 0 0 #ff5fa0; }
+.cal .ev.call { background: #0b5fc4; border: 3px solid #5aa9ff; box-shadow: inset 12px 0 0 #a9d3ff, 0 30px 60px -20px rgb(0 0 0 / 0.7); }
+.cal .ev.free { background: rgb(52 199 89 / 0.12); border: 4px dashed rgb(52 199 89 / 0.75); color: #5fdc85; display: grid; place-items: center; font-size: 56px; }
+.cal .clash { position: absolute; left: 172px; right: 26px; border: 10px solid #ff453a; border-radius: 44px; }
+
+.callout { position: absolute; left: 0; top: 0; z-index: 20; display: flex; align-items: center; gap: 14px; padding: 18px 32px; border-radius: 999px; background: #ffd84d; color: #1c1c1e; font-size: 44px; font-weight: 800; white-space: nowrap; box-shadow: 0 20px 50px -10px rgb(0 0 0 / 0.45); }
+.callout img { height: 42px; }
+.headroom { z-index: 10; -webkit-mask-image: linear-gradient(#000 var(--from), transparent var(--to)); mask-image: linear-gradient(#000 var(--from), transparent var(--to)); }
+.bubble .dots i { display: inline-block; width: 20px; height: 20px; margin: 0 5px; border-radius: 50%; background: #9a9aa1; vertical-align: middle; }
+.cal .heart { display: inline-block; }

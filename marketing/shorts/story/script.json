@@ -1,0 +1,14 @@
+[
+  { "id": "chaos", "say": "[curious] Do you ever feel like your day just... happens to you?" },
+  { "id": "mess", "say": "[a bit frustrated] Practice moved. Dinner's at six. And somebody forgot the milk." },
+  { "id": "turn", "say": "[hopeful] What if your whole day just... made sense?" },
+  { "id": "meet", "say": "[excited] Meet Syncday." },
+  { "id": "today", "say": "Your day, in simple blocks. See what's on now, and what's next." },
+  { "id": "scroll", "say": "Plans, habits and focus, all in one place." },
+  { "id": "family", "say": "[warm] Share it with the people who matter. Your family, your team, your club." },
+  { "id": "free", "say": "[energetic] See when everyone's free." },
+  { "id": "coming", "say": "Know who's coming." },
+  { "id": "clash", "say": "And catch clashes before they happen." },
+  { "id": "theme", "say": "Make it yours, with your own colours and themes." },
+  { "id": "end", "say": "[warm] Syncday. Your day, in sync. Get it free on the App Store." }
+]

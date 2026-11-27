@@ -1,0 +1,7 @@
+[
+  { "id": "hook", "say": "[exasperated] Ninety-three messages... and still nobody knows who's coming on Sunday.", "show": { "Ninety-three": "93" }, "caption": "93 messages... | and still nobody knows | who's coming on Sunday." },
+  { "id": "tap", "say": "[relieved] In Syncday, it's one tap.", "caption": "In Syncday, | it's one tap." },
+  { "id": "answers", "say": "Going, maybe, or not going.", "caption": "Going, maybe, | or not going." },
+  { "id": "everyone", "say": "[warm] And everyone sees who's coming.", "caption": "And everyone sees | who's coming." },
+  { "id": "end", "say": "Syncday. Free on the App Store.", "caption": "Syncday. | Free on the App Store." }
+]

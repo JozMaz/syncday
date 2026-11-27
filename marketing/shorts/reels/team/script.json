@@ -1,0 +1,7 @@
+[
+  { "id": "hook", "say": "[sarcastic] A client call at six. Right on top of your kid's school play.", "caption": "A client call | at six. | Right on top of | your kid's school play." },
+  { "id": "why", "say": "[sighs] Because nobody at work could see your evening.", "caption": "Because nobody | at work could see | your evening." },
+  { "id": "busy", "say": "[confident] With Syncday, your team sees when you're busy... not why.", "caption": "With Syncday, | your team sees | when you're busy... | not why." },
+  { "id": "find", "say": "And finds a time that works for everyone.", "caption": "And finds a time | that works for everyone." },
+  { "id": "end", "say": "[warm] Syncday. Free on the App Store.", "caption": "Syncday. | Free on the App Store." }
+]

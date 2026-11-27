@@ -1,0 +1,7 @@
+[
+  { "id": "hook", "say": "[worried] It's three forty-seven... and nobody picked up Tom.", "show": { "three forty-seven...": "3:47..." }, "caption": "It's 3:47... | and nobody | picked up Tom." },
+  { "id": "blame", "say": "[frustrated] You thought she had him. She thought you did.", "caption": "You thought | she had him. | She thought | you did." },
+  { "id": "turn", "say": "[warm] In Syncday, every pickup has a name on it.", "caption": "In Syncday, | every pickup | has a name on it." },
+  { "id": "same", "say": "And the whole family sees the same day.", "caption": "And the whole family | sees the same day." },
+  { "id": "end", "say": "[warm] Syncday. Free on the App Store.", "caption": "Syncday. | Free on the App Store." }
+]

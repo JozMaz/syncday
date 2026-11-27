@@ -1,0 +1,67 @@
+/* The look every short shares: frame, captions, phone, notes, blocks and the end card. */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #070a14; }
+body { font-family: -apple-system, 'SF Pro Display', 'Helvetica Neue', sans-serif; -webkit-font-smoothing: antialiased; color: #fff; }
+#stage { position: absolute; inset: 0; }
+.layer { position: absolute; inset: 0; overflow: hidden; isolation: isolate; }
+.bg { position: absolute; inset: -12%; }
+.glow { position: absolute; border-radius: 50%; filter: blur(70px); }
+
+/* Captions: the spoken words a few at a time, the current one lit. */
+.captions { position: absolute; left: 70px; right: 70px; top: 230px; z-index: 50; }
+.captions .chunk { font-size: 104px; font-weight: 900; line-height: 1.02; letter-spacing: -0.04em; text-wrap: balance; text-shadow: 0 6px 30px rgb(0 0 0 / 0.35); }
+.captions .w { display: inline-block; }
+.captions .w.lit { color: #ffd84d; }
+.captions .chunk + .chunk { position: absolute; left: 0; right: 0; top: 0; }
+.captions .chunk.dark { color: #0f1016; text-shadow: none; }
+.captions .chunk.dark .w.lit { color: #0a72f0; }
+
+/* Notifications, as the Lock Screen stacks them. */
+.note { position: absolute; left: 60px; top: 0; width: 960px; display: flex; gap: 24px; align-items: center; padding: 24px 30px 24px 26px; border-radius: 44px;
+  background: rgb(246 246 248 / 0.95); color: #111; box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.55); }
+.note .ic { width: 88px; height: 88px; flex: none; display: grid; place-items: center; }
+.note .mono { border-radius: 50%; background: linear-gradient(#a9afbc, #858b98); color: #fff; font-size: 36px; font-weight: 600; }
+.note .app { border-radius: 20px; }
+.note .app img { max-width: 56px; max-height: 52px; }
+.note .tx { flex: 1; min-width: 0; }
+.note .hd { display: flex; justify-content: space-between; align-items: baseline; }
+.note .who { font-size: 36px; font-weight: 600; }
+.note .when { font-size: 28px; color: #8e8e93; }
+.note .msg { font-size: 36px; color: #1c1c1e; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* The day's blocks, drawn as Syncday draws them. */
+.block { position: absolute; left: 0; top: 0; width: 820px; height: 132px; display: flex; align-items: center; gap: 20px; padding: 0 30px 0 36px; border-radius: 36px;
+  background: var(--fill); border: 3px solid var(--edge); box-shadow: inset 8px 0 0 var(--accent), 0 22px 50px -22px rgb(0 0 0 / 0.5); }
+.block .sym { width: 70px; display: grid; place-items: center; }
+.block .sym img { max-width: 70px; max-height: 56px; }
+.block .tx { flex: 1; }
+.block .title { font-size: 42px; font-weight: 700; color: #1c1c1e; letter-spacing: -0.01em; }
+.block .sub { font-size: 30px; font-weight: 500; color: #6e6e73; margin-top: 2px; }
+.block .done { width: 62px; height: 62px; border-radius: 50%; border: 6px solid var(--accent); }
+.clock { position: absolute; left: 0; top: 0; width: 120px; line-height: 132px; text-align: right; font-size: 34px; font-weight: 600; color: rgb(255 255 255 / 0.85); }
+
+.icon { position: absolute; left: 390px; top: 810px; width: 300px; height: 300px; }
+
+/* The phone: an iPhone Pro Max frame around screenshots in their 1170 x 2532 pixel space. */
+.phone { --w: 700px; position: absolute; margin: 0; width: var(--w); padding: calc(var(--w) * 0.028); border-radius: calc(var(--w) * 0.158); background: #0b0c0f; isolation: isolate;
+  box-shadow: inset 0 0 0 calc(var(--w) * 0.006) #5b5e66, inset 0 0 0 calc(var(--w) * 0.011) #1c1d21, 0 60px 140px -30px rgb(0 0 0 / 0.6); }
+.phone::after { content: ''; position: absolute; top: calc(var(--w) * 0.0516); left: 50%; z-index: 5; width: calc(var(--w) * 0.27); height: calc(var(--w) * 0.08); border-radius: 999px; background: #000; transform: translateX(-50%); }
+.screen { position: relative; aspect-ratio: 1170 / 2532; border-radius: calc(var(--w) * 0.132); overflow: hidden; background: #f2f2f7; isolation: isolate; }
+.px { position: absolute; left: 0; top: 0; width: 1170px; height: 2532px; transform-origin: 0 0; transform: scale(var(--k)); }
+.px .shot, .sheet, .sheet-backing { position: absolute; left: 0; top: 0; width: 1170px; height: 2532px; display: block; }
+.sheet-backing { background: rgb(194 194 197); }
+.status { position: absolute; top: 0; left: 0; right: 0; z-index: 4; aspect-ratio: 1320 / 141; background: url(statusbar.png) 0 0 / 100% 100% no-repeat; }
+.ring { position: absolute; border: 10px solid var(--c); box-shadow: 0 0 50px color-mix(in srgb, var(--c) 75%, transparent); }
+.touch { position: absolute; width: 130px; height: 130px; margin: -65px 0 0 -65px; border-radius: 50%; background: rgb(60 60 67 / 0.28); border: 5px solid rgb(255 255 255 / 0.95); box-shadow: 0 0 0 2px rgb(0 0 0 / 0.12), 0 6px 20px rgb(0 0 0 / 0.2); }
+
+.person { position: absolute; left: 0; top: 0; width: 150px; height: 150px; border-radius: 50%; border: 8px solid #fff; display: grid; place-items: center; z-index: 30;
+  font-size: 52px; font-weight: 800; color: #fff; box-shadow: 0 20px 50px -10px rgb(0 0 0 / 0.4); }
+.person span { position: absolute; top: 158px; left: 50%; transform: translateX(-50%); font-size: 36px; font-weight: 700; white-space: nowrap; text-shadow: 0 2px 12px rgb(0 0 0 / 0.35); }
+
+.end { background: #f5f7fb; color: #0f1016; }
+.end .stack { position: absolute; left: 0; right: 0; top: 640px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.end img.app { width: 250px; height: 250px; filter: drop-shadow(0 30px 50px rgb(10 114 240 / 0.45)); }
+.end .name { margin-top: 40px; font-size: 170px; font-weight: 900; letter-spacing: -0.055em; }
+.end .tag { margin-top: 14px; font-size: 58px; font-weight: 600; color: #4b4d57; letter-spacing: -0.02em; }
+.end img.badge { margin-top: 64px; height: 150px; }
+.end .url { margin-top: 34px; font-size: 40px; font-weight: 600; color: #8a8c96; }
