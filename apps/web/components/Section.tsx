@@ -26,7 +26,7 @@ export function Section({
   children: ReactNode;
 }) {
   return (
-    <section id={id} aria-label={label} className={cn('relative overflow-clip py-20 sm:py-28 lg:py-36', tones[tone], className)}>
+    <section id={id} aria-label={label} className={cn('relative overflow-clip py-14 sm:py-28 lg:py-36', tones[tone], className)}>
       <Container>{children}</Container>
     </section>
   );

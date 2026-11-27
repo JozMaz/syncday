@@ -7,7 +7,7 @@ import { AudienceCard } from './AudienceCard';
 export function AudienceLinks({ current }: { current: Audience }) {
   const others = audiences.filter((audience) => audience.slug !== current.slug);
   return (
-    <Section label="Also for" tone="gray" className="py-16 sm:py-20 lg:py-24">
+    <Section label="Also for" tone="gray" className="py-12 sm:py-20 lg:py-24">
       <SectionHeading eyebrow="Also for" title="Same app, different days." accent={current.theme.accent} />
       <div className="grid gap-5 md:grid-cols-2">
         {others.map((audience, index) => (

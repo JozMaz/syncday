@@ -20,12 +20,9 @@ export function SlidingRow({ children }: { children: ReactNode }) {
   useStripSwiper(strip);
 
   return (
-    <div
-      ref={strip}
-      className="-mx-5 touch-pan-y overflow-hidden px-5 sm:-mx-8 sm:px-8 lg:mx-0 lg:touch-auto lg:overflow-visible lg:px-0"
-    >
+    <div ref={strip} className="-mx-5 sm:-mx-8 lg:mx-0">
       <motion.ul
-        className="swiper-wrapper flex pt-2 pb-6 transition-transform ease-out lg:grid lg:grid-cols-5 lg:gap-5 lg:pt-5 lg:pb-2"
+        className="swiper-wrapper flex overflow-x-auto px-5 py-2 [scrollbar-width:none] sm:px-8 lg:grid lg:grid-cols-5 lg:gap-5 lg:overflow-visible lg:px-0 lg:pt-5"
         initial="hidden"
         whileInView="shown"
         viewport={{ once: true, amount: 0.2 }}
