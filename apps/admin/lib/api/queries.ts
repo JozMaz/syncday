@@ -1,10 +1,16 @@
 'use client';
 
-import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { keepPreviousData, useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from './client';
-import type { Promos, PromoDuration, Stats, UserDetail, UserPage } from './types';
+import type { Promos, PromoDuration, StatRange, Stats, UserDetail, UserPage } from './types';
 
-export const useStats = () => useQuery({ queryKey: ['stats'], queryFn: () => api<Stats>('/admin/stats') });
+/** Keeps the last range on screen while the next one loads, so the charts never blank out. */
+export const useStats = (days: StatRange) =>
+  useQuery({
+    queryKey: ['stats', days],
+    queryFn: () => api<Stats>(`/admin/stats?days=${days}`),
+    placeholderData: keepPreviousData,
+  });
 
 export function useUsers(search: string) {
   return useInfiniteQuery({

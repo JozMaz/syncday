@@ -3,6 +3,9 @@ export type PlanSource = 'store' | 'trial' | 'promo';
 export const PROMO_DURATIONS = ['weekly', 'monthly', 'three_month', 'yearly', 'lifetime'] as const;
 export type PromoDuration = (typeof PROMO_DURATIONS)[number];
 
+export const STAT_RANGES = [7, 30, 90, 365] as const;
+export type StatRange = (typeof STAT_RANGES)[number];
+
 export interface RevenueMetric {
   id: string;
   name: string;
@@ -10,19 +13,51 @@ export interface RevenueMetric {
   unit: string;
 }
 
+export interface RevenuePoint {
+  start: string;
+  value: number;
+  incomplete: boolean;
+}
+
+export type RevenueChart = 'revenue' | 'mrr' | 'actives' | 'trials';
+
+export interface DayPoint {
+  day: string;
+  signups: number;
+  total: number;
+  active: number;
+  events: number;
+  focusMinutes: number;
+  groups: number;
+}
+
 export interface Stats {
+  range: { days: StatRange; from: string; to: string; activitySince: string | null };
   users: {
     total: number;
-    newLast30Days: number;
+    onboarded: number;
+    signups: { current: number; previous: number };
     active: { day: number; week: number; month: number };
-    signups: { day: string; count: number }[];
     accountTypes: Record<string, number>;
     signInMethods: Record<string, number>;
     platforms: Record<string, number>;
   };
-  pro: { total: number; bySource: Record<string, number> };
-  usage: { groups: number; habits: number; peopleWithHabits: number; focusMinutesLast30Days: number };
-  revenue: RevenueMetric[] | null;
+  plans: {
+    total: number;
+    byPlan: Record<string, number>;
+    bySource: Record<string, number>;
+    paidByPlan: Record<string, number>;
+  };
+  usage: {
+    groups: number;
+    groupMembers: number;
+    habits: number;
+    peopleWithHabits: number;
+    events: number;
+    peopleWithEvents: number;
+  };
+  series: DayPoint[];
+  revenue: { currency: string; metrics: RevenueMetric[]; charts: Record<RevenueChart, RevenuePoint[] | null> } | null;
 }
 
 export interface AdminUser {

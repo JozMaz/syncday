@@ -1,70 +1,52 @@
 'use client';
 
-import { Breakdown } from '@/components/Breakdown';
+import { useState } from 'react';
+import { Activity } from '@/components/overview/Activity';
+import { Composition } from '@/components/overview/Composition';
+import { Growth } from '@/components/overview/Growth';
+import { Headline } from '@/components/overview/Headline';
+import { Journey } from '@/components/overview/Journey';
+import { Revenue } from '@/components/overview/Revenue';
+import { Usage } from '@/components/overview/Usage';
 import { PageTitle, SectionTitle } from '@/components/PageTitle';
 import { QueryState } from '@/components/QueryState';
-import { SignupChart } from '@/components/SignupChart';
-import { StatTile, TileGrid } from '@/components/StatTile';
-import { SIGN_IN_LABEL, SOURCE_LABEL } from '@/lib/api/format';
+import { RangePicker } from '@/components/RangePicker';
 import { useStats } from '@/lib/api/queries';
-
-const ACCOUNT_LABEL = { personal: 'Osobní', family: 'Rodina', business: 'Tým', group: 'Skupina', unknown: 'Nevybráno' };
-const PLATFORM_LABEL = { ios: 'iOS' };
+import type { StatRange } from '@/lib/api/types';
 
 export default function OverviewPage() {
-  const { data, isLoading, error } = useStats();
+  const [days, setDays] = useState<StatRange>(30);
+  const { data, isLoading, error, isPlaceholderData } = useStats(days);
 
   return (
     <>
       <PageTitle>Přehled</PageTitle>
+      <div className="mb-5">
+        <RangePicker value={days} onChange={setDays} />
+      </div>
       <QueryState loading={isLoading} error={error} />
       {data ? (
-        <>
-          <TileGrid>
-            <StatTile label="Uživatelé celkem" value={data.users.total} hint={`+${data.users.newLast30Days} za 30 dní`} />
-            <StatTile label="Aktivní dnes" value={data.users.active.day} />
-            <StatTile label="Aktivní za týden" value={data.users.active.week} />
-            <StatTile label="Aktivní za měsíc" value={data.users.active.month} />
-            <StatTile
-              label="Pro"
-              value={data.pro.total}
-              hint={data.users.total ? `${Math.round((data.pro.total / data.users.total) * 100)} % uživatelů` : undefined}
-            />
-          </TileGrid>
+        <div className={`transition-opacity ${isPlaceholderData ? 'opacity-60' : ''}`}>
+          <Headline stats={data} />
 
-          {data.revenue ? (
-            <>
-              <SectionTitle>Příjmy (RevenueCat)</SectionTitle>
-              <TileGrid>
-                {data.revenue.map((metric) => (
-                  <StatTile
-                    key={metric.id}
-                    label={metric.name}
-                    value={metric.unit === '$' ? `$${metric.value.toLocaleString('cs-CZ')}` : metric.value}
-                  />
-                ))}
-              </TileGrid>
-            </>
-          ) : null}
+          <SectionTitle>Příjmy (RevenueCat)</SectionTitle>
+          <Revenue stats={data} />
 
           <SectionTitle>Růst</SectionTitle>
-          <SignupChart days={data.users.signups} span={30} />
+          <Growth stats={data} />
 
-          <SectionTitle>Složení</SectionTitle>
-          <TileGrid>
-            <Breakdown title="Pro podle zdroje" values={data.pro.bySource} labels={SOURCE_LABEL} />
-            <Breakdown title="Typ účtu" values={data.users.accountTypes} labels={ACCOUNT_LABEL} />
-            <Breakdown title="Přihlášení" values={data.users.signInMethods} labels={SIGN_IN_LABEL} />
-            <Breakdown title="Platforma" values={data.users.platforms} labels={PLATFORM_LABEL} />
-          </TileGrid>
+          <SectionTitle>Aktivita</SectionTitle>
+          <Activity stats={data} />
+
+          <SectionTitle>Cesta uživatele</SectionTitle>
+          <Journey stats={data} />
 
           <SectionTitle>Používání</SectionTitle>
-          <TileGrid>
-            <StatTile label="Skupiny" value={data.usage.groups} />
-            <StatTile label="Habity" value={data.usage.habits} hint={`${data.usage.peopleWithHabits} lidí`} />
-            <StatTile label="Focus za 30 dní" value={`${Math.round(data.usage.focusMinutesLast30Days / 60)} h`} />
-          </TileGrid>
-        </>
+          <Usage stats={data} />
+
+          <SectionTitle>Složení</SectionTitle>
+          <Composition stats={data} />
+        </div>
       ) : null}
     </>
   );

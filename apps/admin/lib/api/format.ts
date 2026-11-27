@@ -1,4 +1,4 @@
-import type { AdminUser, PromoDuration } from './types';
+import type { AdminUser, PromoDuration, StatRange } from './types';
 
 const DATE = new Intl.DateTimeFormat('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric' });
 const DATE_TIME = new Intl.DateTimeFormat('cs-CZ', { dateStyle: 'short', timeStyle: 'short' });
@@ -33,3 +33,26 @@ export function planLabel(user: Pick<AdminUser, 'plan' | 'planSource'>): string 
   const name = user.plan === 'team' ? 'Team' : 'Pro';
   return user.planSource ? `${name} · ${SOURCE_LABEL[user.planSource]}` : name;
 }
+
+export const RANGE_LABEL: Record<StatRange, string> = { 7: '7 dní', 30: '30 dní', 90: '90 dní', 365: 'Rok' };
+
+export const IN_RANGE: Record<StatRange, string> = { 7: 'za 7 dní', 30: 'za 30 dní', 90: 'za 90 dní', 365: 'za rok' };
+
+export const AGAINST: Record<StatRange, string> = {
+  7: 'oproti předchozím 7 dnům',
+  30: 'oproti předchozím 30 dnům',
+  90: 'oproti předchozím 90 dnům',
+  365: 'oproti předchozímu roku',
+};
+
+export const PLAN_LABEL = { pro: 'Pro', team: 'Team' } as const;
+
+export const ACCOUNT_LABEL = {
+  personal: 'Osobní',
+  family: 'Rodina',
+  business: 'Tým',
+  group: 'Skupina',
+  unknown: 'Nevybráno',
+} as const;
+
+export const PLATFORM_LABEL = { ios: 'iOS' } as const;
