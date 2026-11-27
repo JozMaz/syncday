@@ -225,6 +225,13 @@
       "when": 1795774309873,
       "tag": "0031_feedback",
       "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1795777210098,
+      "tag": "0032_verify_review_account",
+      "breakpoints": true
     }
   ]
 }
