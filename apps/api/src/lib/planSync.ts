@@ -6,14 +6,16 @@ import { isPro, type Plan } from '@syncday/core';
 
 /**
  * Stores what RevenueCat says the account has now. Its groups are touched so
- * members pull them again and learn the owner's new plan.
+ * members pull them again and learn the owner's new plan. Only a tester's
+ * account may be lifted by a sandbox purchase.
  */
 export async function syncPlanFromRevenueCat(
   db: Database,
   secretKey: string,
   userId: string,
 ): Promise<Entitlement> {
-  const entitlement = await fetchEntitlement(secretKey, userId);
+  const [account] = await db.select({ tester: users.excludedFromStats }).from(users).where(eq(users.id, userId));
+  const entitlement = await fetchEntitlement(secretKey, userId, { allowSandbox: account?.tester ?? false });
   const now = new Date();
   await db
     .update(users)

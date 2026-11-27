@@ -84,7 +84,10 @@ export const adminRoutes = new Hono<AppBindings>()
     );
   })
 
-  /** A tester's or reviewer's account stays, but the overview's numbers leave it out. */
+  /**
+   * A tester's or reviewer's account stays, but the overview's numbers leave it
+   * out; and only a tester's sandbox purchases count.
+   */
   .patch('/users/:id/stats', async (c) => {
     const body = statsBody.safeParse(await c.req.json().catch(() => null));
     if (!body.success) throw badRequest('counted must be true or false');
@@ -93,6 +96,8 @@ export const adminRoutes = new Hono<AppBindings>()
     if (!(await userExists(db, id))) throw notFound('No such user');
     await db.update(users).set({ excludedFromStats: !body.data.counted }).where(eq(users.id, id));
     await recordAdminAction(db, { adminId: c.get('user').id, action: 'user.stats', targetUserId: id, details: body.data });
+    // Whether a sandbox purchase counts follows the tester mark, so the plan is read again.
+    if (c.env.REVENUECAT_SECRET_KEY) await syncPlanFromRevenueCat(db, c.env.REVENUECAT_SECRET_KEY, id).catch(() => undefined);
     return c.body(null, 204);
   })
 

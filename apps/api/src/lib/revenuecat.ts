@@ -19,7 +19,7 @@ interface SubscriberResponse {
       string,
       { expires_date: string | null; product_identifier?: string } | undefined
     >;
-    subscriptions?: Record<string, { period_type?: string } | undefined>;
+    subscriptions?: Record<string, { period_type?: string; is_sandbox?: boolean } | undefined>;
   };
 }
 
@@ -35,11 +35,13 @@ function sourceOf(body: SubscriberResponse, productId: string | undefined): Plan
 /**
  * Reads the entitlement back from RevenueCat instead of trusting the event:
  * webhooks can arrive late or out of order, and this answer is always current.
+ * A purchase made in Apple's sandbox, from TestFlight or Xcode, was never paid
+ * for, so it counts only for an account marked as a tester.
  */
 export async function fetchEntitlement(
   secretKey: string,
   appUserId: string,
-  now = new Date(),
+  { allowSandbox = false, now = new Date() }: { allowSandbox?: boolean; now?: Date } = {},
 ): Promise<Entitlement> {
   const response = await fetch(`${SUBSCRIBERS_API}/${encodeURIComponent(appUserId)}`, {
     headers: { Authorization: `Bearer ${secretKey}` },
@@ -50,6 +52,8 @@ export async function fetchEntitlement(
   const active = (name: string) => {
     const entitlement = body.subscriber?.entitlements?.[name];
     if (!entitlement) return null;
+    const product = entitlement.product_identifier;
+    if (!allowSandbox && product && body.subscriber?.subscriptions?.[product]?.is_sandbox) return null;
     const expiresAt = entitlement.expires_date ? new Date(entitlement.expires_date) : null;
     return expiresAt === null || expiresAt.getTime() > now.getTime() ? { entitlement, expiresAt } : null;
   };

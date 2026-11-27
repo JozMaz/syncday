@@ -89,6 +89,34 @@ describe('RevenueCat webhook', () => {
     expect(await planOf(id)).toBe('team');
   });
 
+  it('lets a sandbox purchase lift only a tester, and a store purchase anyone', async () => {
+    const sandboxed = (isSandbox: boolean) =>
+      vi.stubGlobal(
+        'fetch',
+        vi.fn(async () =>
+          Response.json({
+            subscriber: {
+              entitlements: { pro: { expires_date: future, product_identifier: 'syncday_pro_monthly' } },
+              subscriptions: { syncday_pro_monthly: { is_sandbox: isSandbox } },
+            },
+          }),
+        ),
+      );
+    const customer = await makeUser();
+    const tester = await makeUser();
+    await db.update(users).set({ excludedFromStats: true }).where(eq(users.id, tester));
+
+    sandboxed(true);
+    await post({ type: 'INITIAL_PURCHASE', app_user_id: customer });
+    await post({ type: 'INITIAL_PURCHASE', app_user_id: tester });
+    expect(await planOf(customer)).toBe('free');
+    expect(await planOf(tester)).toBe('pro');
+
+    sandboxed(false);
+    await post({ type: 'INITIAL_PURCHASE', app_user_id: customer });
+    expect(await planOf(customer)).toBe('pro');
+  });
+
   it('treats a lifetime entitlement as pro', async () => {
     const id = await makeUser();
     stubRevenueCat({ [id]: null });
