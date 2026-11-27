@@ -2,6 +2,7 @@ import { and, eq, inArray, isNotNull, isNull } from 'drizzle-orm';
 import type { Database } from '../db/client';
 import {
   emailTokens,
+  feedback,
   groupInvites,
   groupMembers,
   groups,
@@ -56,6 +57,7 @@ export async function deleteAccount(db: Database, userId: string, avatars?: R2Bu
   await db.delete(pushTokens).where(eq(pushTokens.userId, userId));
   await db.delete(sessions).where(eq(sessions.userId, userId));
   await db.delete(emailTokens).where(eq(emailTokens.userId, userId));
+  await db.delete(feedback).where(eq(feedback.userId, userId));
 
   await db
     .update(users)

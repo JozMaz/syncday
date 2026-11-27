@@ -10,6 +10,7 @@ import { adminRoutes } from './routes/admin';
 import { authRoutes } from './routes/auth';
 import { avatarRoutes } from './routes/avatars';
 import { emailRoutes } from './routes/emails';
+import { feedbackRoutes } from './routes/feedback';
 import { groupRoutes } from './routes/groups';
 import { inviteRoutes } from './routes/invites';
 import { meRoutes } from './routes/me';
@@ -94,6 +95,7 @@ app.route('/v1/invites', inviteRoutes);
 app.route('/v1', avatarRoutes);
 app.route('/v1', scheduleRoutes);
 app.route('/v1/webhooks', webhookRoutes);
+app.route('/v1/feedback', feedbackRoutes);
 app.route('/v1/admin', adminRoutes);
 
 app.notFound((c) => c.json({ error: 'Not found' }, 404));

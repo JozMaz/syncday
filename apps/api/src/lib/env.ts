@@ -38,6 +38,8 @@ export interface Env {
   /** Optional: RevenueCat API v2 key and project id, for revenue figures in the admin. */
   REVENUECAT_V2_KEY?: string;
   REVENUECAT_PROJECT_ID?: string;
+  /** Optional: where a message sent from the app's Settings is mailed, replying to its sender. */
+  FEEDBACK_EMAIL?: string;
   /** Optional: an APNs auth key (.p8 contents). Without it, and the two ids, push is off. */
   APNS_KEY?: string;
   /** The key's id, shown next to it in the Apple Developer account. */
@@ -57,6 +59,7 @@ export interface Env {
   UPLOAD_LIMITER?: RateLimit;
   INVITE_LIMITER?: RateLimit;
   PLAN_LIMITER?: RateLimit;
+  FEEDBACK_LIMITER?: RateLimit;
 }
 
 export interface AuthedUser {

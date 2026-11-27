@@ -7,12 +7,15 @@ import type { AppBindings } from '../../lib/env';
 import { badRequest, notFound } from '../../lib/errors';
 import { syncPlanFromRevenueCat } from '../../lib/planSync';
 import { PROMO_DURATIONS, grantPromo, revokePromo } from '../../lib/revenuecatPromo';
+import { FEEDBACK_FILTERS, listFeedback, setFeedbackStatus } from './feedback';
 import { requireAdmin } from './guard';
 import { listPromos } from './promos';
 import { loadStats, parseRange, STAT_RANGES } from './stats';
 import { MAX_SEARCH_LENGTH, listUsers, userDetail, userExists } from './users';
 
 const promoBody = z.object({ duration: z.enum(PROMO_DURATIONS) });
+const feedbackFilter = z.enum(FEEDBACK_FILTERS).catch('new');
+const feedbackBody = z.object({ status: z.enum(['new', 'done']) });
 
 function revenueCatKey(key: string | undefined): string {
   if (!key) throw new HTTPException(503, { message: 'RevenueCat is not configured' });
@@ -78,4 +81,16 @@ export const adminRoutes = new Hono<AppBindings>()
     );
   })
 
-  .get('/promos', async (c) => c.json(await listPromos(createDb(c.env.DATABASE_URL))));
+  .get('/promos', async (c) => c.json(await listPromos(createDb(c.env.DATABASE_URL))))
+
+  .get('/feedback', async (c) =>
+    c.json(await listFeedback(createDb(c.env.DATABASE_URL), feedbackFilter.parse(c.req.query('status')))),
+  )
+
+  .patch('/feedback/:id', async (c) => {
+    const body = feedbackBody.safeParse(await c.req.json().catch(() => null));
+    if (!body.success) throw badRequest('status must be new or done');
+    const found = await setFeedbackStatus(createDb(c.env.DATABASE_URL), c.req.param('id'), body.data.status);
+    if (!found) throw notFound('No such message');
+    return c.body(null, 204);
+  });

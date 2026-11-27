@@ -1,6 +1,7 @@
 export * from './activity';
 export * from './admin';
 export * from './columns';
+export * from './feedback';
 export * from './groups';
 export * from './habits';
 export * from './push';

@@ -49,6 +49,18 @@ const MESSAGES: Record<string, Translations> = {
     pl: 'Zbyt wiele prób. Odczekaj chwilę i spróbuj ponownie.',
   },
   'That request is too large': { cs: 'Požadavek je příliš velký.', pl: 'Żądanie jest za duże.' },
+  'Confirm your email first': {
+    cs: 'Nejdřív potvrďte svůj e-mail.',
+    pl: 'Najpierw potwierdź swój e-mail.',
+  },
+  "You've sent a lot today. Try again tomorrow.": {
+    cs: 'Dnes jste nám poslali hodně zpráv. Zkuste to prosím zítra.',
+    pl: 'To już dużo wiadomości jak na jeden dzień. Spróbuj jutro.',
+  },
+  'Write a message first': {
+    cs: 'Nejdřív napište zprávu.',
+    pl: 'Najpierw napisz wiadomość.',
+  },
   'The App Store could not be reached. Try again in a moment.': {
     cs: 'Nepodařilo se spojit s App Storem. Zkuste to za chvíli.',
     pl: 'Nie udało się połączyć z App Store. Spróbuj za chwilę.',
