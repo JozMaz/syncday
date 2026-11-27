@@ -8,7 +8,7 @@ extension SampleSeed {
     func seedEvent(_ event: SampleEvent, activityId: Id, groupId: Id?) throws -> (ScheduleRule, [LocalDate]) {
         let rule = try RuleRepository.create(
             RuleDraft(
-                activityId: activityId, title: event.title, notes: event.notes, startMinute: minutesOf(event.start),
+                activityId: activityId, title: event.title.map(sampleText), notes: event.notes, startMinute: minutesOf(event.start),
                 durationMin: event.minutes,
                 freq: event.freq, byWeekday: event.freq == .weekly ? WeekdayMask(event.weekdays) : nil,
                 startDate: event.freq == .none ? monday.adding(days: event.dayOffset) : firstDay,
@@ -20,7 +20,7 @@ extension SampleSeed {
         for (index, text) in event.checklist.enumerated() {
             try db.savePending(
                 ChecklistItem(
-                    id: newId(), ruleId: rule.id, text: text, sortOrder: index, groupId: groupId, createdAt: now, updatedAt: now
+                    id: newId(), ruleId: rule.id, text: sampleText(text), sortOrder: index, groupId: groupId, createdAt: now, updatedAt: now
                 ),
                 now: now
             )

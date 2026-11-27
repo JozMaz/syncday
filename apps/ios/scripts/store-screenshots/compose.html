@@ -1,0 +1,88 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>compose</title>
+<style>
+  html, body { margin: 0; width: 1320px; height: 2868px; overflow: hidden; }
+  body { font-family: -apple-system, 'SF Pro Display', 'Helvetica Neue', sans-serif; -webkit-font-smoothing: antialiased; }
+  .slide { position: relative; width: 1320px; height: 2868px; overflow: hidden; background: var(--bg); }
+  .glow { position: absolute; border-radius: 50%; filter: blur(40px); pointer-events: none; }
+  .copy { position: absolute; top: 230px; left: 100px; right: 100px; color: #fff; }
+  h1 { margin: 0; font-size: 156px; line-height: 1.02; font-weight: 800; letter-spacing: -0.045em; text-wrap: balance; }
+  p { margin: 48px 0 0; font-size: 54px; line-height: 1.28; font-weight: 500; letter-spacing: -0.01em; opacity: 0.9; text-wrap: pretty; max-width: 1060px; }
+
+  .phone {
+    --w: 1040px;
+    position: absolute; left: 50%; top: var(--top, 1000px); transform: translateX(-50%);
+    width: var(--w); padding: calc(var(--w) * 0.028); border-radius: calc(var(--w) * 0.158);
+    background: #0b0c0f;
+    box-shadow:
+      inset 0 0 0 calc(var(--w) * 0.006) #5b5e66,
+      inset 0 0 0 calc(var(--w) * 0.011) #1c1d21,
+      0 40px 120px -30px rgb(0 0 0 / 0.45);
+  }
+  .phone::after {
+    content: ''; position: absolute; top: calc(var(--w) * 0.052); left: 50%; z-index: 3;
+    width: calc(var(--w) * 0.27); height: calc(var(--w) * 0.079); border-radius: 999px; background: #000; transform: translateX(-50%);
+  }
+  .button { position: absolute; width: calc(var(--w) * 0.012); border-radius: 2px; background: linear-gradient(90deg, #3a3c42, #6a6d75); }
+  .screen { position: relative; aspect-ratio: 1320 / 2868; border-radius: calc(var(--w) * 0.13); overflow: hidden; background: #f2f2f7; }
+  .screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  /* Apple's own status bar, drawn from SF Pro and SF Symbols by statusbar.swift, on the screenshot's top colour. */
+  .status {
+    position: absolute; top: 0; left: 0; right: 0; z-index: 2; aspect-ratio: 1320 / 141;
+    background-image: url(statusbar.png); background-size: 100% 100%; background-repeat: no-repeat;
+  }
+</style>
+</head>
+<body>
+<div class="slide" id="slide">
+  <div class="glow" id="g1"></div>
+  <div class="glow" id="g2"></div>
+  <div class="copy"><h1 id="title"></h1><p id="sub"></p></div>
+  <figure class="phone" id="phone" style="margin:0">
+    <span class="button" style="top:17%;left:-0.9%;height:4.5%"></span>
+    <span class="button" style="top:24.5%;left:-0.9%;height:8%"></span>
+    <span class="button" style="top:34%;left:-0.9%;height:8%"></span>
+    <span class="button" style="top:27%;right:-0.9%;height:12%"></span>
+    <div class="screen">
+      <img id="shot" alt="">
+      <div class="status" id="status"></div>
+    </div>
+  </figure>
+</div>
+<script src="slides.js"></script>
+<script>
+  const params = new URLSearchParams(location.search);
+  const slide = SLIDES[Number(params.get('slide')) - 1];
+  const lang = params.get('lang');
+  const root = document.getElementById('slide');
+  root.style.setProperty('--bg', slide.bg);
+  document.getElementById('title').textContent = slide.copy[lang][0];
+  document.getElementById('sub').textContent = slide.copy[lang][1];
+  if (slide.top) document.getElementById('phone').style.setProperty('--top', slide.top + 'px');
+
+  // The headline keeps to two lines, stepping down from its full size if a language runs long.
+  const title = document.getElementById('title');
+  for (let size = 156; size > 100; size -= 4) {
+    title.style.fontSize = size + 'px';
+    if (title.offsetHeight <= size * 1.02 * 2 + 2) break;
+  }
+  for (const [id, style] of [['g1', slide.glow1], ['g2', slide.glow2]]) Object.assign(document.getElementById(id).style, style);
+
+  // The real status bar is covered with a clean one on the screenshot's own top colour.
+  const img = document.getElementById('shot');
+  img.onload = () => {
+    const canvas = document.createElement('canvas');
+    canvas.width = img.naturalWidth; canvas.height = img.naturalHeight;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(img, 0, 0);
+    const [r, g, b] = ctx.getImageData(img.naturalWidth / 2, 12, 1, 1).data;
+    document.getElementById('status').style.backgroundColor = `rgb(${r} ${g} ${b})`;
+    document.title = 'ready';
+  };
+  img.src = `captures/${lang}-${slide.shot}.png`;
+</script>
+</body>
+</html>

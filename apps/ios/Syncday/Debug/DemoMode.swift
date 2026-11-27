@@ -15,8 +15,10 @@ enum DemoMode {
     static var push: String? { value("SYNCDAY_DEMO_PUSH") }
     static var group: SampleGroup? { value("SYNCDAY_DEMO_GROUP").flatMap(SampleGroup.init(rawValue:)) }
 
+    private static let viewerName = samplePerson("Alex", "Morgan")
+
     static let viewer = Account(
-        id: newId(), email: "alex@example.com", firstName: "Alex", lastName: "Morgan", color: .blue,
+        id: newId(), email: "alex@example.com", firstName: viewerName.first, lastName: viewerName.last, color: .blue,
         emailVerified: value("SYNCDAY_DEMO_UNVERIFIED") != "1", onboarded: DemoRoute.current != .profileSetup, plan: isPro ? .pro : .free,
         accountType: DemoRoute.current == nil ? .family : nil
     )

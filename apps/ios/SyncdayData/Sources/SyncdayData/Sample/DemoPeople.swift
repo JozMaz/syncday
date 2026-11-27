@@ -17,6 +17,8 @@ struct DemoGroupSetup: Sendable {
     let workHours: (from: Minutes, to: Minutes)?
     let people: [DemoPerson]
     let notes: [(text: String, hoursAgo: Double)]
+    /// Groups take their colour from their id, so the demo picks ids that give these.
+    let colour: ColorKey
 
     static func of(_ group: SampleGroup) -> DemoGroupSetup {
         switch group {
@@ -27,7 +29,8 @@ struct DemoGroupSetup: Sendable {
                     DemoPerson(firstName: "Emma", lastName: "Morgan", color: .rose, role: .editor),
                     DemoPerson(firstName: "Tom", lastName: "Morgan", color: .green, role: .member),
                 ],
-                notes: [("Grandma is coming on Saturday, dinner moves to six!", 3)]
+                notes: [("Grandma is coming on Saturday, dinner moves to six!", 0.5)],
+                colour: .violet
             )
         case .team:
             DemoGroupSetup(
@@ -40,7 +43,8 @@ struct DemoGroupSetup: Sendable {
                 notes: [
                     ("Release moves to Friday. Design review stays on Thursday.", 1.5),
                     ("Client call notes are in the shared drive.", 26),
-                ]
+                ],
+                colour: .sky
             )
         case .club:
             DemoGroupSetup(
@@ -50,7 +54,8 @@ struct DemoGroupSetup: Sendable {
                     DemoPerson(firstName: "Anna", lastName: "Brooks", color: .pink, role: .member),
                     DemoPerson(firstName: "Finn", lastName: "Walker", color: .sky, role: .member),
                 ],
-                notes: [("Track is closed on Thursday, intervals start from the boathouse.", 5)]
+                notes: [("Track is closed on Thursday, intervals start from the boathouse.", 5)],
+                colour: .green
             )
         }
     }

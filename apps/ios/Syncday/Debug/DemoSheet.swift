@@ -43,7 +43,7 @@ enum DemoSheet {
             }
             for day in date.dates(through: date.adding(days: 13)) {
                 let snapshot = try DaySnapshot.fetch(db, on: day)
-                if let match = snapshot.segments.first(where: { snapshot.title(of: $0)?.localizedCaseInsensitiveCompare(target) == .orderedSame }) {
+                if let match = snapshot.segments.first(where: { snapshot.title(of: $0)?.localizedCaseInsensitiveCompare(sampleText(target)) == .orderedSame }) {
                     return (match.ruleId, match.occurrenceDate)
                 }
             }
@@ -61,14 +61,15 @@ enum DemoSheet {
         }
         return try await database.reader.read { db in
             let activities = try ActivityRepository.active().filter(Column("groupId") == nil).fetchAll(db)
-            return (target == "first" ? activities.first : activities.first { $0.name.localizedCaseInsensitiveCompare(target) == .orderedSame })?.id
+            let name = activityPresets.first { $0.key == target }?.name ?? target
+            return (target == "first" ? activities.first : activities.first { $0.name.localizedCaseInsensitiveCompare(name) == .orderedSame })?.id
         }
     }
 
     private static func habit(_ target: String, _ database: AppDatabase) async throws -> Id? {
         try await database.reader.read { db in
             let habits = try HabitRepository.active().fetchAll(db)
-            return (target == "first" ? habits.first : habits.first { $0.name.localizedCaseInsensitiveCompare(target) == .orderedSame })?.id
+            return (target == "first" ? habits.first : habits.first { $0.name.localizedCaseInsensitiveCompare(sampleText(target)) == .orderedSame })?.id
         }
     }
 

@@ -40,9 +40,9 @@ public enum SampleGroup: String, CaseIterable, Sendable {
 
     public var name: String {
         switch self {
-        case .family: "Morgan family"
-        case .team: "Product team"
-        case .club: "Riverside runners"
+        case .family: sampleText("Morgan family")
+        case .team: sampleText("Product team")
+        case .club: sampleText("Riverside runners")
         }
     }
 }

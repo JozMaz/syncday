@@ -70,3 +70,18 @@ Edit Scheme → Run → Arguments → Environment Variables, add `SYNCDAY_DEMO =
 Settings → Developer → Load sample data does the same seeding against the signed-in
 account: the three groups are created on the server (a group limit skips that group),
 everything else is written locally and synced. Remove sample data takes it back out.
+
+## App Store screenshots
+
+`scripts/store-screenshots` turns demo screens into the store's slides: a coloured top with a headline and a phone
+rising from the bottom, 1320 × 2868 (iPhone 6.9"), in English, Czech and Polish. The sample data follows the app's
+language (`SampleTranslations.swift`), so each set shows a local family.
+
+1. Install a Debug build on the connected iPhone (see the build and install commands above), unlocked, with Do Not
+   Disturb on so no notification lands in a shot.
+2. `scripts/store-screenshots/capture.sh` saves every screen to `captures/` (`LANGS=cs` for one language).
+3. `scripts/store-screenshots/render.sh` writes `out/<lang>/<1–7>.png` (`SLIDES="1 4"` for some).
+
+Headlines, colours and which screen each slide shows live in `slides.js`. The phone's own status bar is covered by
+`statusbar.png`, Apple's clock font and SF Symbols at 9:41 with full signal and battery; `swift statusbar.swift
+statusbar.png` draws it again. `captures/` and `out/` stay out of git.

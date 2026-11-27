@@ -30,7 +30,7 @@ extension DemoCrew {
         let author = owners[sample] == viewerId ? others[sample]?.first : owners[sample]
         for note in DemoGroupSetup.of(sample).notes {
             let at = timestamp(Date.now.addingTimeInterval(-note.hoursAgo * 3600))
-            try GroupNote(id: newId(), groupId: groupId, authorId: author, text: note.text, createdAt: at, updatedAt: at)
+            try GroupNote(id: newId(), groupId: groupId, authorId: author, text: sampleText(note.text), createdAt: at, updatedAt: at)
                 .upsert(seed.db)
         }
     }
@@ -55,7 +55,9 @@ extension DemoCrew {
 
     /// A goal the viewer set for the group, with a fortnight of everyone's logs.
     private func share(_ goal: HabitDraft, _ groupId: Id, others: [Id], _ seed: SampleSeed) throws {
-        let habit = try seed.createHabit(goal, sortOrder: 10, groupId: groupId, authorId: viewerId)
+        var named = goal
+        named.name = sampleText(goal.name)
+        let habit = try seed.createHabit(named, sortOrder: 10, groupId: groupId, authorId: viewerId)
         let days = daysBetween(seed.today.adding(days: -SampleSeed.historyDays), seed.today)
         for person in [viewerId] + others {
             let author: Id? = person == viewerId ? nil : person

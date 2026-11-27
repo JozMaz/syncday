@@ -21,12 +21,13 @@ struct DemoCrew {
 
         for sample in SampleGroup.allCases {
             let setup = DemoGroupSetup.of(sample)
-            let groupId = newId()
+            let groupId = demoGroupId(colour: setup.colour)
             var people: [(Id, GroupRole)] = [(viewer.id, setup.viewerRole)]
             for person in setup.people {
+                let name = samplePerson(person.firstName, person.lastName)
                 let profile = Profile(
-                    id: newId(), email: "\(person.firstName.lowercased())@example.com", firstName: person.firstName,
-                    lastName: person.lastName, color: person.color, updatedAt: now
+                    id: newId(), email: "\(person.firstName.lowercased())@example.com", firstName: name.first,
+                    lastName: name.last, color: person.color, updatedAt: now
                 )
                 try profile.upsert(db)
                 people.append((profile.id, person.role))
@@ -56,6 +57,14 @@ struct DemoCrew {
         case .editors: return [owner, viewerId]
         case .everyone: return [viewerId] + (others[sample] ?? [])
         }
+    }
+}
+
+/// A fresh id that `groupColour(id:)` turns into the wanted colour.
+private func demoGroupId(colour: ColorKey) -> Id {
+    while true {
+        let id = newId()
+        if groupColour(id: id) == colour { return id }
     }
 }
 

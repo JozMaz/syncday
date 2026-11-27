@@ -34,13 +34,16 @@ let workdays: [Weekday] = [.monday, .tuesday, .wednesday, .thursday, .friday]
 
 /// A formatted note, so the editor has every kind of formatting to show.
 private let reviewNote = RichNote(blocks: [
-    RichBlock(text: "Agenda", style: .heading),
-    RichBlock(runs: [RichRun("Keep it to "), RichRun("one hour", bold: true), RichRun(" and end with "), RichRun("decisions", underline: true, color: .red), RichRun(".")]),
-    RichBlock(text: "Numbers from last quarter", list: .number),
-    RichBlock(text: "Revenue by region", list: .bullet, indent: 1),
-    RichBlock(text: "Hiring plan", list: .number),
-    RichBlock(text: "Open questions", style: .subheading),
-    RichBlock(runs: [RichRun("Do we move the launch?", highlight: .mint)]),
+    RichBlock(text: sampleText("Agenda"), style: .heading),
+    RichBlock(runs: [
+        RichRun(sampleText("Keep it to ")), RichRun(sampleText("one hour"), bold: true), RichRun(sampleText(" and end with ")),
+        RichRun(sampleText("decisions"), underline: true, color: .red), RichRun("."),
+    ]),
+    RichBlock(text: sampleText("Numbers from last quarter"), list: .number),
+    RichBlock(text: sampleText("Revenue by region"), list: .bullet, indent: 1),
+    RichBlock(text: sampleText("Hiring plan"), list: .number),
+    RichBlock(text: sampleText("Open questions"), style: .subheading),
+    RichBlock(runs: [RichRun(sampleText("Do we move the launch?"), highlight: .mint)]),
     RichBlock(text: "git log --since=\"3 months ago\"", style: .code),
 ]).storage
 #endif
