@@ -1,16 +1,16 @@
-import { cn } from '@/lib/cn';
+import { site } from '@/lib/site';
 
-/** Stands in for the App Store badge until the app is out. */
+/** Apple's own badge, used unchanged as its guidelines ask: black on light sections, white on dark ones. */
 export function StoreBadge({ tone = 'dark' }: { tone?: 'dark' | 'light' }) {
   return (
-    <span
-      className={cn(
-        'inline-flex flex-col rounded-[14px] px-5 pt-[11px] pb-2.5 leading-tight',
-        tone === 'dark' ? 'bg-ink text-white' : 'bg-white text-ink',
-      )}
-    >
-      <small className={cn('text-xs font-medium', tone === 'dark' ? 'text-white/65' : 'text-ink-3')}>Coming soon to the</small>
-      <strong className="text-lg tracking-tight">App Store</strong>
-    </span>
+    <a href={site.appStore.url} className="inline-block rounded-[10px] transition-opacity hover:opacity-85">
+      <img
+        src={tone === 'dark' ? '/app-store-badge.svg' : '/app-store-badge-white.svg'}
+        alt="Download Syncday on the App Store"
+        width={162}
+        height={54}
+        className="h-[54px] w-auto"
+      />
+    </a>
   );
 }

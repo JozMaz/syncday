@@ -7,6 +7,8 @@ export const site = {
   description:
     'Plan your day in blocks of time and share it with your family, team or club. Habits, a Lock Screen focus timer and widgets, in one day planner for iPhone.',
   supportEmail: 'support@getsyncday.com',
+  /** Apple sends each visitor on to their own country's store. */
+  appStore: { id: '6819170599', url: 'https://apps.apple.com/app/syncday/id6819170599' },
   operator: {
     name: 'Jozue Mazur',
     registry: 'a sole trader registered in the Czech Trade Licensing Register',

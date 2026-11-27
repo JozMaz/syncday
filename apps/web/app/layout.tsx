@@ -18,6 +18,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large' } },
   formatDetection: { telephone: false, address: false, email: false },
+  itunes: { appId: site.appStore.id },
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: '48x48' },

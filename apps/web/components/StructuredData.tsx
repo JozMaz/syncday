@@ -17,6 +17,8 @@ export function StructuredData() {
       image: `${site.url}/og.png`,
       logo: `${site.url}/icon-512.png`,
       operatingSystem: 'iOS',
+      downloadUrl: site.appStore.url,
+      installUrl: site.appStore.url,
       applicationCategory: 'ProductivityApplication',
       inLanguage: 'en',
       author: publisher,

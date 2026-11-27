@@ -21,7 +21,7 @@ export function Closing() {
           />
           <h2 className="relative text-[clamp(36px,5.2vw,64px)] leading-[1.02] font-bold tracking-[-0.035em]">Your day, in sync.</h2>
           <p className="relative mx-auto mt-[18px] max-w-[34em] text-[19px] text-[#a3a5b1]">
-            Syncday is coming soon to the App Store. Questions in the meantime? Write to{' '}
+            Syncday is free on the App Store for iPhone. Questions? Write to{' '}
             <SupportEmail className="text-[#8fb6ff] hover:underline" />.
           </p>
           <div className="relative mt-[34px]">

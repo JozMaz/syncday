@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { cn } from '@/lib/cn';
 import { Brand } from './Brand';
+import { site } from '@/lib/site';
 import { Container } from './Container';
 import { ScrollLink } from './ScrollLink';
 
@@ -41,13 +42,13 @@ export function Header() {
             </ScrollLink>
           ))}
         </nav>
-        <ScrollLink
-          href="/#pricing"
+        <a
+          href={site.appStore.url}
           className="ml-auto inline-flex items-center gap-2 rounded-full bg-ink px-3.5 py-2 text-sm font-semibold whitespace-nowrap text-white transition-colors hover:bg-[#23252e] lg:ml-0"
         >
           <span className="size-[7px] rounded-full bg-[#34c759] shadow-[0_0_0_3px_rgb(52_199_89/0.25)]" />
-          Coming soon to iPhone
-        </ScrollLink>
+          Get it on iPhone
+        </a>
       </Container>
     </header>
   );
