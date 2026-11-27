@@ -41,6 +41,7 @@ export function toAdminUser(user: UserRow, groupCount: number) {
     groups: groupCount,
     createdAt: user.createdAt,
     lastSeenAt: user.lastSeenAt,
+    countedInStats: !user.excludedFromStats,
   };
 }
 

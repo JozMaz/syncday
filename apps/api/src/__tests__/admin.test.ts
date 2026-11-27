@@ -73,6 +73,31 @@ describe('admin data', () => {
     expect(stats.plans.bySource.store).toBeGreaterThan(0);
   });
 
+  it('leaves a tester out of the numbers, and counts them again when asked', async () => {
+    stubServices();
+    const admin = await makeUser('admin');
+    const tester = await makeUser();
+    const totals = async () => {
+      const { users } = (await (await call('/stats', admin.email)).json()) as { users: { total: number; testers: number } };
+      return { total: users.total, testers: users.testers };
+    };
+    const before = await totals();
+
+    const toggle = (counted: boolean) =>
+      call(`/users/${tester.id}/stats`, admin.email, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ counted }),
+      });
+    expect((await toggle(false)).status).toBe(204);
+    expect(await totals()).toEqual({ total: before.total - 1, testers: before.testers + 1 });
+    const [entry] = await db.select().from(adminAudit).where(eq(adminAudit.targetUserId, tester.id));
+    expect(entry).toMatchObject({ action: 'user.stats', details: { counted: false } });
+
+    expect((await toggle(true)).status).toBe(204);
+    expect(await totals()).toEqual(before);
+  });
+
   it('turns down a range it does not offer', async () => {
     stubServices();
     const admin = await makeUser('admin');
@@ -141,6 +166,14 @@ describe('last seen', () => {
     await Promise.all([pull(person.id), pull(person.id), pull(person.id)]);
     await pull(person.id);
     expect(await activeToday()).toBe(before + 1);
+  });
+
+  it('never counts a tester as active', async () => {
+    const tester = await makeUser();
+    await db.update(users).set({ excludedFromStats: true }).where(eq(users.id, tester.id));
+    const before = await activeToday();
+    await pull(tester.id);
+    expect(await activeToday()).toBe(before);
   });
 
   it('counts someone again when they come back on a later day', async () => {

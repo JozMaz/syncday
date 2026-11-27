@@ -4,6 +4,8 @@ import { StatTile, TileGrid } from '../StatTile';
 
 const PERCENT = new Intl.NumberFormat('cs-CZ', { maximumFractionDigits: 1 });
 
+const testersNote = (count: number) => (count === 0 ? '' : count === 1 ? ' · bez 1 testera' : ` · bez ${count} testerů`);
+
 export function Headline({ stats }: { stats: Stats }) {
   const { users, plans, range } = stats;
   const paid = plans.bySource.store ?? 0;
@@ -11,7 +13,11 @@ export function Headline({ stats }: { stats: Stats }) {
 
   return (
     <TileGrid>
-      <StatTile label="Uživatelé celkem" value={users.total} hint={`${users.onboarded} s hotovým profilem`} />
+      <StatTile
+        label="Uživatelé celkem"
+        value={users.total}
+        hint={`${users.onboarded} s hotovým profilem${testersNote(users.testers)}`}
+      />
       <StatTile
         label={`Registrace ${IN_RANGE[range.days]}`}
         value={users.signups.current}

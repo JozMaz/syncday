@@ -83,3 +83,13 @@ export function useFeedbackStatus() {
     onSettled: () => client.invalidateQueries({ queryKey: ['feedback'] }),
   });
 }
+
+/** Counting someone in or out changes every number, so everything is fetched again. */
+export function useStatsMutation(userId: string) {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (counted: boolean) =>
+      api(`/admin/users/${encodeURIComponent(userId)}/stats`, { method: 'PATCH', body: JSON.stringify({ counted }) }),
+    onSettled: () => client.invalidateQueries(),
+  });
+}

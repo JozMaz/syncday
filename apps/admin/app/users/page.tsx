@@ -43,7 +43,10 @@ export default function UsersPage() {
                 <Cell>{user.name ?? <span className="text-zinc-400">—</span>}</Cell>
                 <Cell muted>{user.email ?? '—'}</Cell>
                 <Cell>
-                  <Badge label={planLabel(user)} tone={user.plan === 'free' ? 'neutral' : 'accent'} />
+                  <span className="inline-flex gap-1.5">
+                    <Badge label={planLabel(user)} tone={user.plan === 'free' ? 'neutral' : 'accent'} />
+                    {user.countedInStats ? null : <Badge label="Tester" />}
+                  </span>
                 </Cell>
                 <Cell muted>{SIGN_IN_LABEL[user.signInMethod]}</Cell>
                 <Cell muted>{formatDate(user.createdAt)}</Cell>

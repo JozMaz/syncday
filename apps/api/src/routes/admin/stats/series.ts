@@ -3,6 +3,7 @@ import type { AnyPgColumn } from 'drizzle-orm/pg-core';
 import type { Database } from '../../../db/client';
 import { dailyActivity, focusSessions, groups, scheduleRules, users } from '../../../db/schema';
 import type { Range } from './range';
+import { notTester, ofRealPeople } from './real';
 
 export interface DayPoint {
   day: string;
@@ -26,16 +27,20 @@ export async function dailySeries(db: Database, range: Range): Promise<DayPoint[
   const groupDay = utcDay(groups.createdAt);
 
   const [signups, kept, [before], active, events, focus, newGroups] = await Promise.all([
-    db.select({ day: signupDay, n: count() }).from(users).where(gte(users.createdAt, range.start)).groupBy(signupDay),
     db
       .select({ day: signupDay, n: count() })
       .from(users)
-      .where(and(gte(users.createdAt, range.start), isNull(users.deletedAt)))
+      .where(and(notTester, gte(users.createdAt, range.start)))
+      .groupBy(signupDay),
+    db
+      .select({ day: signupDay, n: count() })
+      .from(users)
+      .where(and(notTester, gte(users.createdAt, range.start), isNull(users.deletedAt)))
       .groupBy(signupDay),
     db
       .select({ n: count() })
       .from(users)
-      .where(and(lt(users.createdAt, range.start), isNull(users.deletedAt))),
+      .where(and(notTester, lt(users.createdAt, range.start), isNull(users.deletedAt))),
     db
       .select({ day: dailyActivity.day, n: dailyActivity.users })
       .from(dailyActivity)
@@ -43,14 +48,18 @@ export async function dailySeries(db: Database, range: Range): Promise<DayPoint[
     db
       .select({ day: eventDay, n: count() })
       .from(scheduleRules)
-      .where(gte(scheduleRules.createdAt, range.start))
+      .where(and(ofRealPeople(db, scheduleRules.userId), gte(scheduleRules.createdAt, range.start)))
       .groupBy(eventDay),
     db
       .select({ day: focusSessions.date, n: sum(focusSessions.minutes) })
       .from(focusSessions)
-      .where(and(isNull(focusSessions.deletedAt), gte(focusSessions.date, firstDay)))
+      .where(and(ofRealPeople(db, focusSessions.userId), isNull(focusSessions.deletedAt), gte(focusSessions.date, firstDay)))
       .groupBy(focusSessions.date),
-    db.select({ day: groupDay, n: count() }).from(groups).where(gte(groups.createdAt, range.start)).groupBy(groupDay),
+    db
+      .select({ day: groupDay, n: count() })
+      .from(groups)
+      .where(and(ofRealPeople(db, groups.ownerId), gte(groups.createdAt, range.start)))
+      .groupBy(groupDay),
   ]);
 
   const maps = {

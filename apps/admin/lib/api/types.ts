@@ -41,6 +41,8 @@ export interface Stats {
     accountTypes: Record<string, number>;
     signInMethods: Record<string, number>;
     platforms: Record<string, number>;
+    /** Testers' and reviewers' accounts, left out of every number. */
+    testers: number;
   };
   plans: {
     total: number;
@@ -73,6 +75,7 @@ export interface AdminUser {
   groups: number;
   createdAt: string;
   lastSeenAt: string | null;
+  countedInStats: boolean;
 }
 
 export interface UserPage {

@@ -37,6 +37,8 @@ export const users = pgTable(
     role: text('role').$type<'user' | 'admin'>().notNull().default('user'),
     /** Last sync, kept to the hour, for the active-user counts. */
     lastSeenAt: timestamp('last_seen_at', { withTimezone: true }),
+    /** A tester's or reviewer's account: it works as any other, but the admin's numbers leave it out. */
+    excludedFromStats: boolean('excluded_from_stats').notNull().default(false),
     /** How they said they will use the app; null until they have chosen. */
     accountType: text('account_type').$type<AccountType>(),
     /**

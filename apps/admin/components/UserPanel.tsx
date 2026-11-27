@@ -6,8 +6,13 @@ import type { PromoDuration } from '@/lib/api/types';
 import { Card } from './Card';
 import { PromoControls } from './PromoControls';
 import { QueryState } from './QueryState';
+import { StatsControls } from './StatsControls';
 
-const ACTION_LABEL: Record<string, string> = { 'promo.grant': 'Pro zdarma', 'promo.revoke': 'Pro zdarma zrušeno' };
+const ACTION_LABEL: Record<string, string> = {
+  'promo.grant': 'Pro zdarma',
+  'promo.revoke': 'Pro zdarma zrušeno',
+  'user.stats': 'Statistiky',
+};
 
 function Line({ label, value }: { label: string; value: string | number }) {
   return (
@@ -44,6 +49,7 @@ export function UserPanel({ id }: { id: string }) {
       </Card>
 
       <PromoControls user={user} />
+      <StatsControls user={user} />
 
       {user.history.length > 0 ? (
         <Card title="Historie">
@@ -54,7 +60,7 @@ export function UserPanel({ id }: { id: string }) {
                 label={formatDateTime(entry.createdAt)}
                 value={`${ACTION_LABEL[entry.action] ?? entry.action}${
                   entry.details?.duration ? ` · ${DURATION_LABEL[entry.details.duration as PromoDuration]}` : ''
-                }`}
+                }${entry.action === 'user.stats' ? (entry.details?.counted ? ' · počítat' : ' · vyřadit') : ''}`}
               />
             ))}
           </div>

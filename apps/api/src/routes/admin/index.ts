@@ -1,7 +1,9 @@
+import { eq } from 'drizzle-orm';
 import { Hono } from 'hono';
 import { HTTPException } from 'hono/http-exception';
 import { z } from 'zod';
 import { createDb } from '../../db/client';
+import { users } from '../../db/schema';
 import { audited, recordAdminAction } from '../../lib/audit';
 import type { AppBindings } from '../../lib/env';
 import { badRequest, notFound } from '../../lib/errors';
@@ -16,6 +18,7 @@ import { MAX_SEARCH_LENGTH, listUsers, userDetail, userExists } from './users';
 const promoBody = z.object({ duration: z.enum(PROMO_DURATIONS) });
 const feedbackFilter = z.enum(FEEDBACK_FILTERS).catch('new');
 const feedbackBody = z.object({ status: z.enum(['new', 'done']) });
+const statsBody = z.object({ counted: z.boolean() });
 
 function revenueCatKey(key: string | undefined): string {
   if (!key) throw new HTTPException(503, { message: 'RevenueCat is not configured' });
@@ -79,6 +82,18 @@ export const adminRoutes = new Hono<AppBindings>()
         return syncPlanFromRevenueCat(db, key, id);
       }),
     );
+  })
+
+  /** A tester's or reviewer's account stays, but the overview's numbers leave it out. */
+  .patch('/users/:id/stats', async (c) => {
+    const body = statsBody.safeParse(await c.req.json().catch(() => null));
+    if (!body.success) throw badRequest('counted must be true or false');
+    const db = createDb(c.env.DATABASE_URL);
+    const id = c.req.param('id');
+    if (!(await userExists(db, id))) throw notFound('No such user');
+    await db.update(users).set({ excludedFromStats: !body.data.counted }).where(eq(users.id, id));
+    await recordAdminAction(db, { adminId: c.get('user').id, action: 'user.stats', targetUserId: id, details: body.data });
+    return c.body(null, 204);
   })
 
   .get('/promos', async (c) => c.json(await listPromos(createDb(c.env.DATABASE_URL))))
