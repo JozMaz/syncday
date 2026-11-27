@@ -1,4 +1,4 @@
-import type { AdminUser, PromoDuration, StatRange } from './types';
+import type { AdminUser, FeedbackItem, FeedbackKind, PromoDuration, StatRange } from './types';
 
 const DATE = new Intl.DateTimeFormat('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric' });
 const DATE_TIME = new Intl.DateTimeFormat('cs-CZ', { dateStyle: 'short', timeStyle: 'short' });
@@ -56,3 +56,20 @@ export const ACCOUNT_LABEL = {
 } as const;
 
 export const PLATFORM_LABEL = { ios: 'iOS' } as const;
+
+export const FEEDBACK_KIND_LABEL: Record<FeedbackKind, string> = { idea: 'Nápad', problem: 'Problém', other: 'Jiné' };
+
+/** What the app said about itself, on one line: version, iOS, device, language and plan. */
+export function feedbackContext(context: FeedbackItem['context']): string {
+  if (!context) return '';
+  const { appVersion, osVersion, device, language, plan } = context;
+  return [
+    appVersion && `verze ${appVersion}`,
+    osVersion && `iOS ${osVersion}`,
+    device,
+    language,
+    plan && `tarif ${plan}`,
+  ]
+    .filter(Boolean)
+    .join(' · ');
+}

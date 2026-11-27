@@ -2,7 +2,17 @@
 
 import { keepPreviousData, useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from './client';
-import type { Promos, PromoDuration, StatRange, Stats, UserDetail, UserPage } from './types';
+import type {
+  FeedbackFilter,
+  FeedbackPage,
+  FeedbackStatus,
+  Promos,
+  PromoDuration,
+  StatRange,
+  Stats,
+  UserDetail,
+  UserPage,
+} from './types';
 
 /** Keeps the last range on screen while the next one loads, so the charts never blank out. */
 export const useStats = (days: StatRange) =>
@@ -55,4 +65,21 @@ export function usePromoMutation(userId: string) {
   });
 
   return { grant, revoke };
+}
+
+export const useFeedback = (filter: FeedbackFilter) =>
+  useQuery({
+    queryKey: ['feedback', filter],
+    queryFn: () => api<FeedbackPage>(`/admin/feedback?status=${filter}`),
+    placeholderData: keepPreviousData,
+  });
+
+/** Moving a message between new and done changes every list and its counts. */
+export function useFeedbackStatus() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, status }: { id: string; status: FeedbackStatus }) =>
+      api(`/admin/feedback/${encodeURIComponent(id)}`, { method: 'PATCH', body: JSON.stringify({ status }) }),
+    onSettled: () => client.invalidateQueries({ queryKey: ['feedback'] }),
+  });
 }

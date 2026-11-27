@@ -96,3 +96,24 @@ export interface Promos {
     targetEmail: string | null;
   }[];
 }
+
+export type FeedbackKind = 'idea' | 'problem' | 'other';
+export type FeedbackStatus = 'new' | 'done';
+export type FeedbackFilter = FeedbackStatus | 'all';
+
+export interface FeedbackItem {
+  id: string;
+  kind: FeedbackKind;
+  message: string;
+  context: { appVersion?: string; osVersion?: string; device?: string; language?: string; plan?: string } | null;
+  status: FeedbackStatus;
+  createdAt: string;
+  userId: string | null;
+  email: string | null;
+  name: string | null;
+}
+
+export interface FeedbackPage {
+  items: FeedbackItem[];
+  counts: { new: number; done: number };
+}
