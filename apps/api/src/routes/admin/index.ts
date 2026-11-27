@@ -9,7 +9,7 @@ import { syncPlanFromRevenueCat } from '../../lib/planSync';
 import { PROMO_DURATIONS, grantPromo, revokePromo } from '../../lib/revenuecatPromo';
 import { requireAdmin } from './guard';
 import { listPromos } from './promos';
-import { loadStats } from './stats';
+import { loadStats, parseRange, STAT_RANGES } from './stats';
 import { MAX_SEARCH_LENGTH, listUsers, userDetail, userExists } from './users';
 
 const promoBody = z.object({ duration: z.enum(PROMO_DURATIONS) });
@@ -22,7 +22,11 @@ function revenueCatKey(key: string | undefined): string {
 export const adminRoutes = new Hono<AppBindings>()
   .use('*', requireAdmin)
 
-  .get('/stats', async (c) => c.json(await loadStats(createDb(c.env.DATABASE_URL), c.env)))
+  .get('/stats', async (c) => {
+    const days = parseRange(c.req.query('days'));
+    if (!days) throw badRequest(`days must be one of ${STAT_RANGES.join(', ')}`);
+    return c.json(await loadStats(createDb(c.env.DATABASE_URL), c.env, days));
+  })
 
   .get('/users', async (c) => {
     const query = c.req.query('q');

@@ -1,7 +1,7 @@
 import { eq } from 'drizzle-orm';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { signAccessToken } from '../auth/tokens';
-import { adminAudit, users } from '../db/schema';
+import { adminAudit, dailyActivity, users } from '../db/schema';
 import app from '../index';
 import { accessJwt, call, db, env, makeUser, stubServices } from './support/adminApi';
 
@@ -39,10 +39,44 @@ describe('admin data', () => {
     const admin = await makeUser('admin');
     const response = await call('/stats', admin.email);
     expect(response.status).toBe(200);
-    const stats = (await response.json()) as { users: { total: number; active: object }; pro: object };
+    const stats = (await response.json()) as { users: { total: number; active: object }; plans: object };
     expect(stats.users.total).toBeGreaterThan(0);
     expect(stats.users.active).toEqual({ day: expect.any(Number), week: expect.any(Number), month: expect.any(Number) });
-    expect(stats.pro).toHaveProperty('bySource');
+    expect(stats.plans).toHaveProperty('bySource');
+  });
+
+  it('gives a point for every day of the chosen range, ending today', async () => {
+    stubServices();
+    const admin = await makeUser('admin');
+    const response = await call('/stats?days=7', admin.email);
+    const stats = (await response.json()) as {
+      users: { total: number };
+      series: { day: string; signups: number; total: number }[];
+    };
+    expect(stats.series).toHaveLength(7);
+    const today = stats.series.at(-1)!;
+    expect(today.day).toBe(new Date().toISOString().slice(0, 10));
+    expect(today.signups).toBeGreaterThan(0);
+    expect(today.total).toBe(stats.users.total);
+  });
+
+  it('counts paying people by plan and by how they got it', async () => {
+    stubServices();
+    const admin = await makeUser('admin');
+    const buyer = await makeUser();
+    const expires = new Date(Date.now() + 30 * 86_400_000);
+    await db.update(users).set({ plan: 'team', planSource: 'store', planExpiresAt: expires }).where(eq(users.id, buyer.id));
+    const stats = (await (await call('/stats', admin.email)).json()) as {
+      plans: { byPlan: Record<string, number>; bySource: Record<string, number> };
+    };
+    expect(stats.plans.byPlan.team).toBeGreaterThan(0);
+    expect(stats.plans.bySource.store).toBeGreaterThan(0);
+  });
+
+  it('turns down a range it does not offer', async () => {
+    stubServices();
+    const admin = await makeUser('admin');
+    expect((await call('/stats?days=12', admin.email)).status).toBe(400);
   });
 
   it('finds a person by email', async () => {
@@ -100,4 +134,31 @@ describe('last seen', () => {
     const [row] = await db.select({ seen: users.lastSeenAt }).from(users).where(eq(users.id, person.id));
     expect(row?.seen).toBeInstanceOf(Date);
   });
+
+  it('counts a person once a day however many pulls arrive together', async () => {
+    const person = await makeUser();
+    const before = await activeToday();
+    await Promise.all([pull(person.id), pull(person.id), pull(person.id)]);
+    await pull(person.id);
+    expect(await activeToday()).toBe(before + 1);
+  });
+
+  it('counts someone again when they come back on a later day', async () => {
+    const person = await makeUser();
+    await db.update(users).set({ lastSeenAt: new Date(Date.now() - 2 * 86_400_000) }).where(eq(users.id, person.id));
+    const before = await activeToday();
+    await pull(person.id);
+    expect(await activeToday()).toBe(before + 1);
+  });
 });
+
+async function pull(userId: string) {
+  const token = await signAccessToken(env.JWT_SECRET, { sub: userId });
+  await app.request('/v1/sync/pull', { headers: { Authorization: `Bearer ${token}` } }, env);
+}
+
+async function activeToday() {
+  const today = new Date().toISOString().slice(0, 10);
+  const [row] = await db.select({ n: dailyActivity.users }).from(dailyActivity).where(eq(dailyActivity.day, today));
+  return row?.n ?? 0;
+}
