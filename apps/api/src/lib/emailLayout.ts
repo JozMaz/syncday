@@ -4,6 +4,8 @@ export interface EmailContent {
   /** A notice has nothing to open, so no button. */
   action?: { label: string; link: string };
   footnote: string;
+  /** A link set after the footnote, such as the App Store for someone without the app. */
+  footnoteLink?: { label: string; link: string };
 }
 
 /**
@@ -17,9 +19,12 @@ export const escapeHtml = (value: string) =>
 const footer = 'Syncday · getsyncday.com · support@getsyncday.com';
 
 /** Inline styles only: most mail clients drop style sheets. */
-export function emailHtml({ heading, lead, action, footnote }: EmailContent, lang = 'en'): string {
+export function emailHtml({ heading, lead, action, footnote, footnoteLink }: EmailContent, lang = 'en'): string {
   const button = action
     ? `<tr><td style="padding-bottom:24px;"><a href="${escapeHtml(action.link)}" style="display:inline-block;background:#3a7be0;color:#ffffff;text-decoration:none;font-size:16px;font-weight:600;padding:13px 22px;border-radius:12px;">${escapeHtml(action.label)}</a></td></tr>\n`
+    : '';
+  const extra = footnoteLink
+    ? ` <a href="${escapeHtml(footnoteLink.link)}" style="color:#3a7be0;">${escapeHtml(footnoteLink.label)}</a>`
     : '';
   return `<!doctype html>
 <html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head>
@@ -30,7 +35,7 @@ export function emailHtml({ heading, lead, action, footnote }: EmailContent, lan
 <tr><td style="font-size:15px;font-weight:700;color:#3a7be0;padding-bottom:20px;">Syncday</td></tr>
 <tr><td style="font-size:22px;line-height:1.3;font-weight:700;padding-bottom:12px;">${escapeHtml(heading)}</td></tr>
 <tr><td style="font-size:16px;line-height:1.55;color:#3c3c43;padding-bottom:24px;">${escapeHtml(lead)}</td></tr>
-${button}<tr><td style="font-size:13px;line-height:1.5;color:#8e8e93;">${escapeHtml(footnote)}</td></tr>
+${button}<tr><td style="font-size:13px;line-height:1.5;color:#8e8e93;">${escapeHtml(footnote)}${extra}</td></tr>
 </table>
 <p style="font-size:12px;color:#8e8e93;margin:20px 0 0;">${footer}</p>
 </td></tr>
@@ -38,5 +43,13 @@ ${button}<tr><td style="font-size:13px;line-height:1.5;color:#8e8e93;">${escapeH
 </body></html>`;
 }
 
-export const emailText = ({ heading, lead, action, footnote }: EmailContent) =>
-  [heading, lead, action && `${action.label}: ${action.link}`, footnote, `--\n${footer}`].filter(Boolean).join('\n\n');
+export const emailText = ({ heading, lead, action, footnote, footnoteLink }: EmailContent) =>
+  [
+    heading,
+    lead,
+    action && `${action.label}: ${action.link}`,
+    footnoteLink ? `${footnote}\n${footnoteLink.label}: ${footnoteLink.link}` : footnote,
+    `--\n${footer}`,
+  ]
+    .filter(Boolean)
+    .join('\n\n');

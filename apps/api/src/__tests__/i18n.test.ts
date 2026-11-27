@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { APP_STORE_URL } from '../lib/appStore';
 import { resendSender } from '../lib/email';
 import { langFrom } from '../lib/i18n/lang';
 import { translate, translateFields } from '../lib/i18n/messages';
@@ -64,5 +65,15 @@ describe('emails', () => {
     expect(sent[0]!.text).toContain('Jana vás zve do skupiny „Rodina“');
     expect(sent[1]!.subject).toBe('Resetowanie hasła do Syncday');
     expect(sent[1]!.text).toContain('Wybierz nowe hasło');
+    expect(sent[0]!.html).toContain(`href="${APP_STORE_URL}"`);
+    expect(sent[0]!.text).toContain(`Stáhnout Syncday z App Storu: ${APP_STORE_URL}`);
+    expect(sent[1]!.text).not.toContain(APP_STORE_URL);
+  });
+});
+
+describe('a link opened without the app', () => {
+  it('points to the App Store', async () => {
+    const page = await (await app.request('/l/invite')).text();
+    expect(page).toContain(`href="${APP_STORE_URL}"`);
   });
 });

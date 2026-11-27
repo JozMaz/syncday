@@ -1,4 +1,5 @@
 import { Hono } from 'hono';
+import { APP_STORE_URL } from '../lib/appStore';
 import type { AppBindings } from '../lib/env';
 
 /** The app that may open this host's `/l/*` links instead of the browser. */
@@ -23,9 +24,10 @@ const fallbackPage = `<!doctype html>
 <meta name="robots" content="noindex">
 <title>Syncday</title>
 <style>body{font:17px/1.5 -apple-system,system-ui,sans-serif;max-width:32rem;margin:15vh auto;padding:0 1.5rem;color:#12131a}
-h1{font-size:1.6rem}@media (prefers-color-scheme:dark){body{background:#000;color:#f5f5f7}}</style>
+h1{font-size:1.6rem}a{color:#3a7be0;font-weight:600}@media (prefers-color-scheme:dark){body{background:#000;color:#f5f5f7}}</style>
 </head><body><h1>Open this link in Syncday</h1>
 <p>This link opens in the Syncday app. Open it on the iPhone where Syncday is installed and signed in.</p>
+<p>Don't have Syncday yet? <a href="${APP_STORE_URL}">Get it on the App Store</a>, then open this link again.</p>
 </body></html>`;
 
 const pageHeaders = {

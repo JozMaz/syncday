@@ -1,3 +1,4 @@
+import { APP_STORE_URL } from '../appStore';
 import type { EmailContent } from '../emailLayout';
 import type { Lang } from './lang';
 
@@ -26,6 +27,7 @@ const en: EmailCopy = (() => {
         lead: `Join the group on Syncday to see its schedule next to your own. ${open}`,
         action: { label: 'Open invitation', link },
         footnote: "Don't have Syncday yet? Install it from the App Store, then open this email again.",
+        footnoteLink: { label: 'Get Syncday on the App Store', link: APP_STORE_URL },
       },
     }),
     verification: ({ link }) => ({
@@ -76,6 +78,7 @@ const cs: EmailCopy = (() => {
         lead: `Připojte se ke skupině v Syncday a uvidíte její program hned vedle svého. ${open}`,
         action: { label: 'Otevřít pozvánku', link },
         footnote: 'Ještě nemáte Syncday? Nainstalujte si ho z App Storu a pak tento e-mail otevřete znovu.',
+        footnoteLink: { label: 'Stáhnout Syncday z App Storu', link: APP_STORE_URL },
       },
     }),
     verification: ({ link }) => ({
@@ -126,6 +129,7 @@ const pl: EmailCopy = (() => {
         lead: `Dołącz do grupy w Syncday, aby widzieć jej plan obok swojego. ${open}`,
         action: { label: 'Otwórz zaproszenie', link },
         footnote: 'Nie masz jeszcze Syncday? Zainstaluj aplikację z App Store, a potem otwórz tę wiadomość ponownie.',
+        footnoteLink: { label: 'Pobierz Syncday z App Store', link: APP_STORE_URL },
       },
     }),
     verification: ({ link }) => ({
