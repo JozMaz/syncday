@@ -10,7 +10,7 @@ struct TeamScreen: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.theme) private var theme
     let teamId: Id
-    @State private var date = today(in: .current)
+    @State private var date = DemoToday.selection ?? today(in: .current)
     @State private var model = AvailabilityModel()
 
     var body: some View {
@@ -40,6 +40,7 @@ struct TeamScreen: View {
                 }
             }
             .themedForm()
+            .demoScroll()
             .navigationTitle(summary?.group.name ?? String(localized: "Team"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { toolbar(locked: locked) }

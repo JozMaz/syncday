@@ -19,6 +19,9 @@ enum DemoToday {
     /// The row a form scrolls to once open: `middle` or `end`.
     static var scrollTarget: String? { value("SYNCDAY_DEMO_SCROLL") }
 
+    /// How far down, in points, the open list or form is scrolled (`SYNCDAY_DEMO_OFFSET`).
+    static var scrollOffset: CGFloat? { value("SYNCDAY_DEMO_OFFSET").flatMap(Double.init).map { CGFloat($0) } }
+
     private static var days: Int? { value("SYNCDAY_DEMO_DAY").flatMap(Int.init) }
 
     private static func value(_ key: String) -> String? {

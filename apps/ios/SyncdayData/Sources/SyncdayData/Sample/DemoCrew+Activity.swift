@@ -10,6 +10,7 @@ extension DemoCrew {
         for sample in SampleGroup.allCases {
             guard let groupId = groups[sample] else { continue }
             try sign(groupId, authors: authors(sample), owner: owners[sample] ?? viewerId, seed.db)
+            try assign(sample, groupId, seed.db)
             try post(sample, groupId, seed)
             try answer(groupId, others: others[sample] ?? [], seed)
             if let goal = demoSharedGoals[sample] { try share(goal, groupId, others: others[sample] ?? [], seed) }
@@ -24,6 +25,16 @@ extension DemoCrew {
             try db.execute(sql: "UPDATE checklistItems SET authorId = ? WHERE ruleId = ?", arguments: [author, rule.id])
         }
         try db.execute(sql: "UPDATE activities SET authorId = ? WHERE groupId = ?", arguments: [owner, groupId])
+    }
+
+    private func assign(_ sample: SampleGroup, _ groupId: Id, _ db: Database) throws {
+        let members = [viewerId] + (others[sample] ?? [])
+        for (title, index) in DemoGroupSetup.of(sample).assignees {
+            try db.execute(
+                sql: "UPDATE scheduleRules SET assigneeId = ? WHERE groupId = ? AND title = ?",
+                arguments: [members[index], groupId, sampleText(title)]
+            )
+        }
     }
 
     private func post(_ sample: SampleGroup, _ groupId: Id, _ seed: SampleSeed) throws {
@@ -41,8 +52,8 @@ extension DemoCrew {
         let now = timestamp()
         for rule in rules {
             for day in seed.today.dates(through: seed.today.adding(days: 7)) where rule.occurs(on: day) {
-                for person in others {
-                    let key = "\(day)\(rule.title ?? "")\(person)"
+                for (index, person) in others.enumerated() {
+                    let key = "\(day)\(rule.title ?? "")\(index)"
                     let answer: RsvpAnswer = chance(key, 0.65) ? .going : chance("\(key)maybe", 0.5) ? .maybe : .no
                     try EventResponse(
                         id: newId(), ruleId: rule.id, occurrenceDate: day, answer: answer, groupId: groupId, authorId: person,
@@ -59,12 +70,12 @@ extension DemoCrew {
         named.name = sampleText(goal.name)
         let habit = try seed.createHabit(named, sortOrder: 10, groupId: groupId, authorId: viewerId)
         let days = daysBetween(seed.today.adding(days: -SampleSeed.historyDays), seed.today)
-        for person in [viewerId] + others {
+        for (index, person) in ([viewerId] + others).enumerated() {
             let author: Id? = person == viewerId ? nil : person
-            for day in days where chance("\(day)\(goal.name)\(person)", 0.7) {
+            for day in days where chance("\(day)\(goal.name)\(index)", 0.7) {
                 try seed.log(habit, on: day, minute: goal.windowFrom + 30, amount: goal.target, authorId: author)
             }
-            let steps = Int(sampleHash("\(person)\(goal.name)") % UInt32(goal.target / goal.step + 1))
+            let steps = Int(sampleHash("\(index)\(goal.name)") % UInt32(goal.target / goal.step + 1))
             if steps > 0 {
                 try seed.log(habit, on: seed.today, minute: seed.minute, amount: steps * goal.step, authorId: author)
             }

@@ -10,6 +10,8 @@ enum DemoMode {
     static var isOn: Bool { value("SYNCDAY_DEMO") == "1" }
     static var isPro: Bool { value("SYNCDAY_FORCE_PRO") == "1" }
     static var themeMode: ThemeMode? { value("SYNCDAY_DEMO_SCHEME").flatMap(ThemeMode.init(rawValue:)) }
+    static var themeId: ThemeId? { value("SYNCDAY_DEMO_THEME").flatMap(ThemeId.init(rawValue:)) }
+    static var accent: ColorKey? { value("SYNCDAY_DEMO_ACCENT").flatMap(ColorKey.init(rawValue:)) }
     static var tab: AppTab? { value("SYNCDAY_DEMO_TAB").flatMap(AppTab.init(rawValue:)) }
     static var sheet: String? { value("SYNCDAY_DEMO_SHEET") }
     static var push: String? { value("SYNCDAY_DEMO_PUSH") }

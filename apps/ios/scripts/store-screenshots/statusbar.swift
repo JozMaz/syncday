@@ -1,6 +1,7 @@
 import AppKit
 
 // An iPhone Pro Max status bar at 3x: 440 pt wide, cut at 47 pt so it never reaches a sheet's top edge.
+// swift statusbar.swift <out.png> [clock, 9:41 by default]
 let scale: CGFloat = 3
 let widthPt: CGFloat = 440
 let heightPt: CGFloat = 47
@@ -19,7 +20,8 @@ NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: rep)
 let centreFromBottom = pixels.height - islandCentre * scale
 
 let font = NSFont.systemFont(ofSize: 19 * scale, weight: .semibold)
-let time = NSAttributedString(string: "9:41", attributes: [.font: font, .foregroundColor: NSColor.black])
+let clock = CommandLine.arguments.count > 2 ? CommandLine.arguments[2] : "9:41"
+let time = NSAttributedString(string: clock, attributes: [.font: font, .foregroundColor: NSColor.black])
 let baseline = centreFromBottom - font.capHeight / 2
 time.draw(at: NSPoint(x: timeCentreX * scale - time.size().width / 2, y: baseline + font.descender))
 

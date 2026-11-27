@@ -17,13 +17,17 @@ All are environment variables (or `-KEY value` launch arguments, except `SYNCDAY
 | `SYNCDAY_DEMO` | `1` turns demo mode on |
 | `SYNCDAY_FORCE_PRO` | `1` makes the account and its groups Pro |
 | `SYNCDAY_DEMO_SCHEME` | `light`, `dark` or `system` (the in-app theme setting) |
+| `SYNCDAY_DEMO_ACCENT` | an accent colour key (`blue`, `indigo`, `purple`, `pink`, `red`, `orange`, `green`), for light and dark |
+| `SYNCDAY_DEMO_THEME` | `default`, `midnight`, `paper`, `forest` or `rose`; pair it with the theme's accent, as picking it in Settings would |
 | `SYNCDAY_DEMO_TAB` | `today`, `activities`, `insights`, `settings` |
 | `SYNCDAY_DEMO_GROUP` | `family`, `team`, `club`: pushes that group's screen (use with `SYNCDAY_DEMO_TAB=settings`) |
 | `SYNCDAY_DEMO_SHEET` | a sheet to open on launch, below |
-| `SYNCDAY_DEMO_DAY` | days from today for the Today tab to open on, e.g. `-1`, `2`, `-60` (empty); event sheets look for their event from that day |
+| `SYNCDAY_DEMO_DAY` | days from today for the Today tab to open on, e.g. `-1`, `2`, `-60` (empty); event sheets look for their event from that day, and the team sheet opens on it |
 | `SYNCDAY_DEMO_MINUTE` | pins the clock of Today and the event detail to this minute past midnight, e.g. `1350` (nothing on now) |
-| `SYNCDAY_DEMO_EMPTY` | `activities`, `habits`, `events`, comma-separated: removes them from the sample, for their empty states |
+| `SYNCDAY_DEMO_EMPTY` | `activities`, `habits`, `events`, `answers` (the viewer's own going / maybe answers), comma-separated: removes them from the sample, for their empty states |
 | `SYNCDAY_DEMO_SCROLL` | `end` starts the Today list scrolled to the bottom and the Activities list at its last group, `habits` scrolls it to the habits strip; `middle` or `end` scrolls the event editor and event detail to the rows tagged with that id; on Settings `middle` scrolls to Appearance and `end` to About, on the profile page `end` to the account actions, on a group `middle` to its people and `end` to its settings, on the new group form `middle` to who can add events and `end` to the invitations, and on the paywall `end` scrolls to the plans |
+| `SYNCDAY_DEMO_OFFSET` | points: scrolls the open list or form (Today, Settings, a group, an event…) that far down, as a finger would, so a scroll can be filmed screenshot by screenshot |
+| `SYNCDAY_DEMO_STATUSBAR` | `hidden`: no clock or battery, so a mockup can draw its own over the real top of the screen |
 | `SYNCDAY_DEMO_ROUTE` | starts short of the app: `auth` (signed out), `profileSetup`, `accountType`, `groupSetup:<type>`, `calendar:<type>` or `pro:<type>` (`personal`, `family`, `business`, `group`) |
 | `SYNCDAY_DEMO_PUSH` | `profile` pushes the profile page, `changeEmail` the change of email, `feedback` the feedback form, `newGroup` or `newGroup:family\|business\|group` the new group form (use with `SYNCDAY_DEMO_TAB=settings`) |
 | `SYNCDAY_DEMO_INVITES` | `1` puts an invitation to "Book club" in Settings, answered as if the server took it |
@@ -36,7 +40,7 @@ All are environment variables (or `-KEY value` launch arguments, except `SYNCDAY
 Sheets: `newEvent`, `event:first` (next event today), `event:<title or activity>`
 (e.g. `event:Long run`), `editEvent:first`, `editEvent:<title>`, `activity:new`,
 `activity:first`, `activity:<name>`, `activity:family|team|club` (that group's first activity), `habit:new`, `habit:first`, `habit:<name>`,
-`paywall`, `paywall:<PremiumFeature>`, `focus`, `focus:event` (the first activity, as if from an event ending in 75 minutes), `team:family|team|club`, `fillGap`,
+`paywall`, `paywall:<PremiumFeature>`, `focus`, `focus:event` (the first activity, as if from an event ending in 75 minutes), `focus:now` (what the Now card's Focus pill opens at `SYNCDAY_DEMO_MINUTE`), `team:family|team|club`, `fillGap`,
 `accountType`, `invite:<token>` (an invite link: `invite:demo` asks to join Book club and joins on Join, any other token fails).
 
 ## From the command line

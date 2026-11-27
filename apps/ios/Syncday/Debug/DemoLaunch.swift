@@ -14,7 +14,8 @@ extension AppTab {
 }
 
 extension View {
-    /// Demo mode opens the sheet named in `SYNCDAY_DEMO_SHEET` once the tabs are up.
+    /// Demo mode opens the sheet named in `SYNCDAY_DEMO_SHEET` once the tabs are up,
+    /// and hides the status bar when `SYNCDAY_DEMO_STATUSBAR` is `hidden`.
     func demoLaunch() -> some View {
         #if DEBUG
         modifier(DemoSheetOnLaunch())
@@ -50,7 +51,7 @@ private struct DemoSheetOnLaunch: ViewModifier {
     @Environment(AppEnvironment.self) private var environment
 
     func body(content: Content) -> some View {
-        content.task {
+        content.statusBarHidden(DemoMode.isOn && DemoMode.value("SYNCDAY_DEMO_STATUSBAR") == "hidden").task {
             guard DemoMode.isOn, let name = DemoMode.sheet else { return }
             try? await Task.sleep(for: .milliseconds(600))
             if let sheet = try? await DemoSheet.resolve(name, environment.database) {
