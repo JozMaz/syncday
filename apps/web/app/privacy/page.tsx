@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function Privacy() {
   return (
-    <LegalPage title="Privacy Policy" effective="18 November 2026">
+    <LegalPage title="Privacy Policy" effective="27 November 2026">
       <p>
         <Operator prefix="Syncday is run by" /> (&ldquo;we&rdquo;), who is the controller of your personal data. You can reach us at{' '}
         <SupportEmail />.
@@ -46,6 +46,11 @@ export default function Privacy() {
           account. Turn it off in the app at any time, or remove Syncday&apos;s access in the Apple Health app.
         </li>
         <li>
+          <strong>Feedback</strong> — when you send an idea or a problem from Settings → Help us improve Syncday: your message, its
+          kind, and the app version, iOS version, iPhone model, app language and plan sent with it, so we can understand it and reply
+          to your account&apos;s email. It is read only by us and deleted with your account.
+        </li>
+        <li>
           <strong>Subscription</strong> — whether you have Syncday Pro. Payment is handled by Apple; we never see your card details.
         </li>
         <li>
@@ -62,7 +67,8 @@ export default function Privacy() {
       <h2>Why we keep it</h2>
       <p>
         To provide the service you asked for (GDPR Art. 6(1)(b)): syncing your data between devices, sharing with your groups, reminders
-        and notifications, and account emails such as address confirmation, password reset and group invitations. To keep the service
+        and notifications, account emails such as address confirmation, password reset and group invitations, and answering the feedback
+        you send us. To keep the service
         secure and prevent abuse (Art. 6(1)(f)). We do not use your data for advertising or profiling.
       </p>
 
@@ -98,7 +104,7 @@ export default function Privacy() {
       <h2>How long we keep it</h2>
       <p>
         For as long as you have an account. When you delete your account in the app (Settings → Profile → Delete account), your email,
-        name, picture, password, sign-ins, push tokens and private content are erased, and your Sign in with Apple link is revoked. Groups
+        name, picture, password, sign-ins, push tokens, feedback and private content are erased, and your Sign in with Apple link is revoked. Groups
         you own are deleted for everyone in them, and what you added to other groups is taken out of them. Things deleted from shared
         groups are kept as hidden records so that every member&apos;s iPhone learns they are gone. Database backups roll over and are gone
         within 30 days.
