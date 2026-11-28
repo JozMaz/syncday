@@ -1,6 +1,10 @@
 # Syncday
 
-Day planner for iOS. Local-first SQLite, Hono API on Cloudflare Workers, Neon Postgres.
+Day planner for iOS and Android. Local-first SQLite, Hono API on Cloudflare Workers, Neon Postgres.
+
+The native Android app lives in `apps/android`: how it is built and where it
+differs from iOS is in its [README](apps/android/README.md), and what is left
+before it can go to Google Play is in [RELEASE.md](apps/android/RELEASE.md).
 
 ## Running the app
 

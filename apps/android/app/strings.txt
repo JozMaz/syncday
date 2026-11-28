@@ -1,0 +1,625 @@
+# Strings the app shows: `name = English text`, plurals as `name[] = …`.
+# Czech and Polish come from the iPhone app's catalog by the English text; run scripts/strings.py.
+
+# Durations and times
+duration_minutes = %lldm
+duration_hours = %lldh
+duration_hours_minutes = %lldh %lldm
+time_left = %@ left
+time_free = %@ free
+starts_in = Starts in %@
+ended_ago = Ended %@ ago
+in_days[] = In %lld days
+tomorrow = Tomorrow
+today = Today
+yesterday = Yesterday || cs=Včera || pl=Wczoraj
+
+# Tabs
+tab_today = Today
+tab_activities = Activities
+tab_insights = Insights
+tab_settings = Settings
+
+# Starter activities
+preset_sleep = Sleep
+preset_work = Work
+preset_meeting = Meeting
+preset_lunch = Lunch
+preset_breakfast = Breakfast
+preset_dinner = Dinner
+preset_drive = Drive
+preset_gym = Gym
+preset_run = Run
+preset_study = Study
+preset_focus = Focus
+preset_break = Break
+
+# Common
+save = Save
+cancel = Cancel
+delete = Delete
+edit = Edit
+done = Done
+skip = Skip
+skipped = Skipped
+undo = Undo
+close = Close || cs=Zavřít || pl=Zamknij
+back = Back || cs=Zpět || pl=Wstecz
+new_event = New event || cs=Nová událost || pl=Nowe wydarzenie
+previous_day = Previous day
+next_day = Next day
+someone = Someone
+pro = PRO
+
+# Sign in
+auth_welcome = Welcome back
+auth_welcome_body = Pick up your plans right where you left them.
+auth_create_title = Create your account
+auth_create_body = Keep your plans in sync across your devices and share them with the people you plan with.
+auth_reset_title = Reset your password
+auth_reset_body = Enter the email you signed up with and we'll send you a reset link.
+auth_reset_sent = If there's an account for that email, a reset link is on its way. It works once and expires in an hour.
+email = Email
+password = Password
+repeat_password = Repeat password
+sign_in = Sign in
+create_account = Create account
+forgot_password = Forgot your password?
+new_here = New here? Create an account
+have_account = Already have an account? Sign in
+send_link = Send the link
+back_to_sign_in = Back to sign in
+did_you_mean = Did you mean %@?
+apple_on_android = Signed up with Apple on iPhone? Set a password there first, in Settings, then sign in here with your email. || cs=Registrovali jste se přes Apple na iPhonu? Nejdřív si tam v Nastavení nastavte heslo a pak se tu přihlaste e-mailem. || pl=Rejestracja przez Apple na iPhonie? Najpierw ustaw tam hasło w Ustawieniach, a potem zaloguj się tutaj e-mailem.
+consent = By continuing, you agree to the Terms of Use and the Privacy Policy. || cs=Pokračováním souhlasíte s Podmínkami použití a Zásadami ochrany osobních údajů. || pl=Kontynuując, akceptujesz Warunki korzystania i Politykę prywatności.
+error_email_required = Email is required
+error_email_invalid = Enter a valid email address
+error_password_required = Choose a password
+error_password_short[] = Use at least %lld characters
+error_password_long = That password is too long
+error_enter_password = Enter your password
+error_repeat_password = Repeat the password
+error_passwords_differ = The passwords don't match
+error_first_required = First name is required
+error_first_long = First name is too long
+error_last_required = Last name is required
+error_last_long = Last name is too long
+error_offline = You're offline. Check your connection and try again. || cs=Jste offline. Zkontrolujte připojení a zkuste to znovu. || pl=Jesteś offline. Sprawdź połączenie i spróbuj ponownie.
+
+# Onboarding
+nearly_there = Nearly there
+profile_setup_body = This is the name and picture people in your groups see next to what you add.
+first_name = First name
+last_name = Last name
+continue_ = Continue
+email_sent = We sent a confirmation link to %@.
+how_use = How will you use Syncday?
+type_personal = Personal
+type_family = Family
+type_business = Business
+type_group = Group
+tagline_personal = Plan your own days, one block at a time.
+tagline_family = One shared calendar for the whole household.
+tagline_business = Shifts, meetings and who's free when.
+tagline_group = Clubs, classes and teams that meet regularly.
+feature_smart_planning = Smart planning that fills your free time
+feature_habits = Habits and daily goals with streaks
+feature_focus = A focus timer with breaks
+feature_family_calendar = A shared family calendar
+feature_shared_goals = Shared goals with reminders on every phone
+feature_who_today = See who's doing what today
+feature_shifts = Shifts and meetings assigned to people
+feature_availability = Team availability and a time that suits everyone
+feature_team_progress = Team progress at a glance
+feature_sessions = Regular sessions and events for every member
+feature_rsvp = See who's coming to each event
+feature_announcements = Announcements to every member
+name_family = Name your family
+name_business = Name your business
+name_group = Name your group
+group_setup_body = Everyone you invite sees its events next to their own.
+name = Name
+create_and_continue = Create and continue
+skip_for_now = Skip for now
+
+# Today
+now_label = NOW
+also_now = ALSO NOW
+nothing_scheduled = NOTHING SCHEDULED
+free_right_now = Free right now
+all_done_today = All done for today
+all_settled = Every plan is settled. Enjoy the rest of your day.
+next_in = %@ in %@
+nothing_planned = Nothing planned
+tap_plus = Tap + to block out your first activity.
+overlaps_with = Overlaps with %@
+overlaps_with_group = Overlaps with %@ · %@
+overlaps_more[] = Overlaps with %@ and %lld more
+edited = Edited
+for_you = For you
+for_person = For %@
+going_count[] = %lld going
+fill = Fill
+mark_done = Mark done
+didnt_happen = Didn't happen
+not_done = Not done
+duplicate = Duplicate
+skip_this_day = Skip this day
+copy_to_mine = Copy to my schedule
+delete_event_q = Delete event?
+this_event_repeats = This event repeats.
+this_day_only = This day only
+all_events = All events
+scope_all = All
+scope_personal = Personal
+untitled = Untitled
+dismiss = Dismiss
+from_author_group = From %@ · %@
+focus = Focus
+
+# Event detail and editor
+edit_event = Edit event
+save_changes = Save changes
+activity = Activity
+new_activity = New activity
+new_ = New
+shared_with = Shared with
+only_me = Only me
+for_ = For
+everyone = Everyone
+high_priority = High priority
+high_priority_hint = High-priority events stand out on your day.
+when_ = When
+starts = Starts
+ends = Ends
+date = Date
+repeat = Repeat
+once = Once
+repeats = Repeats
+monthly = Monthly
+does_not_repeat = Does not repeat
+every_day = Every day
+every_week = Every week
+every_month = Every month
+every_days[] = Every %lld days
+every_weeks[] = Every %lld weeks
+every_months[] = Every %lld months
+weekdays = Weekdays
+weekends = Weekends
+joined = %@ · %@ || cs=%@ · %@ || pl=%@ · %@
+reminders = Reminders
+reminders_hint = Reminders are timed from when the event starts.
+reminders_assignee_hint = Only the person it is for gets its reminders.
+none = None
+at_time = At time
+one_day = 1 day
+days[] = %lld days
+one_week = 1 week
+weeks[] = %lld weeks
+note = Note
+add_a_note = Add a note
+note_for_day = Note for this day
+checklist = Checklist
+add_item = Add item
+item = Item
+make_subtask = Make sub-task
+move_out = Move out
+details_apply_to = Notes & checklist apply to
+every_repeat = Every repeat
+series_details_hint = One note and one checklist for the whole series. Items are ticked off again on each repeat.
+day_details_hint = Kept for %@ alone. Every other repeat starts blank.
+apply_changes_to = Apply the time and activity changes to:
+couldnt_save = Couldn't save
+event_gone = This event no longer exists.
+view_only = You can only view events in this group.
+delete_event = Delete event
+hold_to_complete = Hold to complete
+not_marked = Not marked
+missed = Missed
+history = History
+in_a_row = %lld in a row
+percent_done = %lld%% done
+checklist_progress = %lld of %lld done
+who_is_coming = Who is coming
+going = Going
+maybe = Maybe
+not_going = Not going
+overlaps_count[] = Overlaps with %lld events
+overlaps_whole = The whole event overlaps with something else
+remove = Remove
+ok = OK
+
+# Activities
+activities = Activities
+activities_hint = Activities are the building blocks of your day.
+no_activities = No activities yet
+activity_name = Activity name
+colour = Colour
+look = Look
+icon = Icon || cs=Ikona || pl=Ikona
+show_in_picker = Show in picker
+hidden_from_picker = Hidden from the picker
+delete_activity = Delete activity
+delete_named = Delete %@?
+activity_unused = It is not used in any plan.
+activity_used_one = It is used in 1 plan. Deleting it removes that plan from every day it appears on. This cannot be undone.
+activity_used_many[] = It is used in %lld plans. Deleting it removes them from every day they appear on. This cannot be undone.
+activity_exists = You already have an activity called %@.
+personal = Personal
+
+# Settings
+settings = Settings
+profile = Profile
+account = Account
+plan = Plan
+free = Free
+pro_plan = Pro
+email_status = Email status
+confirmed = Confirmed
+not_confirmed = Not confirmed
+check_inbox = Check your inbox for the confirmation link.
+sync = Sync
+up_to_date = Up to date
+syncing = Syncing…
+offline_retry = Offline — will retry
+couldnt_sync = Couldn't sync — tap to retry
+sign_out = Sign out
+sign_out_body = Your schedule is removed from this device and comes back when you sign in again. Changes that haven't synced yet are lost if you're offline.
+delete_account = Delete account
+delete_account_q = Delete your account?
+delete_account_body = Your plans, habits and history are deleted for good, and groups you own are deleted for everyone in them. Deleting your account doesn't cancel a subscription. Cancel it in Google Play. || cs=Vaše plány, návyky a historie budou nadobro smazány a skupiny, které vlastníte, se smažou všem členům. Smazáním účtu se nezruší předplatné. Zrušte ho v Google Play. || pl=Twoje plany, nawyki i historia zostaną usunięte na zawsze, a grupy, których jesteś właścicielem, zostaną usunięte dla wszystkich członków. Usunięcie konta nie anuluje subskrypcji. Anuluj ją w Google Play.
+enter_password_delete = Enter your password to delete your account.
+account_type = Account type
+appearance = Appearance
+mode = Mode
+system = System
+light = Light
+dark = Dark
+theme = Theme
+accent_colour = Accent colour
+more_with_pro = More themes and accent colours come with Pro.
+notifications = Notifications
+quiet_hours = Quiet hours
+quiet_hours_hint = No reminders or nudges during these hours.
+from_ = From
+until = Until || cs=Do || pl=Do
+help_improve = Help us improve Syncday
+share_feedback = Share an idea or a problem
+email_us = Email us
+about_syncday = About Syncday
+support = Support || cs=Podpora || pl=Pomoc
+privacy_policy = Privacy Policy
+terms_of_use = Terms of Use
+version = Version
+feedback = Feedback
+idea = Idea
+problem = Problem
+something_else = Something else
+message = Message
+send = Send
+thank_you = Thank you!
+confirm_email_first = Confirm your email first, so we can reply to you.
+every_message_read = Every message is read by the person who makes Syncday.
+theme_classic = Classic || cs=Klasický || pl=Klasyczny
+theme_midnight = Midnight || cs=Půlnoc || pl=Północ
+theme_paper = Paper || cs=Papír || pl=Papier
+theme_forest = Forest || cs=Les || pl=Las
+theme_rose = Rose || cs=Růže || pl=Róża
+upgrade_pro = Upgrade to Pro
+pro_on_android = Pro will be available in the Android app soon. A plan bought on iPhone works here too. || cs=Pro bude v aplikaci pro Android brzy k dispozici. Předplatné koupené na iPhonu funguje i tady. || pl=Pro będzie wkrótce dostępne w aplikacji na Androida. Plan kupiony na iPhonie działa także tutaj.
+
+# Groups
+groups = Groups
+start_a_group = Start a group
+new_group = New group
+group_name = Group name
+kind = Kind
+home_kids = Home, kids and chores
+shifts_meetings = Shifts and meetings
+clubs_classes = Clubs, classes and teams
+everyone_plans = Everyone plans together
+chosen_plan = Chosen people plan
+only_i_plan = Only I plan
+create_group = Create group
+people = People
+owner = Owner
+can_add = Can add
+can_view = Can view
+invite = Invite
+invite_people = Invite people
+invite_hint = Enter their email. You'll get an invitation link to send them.
+invitations = Invitations
+invited = Invited
+join = Join
+decline = Decline
+invited_by = Invited by %@
+let_them_add = Let them add events
+view_only_role = View only || cs=Jen prohlížet || pl=Tylko podgląd
+remove_from_group = Remove from group
+leave_group = Leave group
+leave_named = Leave %@?
+leave_body = Its events will be removed from your schedule.
+delete_group = Delete group
+delete_group_body = The group and its events are deleted for everyone. This can't be undone.
+group_settings = Group settings
+who_can_add = Who can add events || cs=Kdo může přidávat události || pl=Kto może dodawać wydarzenia
+everyone_can_add = Everyone can add events
+announcements = Announcements
+post = Post
+announce_hint = Everyone in the group gets it as a notification.
+share_busy = Share when I am busy
+share_busy_hint = The group sees that you are busy, never what you are doing.
+group_full = This group is full. Ask its owner to make room or upgrade.
+free_group_limit = Free includes one group of up to 3 people. Pro lifts the limit.
+nothing_today = Nothing today
+people_count[] = %lld people
+you_own_it = You own it || cs=Vlastníte ji || pl=Jesteś właścicielem
+cancel_invitation = Cancel invitation
+group_gone = This group no longer exists.
+invite_message = %@ invited you to the “%@” schedule on Syncday. || cs=%@ vás zve do rozvrhu „%@“ v Syncday. || pl=%@ zaprasza Cię do harmonogramu „%@” w Syncday.
+
+# Focus
+start_focusing = Start focusing
+rhythm = Rhythm
+no_breaks = No breaks
+short_break = Short break
+long_break = Long break
+pause = Pause
+resume = Resume
+stop = Stop
+paused = Paused
+round_of = Round %lld of %lld
+length = Length
+rhythm_classic = Classic || cs=Klasický || pl=Klasyczny
+rhythm_deep = Deep || cs=Hluboký || pl=Głęboki
+rhythm_sprint = Sprint || cs=Sprint || pl=Sprint
+until_time = Until %@ || cs=Do %@ || pl=Do %@
+
+# Insights
+insights = Insights
+day = Day
+week = Week
+month = Month
+planned_time = Planned time
+per_day = %@ per day || cs=%@ denně || pl=%@ dziennie
+by_activity = By activity
+done_of = %lld of %lld done
+nothing_in_period = Nothing planned in this period yet.
+focused = %@ focused
+review = Review || cs=Přehled || pl=Podsumowanie
+
+# Reminders
+starting_now = Starting now
+ending_now = Ending now
+starts_in_min = Starts in %lld min
+starts_in_h = Starts in %lld h
+ends_in_min = Ends in %lld min
+ends_in_h = Ends in %lld h
+started_min_ago = Started %lld min ago
+started_h_ago = Started %lld h ago
+ended_min_ago = Ended %lld min ago
+ended_h_ago = Ended %lld h ago
+same_time = At the same time: %@
+next_line = Next: %@ · %@
+channel_events = Events || cs=Události || pl=Wydarzenia
+channel_events_hint = Reminders before your plans start. || cs=Připomínky před začátkem vašich plánů. || pl=Przypomnienia przed rozpoczęciem planów.
+and_ = %@ and %@ || cs=%@ a %@ || pl=%@ i %@
+habit_not_done = Not done yet today.
+habit_water_title = Time for some water
+habit_so_far = %@ of %@ so far.
+habit_goal = Today's goal: %@.
+amount_ml = %@ ml
+amount_l = %@ L
+amount_steps[] = %lld steps
+amount_min = %@ min
+amount_pages[] = %lld pages
+briefing_title = Good morning
+review_title = Evening review
+briefing_empty = Nothing planned yet. Take a minute to plan your day.
+briefing_first_fallback = your first plan
+briefing_one = 1 plan today: %@ at %@.
+briefing_many[] = %lld plans today. First up: %@ at %@.
+briefing_important_one = 1 marked important.
+briefing_important[] = %lld marked important.
+review_empty = How did today go? Take a minute to plan tomorrow.
+review_settled_one = Today's plan is settled. Nicely done.
+review_settled[] = All %lld plans settled. Nicely done.
+review_so_far = %lld of %lld done so far. Tick off the rest or carry them to tomorrow.
+focus_complete_title = Session complete
+focus_complete_body = Nice work. Time to step away for a bit.
+focus_break_over = Break over
+focus_round = Round %lld: back to it.
+focus_long_break = Take a %lld min long break.
+focus_break = Take a %lld min break.
+focus_done_title = Focus done
+carry_unfinished = Move unfinished to tomorrow
+channel_habits = Habits || cs=Návyky || pl=Nawyki
+channel_habits_hint = Nudges through the day until a goal is met. || cs=Připomínky během dne, dokud nesplníte cíl. || pl=Przypomnienia w ciągu dnia, aż osiągniesz cel.
+channel_digest = Morning and evening || cs=Ráno a večer || pl=Rano i wieczorem
+channel_digest_hint = The morning briefing and the evening review. || cs=Ranní přehled a večerní ohlédnutí. || pl=Poranny przegląd i wieczorne podsumowanie.
+channel_focus = Focus timer || cs=Časovač soustředění || pl=Minutnik skupienia
+channel_focus_hint = When a focus round or a break ends. || cs=Když skončí kolo soustředění nebo pauza. || pl=Gdy kończy się runda skupienia lub przerwa.
+
+# Habits
+not_yet = Not yet
+undo_last = Undo last
+edit_habit = Edit habit
+from_person = from %@
+add = Add
+habit_water = Water
+shared_goals = Shared goals
+new_habit = New habit
+start_from = Start from
+habit_name_hint = e.g. Water
+for_whom = For whom
+just_me = Just me
+everyone_in = Everyone in %@
+for_whom_hint = A shared goal reminds each person on their own phone. Everyone tracks their own amount.
+goal = Goal
+daily_goal = Daily goal
+glass_size = Glass size
+unit = Unit
+per_tap = Per tap
+unit_steps = Steps
+unit_min = Min
+unit_pages = Pages
+unit_times = Times
+days_title = Days
+habit_days_hint = Reminders only come on these days, and the other days never break a streak.
+remind_me = Remind me
+every = Every
+habit_reminders_hint = Reminders count from your last log and stop once the goal is met.
+hours_short = %@h
+delete_habit = Delete habit
+delete_habit_q = Delete this habit?
+day_streak[] = %lld-day streak
+habit_reading = Reading
+habit_meditation = Meditation
+habit_stretch = Stretch
+add_habit = Add habit
+add_habit_pro = Add habit, Pro
+marks_it_done = Marks it done
+adds_amount = Adds %@
+habits_title = Habits
+habit_limit = The free plan keeps three personal goals. More come with Pro. || cs=Bezplatný tarif má tři osobní cíle. Další přidá Pro. || pl=Plan darmowy obejmuje trzy osobiste cele. Więcej daje Pro.
+
+# Groups and team
+run_by = run by %@
+add_event = Add event
+who_is_free = Who is free
+today_in_group = Today in the group
+nothing_planned_today = Nothing planned for today.
+you_suffix = %@ (you)
+group_is_full = Group is full
+seats_of = %lld of %lld people
+invite_footer = Type an address and send the invitation however you like.
+cancel_invite_q = Cancel the invitation to %@?
+write_to_group = Write to everyone in the group…
+chosen_people = Chosen people
+team = Team
+team_availability = Team availability
+working_hours = Working hours
+went_wrong = Something went wrong. Try again.
+team_footer = Coloured blocks are group events. Grey is private time, shown only by people who share it.
+find_a_time = Find a time
+who = Who
+how_long = How long
+minutes_count = %lld min
+find_time_footer = Times when everyone you picked is free, within working hours. Tap one to plan it.
+no_shared_time = No shared free time that long on this day.
+team_locked = Team availability comes with Pro for the group owner.
+not_sharing_busy = Not sharing when they are busy
+policy_owner = Only the owner can add events
+policy_editors = The owner and chosen members can add events
+larger_groups = Pro groups have room for up to 8 people, and Team groups for up to 50. || cs=Skupiny s Pro mají místo až pro 8 lidí a skupiny s Team až pro 50. || pl=Grupy z Pro mieszczą do 8 osób, a grupy z Team do 50.
+
+# Links from outside
+invitation = Invitation
+invite_sign_in_note = Sign in or create an account to accept this invitation.
+not_now = Not now
+opening_invite = Opening the invitation…
+join_q = Join %@?
+joined_group = You have joined %@.
+invite_unusable = This invitation can't be used. It may have expired or been cancelled.
+choose_new_password = Choose a new password
+password_changed = Your password has been changed. Sign in with it.
+signs_out_elsewhere = This signs you out everywhere else.
+save_password = Save password
+confirm_address = Confirm your address
+confirm = Confirm
+sign_in_first = Sign in first, then open the link in the email again.
+already_confirmed = %@ is already confirmed.
+confirm_address_q = Confirm %@ as the address for your Syncday account?
+address_confirmed = Your address is confirmed. You can now be invited to groups by email.
+link_spent = That link has expired, was already used, or is for another account.
+change_email = Change email
+confirm_change_q = Make the address this link was sent to the email for your Syncday account?
+email_now = Done. Your email is now %@
+email_unchanged = Your email wasn't changed.
+change_email_intro = Your email is %@. We'll send a link to the new one, and nothing changes until you open it on this phone. || cs=Váš e-mail je %@. Na novou adresu pošleme odkaz a nic se nezmění, dokud ho neotevřete v tomto telefonu. || pl=Twój e-mail to %@. Wyślemy link na nowy adres i nic się nie zmieni, dopóki nie otworzysz go na tym telefonie.
+new_email = New email
+send_email_link = Send link
+email_not_sent = The email couldn't be sent right now. Try again later.
+wrong_password = That password isn't right.
+check_inbox_title = Check your inbox
+change_email_sent = We sent a link to %@. Open it on this phone to finish. Until then, your email stays as it is. || cs=Poslali jsme odkaz na %@. Dokončíte to tak, že ho otevřete v tomto telefonu. Do té doby zůstává váš e-mail beze změny. || pl=Wysłaliśmy link na %@. Otwórz go na tym telefonie, aby dokończyć. Do tego czasu Twój e-mail się nie zmieni.
+daily_recap = Daily recap
+morning_briefing = Morning briefing
+evening_review = Evening review
+at_ = At
+recap_hint = A morning look at the day ahead and an evening check-in on how it went.
+open_settings = Open Settings || cs=Otevřít nastavení || pl=Otwórz ustawienia
+notifications_off = Notifications are off
+notifications_off_body = Reminders and recaps can't reach you until notifications for Syncday are on. You can turn them on in Settings.
+recap_pro = A morning briefing and an evening review come with Pro. || cs=Ranní přehled a večerní ohlédnutí jsou součástí Pro. || pl=Poranny przegląd i wieczorne podsumowanie są w Pro.
+
+# Live updates
+pin_now = Pin || cs=Připnout || pl=Przypnij
+channel_live = Now and focus || cs=Teď a soustředění || pl=Teraz i skupienie
+channel_live_hint = What is on now and the focus timer, kept in view until they end. || cs=Co právě probíhá a časovač soustředění, na očích až do konce. || pl=To, co trwa teraz, i minutnik skupienia, widoczne do końca.
+live_pro = Pinning what is on now, with its countdown, comes with Pro. || cs=Připnutí probíhajícího plánu s odpočtem je součástí Pro. || pl=Przypinanie bieżącego planu z odliczaniem jest w Pro.
+focus_intro = Work in focused rounds with short breaks, or in one stretch.
+focus_intro_live = The timer stays in your notifications and on the lock screen. || cs=Časovač zůstává v oznámeních i na zamčené obrazovce. || pl=Minutnik zostaje w powiadomieniach i na ekranie blokady.
+focus_upsell = Keep the timer in your notifications and on the lock screen || cs=Mějte časovač v oznámeních i na zamčené obrazovce || pl=Miej minutnik w powiadomieniach i na ekranie blokady
+
+# Widgets
+widget_now_name = Current activity || cs=Aktuální aktivita || pl=Bieżąca aktywność
+widget_now_hint = Shows what you are doing now and what comes next. || cs=Ukazuje, co právě děláte a co vás čeká. || pl=Pokazuje, co teraz robisz i co Cię czeka.
+widget_habits_hint = Your water and daily goals at a glance. || cs=Pitný režim a denní cíle na první pohled. || pl=Picie wody i dzienne cele na pierwszy rzut oka.
+widget_nothing = Nothing scheduled || cs=Nic v plánu || pl=Brak planów
+next_label = NEXT || cs=DALŠÍ || pl=POTEM
+widget_habits_locked = Track water and habits with Pro || cs=Sledujte pitný režim a návyky s Pro || pl=Śledź picie wody i nawyki z Pro
+widget_add_habit = Add a habit in the app || cs=Přidejte návyk v aplikaci || pl=Dodaj nawyk w aplikacji
+amount_of = %@ of %@ || cs=%@ z %@ || pl=%@ z %@
+
+# Planning and templates
+templates = Templates
+use_template = Use a template
+save_day_template = Save day as template
+templates_footer = Tap a template to add its plans to %@. Use its menu to rename or delete it. || cs=Klepnutím na šablonu přidáte její plány na %@. Přejmenovat nebo smazat ji můžete v její nabídce. || pl=Stuknij szablon, aby dodać jego plany na %@. Zmień nazwę lub usuń go w jego menu.
+add_plans_q[] = Add %lld plans to %@?
+add_plans = Add plans
+add_plans_body = They join whatever is already planned that day. Each one can be moved or deleted on its own afterwards.
+rename_template = Rename template
+plans_left_out = Some plans were left out
+plans_skipped[] = %lld plans used an activity or group that is no longer available, so they were not added.
+save_as_template = Save as template
+template_name_hint = e.g. Workday
+nothing_planned_day = Nothing is planned on this day yet.
+plans_title = Plans
+template_footer = Times and lengths are kept. Notes, checklists and repeats are not, so the template stays a clean outline of the day.
+plans_count[] = %lld plans
+plans_span[] = %lld plans · %@ – %@
+no_templates = No templates yet
+no_templates_body = Plan a day you'd like to repeat, such as a workday or a weekend with the kids. Then open the templates menu on Today and choose Save day as template.
+rename = Rename
+unfinished_yesterday[] = %lld unfinished from yesterday
+rollover_body = Move them into free time today? Yesterday keeps them as missed.
+move_to_today = Move to today
+fill_the_gap = Fill the gap
+free_fits = You're free %@. Here's what usually fits.
+often_now = you often do this now
+something_else_more = Something else…
+templates_pro = Day templates come with Pro. || cs=Šablony dne jsou součástí Pro. || pl=Szablony dnia są w Pro.
+smart_pro = Smart planning comes with Pro. || cs=Chytré plánování je součástí Pro. || pl=Inteligentne planowanie jest w Pro.
+
+# Avatar
+choose_photo = Choose photo
+emoji_avatar = Emoji || cs=Emoji || pl=Emoji
+profile_picture = Profile picture
+upload_failed = The picture couldn't be uploaded
+type_emoji = Type an emoji || cs=Napište emoji || pl=Wpisz emoji
+use_emoji = Use emoji || cs=Použít emoji || pl=Użyj emoji
+
+# Phone calendar
+show_calendar_events = Show calendar events
+calendar_title = Calendar
+calendars_title = Calendars
+count_of = %1$d of %2$d || cs=%1$d z %2$d || pl=%1$d z %2$d
+busy_event = Busy
+open_in_calendar = Open in Calendar
+plan_after = Plan something after
+calendar_footer = Events from the calendars you choose show in Today beside your plans, all-day ones such as birthdays at the top. They stay on this phone and are never shared with your groups. || cs=Události z kalendářů, které vyberete, se zobrazí na obrazovce Dnes vedle vašich plánů, celodenní akce jako narozeniny nahoře. Zůstávají v tomto telefonu a nikdy se nesdílejí s vašimi skupinami. || pl=Wydarzenia z wybranych kalendarzy pojawią się w widoku Dziś obok Twoich planów, a całodniowe, takie jak urodziny, na górze. Zostają na tym telefonie i nigdy nie są udostępniane Twoim grupom.
+no_calendars = There are no calendars on this phone yet. || cs=V tomto telefonu zatím nejsou žádné kalendáře. || pl=Na tym telefonie nie ma jeszcze kalendarzy.
+on_this_phone = On this phone || cs=V tomto telefonu || pl=Na tym telefonie
+calendar_blocked = Syncday can't read your calendar. Allow it in Settings to show your events here. || cs=Syncday nemůže číst váš kalendář. Povolte to v Nastavení a události se tu zobrazí. || pl=Syncday nie może odczytać kalendarza. Zezwól na to w Ustawieniach, aby pokazać tu wydarzenia.

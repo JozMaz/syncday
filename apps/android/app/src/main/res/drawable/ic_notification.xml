@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Syncday's mark for the status bar: the D with two day blocks cut out, in one colour. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <group
+        android:scaleX="0.03378"
+        android:scaleY="0.03378"
+        android:translateX="-7.0541"
+        android:translateY="-5.2973">
+        <path
+            android:fillColor="#FFFFFF"
+            android:fillType="evenOdd"
+            android:pathData="M344,216 H532 A296,296 0 0 1 532,808 H344 A44,44 0 0 1 300,764 V260 A44,44 0 0 1 344,216 Z M472,356 H672 A36,36 0 0 1 708,392 V460 A36,36 0 0 1 672,496 H472 A36,36 0 0 1 436,460 V392 A36,36 0 0 1 472,356 Z M472,532 H600 A36,36 0 0 1 636,568 V636 A36,36 0 0 1 600,672 H472 A36,36 0 0 1 436,636 V568 A36,36 0 0 1 472,532 Z" />
+    </group>
+</vector>
