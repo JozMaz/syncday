@@ -7,8 +7,8 @@ import UIKit
 struct AppIconScreen: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.theme) private var theme
-    @State private var choice = AppIconChoice(iconName: UIApplication.shared.alternateIconName)
-    @State private var saved = AppIconChoice(iconName: UIApplication.shared.alternateIconName)
+    @State private var choice = AppIconChoice.current
+    @State private var saved = AppIconChoice.current
     @State private var isSaving = false
     @State private var failed = false
 

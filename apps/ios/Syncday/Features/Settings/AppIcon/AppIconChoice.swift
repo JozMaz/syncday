@@ -1,5 +1,6 @@
 import SyncdayUI
 import SwiftUI
+import UIKit
 
 /// The app icon as two choices: the colour behind the D and the colour of the
 /// blocks inside it. Every pair is an icon bundled by scripts/make-app-icons.py,
@@ -80,6 +81,9 @@ struct AppIconChoice: Hashable {
         }
         self.init(background: background, blocks: blocks)
     }
+
+    /// The icon on the Home Screen right now.
+    static var current: AppIconChoice { AppIconChoice(iconName: UIApplication.shared.alternateIconName) }
 
     var backgroundColor: Color { Color(RGB(hex: background.hex)) }
     var blocksColor: Color { Color(RGB(hex: blocks.hex ?? background.hex)) }

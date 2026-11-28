@@ -8,11 +8,14 @@ struct AuthScreen: View {
 
     @Environment(\.theme) private var theme
     @State private var mode = Mode.register
+    /// Always the original blue icon: signed out there are no chosen colours, so
+    /// the mark matches the blue buttons below it.
+    private let icon = AppIconChoice()
 
     var body: some View {
         ScrollView {
             VStack(spacing: Spacing.xl) {
-                AuthHeader(mode: mode)
+                AuthHeader(mode: mode, icon: icon)
                 switch mode {
                 case .forgot:
                     ForgotPasswordForm { mode = .signIn }
@@ -39,6 +42,7 @@ struct AuthScreen: View {
             .animation(.smooth, value: mode)
         }
         .scrollDismissesKeyboard(.interactively)
+        .background(alignment: .top) { AuthGlow(color: icon.backgroundColor) }
         .themedBackground()
     }
 }
