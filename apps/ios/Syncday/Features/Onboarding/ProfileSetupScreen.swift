@@ -48,6 +48,7 @@ struct ProfileSetupScreen: View {
         }
         .scrollDismissesKeyboard(.interactively)
         .themedBackground()
+        .iconTinted()
         .onAppear(perform: load)
     }
 

@@ -16,6 +16,8 @@ enum DemoMode {
     static var sheet: String? { value("SYNCDAY_DEMO_SHEET") }
     static var push: String? { value("SYNCDAY_DEMO_PUSH") }
     static var group: SampleGroup? { value("SYNCDAY_DEMO_GROUP").flatMap(SampleGroup.init(rawValue:)) }
+    /// The Home Screen icon as `<background>-<blocks>`, e.g. `pink-match`.
+    static var icon: AppIconChoice? { value("SYNCDAY_DEMO_ICON").map { AppIconChoice(iconName: "AppIcon-\($0)") } }
 
     private static let viewerName = samplePerson("Alex", "Morgan")
 

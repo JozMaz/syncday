@@ -8,9 +8,8 @@ struct AuthScreen: View {
 
     @Environment(\.theme) private var theme
     @State private var mode = Mode.register
-    /// Always the original blue icon: signed out there are no chosen colours, so
-    /// the mark matches the blue buttons below it.
-    private let icon = AppIconChoice()
+    /// The icon on the Home Screen, whose colour the whole screen takes.
+    private let icon = AppIconChoice.current
 
     var body: some View {
         ScrollView {
@@ -44,5 +43,6 @@ struct AuthScreen: View {
         .scrollDismissesKeyboard(.interactively)
         .background(alignment: .top) { AuthGlow(color: icon.backgroundColor) }
         .themedBackground()
+        .iconTinted(icon)
     }
 }

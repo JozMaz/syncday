@@ -1,3 +1,4 @@
+import SyncdayCore
 import SyncdayUI
 import SwiftUI
 import UIKit
@@ -19,6 +20,18 @@ struct AppIconChoice: Hashable {
             case .orange: 0xEF8A3A
             case .green: 0x2FA36B
             case .graphite: 0x2C2C30
+            }
+        }
+
+        /// The app's accent of the same colour; graphite has none.
+        var accent: ColorKey? {
+            switch self {
+            case .blue: .blue
+            case .indigo: .indigo
+            case .pink: .pink
+            case .orange: .orange
+            case .green: .green
+            case .graphite: nil
             }
         }
 
@@ -83,7 +96,12 @@ struct AppIconChoice: Hashable {
     }
 
     /// The icon on the Home Screen right now.
-    static var current: AppIconChoice { AppIconChoice(iconName: UIApplication.shared.alternateIconName) }
+    static var current: AppIconChoice {
+        #if DEBUG
+        if let demo = DemoMode.icon { return demo }
+        #endif
+        return AppIconChoice(iconName: UIApplication.shared.alternateIconName)
+    }
 
     var backgroundColor: Color { Color(RGB(hex: background.hex)) }
     var blocksColor: Color { Color(RGB(hex: blocks.hex ?? background.hex)) }
