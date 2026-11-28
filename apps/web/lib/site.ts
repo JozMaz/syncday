@@ -10,7 +10,6 @@ export const site = {
   /** Apple sends each visitor on to their own country's store. */
   appStore: { id: '6819170599', url: 'https://apps.apple.com/app/syncday/id6819170599' },
   socials: [
-    { name: 'Instagram', url: 'https://www.instagram.com/syncday.app/' },
     { name: 'TikTok', url: 'https://www.tiktok.com/@syncday.app' },
   ],
   operator: {
