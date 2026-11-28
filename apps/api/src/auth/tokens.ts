@@ -2,7 +2,11 @@ import { newId } from '@syncday/core';
 import { SignJWT, jwtVerify } from 'jose';
 
 const ACCESS_TTL_SECONDS = 15 * 60;
-export const REFRESH_TTL_DAYS = 60;
+/**
+ * Every refresh hands out a new token good for this long, so a sign-in lasts
+ * as long as the app is opened at least this often.
+ */
+export const REFRESH_TTL_DAYS = 180;
 
 const encoder = new TextEncoder();
 

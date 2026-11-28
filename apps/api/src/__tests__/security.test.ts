@@ -107,12 +107,22 @@ describe('refresh tokens', () => {
     expect(await claimRefreshToken(db, second.refreshToken)).toBeNull();
   });
 
-  it('ends a sign-in that has run longer than its limit', async () => {
+  it('keeps a sign-in that is still used, however long ago it started', async () => {
     const userId = await makeUser();
     const { refreshToken } = await issueSession(db, env.JWT_SECRET, userId, 'phone');
     await db
       .update(sessions)
-      .set({ createdAt: new Date(Date.now() - 200 * 86_400_000) })
+      .set({ createdAt: new Date(Date.now() - 400 * 86_400_000) })
+      .where(eq(sessions.userId, userId));
+    expect(await claimRefreshToken(db, refreshToken)).not.toBeNull();
+  });
+
+  it('ends a sign-in left unused for longer than a token lasts', async () => {
+    const userId = await makeUser();
+    const { refreshToken } = await issueSession(db, env.JWT_SECRET, userId, 'phone');
+    await db
+      .update(sessions)
+      .set({ expiresAt: new Date(Date.now() - 86_400_000) })
       .where(eq(sessions.userId, userId));
     expect(await claimRefreshToken(db, refreshToken)).toBeNull();
   });

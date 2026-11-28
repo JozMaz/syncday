@@ -1,11 +1,8 @@
 import { newId } from '@syncday/core';
-import { and, eq, isNull, min } from 'drizzle-orm';
+import { and, eq, isNull } from 'drizzle-orm';
 import type { Database } from '../db/client';
 import { sessions, users } from '../db/schema';
 import { createRefreshToken, hashRefreshToken, refreshExpiry, signAccessToken } from './tokens';
-
-/** However often it is refreshed, a sign-in ends after this long and has to be made again. */
-const FAMILY_MAX_DAYS = 180;
 
 export async function issueSession(
   db: Database,
@@ -59,16 +56,6 @@ export async function claimRefreshToken(db: Database, token: string) {
     .where(and(eq(sessions.id, session.id), isNull(sessions.revokedAt)))
     .returning({ id: sessions.id });
   if (!claimed) {
-    await endFamily();
-    return null;
-  }
-
-  const [family] = await db
-    .select({ startedAt: min(sessions.createdAt) })
-    .from(sessions)
-    .where(eq(sessions.familyId, session.familyId));
-  const startedAt = family?.startedAt ? new Date(family.startedAt) : now;
-  if (now.getTime() - startedAt.getTime() > FAMILY_MAX_DAYS * 86_400_000) {
     await endFamily();
     return null;
   }
