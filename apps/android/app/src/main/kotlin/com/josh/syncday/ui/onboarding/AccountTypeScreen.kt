@@ -68,9 +68,10 @@ private fun copyOf(type: AccountType) = when (type) {
 }
 
 /**
- * How the person will use Syncday. Shared kinds go on to name their first
- * group; the choice is handed to the account only at the end, so the gate
- * stays up until the last step.
+ * How the person will use Syncday, then notifications while Android has not
+ * been asked about them. Shared kinds go on to name their first group; the
+ * choice is handed to the account only at the end, so the gate stays up until
+ * the last step.
  */
 @Composable
 fun AccountTypeScreen(container: AppContainer) {
@@ -78,6 +79,7 @@ fun AccountTypeScreen(container: AppContainer) {
     val scope = rememberCoroutineScope()
     var chosen by rememberSaveable { mutableStateOf<AccountType?>(null) }
     var naming by rememberSaveable { mutableStateOf(false) }
+    var asking by rememberSaveable { mutableStateOf(false) }
     var groupName by rememberSaveable { mutableStateOf("") }
     var busy by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf<String?>(null) }
@@ -92,6 +94,10 @@ fun AccountTypeScreen(container: AppContainer) {
             }
             busy = false
         }
+    }
+
+    fun afterType(type: AccountType) {
+        if (type.createsGroup) naming = true else finish(type)
     }
 
     fun createGroup(type: AccountType) {
@@ -117,7 +123,13 @@ fun AccountTypeScreen(container: AppContainer) {
         ) {
             Column(Modifier.widthIn(max = 520.dp).fillMaxWidth()) {
                 val type = chosen
-                if (naming && type != null) {
+                if (asking && type != null) {
+                    NotificationStep(type) { granted ->
+                        if (granted) container.scope.launch { container.notifications.replan(force = true) }
+                        asking = false
+                        afterType(type)
+                    }
+                } else if (naming && type != null) {
                     val copy = copyOf(type)
                     Spacer(Modifier.height(32.dp))
                     SymbolTile(copy.symbol, type.color, size = 64.dp, modifier = Modifier.align(Alignment.CenterHorizontally))
@@ -143,7 +155,7 @@ fun AccountTypeScreen(container: AppContainer) {
                     message?.let { Text(it, color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(top = 8.dp)) }
                     Spacer(Modifier.height(20.dp))
                     Button(
-                        onClick = { type?.let { if (it.createsGroup) naming = true else finish(it) } },
+                        onClick = { type?.let { if (needsNotificationAsk(context)) asking = true else afterType(it) } },
                         enabled = type != null && !busy,
                         modifier = Modifier.fillMaxWidth().height(52.dp),
                         shape = MaterialTheme.shapes.small,

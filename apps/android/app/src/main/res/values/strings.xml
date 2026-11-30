@@ -465,6 +465,12 @@
     <string name="channel_nudge_hint">Mornings with nothing planned.</string>
     <string name="morning_nudge">Morning nudge</string>
     <string name="morning_nudge_hint">On a morning with nothing planned, a short note reminds you to plan your day.</string>
+    <string name="notifications_step_title">Stay on top of your day</string>
+    <string name="notifications_step_body">Syncday reminds you before your plans start, and on a morning with nothing planned it nudges you to plan the day.</string>
+    <string name="notifications_step_reminder">A reminder before each plan starts</string>
+    <string name="notifications_step_nudge">A morning nudge while the day is still empty</string>
+    <string name="notifications_step_groups">Invitations and announcements from your groups</string>
+    <string name="notifications_step_settings">Quiet hours and every reminder can be changed in Settings</string>
     <string name="channel_focus">Focus timer</string>
     <string name="channel_focus_hint">When a focus round or a break ends.</string>
     <string name="not_yet">Not yet</string>

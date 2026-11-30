@@ -498,6 +498,12 @@
     <string name="channel_nudge_hint">Poranki, gdy nic nie masz w planach.</string>
     <string name="morning_nudge">Poranne przypomnienie</string>
     <string name="morning_nudge_hint">W poranek, gdy nic nie masz w planach, krótka wiadomość przypomni Ci o zaplanowaniu dnia.</string>
+    <string name="notifications_step_title">Miej swój dzień pod kontrolą</string>
+    <string name="notifications_step_body">Syncday przypomni Ci o planach, zanim się zaczną, a w poranek, gdy nic jeszcze nie masz w planach, zachęci Cię do zaplanowania dnia.</string>
+    <string name="notifications_step_reminder">Przypomnienie przed każdym planem</string>
+    <string name="notifications_step_nudge">Poranne przypomnienie, gdy dzień jest jeszcze pusty</string>
+    <string name="notifications_step_groups">Zaproszenia i ogłoszenia z Twoich grup</string>
+    <string name="notifications_step_settings">Godziny ciszy i każde przypomnienie zmienisz w Ustawieniach</string>
     <string name="channel_focus">Minutnik skupienia</string>
     <string name="channel_focus_hint">Gdy kończy się runda skupienia lub przerwa.</string>
     <string name="not_yet">Jeszcze nie</string>

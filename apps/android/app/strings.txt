@@ -440,6 +440,12 @@ channel_digest_hint = The morning briefing and the evening review. || cs=Ranní 
 channel_nudge_hint = Mornings with nothing planned. || cs=Rána, kdy nemáte nic naplánováno. || pl=Poranki, gdy nic nie masz w planach.
 morning_nudge = Morning nudge
 morning_nudge_hint = On a morning with nothing planned, a short note reminds you to plan your day.
+notifications_step_title = Stay on top of your day
+notifications_step_body = Syncday reminds you before your plans start, and on a morning with nothing planned it nudges you to plan the day.
+notifications_step_reminder = A reminder before each plan starts
+notifications_step_nudge = A morning nudge while the day is still empty
+notifications_step_groups = Invitations and announcements from your groups
+notifications_step_settings = Quiet hours and every reminder can be changed in Settings
 channel_focus = Focus timer || cs=Časovač soustředění || pl=Minutnik skupienia
 channel_focus_hint = When a focus round or a break ends. || cs=Když skončí kolo soustředění nebo pauza. || pl=Gdy kończy się runda skupienia lub przerwa.
 

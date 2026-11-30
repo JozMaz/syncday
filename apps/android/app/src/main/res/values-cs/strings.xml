@@ -498,6 +498,12 @@
     <string name="channel_nudge_hint">Rána, kdy nemáte nic naplánováno.</string>
     <string name="morning_nudge">Ranní připomínka</string>
     <string name="morning_nudge_hint">Ráno, kdy nemáte nic naplánováno, vám krátká zpráva připomene, ať si naplánujete den.</string>
+    <string name="notifications_step_title">Mějte svůj den pod kontrolou</string>
+    <string name="notifications_step_body">Syncday vám dá vědět, než plány začnou, a ráno, kdy ještě nemáte nic naplánováno, vám připomene, ať si den naplánujete.</string>
+    <string name="notifications_step_reminder">Připomínka před začátkem každého plánu</string>
+    <string name="notifications_step_nudge">Ranní připomínka, dokud je den prázdný</string>
+    <string name="notifications_step_groups">Pozvánky a vzkazy ze skupin</string>
+    <string name="notifications_step_settings">Klidové hodiny i každou připomínku si změníte v Nastavení</string>
     <string name="channel_focus">Časovač soustředění</string>
     <string name="channel_focus_hint">Když skončí kolo soustředění nebo pauza.</string>
     <string name="not_yet">Ještě ne</string>
