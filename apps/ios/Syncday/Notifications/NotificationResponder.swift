@@ -13,21 +13,30 @@ final class NotificationResponder: NSObject, UNUserNotificationCenterDelegate {
         self.environment = environment
     }
 
+    // The completion-handler forms on purpose: the async ones hand the answer
+    // back from a background thread, and iOS, waking the app from the Lock
+    // Screen, stops it dead for that.
     nonisolated func userNotificationCenter(
-        _ center: UNUserNotificationCenter, willPresent notification: UNNotification
-    ) async -> UNNotificationPresentationOptions {
-        [.banner, .list, .sound]
+        _ center: UNUserNotificationCenter, willPresent notification: UNNotification,
+        withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
+    ) {
+        completionHandler([.banner, .list, .sound])
     }
 
     nonisolated func userNotificationCenter(
-        _ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse
-    ) async {
+        _ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
+        withCompletionHandler completionHandler: @escaping () -> Void
+    ) {
         let action = response.actionIdentifier
         let data = (response.notification.request.content.userInfo as? [String: Any] ?? [:])
             .compactMapValues { $0 as? String }
         // Reminders the server relays carry the same data as ones the phone schedules.
         let remote = response.notification.request.trigger is UNPushNotificationTrigger && data["kind"] == nil
-        await handle(action: action, data: data, remote: remote)
+        let done = MainThreadCompletion(completionHandler)
+        Task { @MainActor in
+            await handle(action: action, data: data, remote: remote)
+            done.call()
+        }
     }
 
     @MainActor
@@ -85,5 +94,19 @@ final class NotificationResponder: NSObject, UNUserNotificationCenterDelegate {
             router.sheet = nil
             router.tab = .today
         }
+    }
+}
+
+/// A completion handler UIKit gave us, carried to the main actor and called
+/// there, which is where UIKit expects to hear back.
+nonisolated private struct MainThreadCompletion: @unchecked Sendable {
+    private let completion: () -> Void
+
+    init(_ completion: @escaping () -> Void) {
+        self.completion = completion
+    }
+
+    @MainActor func call() {
+        completion()
     }
 }
