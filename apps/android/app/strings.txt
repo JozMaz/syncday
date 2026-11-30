@@ -437,6 +437,9 @@ channel_habits = Habits || cs=Návyky || pl=Nawyki
 channel_habits_hint = Nudges through the day until a goal is met. || cs=Připomínky během dne, dokud nesplníte cíl. || pl=Przypomnienia w ciągu dnia, aż osiągniesz cel.
 channel_digest = Morning and evening || cs=Ráno a večer || pl=Rano i wieczorem
 channel_digest_hint = The morning briefing and the evening review. || cs=Ranní přehled a večerní ohlédnutí. || pl=Poranny przegląd i wieczorne podsumowanie.
+channel_nudge_hint = Mornings with nothing planned. || cs=Rána, kdy nemáte nic naplánováno. || pl=Poranki, gdy nic nie masz w planach.
+morning_nudge = Morning nudge
+morning_nudge_hint = On a morning with nothing planned, a short note reminds you to plan your day.
 channel_focus = Focus timer || cs=Časovač soustředění || pl=Minutnik skupienia
 channel_focus_hint = When a focus round or a break ends. || cs=Když skončí kolo soustředění nebo pauza. || pl=Gdy kończy się runda skupienia lub przerwa.
 

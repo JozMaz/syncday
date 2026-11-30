@@ -8,8 +8,11 @@ import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -33,6 +36,13 @@ class SyncCoordinator(private val container: AppContainer) : DefaultLifecycleObs
         container.scope.launch {
             withContext(Dispatchers.Main) { ProcessLifecycleOwner.get().lifecycle.addObserver(this@SyncCoordinator) }
         }
+        // Someone who has just signed in gets the morning nudge without reopening the app.
+        container.session.account
+            .map { it?.id }
+            .distinctUntilChanged()
+            .filterNotNull()
+            .onEach { container.nudges.update() }
+            .launchIn(container.scope)
     }
 
     override fun onStart(owner: LifecycleOwner) {
@@ -41,6 +51,7 @@ class SyncCoordinator(private val container: AppContainer) : DefaultLifecycleObs
             delay(1_500)
             syncNow()
         }
+        container.scope.launch { container.nudges.update() }
     }
 
     fun syncNow() {

@@ -7,7 +7,7 @@ import java.time.Instant
 /** Headroom under what the phone will hold, shared by every kind. */
 const val SCHEDULE_BUDGET = 50
 
-enum class NotificationKind { event, habit, digest, focus }
+enum class NotificationKind { event, habit, digest, focus, nudge }
 
 /** One notification to show at a moment, with what it opens and the button it offers. */
 data class PlannedNotification(
@@ -32,7 +32,9 @@ fun habitSlot(habitId: String): String = "habit:$habitId"
  * Slots kept for everything that is not an event reminder. Events take what
  * is left, including any reserved slot that went unused.
  */
-val reservedSlots = mapOf(NotificationKind.habit to 8, NotificationKind.digest to 2, NotificationKind.focus to 2)
+val reservedSlots = mapOf(
+    NotificationKind.habit to 8, NotificationKind.digest to 2, NotificationKind.focus to 2, NotificationKind.nudge to 7,
+)
 
 fun mergePlans(plans: Map<NotificationKind, List<PlannedNotification>>, total: Int = SCHEDULE_BUDGET): List<PlannedNotification> {
     val reserved = NotificationKind.entries.flatMap { kind ->

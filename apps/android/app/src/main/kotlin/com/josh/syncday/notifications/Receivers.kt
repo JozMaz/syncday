@@ -85,7 +85,7 @@ class AlarmReceiver : BroadcastReceiver() {
                 .putExtra(Links.RULE, payload.data["ruleId"])
                 .putExtra(Links.DATE, payload.data["date"])
             NotificationKind.focus -> intent.putExtra(Links.KIND, "focus")
-            NotificationKind.habit, NotificationKind.digest -> intent.putExtra(Links.KIND, "today")
+            NotificationKind.habit, NotificationKind.digest, NotificationKind.nudge -> intent.putExtra(Links.KIND, "today")
         }
         return PendingIntent.getActivity(context, payload.tag.hashCode(), intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
     }

@@ -495,6 +495,9 @@
     <string name="channel_habits_hint">Připomínky během dne, dokud nesplníte cíl.</string>
     <string name="channel_digest">Ráno a večer</string>
     <string name="channel_digest_hint">Ranní přehled a večerní ohlédnutí.</string>
+    <string name="channel_nudge_hint">Rána, kdy nemáte nic naplánováno.</string>
+    <string name="morning_nudge">Ranní připomínka</string>
+    <string name="morning_nudge_hint">Ráno, kdy nemáte nic naplánováno, vám krátká zpráva připomene, ať si naplánujete den.</string>
     <string name="channel_focus">Časovač soustředění</string>
     <string name="channel_focus_hint">Když skončí kolo soustředění nebo pauza.</string>
     <string name="not_yet">Ještě ne</string>

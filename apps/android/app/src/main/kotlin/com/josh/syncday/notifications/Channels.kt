@@ -17,6 +17,7 @@ object Channels {
             channel(context, NotificationKind.habit, R.string.channel_habits, R.string.channel_habits_hint, NotificationManager.IMPORTANCE_DEFAULT),
             channel(context, NotificationKind.digest, R.string.channel_digest, R.string.channel_digest_hint, NotificationManager.IMPORTANCE_DEFAULT),
             channel(context, NotificationKind.focus, R.string.channel_focus, R.string.channel_focus_hint, NotificationManager.IMPORTANCE_HIGH),
+            channel(context, NotificationKind.nudge, R.string.morning_nudge, R.string.channel_nudge_hint, NotificationManager.IMPORTANCE_DEFAULT),
         )
         manager.createNotificationChannels(channels)
     }

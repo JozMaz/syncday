@@ -57,7 +57,10 @@ private const val REVIEW_DEFAULT: Minutes = 1260
 
 private enum class Picking { Briefing, Review, QuietFrom, QuietTo }
 
-/** The daily recap, a Pro feature, and hours with no reminders at all; plus where to turn notifications back on. */
+/**
+ * The morning nudge on an empty day, the daily recap (a Pro feature) and hours
+ * with no reminders at all; plus where to turn notifications back on.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun NotificationsScreen(container: AppContainer, nav: Nav) {
@@ -66,6 +69,7 @@ fun NotificationsScreen(container: AppContainer, nav: Nav) {
     val ask = LocalNotificationAsk.current
     val account by container.session.account.collectAsState()
     val rows by container.queries.settings.collectAsState()
+    val nudgeOn by container.nudges.isOn.collectAsState()
     val viewer = account ?: return
     val settings = rows.firstOrNull { it.id == viewer.id }
     var picking by remember { mutableStateOf<Picking?>(null) }
@@ -90,6 +94,12 @@ fun NotificationsScreen(container: AppContainer, nav: Nav) {
         Column(Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             if (!enabled) NotificationsOff {
                 context.startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName))
+            }
+            RowGroup {
+                SwitchRow(stringResource(R.string.morning_nudge), nudgeOn, stringResource(R.string.morning_nudge_hint)) { on ->
+                    if (on) ask.ask()
+                    container.nudges.setOn(on)
+                }
             }
             RowGroup {
                 Custom {

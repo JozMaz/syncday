@@ -28,6 +28,7 @@ import com.josh.syncday.core.plan.PremiumFeature
 import com.josh.syncday.core.plan.isFeatureAllowed
 import com.josh.syncday.core.plan.isPro
 import com.josh.syncday.core.planning.planDigests
+import com.josh.syncday.core.planning.planEmptyDayNudges
 import com.josh.syncday.core.recurrence.DateRange
 import com.josh.syncday.core.recurrence.expandRules
 import com.josh.syncday.core.time.minuteOfDay
@@ -65,7 +66,7 @@ class NotificationScheduler(private val container: AppContainer) {
         Channels.create(context)
         val inputs = listOf(
             container.queries.schedule, container.queries.habits, container.queries.habitLogs, container.queries.settings,
-            container.directory, container.prefs.focus, container.session.account,
+            container.directory, container.prefs.focus, container.session.account, container.nudges.config, container.nudges.isOn,
         )
         combine(inputs) { }
             .debounce(1_000)
@@ -139,8 +140,22 @@ class NotificationScheduler(private val container: AppContainer) {
 
         val focus = planFocusNotifications(container.prefs.focus.value?.state?.advanced(now.toEpochMilli()), now.toEpochMilli(), words)
 
+        // A day counts as planned by what the viewer would be reminded of, and the briefing covers its own mornings.
+        val nudges = container.nudges.active?.let { nudge ->
+            val dates = (0L until HORIZON_DAYS).map { today.plusDays(it) }
+            val briefs = isFeatureAllowed(account.plan, PremiumFeature.SmartPlanning) && settings?.briefingMinute != null
+            planEmptyDayNudges(
+                nudge = nudge, days = dates.associateWith { segmentsForDay(occurrences, it) },
+                briefingDates = if (briefs) setOf(today, today.plusDays(1)) else emptySet(),
+                quiet = quiet, language = container.language(), now = now, zone = zone,
+            )
+        }.orEmpty()
+
         return mergePlans(
-            mapOf(NotificationKind.event to events, NotificationKind.habit to habitNotes, NotificationKind.digest to digests, NotificationKind.focus to focus),
+            mapOf(
+                NotificationKind.event to events, NotificationKind.habit to habitNotes, NotificationKind.digest to digests,
+                NotificationKind.focus to focus, NotificationKind.nudge to nudges,
+            ),
         )
     }
 

@@ -462,6 +462,9 @@
     <string name="channel_habits_hint">Nudges through the day until a goal is met.</string>
     <string name="channel_digest">Morning and evening</string>
     <string name="channel_digest_hint">The morning briefing and the evening review.</string>
+    <string name="channel_nudge_hint">Mornings with nothing planned.</string>
+    <string name="morning_nudge">Morning nudge</string>
+    <string name="morning_nudge_hint">On a morning with nothing planned, a short note reminds you to plan your day.</string>
     <string name="channel_focus">Focus timer</string>
     <string name="channel_focus_hint">When a focus round or a break ends.</string>
     <string name="not_yet">Not yet</string>

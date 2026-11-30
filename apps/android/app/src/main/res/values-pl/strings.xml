@@ -495,6 +495,9 @@
     <string name="channel_habits_hint">Przypomnienia w ciągu dnia, aż osiągniesz cel.</string>
     <string name="channel_digest">Rano i wieczorem</string>
     <string name="channel_digest_hint">Poranny przegląd i wieczorne podsumowanie.</string>
+    <string name="channel_nudge_hint">Poranki, gdy nic nie masz w planach.</string>
+    <string name="morning_nudge">Poranne przypomnienie</string>
+    <string name="morning_nudge_hint">W poranek, gdy nic nie masz w planach, krótka wiadomość przypomni Ci o zaplanowaniu dnia.</string>
     <string name="channel_focus">Minutnik skupienia</string>
     <string name="channel_focus_hint">Gdy kończy się runda skupienia lub przerwa.</string>
     <string name="not_yet">Jeszcze nie</string>

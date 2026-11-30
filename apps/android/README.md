@@ -53,8 +53,8 @@ on a duplicate name.
 
 - **Reminders.** The server pushes only to APNs, so the phone plans its own
   notifications with the same planner as iOS (`core/notifications`). Events,
-  habit nudges, the morning and evening recap and focus steps share a budget
-  of 50. They are set as exact alarms (`USE_EXACT_ALARM`) and planned again
+  habit nudges, the morning and evening recap, focus steps and the morning
+  nudge on an empty day share a budget of 50. They are set as exact alarms (`USE_EXACT_ALARM`) and planned again
   after every data change, a reboot, a clock or time zone change, each alarm
   that fires, and every 6 hours through WorkManager.
 - **Live Activities.** The now card's "Pin" (Pro) and a running focus timer
@@ -98,7 +98,9 @@ on a duplicate name.
   (recap and quiet hours, with a warning when the system blocks
   notifications), phone calendar, feedback, about.
 - **Notifications.**
-  - Channels: events, habits, recap, focus, "now and focus".
+  - Channels: events, habits, recap, focus, morning nudge, "now and focus".
+  - The morning nudge on an empty day, free and on by default, with the days,
+    time and messages set in the admin (`GET /v1/config`).
   - Actions: "+250 ml" or "Done" on a habit, "Move unfinished to tomorrow"
     on the evening review.
 - **Widgets** and **links** as above.

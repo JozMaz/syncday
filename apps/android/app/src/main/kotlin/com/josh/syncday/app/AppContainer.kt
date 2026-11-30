@@ -62,6 +62,7 @@ class AppContainer(context: Context) {
     val directory = directoryFlow(store, session.account).stateIn(scope, SharingStarted.Eagerly, com.josh.syncday.data.query.Directory.Empty)
     val coordinator = SyncCoordinator(this)
     val links = Links()
+    val nudges = Nudges(this)
     val notifications = NotificationScheduler(this)
     val live = com.josh.syncday.notifications.LiveUpdates(this)
     val widgets = com.josh.syncday.widgets.WidgetUpdater(this)
