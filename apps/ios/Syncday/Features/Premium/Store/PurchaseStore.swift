@@ -24,10 +24,6 @@ final class PurchaseStore {
     private var packages: [String: Package] = [:]
     private var listener: Task<Void, Never>?
     private var retry: Task<Void, Never>?
-    /// The store's last answer, weighed again once it is known whether sandbox purchases count.
-    private var lastInfo: CustomerInfo?
-    /// Nil until StoreKit has said where the app came from; until then a sandbox purchase counts for nothing.
-    private var acceptsSandbox: Bool?
 
     init(apiKey: String? = StoreConfiguration.apiKey) {
         self.apiKey = apiKey
@@ -124,7 +120,6 @@ final class PurchaseStore {
                     .with(entitlementVerificationMode: .informational)
                     .build())
                 listen()
-                learnEnvironment()
             } else if let accountId {
                 update(try await Purchases.shared.logIn(accountId).customerInfo)
             } else if !Purchases.shared.isAnonymous {
@@ -146,14 +141,6 @@ final class PurchaseStore {
         Purchases.isConfigured ? Purchases.shared : nil
     }
 
-    private func learnEnvironment() {
-        Task { [weak self] in
-            let accepts = await StoreEnvironment.acceptsSandbox()
-            self?.acceptsSandbox = accepts
-            if let info = self?.lastInfo { self?.update(info) }
-        }
-    }
-
     private func listen() {
         listener = Task { [weak self] in
             for await info in Purchases.shared.customerInfoStream { self?.update(info) }
@@ -161,16 +148,11 @@ final class PurchaseStore {
     }
 
     /// Entitlements whose signature RevenueCat could not verify count for
-    /// nothing, so a tampered response cannot unlock Pro; nor does a sandbox
-    /// purchase in the App Store's build.
+    /// nothing, so a tampered response cannot unlock Pro.
     private func update(_ info: CustomerInfo) {
-        lastInfo = info
         owner = Purchases.shared.appUserID
-        let counts = { [acceptsSandbox] (entitlement: EntitlementInfo?) in
-            entitlement.flatMap { !$0.isSandbox || acceptsSandbox == true ? $0 : nil }
-        }
-        let team = counts(info.entitlements.active[Self.teamEntitlement])
-        let pro = team ?? counts(info.entitlements.active[Self.proEntitlement])
+        let team = info.entitlements.active[Self.teamEntitlement]
+        let pro = team ?? info.entitlements.active[Self.proEntitlement]
         let verified = info.entitlements.verification != .failed && pro?.verification != .failed
         plan = pro != nil && verified ? (team != nil ? .team : .pro) : .free
         let trialEnd = pro.flatMap { $0.periodType == .trial && $0.willRenew ? $0.expirationDate : nil }
