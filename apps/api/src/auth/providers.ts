@@ -1,7 +1,14 @@
 import { createRemoteJWKSet, jwtVerify } from 'jose';
 import { sha256Hex } from './tokens';
 
-const APPLE_JWKS = createRemoteJWKSet(new URL('https://appleid.apple.com/auth/keys'));
+/** A slow first fetch from a cold isolate should not cost someone their sign-in. */
+const APPLE_JWKS = createRemoteJWKSet(new URL('https://appleid.apple.com/auth/keys'), { timeoutDuration: 10_000 });
+
+/**
+ * Apple's clock and ours may disagree by a moment, and a token issued a second
+ * "in the future" would otherwise fail its first try and pass the next.
+ */
+const CLOCK_TOLERANCE_S = 60;
 
 export interface ProviderIdentity {
   subject: string;
@@ -34,8 +41,10 @@ export async function verifyAppleToken(
       issuer: 'https://appleid.apple.com',
       audience: clientIds,
       maxTokenAge: '10m',
+      clockTolerance: CLOCK_TOLERANCE_S,
     });
-    if (!payload.sub || payload.nonce !== (await sha256Hex(nonce))) return null;
+    if (!payload.sub) return refused('no subject');
+    if (payload.nonce !== (await sha256Hex(nonce))) return refused('nonce mismatch');
     // Apple never puts a name in the token; it hands one to the client on the
     // first authorization only, which is why the client passes it separately.
     return {
@@ -46,7 +55,14 @@ export async function verifyAppleToken(
       lastName: null,
       avatarUrl: null,
     };
-  } catch {
-    return null;
+  } catch (error) {
+    const { code, claim } = error as { code?: string; claim?: string };
+    return refused(`${code ?? (error as Error).name ?? 'unknown'}${claim ? ` (${claim})` : ''}`);
   }
+}
+
+/** Says why, never what: no token, nonce or address reaches the log. */
+function refused(reason: string): null {
+  console.warn(`apple sign-in refused: ${reason}`);
+  return null;
 }
