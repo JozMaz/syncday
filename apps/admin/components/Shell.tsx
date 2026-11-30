@@ -12,6 +12,7 @@ const LINKS = [
   { href: '/codes', label: 'Kódy a Pro zdarma' },
   { href: '/feedback', label: 'Zpětná vazba' },
   { href: '/notifications', label: 'Ranní připomínka' },
+  { href: '/reminders', label: 'Připomínky událostí' },
 ];
 
 export function Shell({ children }: { children: ReactNode }) {

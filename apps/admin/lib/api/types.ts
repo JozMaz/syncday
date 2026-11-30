@@ -138,3 +138,9 @@ export interface EmptyDayNudge {
   weekdays: number;
   messages: NudgeMessage[];
 }
+
+/** The parts of an event reminder the admin can reword. */
+export type ReminderPart = 'title' | 'countdown' | 'other' | 'alongside' | 'next';
+
+/** Each part a template per language; empty keeps the app's own words. */
+export type EventReminderTexts = Record<ReminderPart, Localized>;

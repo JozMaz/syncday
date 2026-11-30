@@ -10,7 +10,7 @@ export function NotificationPreview({ title, body }: { title: string; body: stri
           <span className="truncate text-[13px] font-semibold">{title || 'Titulek'}</span>
           <span className="shrink-0 text-xs text-zinc-500">teď</span>
         </div>
-        <p className="line-clamp-4 text-[13px] leading-snug text-zinc-700 dark:text-zinc-300">{body || 'Text zprávy'}</p>
+        <p className="line-clamp-4 text-[13px] leading-snug whitespace-pre-line text-zinc-700 dark:text-zinc-300">{body || 'Text zprávy'}</p>
       </div>
     </div>
   );

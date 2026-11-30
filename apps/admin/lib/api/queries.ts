@@ -4,6 +4,7 @@ import { keepPreviousData, useInfiniteQuery, useMutation, useQuery, useQueryClie
 import { api } from './client';
 import type {
   EmptyDayNudge,
+  EventReminderTexts,
   FeedbackFilter,
   FeedbackPage,
   FeedbackStatus,
@@ -105,5 +106,19 @@ export function useSaveEmptyDayNudge() {
   return useMutation({
     mutationFn: (value: EmptyDayNudge) => api<EmptyDayNudge>(NUDGE_PATH, { method: 'PUT', body: JSON.stringify(value) }),
     onSuccess: (saved) => client.setQueryData(['emptyDayNudge'], saved),
+  });
+}
+
+const REMINDER_PATH = '/admin/config/event-reminder';
+
+export const useEventReminderTexts = () =>
+  useQuery({ queryKey: ['eventReminderTexts'], queryFn: () => api<EventReminderTexts>(REMINDER_PATH) });
+
+export function useSaveEventReminderTexts() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (value: EventReminderTexts) =>
+      api<EventReminderTexts>(REMINDER_PATH, { method: 'PUT', body: JSON.stringify(value) }),
+    onSuccess: (saved) => client.setQueryData(['eventReminderTexts'], saved),
   });
 }
