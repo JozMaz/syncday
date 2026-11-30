@@ -3,7 +3,7 @@ import { eq } from 'drizzle-orm';
 import { SignJWT } from 'jose';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { hashPassword, needsRehash, verifyPassword } from '../auth/password';
-import { claimRefreshToken, issueSession } from '../auth/sessions';
+import { claimRefreshToken, issueSession, revokeRefreshToken } from '../auth/sessions';
 import { signAccessToken, verifyAccessToken } from '../auth/tokens';
 import { createDb } from '../db/client';
 import { emailTokens, sessions, users } from '../db/schema';
@@ -97,11 +97,53 @@ describe('refresh tokens', () => {
     expect(results.filter(Boolean)).toHaveLength(1);
   });
 
-  it('ends the whole sign-in when a spent token comes back', async () => {
+  it('ends the whole sign-in when a spent token comes back after its replacement was used', async () => {
     const userId = await makeUser();
     const first = await issueSession(db, env.JWT_SECRET, userId, 'phone');
     const claimed = (await claimRefreshToken(db, first.refreshToken))!;
     const second = await issueSession(db, env.JWT_SECRET, userId, 'phone', claimed.familyId);
+    await claimRefreshToken(db, second.refreshToken);
+    const third = await issueSession(db, env.JWT_SECRET, userId, 'phone', claimed.familyId);
+
+    expect(await claimRefreshToken(db, first.refreshToken)).toBeNull();
+    expect(await claimRefreshToken(db, third.refreshToken)).toBeNull();
+  });
+
+  it('lets a phone that never got its new token ask again with the old one', async () => {
+    const userId = await makeUser();
+    const first = await issueSession(db, env.JWT_SECRET, userId, 'phone');
+    const claimed = (await claimRefreshToken(db, first.refreshToken))!;
+    // The answer carrying this one never arrived.
+    await issueSession(db, env.JWT_SECRET, userId, 'phone', claimed.familyId);
+
+    const again = await claimRefreshToken(db, first.refreshToken);
+    expect(again).toMatchObject({ userId, familyId: claimed.familyId });
+    const kept = await issueSession(db, env.JWT_SECRET, userId, 'phone', claimed.familyId);
+
+    // Once only: the old token is spent for good now.
+    expect(await claimRefreshToken(db, first.refreshToken)).toBeNull();
+    expect(await claimRefreshToken(db, kept.refreshToken)).toBeNull();
+  });
+
+  it('ends everything when the replacement that was passed over turns up', async () => {
+    const userId = await makeUser();
+    const first = await issueSession(db, env.JWT_SECRET, userId, 'phone');
+    const claimed = (await claimRefreshToken(db, first.refreshToken))!;
+    const passedOver = await issueSession(db, env.JWT_SECRET, userId, 'phone', claimed.familyId);
+    await claimRefreshToken(db, first.refreshToken);
+    const taken = await issueSession(db, env.JWT_SECRET, userId, 'phone', claimed.familyId);
+
+    // Two parties held this sign-in: whoever comes with the other token ends it for both.
+    expect(await claimRefreshToken(db, passedOver.refreshToken)).toBeNull();
+    expect(await claimRefreshToken(db, taken.refreshToken)).toBeNull();
+  });
+
+  it('does not revive a sign-in that was signed out', async () => {
+    const userId = await makeUser();
+    const first = await issueSession(db, env.JWT_SECRET, userId, 'phone');
+    const claimed = (await claimRefreshToken(db, first.refreshToken))!;
+    const second = await issueSession(db, env.JWT_SECRET, userId, 'phone', claimed.familyId);
+    await revokeRefreshToken(db, second.refreshToken);
 
     expect(await claimRefreshToken(db, first.refreshToken)).toBeNull();
     expect(await claimRefreshToken(db, second.refreshToken)).toBeNull();

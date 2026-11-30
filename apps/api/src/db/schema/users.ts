@@ -69,6 +69,8 @@ export const sessions = pgTable(
     familyId: text('family_id').notNull(),
     deviceId: text('device_id'),
     revokedAt: timestamp('revoked_at', { withTimezone: true }),
+    /** Set when it was replaced without ever being used; see `claimRefreshToken`. */
+    supersededAt: timestamp('superseded_at', { withTimezone: true }),
     expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   },
