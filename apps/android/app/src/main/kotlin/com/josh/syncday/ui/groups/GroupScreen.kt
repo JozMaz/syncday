@@ -58,7 +58,10 @@ fun GroupScreen(container: AppContainer, nav: Nav, groupId: String) {
     val state = directory.group(groupId)
     val isOwner = state?.isOwner == true
 
-    LaunchedEffect(groupId, isOwner) { model.loadInvites(isOwner) }
+    // Again whenever someone joins, so an invitation just accepted, here or on
+    // another phone, stops showing as invited the moment its person arrives.
+    val memberIds = state?.members?.map { it.userId }?.sorted()
+    LaunchedEffect(groupId, isOwner, memberIds) { model.loadInvites(isOwner) }
 
     Scaffold(
         topBar = {

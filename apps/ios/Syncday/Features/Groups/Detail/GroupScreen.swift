@@ -77,6 +77,16 @@ private struct GroupDetail: View {
         .navigationBarTitleDisplayMode(.inline)
         .animation(.default, value: model.invites)
         .animation(.default, value: model.error)
-        .task(id: isOwner) { await model.loadInvites(isOwner: isOwner) }
+        // Again whenever someone joins, so an invitation just accepted, here or
+        // on another phone, stops showing as invited the moment its person arrives.
+        .task(id: InviteReload(isOwner: isOwner, memberIds: members.map(\.userId).sorted())) {
+            await model.loadInvites(isOwner: isOwner)
+        }
     }
+}
+
+/// What the list of invitations depends on: who may see it, and who is in.
+private struct InviteReload: Hashable {
+    let isOwner: Bool
+    let memberIds: [Id]
 }
