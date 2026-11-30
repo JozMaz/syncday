@@ -51,7 +51,13 @@ app.use('/v1/*', async (c, next) => {
   c.header('X-Content-Type-Options', 'nosniff');
 });
 
-app.use('/v1/auth/*', limitByIp((env) => env.AUTH_LIMITER, 'auth'));
+// Not the refresh or the sign-out: every signed-in phone refreshes four times
+// an hour, and a mobile carrier puts thousands of them behind one address.
+// Their token cannot be guessed, and the general limit below still covers them.
+const authLimit = limitByIp((env) => env.AUTH_LIMITER, 'auth');
+app.use('/v1/auth/*', (c, next) =>
+  c.req.path === '/v1/auth/refresh' || c.req.path === '/v1/auth/logout' ? next() : authLimit(c, next),
+);
 app.use('/v1/invites/*', limitByIp((env) => env.INVITE_LIMITER, 'invites'));
 app.post('/v1/groups/:id/invites', limitByIp((env) => env.INVITE_LIMITER, 'invites'));
 app.put('/v1/me/avatar', limitByIp((env) => env.UPLOAD_LIMITER, 'avatar'));
