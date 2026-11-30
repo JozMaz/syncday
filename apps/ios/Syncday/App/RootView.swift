@@ -18,6 +18,9 @@ struct RootView: View {
                 .environment(\.lockScreenTimers, LiveTimers())
                 .environment(\.focusReminders, SchedulerFocusReminders(scheduler: environment.notifications))
         }
+        .onChange(of: session.account?.id, initial: true) { _, id in
+            if id != nil { ReturningDevice.markSignedIn() }
+        }
         .animation(.default, value: session.account?.id)
         .animation(.default, value: session.account?.onboarded)
         .animation(.default, value: session.account?.accountType)

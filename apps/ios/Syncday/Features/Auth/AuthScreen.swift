@@ -7,7 +7,8 @@ struct AuthScreen: View {
     enum Mode { case register, signIn, forgot }
 
     @Environment(\.theme) private var theme
-    @State private var mode = Mode.register
+    /// Someone who has signed in here before is most likely back to sign in again.
+    @State private var mode = ReturningDevice.hasSignedIn ? Mode.signIn : Mode.register
     /// The icon on the Home Screen, whose colour the whole screen takes.
     private let icon = AppIconChoice.current
 

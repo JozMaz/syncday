@@ -26,3 +26,19 @@ public struct AppleNonce: Hashable, Sendable {
         bytes.map { String(format: "%02x", $0) }.joined()
     }
 }
+
+extension AppleNonce {
+    /// The hashed nonce Apple wrote into an identity token, read without
+    /// checking the signature; the server does that. Lets the app find the very
+    /// nonce a token was issued for, however many requests were started.
+    public static func claimedHash(in identityToken: String) -> String? {
+        let parts = identityToken.split(separator: ".")
+        guard parts.count == 3 else { return nil }
+        var payload = parts[1].replacingOccurrences(of: "-", with: "+").replacingOccurrences(of: "_", with: "/")
+        payload += String(repeating: "=", count: (4 - payload.count % 4) % 4)
+        guard let data = Data(base64Encoded: payload),
+              let claims = try? JSONSerialization.jsonObject(with: data) as? [String: Any]
+        else { return nil }
+        return claims["nonce"] as? String
+    }
+}

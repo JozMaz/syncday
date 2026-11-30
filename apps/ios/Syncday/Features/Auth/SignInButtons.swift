@@ -13,16 +13,13 @@ struct SignInButtons: View {
     @Environment(\.theme) private var theme
     @State private var error: String?
     @State private var isBusy = false
-    /// A fresh one per request; Apple gets its hash, the server the raw value.
-    @State private var nonce: AppleNonce?
 
     var body: some View {
         VStack(spacing: Spacing.md) {
             SignInWithAppleButton(.continue) { request in
-                let fresh = AppleNonce.random()
-                nonce = fresh
+                // A fresh one per request; Apple gets its hash, the server the raw value.
                 request.requestedScopes = [.fullName, .email]
-                request.nonce = fresh.hashed
+                request.nonce = AppleNonceLedger.shared.fresh().hashed
             } onCompletion: { result in
                 Task { await complete(result) }
             }
@@ -44,8 +41,11 @@ struct SignInButtons: View {
         case .success(let authorization):
             guard let credential = authorization.credential as? ASAuthorizationAppleIDCredential,
                   let token = credential.identityToken.flatMap({ String(data: $0, encoding: .utf8) }),
-                  let nonce
-            else { return }
+                  let nonce = AppleNonceLedger.shared.nonce(for: token)
+            else {
+                error = String(localized: "Apple couldn't confirm it's you. Try again.")
+                return
+            }
             isBusy = true
             defer { isBusy = false }
             do {
