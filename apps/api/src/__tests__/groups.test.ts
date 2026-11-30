@@ -207,6 +207,29 @@ describe('invitations', () => {
     expect((await pull(member)).groupIds).toEqual([group.id]);
   });
 
+  it('hands someone who joins everything the group already held, whatever their cursor', async () => {
+    const group = await createGroup(owner);
+    const row = ruleRow({ groupId: group.id });
+    expect((await pushRules(owner, [row])).status).toBe(200);
+    const { link } = await invite(owner, group.id, member.email);
+
+    // The phone has synced before, so it asks only for what is newer than then.
+    await new Promise((resolve) => setTimeout(resolve, 30));
+    const before = new Date().toISOString();
+    await new Promise((resolve) => setTimeout(resolve, 30));
+    await post('/v1/invites/accept', member, { token: tokenFrom(link) });
+
+    const joined = await pull(member, before);
+    expect(joined.changes.groups?.map((g) => g.id)).toEqual([group.id]);
+    expect(joined.changes.scheduleRules?.map((r) => r.id)).toEqual([row.id]);
+    expect(joined.changes.groupMembers?.map((m) => m.userId).sort()).toEqual([owner.id, member.id].sort());
+    expect(joined.changes.profiles?.map((p) => p.id)).toContain(owner.id);
+
+    // And the people already in learn who arrived, name and all.
+    const seen = await pull(owner, before);
+    expect(seen.changes.profiles?.map((p) => p.id)).toContain(member.id);
+  });
+
   it('will not let the same link be used twice', async () => {
     const group = await createGroup(owner);
     const { link } = await invite(owner, group.id, member.email);
