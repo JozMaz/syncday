@@ -120,3 +120,21 @@ export interface FeedbackPage {
   items: FeedbackItem[];
   counts: { new: number; done: number };
 }
+
+export type NudgeLanguage = 'cs' | 'en' | 'pl';
+export type Localized = Record<NudgeLanguage, string>;
+
+export interface NudgeMessage {
+  title: Localized;
+  body: Localized;
+}
+
+/** The morning notification for a day with nothing planned. */
+export interface EmptyDayNudge {
+  enabled: boolean;
+  /** Minute of the day, in each person's own time zone. */
+  minute: number;
+  /** Bit n for weekday n, Sunday being 0. */
+  weekdays: number;
+  messages: NudgeMessage[];
+}

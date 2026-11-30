@@ -73,3 +73,14 @@ export function feedbackContext(context: FeedbackItem['context']): string {
     .filter(Boolean)
     .join(' · ');
 }
+
+const pad = (value: number) => String(value).padStart(2, '0');
+
+/** A minute of the day as the 24-hour time a time field shows. */
+export const minuteToTime = (minute: number) => `${pad(Math.floor(minute / 60))}:${pad(minute % 60)}`;
+
+export function timeToMinute(time: string): number | null {
+  const [hours, minutes] = time.split(':').map(Number);
+  if (hours === undefined || minutes === undefined || Number.isNaN(hours) || Number.isNaN(minutes)) return null;
+  return hours * 60 + minutes;
+}

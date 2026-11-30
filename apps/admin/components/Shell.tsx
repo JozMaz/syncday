@@ -11,6 +11,7 @@ const LINKS = [
   { href: '/users', label: 'Uživatelé' },
   { href: '/codes', label: 'Kódy a Pro zdarma' },
   { href: '/feedback', label: 'Zpětná vazba' },
+  { href: '/notifications', label: 'Ranní připomínka' },
 ];
 
 export function Shell({ children }: { children: ReactNode }) {

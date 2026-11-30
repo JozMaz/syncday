@@ -3,6 +3,7 @@
 import { keepPreviousData, useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from './client';
 import type {
+  EmptyDayNudge,
   FeedbackFilter,
   FeedbackPage,
   FeedbackStatus,
@@ -91,5 +92,18 @@ export function useStatsMutation(userId: string) {
     mutationFn: (counted: boolean) =>
       api(`/admin/users/${encodeURIComponent(userId)}/stats`, { method: 'PATCH', body: JSON.stringify({ counted }) }),
     onSettled: () => client.invalidateQueries(),
+  });
+}
+
+const NUDGE_PATH = '/admin/config/empty-day-nudge';
+
+export const useEmptyDayNudge = () =>
+  useQuery({ queryKey: ['emptyDayNudge'], queryFn: () => api<EmptyDayNudge>(NUDGE_PATH) });
+
+export function useSaveEmptyDayNudge() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (value: EmptyDayNudge) => api<EmptyDayNudge>(NUDGE_PATH, { method: 'PUT', body: JSON.stringify(value) }),
+    onSuccess: (saved) => client.setQueryData(['emptyDayNudge'], saved),
   });
 }
