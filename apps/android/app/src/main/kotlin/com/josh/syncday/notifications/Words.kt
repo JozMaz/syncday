@@ -32,10 +32,10 @@ class Words(private val context: Context) : ReminderWords, HabitWords, DigestWor
         return text(id, if (hours) jsRound(magnitude / 60.0) else magnitude)
     }
 
-    override fun sameTime(names: List<String>): String {
-        val list = if (names.size == 1) names[0] else text(R.string.and_, names.dropLast(1).joinToString(", "), names.last())
-        return text(R.string.same_time, list)
-    }
+    override fun sameTime(names: List<String>): String = text(R.string.same_time, names(names))
+
+    override fun names(names: List<String>): String =
+        if (names.size == 1) names[0] else text(R.string.and_, names.dropLast(1).joinToString(", "), names.last())
 
     override fun next(title: String, time: String) = text(R.string.next_line, title, time)
 

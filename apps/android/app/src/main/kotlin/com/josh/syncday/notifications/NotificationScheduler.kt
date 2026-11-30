@@ -21,6 +21,7 @@ import com.josh.syncday.core.habits.planHabitReminders
 import com.josh.syncday.core.notifications.NotificationKind
 import com.josh.syncday.core.notifications.PlannedNotification
 import com.josh.syncday.core.notifications.QuietHours
+import com.josh.syncday.core.notifications.ReminderWording
 import com.josh.syncday.core.notifications.inQuietHours
 import com.josh.syncday.core.notifications.mergePlans
 import com.josh.syncday.core.notifications.planNotifications
@@ -66,7 +67,7 @@ class NotificationScheduler(private val container: AppContainer) {
         Channels.create(context)
         val inputs = listOf(
             container.queries.schedule, container.queries.habits, container.queries.habitLogs, container.queries.settings,
-            container.directory, container.prefs.focus, container.session.account, container.nudges.config, container.nudges.isOn,
+            container.directory, container.prefs.focus, container.session.account, container.nudges.config, container.nudges.isOn, container.nudges.texts,
         )
         combine(inputs) { }
             .debounce(1_000)
@@ -119,6 +120,7 @@ class NotificationScheduler(private val container: AppContainer) {
             zone = zone,
             now = now,
             words = words,
+            wording = container.nudges.texts.value?.wording(container.language()) ?: ReminderWording.BUILT_IN,
         ).let { withinWorkHours(it, rules.associate { rule -> rule.id to rule.groupId }, groups, zone) }
 
         val habits = myHabits(store.live(Tables.habits), groups, account.id, account.plan)

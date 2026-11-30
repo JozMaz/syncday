@@ -25,8 +25,10 @@ object EnglishWords : ReminderWords, HabitWords, DigestWords, FocusWords {
         }
     }
 
-    override fun sameTime(names: List<String>) =
-        "At the same time: " + if (names.size == 1) names[0] else names.dropLast(1).joinToString(", ") + " and " + names.last()
+    override fun sameTime(names: List<String>) = "At the same time: " + names(names)
+
+    override fun names(names: List<String>) =
+        if (names.size == 1) names[0] else names.dropLast(1).joinToString(", ") + " and " + names.last()
 
     override fun next(title: String, time: String) = "Next: $title · $time"
 

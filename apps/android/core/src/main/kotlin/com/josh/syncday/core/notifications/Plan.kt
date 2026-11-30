@@ -25,6 +25,8 @@ fun inQuietHours(minute: Minutes, quiet: QuietHours): Boolean {
 interface ReminderWords {
     fun describe(offsetMin: Int, anchor: ReminderAnchor): String
     fun sameTime(names: List<String>): String
+    /** The names joined as a sentence would, "Gym and Lunch". */
+    fun names(names: List<String>): String
     fun next(title: String, time: String): String
 }
 
@@ -46,6 +48,7 @@ fun planNotifications(
     now: Instant,
     words: ReminderWords,
     budget: Int = SCHEDULE_BUDGET,
+    wording: ReminderWording = ReminderWording.BUILT_IN,
 ): List<PlannedNotification> {
     val byRule = reminders.filter { !it.isDeleted && it.enabled }.groupBy { it.ruleId }
     val planned = mutableListOf<EventReminder>()
@@ -66,32 +69,42 @@ fun planNotifications(
         }
     }
     val sortedStarts = starts.sortedWith(compareBy({ it.startAt }, { it.title }, { it.occurrence.key }))
-    return planned.groupBy { it.fireAt }.values.map { moment(it, sortedStarts, words) }
+    return planned.groupBy { it.fireAt }.values.map { moment(it, sortedStarts, words, wording) }
         .sortedBy { it.fireAt }
         .take(maxOf(0, budget))
 }
 
-private fun moment(group: List<EventReminder>, starts: List<EventStart>, words: ReminderWords): PlannedNotification {
+private fun moment(group: List<EventReminder>, starts: List<EventStart>, words: ReminderWords, wording: ReminderWording): PlannedNotification {
     val ordered = group.sortedWith(compareBy<EventReminder>({ if (it.anchor == ReminderAnchor.start) 0 else 1 }, { it.startAt }, { it.occurrence.key }))
     val lead = ordered.first()
     val together = if (lead.anchor == ReminderAnchor.start) starts.filter { it.startAt == lead.startAt } else emptyList()
     val head = together.firstOrNull() ?: EventStart(lead.occurrence, lead.title, lead.startAt)
     val startingTogether = together.map { it.occurrence.key }.toSet()
-    val lines = mutableListOf("${words.describe(lead.offsetMin, lead.anchor)} · ${formatMinutes(lead.occurrence.startMinute)}")
-    lines += ordered.drop(1).filter { it.occurrence.key !in startingTogether }.map { "${it.title} · ${words.describe(it.offsetMin, it.anchor)}" }
+    val countdown = words.describe(lead.offsetMin, lead.anchor)
+    val startTime = formatMinutes(lead.occurrence.startMinute)
+    val lines = mutableListOf(wording.countdown?.let { fill(it, mapOf("countdown" to countdown, "time" to startTime)) } ?: "$countdown · $startTime")
+    lines += ordered.drop(1).filter { it.occurrence.key !in startingTogether }.map { other ->
+        val said = words.describe(other.offsetMin, other.anchor)
+        wording.other?.let { fill(it, mapOf("title" to other.title, "countdown" to said)) } ?: "${other.title} · $said"
+    }
     val alongside = together.drop(1).map { it.title }
-    if (alongside.isNotEmpty()) lines += words.sameTime(alongside)
+    if (alongside.isNotEmpty()) {
+        lines += wording.alongside?.let { fill(it, mapOf("names" to words.names(alongside))) } ?: words.sameTime(alongside)
+    }
     val mentioned = startingTogether + group.map { it.occurrence.key }
     val next = starts.firstOrNull { start ->
         start.occurrence.date == lead.occurrence.date && start.occurrence.key !in mentioned &&
             if (lead.anchor == ReminderAnchor.start) start.startAt > lead.startAt else start.startAt >= lead.fireAt
     }
-    if (next != null) lines += words.next(next.title, formatMinutes(next.occurrence.startMinute))
+    if (next != null) {
+        val time = formatMinutes(next.occurrence.startMinute)
+        lines += wording.next?.let { fill(it, mapOf("next" to next.title, "time" to time)) } ?: words.next(next.title, time)
+    }
     return PlannedNotification(
         id = "${lead.occurrence.key}:${lead.anchor.name}:${lead.offsetMin}",
         kind = NotificationKind.event,
         fireAt = lead.fireAt,
-        title = head.title,
+        title = wording.title?.let { fill(it, mapOf("title" to head.title)) } ?: head.title,
         body = lines.joinToString("\n"),
         data = mapOf("ruleId" to head.occurrence.ruleId, "date" to head.occurrence.date.toString()),
         slot = EVENT_SLOT,
