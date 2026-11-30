@@ -9,6 +9,7 @@ import { limitByIp } from './lib/rateLimit';
 import { adminRoutes } from './routes/admin';
 import { authRoutes } from './routes/auth';
 import { avatarRoutes } from './routes/avatars';
+import { configRoutes } from './routes/config';
 import { emailRoutes } from './routes/emails';
 import { feedbackRoutes } from './routes/feedback';
 import { groupRoutes } from './routes/groups';
@@ -96,6 +97,7 @@ app.route('/v1', avatarRoutes);
 app.route('/v1', scheduleRoutes);
 app.route('/v1/webhooks', webhookRoutes);
 app.route('/v1/feedback', feedbackRoutes);
+app.route('/v1/config', configRoutes);
 app.route('/v1/admin', adminRoutes);
 
 app.notFound((c) => c.json({ error: 'Not found' }, 404));

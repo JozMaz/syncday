@@ -112,6 +112,11 @@ database is arbitrary user data.
   Expo Go cannot run this app.
 - **iOS allows 64 pending local notifications.** The scheduler keeps a rolling
   window of the nearest ~50 and reschedules; never schedule per occurrence.
+- **The morning nudge is set in the admin and planned on the phone.** The
+  server knows neither anyone's time zone nor whether their day is empty, so
+  `GET /v1/config` hands the days, time and messages to the app, which plans
+  a nudge for each empty chosen day a week ahead. A change reaches a phone the
+  next time its app opens; a phone that never heard from the server plans none.
 - **Apple's Sleep Schedule is not readable** by any public API, so sleep is set
   up manually in onboarding rather than detected.
 - **There is no public API for the display corner radius** either. Leave

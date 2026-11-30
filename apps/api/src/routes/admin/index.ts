@@ -5,6 +5,7 @@ import { z } from 'zod';
 import { createDb } from '../../db/client';
 import { users } from '../../db/schema';
 import { audited, recordAdminAction } from '../../lib/audit';
+import { emptyDayNudgeSchema, readEmptyDayNudge, writeEmptyDayNudge } from '../../lib/emptyDayNudge';
 import type { AppBindings } from '../../lib/env';
 import { badRequest, notFound } from '../../lib/errors';
 import { syncPlanFromRevenueCat } from '../../lib/planSync';
@@ -106,6 +107,19 @@ export const adminRoutes = new Hono<AppBindings>()
   .get('/feedback', async (c) =>
     c.json(await listFeedback(createDb(c.env.DATABASE_URL), feedbackFilter.parse(c.req.query('status')))),
   )
+
+  .get('/config/empty-day-nudge', async (c) => c.json(await readEmptyDayNudge(createDb(c.env.DATABASE_URL))))
+
+  /** Reaches each phone the next time its app opens or syncs. */
+  .put('/config/empty-day-nudge', async (c) => {
+    const body = emptyDayNudgeSchema.safeParse(await c.req.json().catch(() => null));
+    if (!body.success) throw badRequest('Check the time, the days and every message');
+    const db = createDb(c.env.DATABASE_URL);
+    const adminId = c.get('user').id;
+    await writeEmptyDayNudge(db, body.data, adminId);
+    await recordAdminAction(db, { adminId, action: 'config.emptyDayNudge', targetUserId: null, details: body.data });
+    return c.json(body.data);
+  })
 
   .patch('/feedback/:id', async (c) => {
     const body = feedbackBody.safeParse(await c.req.json().catch(() => null));

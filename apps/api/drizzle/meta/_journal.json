@@ -239,6 +239,13 @@
       "when": 1795779508052,
       "tag": "0033_testers_out_of_stats",
       "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1796035369062,
+      "tag": "0034_app_config",
+      "breakpoints": true
     }
   ]
 }
