@@ -9,12 +9,15 @@ export const MAX_BODY = 240;
 /** One message in one language; a translation left empty shows the English one. */
 export function MessageFields({
   index,
+  day,
   message,
   language,
   onChange,
   onRemove,
 }: {
   index: number;
+  /** The day it goes out on, when every chosen day has exactly one. */
+  day: string | null;
   message: NudgeMessage;
   language: NudgeLanguage;
   onChange: (message: NudgeMessage) => void;
@@ -29,7 +32,10 @@ export function MessageFields({
     <div className="grid items-start gap-4 md:grid-cols-[1fr_280px]">
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between">
-          <span className="text-[13px] font-medium text-zinc-500">Zpráva {index + 1}</span>
+          <span className="text-[13px] font-medium text-zinc-500">
+            Zpráva {index + 1}
+            {day ? ` · ${day}` : ''}
+          </span>
           {onRemove ? (
             <Button variant="danger" onClick={onRemove} className="px-2.5 py-1 text-xs">
               Odebrat

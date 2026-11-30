@@ -1,5 +1,5 @@
 /** Monday first, as Czech calendars show it; each day's bit counts from Sunday as 0. */
-const DAYS = [
+export const DAYS = [
   { bit: 1, label: 'Po' },
   { bit: 2, label: 'Út' },
   { bit: 3, label: 'St' },
