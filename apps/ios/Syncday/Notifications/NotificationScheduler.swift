@@ -47,9 +47,10 @@ final class NotificationScheduler {
     /// explicit choice such as saving reminders; a launch-time prompt reads as spam.
     func refresh(asking: Bool = false, now: Date = .now) async {
         guard let viewerId = session.viewerId else { return }
+        let language = Bundle.main.preferredLocalizations.first ?? "en"
         let context = NotificationContext(
             viewerId: viewerId, plan: entitlements.plan, focus: focus.read(), nudge: NudgeStore(storage).active(),
-            language: Bundle.main.preferredLocalizations.first ?? "en", now: now
+            reminderWording: ReminderTextStore(storage).wording(for: language), language: language, now: now
         )
         guard let (plan, habits) = try? await database.reader.read({ db in
             (try NotificationPlanner.plan(db, context), try NotificationPlanner.habits(db))
@@ -77,13 +78,15 @@ final class NotificationScheduler {
         if onServer || token == nil { storage.set(fingerprint, forKey: Self.fingerprintKey) }
     }
 
-    /// Fetches the morning nudge as the admin last set it, and plans again
-    /// only when it changed. Offline, the last one known stays.
-    func updateNudge() async {
-        guard session.viewerId != nil, let latest = try? await config.emptyDayNudge() else { return }
-        let store = NudgeStore(storage)
-        guard store.config() != latest else { return }
-        store.write(latest)
+    /// Fetches what the admin last set (the morning nudge, the wording of
+    /// reminders) and plans again only when it changed. Offline, the last known stays.
+    func updateConfig() async {
+        guard session.viewerId != nil, let latest = try? await config.load() else { return }
+        let nudges = NudgeStore(storage)
+        let texts = ReminderTextStore(storage)
+        guard nudges.config() != latest.emptyDayNudge || texts.read() != latest.eventReminder else { return }
+        nudges.write(latest.emptyDayNudge)
+        texts.write(latest.eventReminder)
         await refresh()
     }
 

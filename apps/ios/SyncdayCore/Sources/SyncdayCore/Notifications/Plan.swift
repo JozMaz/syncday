@@ -9,11 +9,13 @@ public struct PlanInput: Sendable {
     public var timeZone: TimeZone
     public var now: Date
     public var budget: Int?
+    /// The admin's words for the parts of a reminder, in the app's language.
+    public var wording: ReminderWording
 
     public init(
         occurrences: [Occurrence], reminders: [Reminder], activities: [Id: Activity],
         defaultReminders: [DefaultReminder], quietHours: QuietHours, timeZone: TimeZone, now: Date,
-        budget: Int? = nil
+        budget: Int? = nil, wording: ReminderWording = .builtIn
     ) {
         self.occurrences = occurrences
         self.reminders = reminders
@@ -23,6 +25,7 @@ public struct PlanInput: Sendable {
         self.timeZone = timeZone
         self.now = now
         self.budget = budget
+        self.wording = wording
     }
 }
 
@@ -67,7 +70,7 @@ public func planNotifications(_ input: PlanInput) -> [PlannedNotification] {
         }
     }
 
-    let moments = mergeMoments(reminders, upcoming: starts)
+    let moments = mergeMoments(reminders, upcoming: starts, wording: input.wording)
     return Array(moments.sorted { $0.fireAt < $1.fireAt }.prefix(max(0, budget)))
 }
 

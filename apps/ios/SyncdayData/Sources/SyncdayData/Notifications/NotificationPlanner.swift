@@ -9,18 +9,21 @@ public struct NotificationContext: Sendable {
     public var focus: RunningFocus?
     /// The morning nudge for a day with nothing planned; nil when it is off.
     public var nudge: EmptyDayNudge?
+    /// The admin's words for event reminders, in the app's language.
+    public var reminderWording: ReminderWording
     /// The app's own language, which the nudge is written in.
     public var language: String
     public var now: Date
 
     public init(
-        viewerId: Id?, plan: Plan, focus: RunningFocus?, nudge: EmptyDayNudge? = nil, language: String = "en",
-        now: Date = .now
+        viewerId: Id?, plan: Plan, focus: RunningFocus?, nudge: EmptyDayNudge? = nil,
+        reminderWording: ReminderWording = .builtIn, language: String = "en", now: Date = .now
     ) {
         self.viewerId = viewerId
         self.plan = plan
         self.focus = focus
         self.nudge = nudge
+        self.reminderWording = reminderWording
         self.language = language
         self.now = now
     }
@@ -67,7 +70,7 @@ public enum NotificationPlanner {
             PlanInput(
                 occurrences: occurrences, reminders: try ReminderRepository.active().fetchAll(db), activities: activities,
                 defaultReminders: settings.defaultReminders, quietHours: settings.quietHours, timeZone: timeZone,
-                now: context.now, budget: scheduleBudget
+                now: context.now, budget: scheduleBudget, wording: context.reminderWording
             )
         )
 

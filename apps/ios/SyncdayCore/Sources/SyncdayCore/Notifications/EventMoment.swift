@@ -59,26 +59,36 @@ private func startsBefore(_ a: EventStart, _ b: EventStart) -> Bool {
 /// One notification per moment. Only the latest stays on the phone, so each
 /// says everything due then and what follows later that day. Reminders for
 /// blocks that start together read as one countdown, whichever of them fired.
-func mergeMoments(_ reminders: [EventReminder], upcoming: [EventStart]) -> [PlannedNotification] {
+func mergeMoments(
+    _ reminders: [EventReminder], upcoming: [EventStart], wording: ReminderWording = .builtIn
+) -> [PlannedNotification] {
     let starts = upcoming.sorted(by: startsBefore)
-    return Dictionary(grouping: reminders, by: \.fireAt).values.map { moment($0, starts) }
+    return Dictionary(grouping: reminders, by: \.fireAt).values.map { moment($0, starts, wording) }
 }
 
-private func moment(_ group: [EventReminder], _ starts: [EventStart]) -> PlannedNotification {
+private func moment(_ group: [EventReminder], _ starts: [EventStart], _ wording: ReminderWording) -> PlannedNotification {
     let ordered = group.sorted(by: leadsBefore)
     let lead = ordered[0]
     let together = lead.anchor == .start ? starts.filter { $0.startAt == lead.startAt } : []
     let head = together.first ?? EventStart(occurrence: lead.occurrence, title: lead.title, startAt: lead.startAt)
     let startingTogether = Set(together.map(\.occurrence.key))
 
-    var lines = ["\(describe(lead.offsetMin, lead.anchor)) · \(formatMinutes(lead.occurrence.startMinute))"]
+    let countdown = describe(lead.offsetMin, lead.anchor)
+    let startTime = formatMinutes(lead.occurrence.startMinute)
+    var lines = [wording.countdown.map { fill($0, ["countdown": countdown, "time": startTime]) } ?? "\(countdown) · \(startTime)"]
     lines += ordered.dropFirst()
         .filter { !startingTogether.contains($0.occurrence.key) }
-        .map { "\($0.title) · \(describe($0.offsetMin, $0.anchor))" }
+        .map { other in
+            let countdown = describe(other.offsetMin, other.anchor)
+            return wording.other.map { fill($0, ["title": other.title, "countdown": countdown]) } ?? "\(other.title) · \(countdown)"
+        }
     let alongside = together.dropFirst().map(\.title)
     if !alongside.isEmpty {
         let names = alongside.formatted(.list(type: .and))
-        lines.append(String(localized: "At the same time: \(names)", comment: "Event reminder: other blocks starting at the same moment, e.g. At the same time: Gym and Lunch"))
+        lines.append(
+            wording.alongside.map { fill($0, ["names": names]) }
+                ?? String(localized: "At the same time: \(names)", comment: "Event reminder: other blocks starting at the same moment, e.g. At the same time: Gym and Lunch")
+        )
     }
 
     let mentioned = startingTogether.union(group.map(\.occurrence.key))
@@ -88,14 +98,17 @@ private func moment(_ group: [EventReminder], _ starts: [EventStart]) -> Planned
     }
     if let next {
         let time = formatMinutes(next.occurrence.startMinute)
-        lines.append(String(localized: "Next: \(next.title) · \(time)", comment: "Event reminder: what follows, e.g. Next: Lunch · 12:00"))
+        lines.append(
+            wording.next.map { fill($0, ["next": next.title, "time": time]) }
+                ?? String(localized: "Next: \(next.title) · \(time)", comment: "Event reminder: what follows, e.g. Next: Lunch · 12:00")
+        )
     }
 
     return PlannedNotification(
         id: "\(lead.occurrence.key):\(lead.anchor.rawValue):\(lead.offsetMin)",
         kind: .event,
         fireAt: lead.fireAt,
-        title: head.title,
+        title: wording.title.map { fill($0, ["title": head.title]) } ?? head.title,
         body: lines.joined(separator: "\n"),
         data: [
             "ruleId": head.occurrence.ruleId,
