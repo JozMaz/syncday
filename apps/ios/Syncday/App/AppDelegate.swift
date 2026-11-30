@@ -19,7 +19,9 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
     ) -> Bool {
         UNUserNotificationCenter.current().delegate = responder
         environment.healthSteps.observe()
-        BGTaskScheduler.shared.register(forTaskWithIdentifier: Self.refreshTask, using: nil) { [environment] task in
+        // On the main queue: the handler belongs to the main actor, and run on
+        // the scheduler's own queue it stopped the app the moment it started.
+        BGTaskScheduler.shared.register(forTaskWithIdentifier: Self.refreshTask, using: .main) { [environment] task in
             Self.scheduleRefresh()
             let work = Task { @MainActor in
                 // Pull first, so a goal set on another phone is scheduled here without opening the app.
@@ -27,7 +29,7 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
                 await environment.notifications.refresh()
                 task.setTaskCompleted(success: true)
             }
-            task.expirationHandler = { work.cancel() }
+            task.expirationHandler = { @Sendable in work.cancel() }
         }
         return true
     }

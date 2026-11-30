@@ -50,15 +50,18 @@ final class HealthSteps {
     func turnOff() {
         storage.set(nil as String?, forKey: Self.preferenceKey)
         isOn = false
-        store.disableBackgroundDelivery(for: steps) { _, _ in }
+        store.disableBackgroundDelivery(for: steps) { @Sendable _, _ in }
     }
 
     /// Set up at launch too, so Health can wake the app when steps change.
     func observe() {
         guard isOn, Self.isAvailable, !observing else { return }
         observing = true
-        let query = HKObserverQuery(sampleType: steps, predicate: nil) { [weak self] _, completion, _ in
-            // HealthKit's handler is not marked Sendable; it is called once,
+        // Sendable, so not the main actor's: HealthKit calls it on a queue of its
+        // own, and a main-actor closure run there stops the app, as the
+        // background refresh once did.
+        let query = HKObserverQuery(sampleType: steps, predicate: nil) { @Sendable [weak self] _, completion, _ in
+            // HealthKit's completion is not marked Sendable; it is called once,
             // after the update, which tells Health the delivery was handled.
             nonisolated(unsafe) let done = completion
             Task { @MainActor in
@@ -67,7 +70,7 @@ final class HealthSteps {
             }
         }
         store.execute(query)
-        store.enableBackgroundDelivery(for: steps, frequency: .hourly) { _, _ in }
+        store.enableBackgroundDelivery(for: steps, frequency: .hourly) { @Sendable _, _ in }
     }
 
     func update() async {
