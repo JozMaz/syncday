@@ -59,7 +59,13 @@ final class NotificationScheduler {
         center.setNotificationCategories(NotificationCategories.all(for: habits))
         await pruneDelivered()
         let token = pushTokens.token(for: viewerId)
-        let fingerprint = "\(planFingerprint(plan)):\(token ?? "phone")"
+        // The words count too: a nudge reworded in the admin keeps its id and time.
+        let worded = plan.map { note in
+            var copy = note
+            copy.id = "\(note.id)|\(note.title)|\(note.body)"
+            return copy
+        }
+        let fingerprint = "\(planFingerprint(worded)):\(token ?? "phone")"
         guard storage.string(forKey: Self.fingerprintKey) != fingerprint else { return }
 
         let onServer = await send(plan, token: token)
