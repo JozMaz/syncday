@@ -562,6 +562,24 @@ describe('plan limits', () => {
     expect(resend.status).toBe(201);
   });
 
+  it('lists only invitations still waiting for an answer', async () => {
+    const owner = await makeActor('Olga', 'pro');
+    const guest = await makeActor('Gita');
+    const group = await createGroup(owner);
+    const accepted = await invite(owner, group.id, guest.email);
+    await invite(owner, group.id, 'late@example.com');
+    await invite(owner, group.id, 'waiting@example.com');
+
+    expect((await post('/v1/invites/accept', guest, { token: tokenFrom(accepted.link) })).status).toBe(200);
+    await db
+      .update(groupInvites)
+      .set({ expiresAt: new Date(Date.now() - 1000) })
+      .where(eq(groupInvites.email, 'late@example.com'));
+
+    const listed = (await (await call(`/v1/groups/${group.id}/invites`, owner)).json()) as { invites: { email: string }[] };
+    expect(listed.invites.map((row) => row.email)).toEqual(['waiting@example.com']);
+  });
+
   it('gives a seat back when an invitation is revoked or expires', async () => {
     const owner = await makeActor('Olga');
     const group = await createGroup(owner);

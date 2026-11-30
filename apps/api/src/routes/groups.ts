@@ -1,5 +1,5 @@
 import { inviteExpiry, isEmail, newId, normaliseEmail } from '@syncday/core';
-import { and, eq, isNull, sql } from 'drizzle-orm';
+import { and, eq, gt, isNull, sql } from 'drizzle-orm';
 import { Hono } from 'hono';
 import { z } from 'zod';
 import { requireAuth } from '../auth/middleware';
@@ -161,7 +161,15 @@ export const groupRoutes = new Hono<AppBindings>()
         createdAt: groupInvites.createdAt,
       })
       .from(groupInvites)
-      .where(and(eq(groupInvites.groupId, groupId), eq(groupInvites.status, 'pending')));
+      // An expired one can no longer be used and no longer holds a seat, so it
+      // is not shown as someone still invited.
+      .where(
+        and(
+          eq(groupInvites.groupId, groupId),
+          eq(groupInvites.status, 'pending'),
+          gt(groupInvites.expiresAt, new Date()),
+        ),
+      );
 
     return c.json({ invites: rows });
   })
