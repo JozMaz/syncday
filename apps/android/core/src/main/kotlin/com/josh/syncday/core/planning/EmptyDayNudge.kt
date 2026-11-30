@@ -6,6 +6,7 @@ import com.josh.syncday.core.notifications.PlannedNotification
 import com.josh.syncday.core.notifications.QuietHours
 import com.josh.syncday.core.notifications.inQuietHours
 import com.josh.syncday.core.time.Minutes
+import com.josh.syncday.core.time.Weekday
 import com.josh.syncday.core.time.WeekdayMask
 import com.josh.syncday.core.time.toInstant
 import com.josh.syncday.core.time.weekday
@@ -38,7 +39,11 @@ data class EmptyDayNudge(
     /** Minute of the day, in the phone's own time zone. */
     val minute: Minutes,
     val weekdays: WeekdayMask,
-    /** Taken in turn, one a day, so the mornings do not all say the same. */
+    /**
+     * One for each chosen day, Monday first: the first goes out on the first
+     * chosen day of the week, the second on the next. With more messages than
+     * days they take turns week by week; with fewer they repeat.
+     */
     val messages: List<NudgeMessage>,
 )
 
@@ -69,7 +74,7 @@ fun planEmptyDayNudges(
         val fireAt = toInstant(date, nudge.minute, zone)
         if (fireAt <= now) return@mapNotNull null
 
-        val message = nudge.messages[Math.floorMod(date.toEpochDay(), count.toLong()).toInt()]
+        val message = nudge.messages[messageIndex(date, nudge.weekdays, count)]
         PlannedNotification(
             id = "nudge:$date",
             kind = NotificationKind.nudge,
@@ -80,4 +85,22 @@ fun planEmptyDayNudges(
             slot = NUDGE_SLOT,
         )
     }
+}
+
+/** The week as the admin lists it. */
+private val mondayFirst = listOf(
+    Weekday.MONDAY, Weekday.TUESDAY, Weekday.WEDNESDAY, Weekday.THURSDAY, Weekday.FRIDAY, Weekday.SATURDAY, Weekday.SUNDAY,
+)
+
+/**
+ * Which message a day gets: the chosen days are counted Monday first, week
+ * after week since 1970, so every phone picks the same one on the same day,
+ * iPhones included.
+ */
+internal fun messageIndex(date: LocalDate, weekdays: WeekdayMask, count: Int): Int {
+    val chosen = mondayFirst.filter { it in weekdays }
+    val position = chosen.indexOf(date.weekday).coerceAtLeast(0)
+    // 1970-01-01 was a Thursday, so three days on, the weeks start on Monday.
+    val week = Math.floorDiv(date.toEpochDay() + 3, 7L)
+    return Math.floorMod(week * chosen.size + position, count.toLong()).toInt()
 }

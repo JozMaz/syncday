@@ -8,6 +8,7 @@ import com.josh.syncday.core.planning.EmptyDayNudge
 import com.josh.syncday.core.planning.NUDGE_SLOT
 import com.josh.syncday.core.planning.NudgeMessage
 import com.josh.syncday.core.planning.NudgeText
+import com.josh.syncday.core.planning.messageIndex
 import com.josh.syncday.core.planning.planEmptyDayNudges
 import com.josh.syncday.core.time.Weekday
 import com.josh.syncday.core.time.WeekdayMask
@@ -78,8 +79,25 @@ class EmptyDayNudgeTest {
         assertEquals(7, titles.size)
         assertEquals(setOf("Good morning ☀️", "One thing 🎯"), titles.toSet())
         assertTrue(titles.zipWithNext().all { (a, b) -> a != b })
-        // Days since 1970, as on iPhone, so both phones pick the same message on the same day.
-        assertEquals(if (day("2026-09-28").toEpochDay() % 2 == 0L) "Good morning ☀️" else "One thing 🎯", titles.first())
+    }
+
+    @Test
+    fun givesEachChosenDayItsOwnMessageMondayFirst() {
+        val messages = listOf("Monday", "Wednesday", "Friday").map { NudgeMessage(NudgeText(en = it), NudgeText(en = "Plan it.")) }
+        val twoWeeks = (0L until 14L).map { day("2026-09-28").plusDays(it) }
+        val result = planEmptyDayNudges(
+            nudge(messages = messages), twoWeeks.associateWith { emptyList() }, emptySet(), quietOff, "en",
+            toInstant(day("2026-09-28"), 420, tz), tz,
+        )
+        assertEquals(listOf("Monday", "Wednesday", "Friday", "Monday", "Wednesday", "Friday"), result.map { it.title })
+    }
+
+    @Test
+    fun takesTurnsWeekByWeekWhenThereAreMoreMessagesThanDaysAsTheIphoneDoes() {
+        val messages = listOf("A", "B", "C", "D").map { NudgeMessage(NudgeText(en = it), NudgeText(en = "x")) }
+        val mondays = (0L until 4L).map { day("2026-09-28").plusDays(7 * it) }
+        val titles = mondays.map { messages[messageIndex(it, WeekdayMask.of(Weekday.MONDAY), messages.size)].title.en }
+        assertEquals(setOf("A", "B", "C", "D"), titles.toSet())
     }
 
     @Test
