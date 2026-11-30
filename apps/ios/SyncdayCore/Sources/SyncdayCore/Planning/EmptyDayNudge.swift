@@ -39,7 +39,9 @@ public struct EmptyDayNudge: Codable, Hashable, Sendable {
     /// Minute of the day, in the phone's own time zone.
     public var minute: Minutes
     public var weekdays: WeekdayMask
-    /// Taken in turn, one a day, so the mornings do not all say the same.
+    /// One for each chosen day, Monday first: the first goes out on the first
+    /// chosen day of the week, the second on the next. With more messages than
+    /// days they take turns week by week; with fewer they repeat.
     public var messages: [NudgeMessage]
 
     public init(enabled: Bool, minute: Minutes, weekdays: WeekdayMask, messages: [NudgeMessage]) {
@@ -92,7 +94,7 @@ public func planEmptyDayNudges(_ input: EmptyDayNudgeInput) -> [PlannedNotificat
         let fireAt = toInstant(date, nudge.minute, in: input.timeZone)
         guard fireAt > input.now else { return nil }
 
-        let message = nudge.messages[((date.dayNumber % count) + count) % count]
+        let message = nudge.messages[messageIndex(on: date, weekdays: nudge.weekdays, count: count)]
         return PlannedNotification(
             id: "nudge:\(date)",
             kind: .nudge,
@@ -103,4 +105,18 @@ public func planEmptyDayNudges(_ input: EmptyDayNudgeInput) -> [PlannedNotificat
             slot: nudgeSlot
         )
     }
+}
+
+/// The week as the admin lists it.
+private let mondayFirst: [Weekday] = [.monday, .tuesday, .wednesday, .thursday, .friday, .saturday, .sunday]
+
+/// Which message a day gets: the chosen days are counted Monday first, week
+/// after week since 1970, so every phone picks the same one on the same day.
+func messageIndex(on date: LocalDate, weekdays: WeekdayMask, count: Int) -> Int {
+    let chosen = mondayFirst.filter(weekdays.contains)
+    let position = chosen.firstIndex(of: date.weekday) ?? 0
+    // 1970-01-01 was a Thursday, so three days on, the weeks start on Monday.
+    let week = Int((Double(date.dayNumber + 3) / 7).rounded(.down))
+    let ordinal = week * chosen.count + position
+    return ((ordinal % count) + count) % count
 }

@@ -62,6 +62,27 @@ struct EmptyDayNudgeTests {
         #expect(zip(titles, titles.dropFirst()).allSatisfy { $0 != $1 })
     }
 
+    @Test func givesEachChosenDayItsOwnMessageMondayFirst() {
+        let messages = ["Monday", "Wednesday", "Friday"].map {
+            NudgeMessage(title: NudgeText(en: $0), body: NudgeText(en: "Plan it."))
+        }
+        let twoWeeks = (0..<14).map { LocalDate("2026-09-28").adding(days: $0) }
+        let result = planEmptyDayNudges(EmptyDayNudgeInput(
+            nudge: nudge(messages: messages), days: Dictionary(uniqueKeysWithValues: twoWeeks.map { ($0, []) }),
+            briefingDates: [], quietHours: quietOff, language: "en", now: toInstant("2026-09-28", 420, in: tz), timeZone: tz
+        ))
+        #expect(result.map(\.title) == ["Monday", "Wednesday", "Friday", "Monday", "Wednesday", "Friday"])
+    }
+
+    @Test func takesTurnsWeekByWeekWhenThereAreMoreMessagesThanDays() {
+        let messages = ["A", "B", "C", "D"].map { NudgeMessage(title: NudgeText(en: $0), body: NudgeText(en: "x")) }
+        let mondays = (0..<4).map { LocalDate("2026-09-28").adding(days: 7 * $0) }
+        let titles = mondays.map { date in
+            messages[messageIndex(on: date, weekdays: WeekdayMask(.monday), count: messages.count)].title.en
+        }
+        #expect(Set(titles) == ["A", "B", "C", "D"])
+    }
+
     @Test func staysSilentWhenTurnedOffOrInQuietHours() {
         #expect(plan(nudge(enabled: false)).isEmpty)
         #expect(plan(nudge(), quiet: QuietHours(enabled: true, fromMinute: 1320, toMinute: 540)).isEmpty)
