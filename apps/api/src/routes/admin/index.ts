@@ -6,6 +6,7 @@ import { createDb } from '../../db/client';
 import { users } from '../../db/schema';
 import { audited, recordAdminAction } from '../../lib/audit';
 import { emptyDayNudgeSchema, readEmptyDayNudge, writeEmptyDayNudge } from '../../lib/emptyDayNudge';
+import { eventReminderTextsSchema, readEventReminderTexts, writeEventReminderTexts } from '../../lib/eventReminderTexts';
 import type { AppBindings } from '../../lib/env';
 import { badRequest, notFound } from '../../lib/errors';
 import { syncPlanFromRevenueCat } from '../../lib/planSync';
@@ -118,6 +119,19 @@ export const adminRoutes = new Hono<AppBindings>()
     const adminId = c.get('user').id;
     await writeEmptyDayNudge(db, body.data, adminId);
     await recordAdminAction(db, { adminId, action: 'config.emptyDayNudge', targetUserId: null, details: body.data });
+    return c.json(body.data);
+  })
+
+  .get('/config/event-reminder', async (c) => c.json(await readEventReminderTexts(createDb(c.env.DATABASE_URL))))
+
+  /** Like the nudge, reaches each phone the next time its app opens. */
+  .put('/config/event-reminder', async (c) => {
+    const body = eventReminderTextsSchema.safeParse(await c.req.json().catch(() => null));
+    if (!body.success) throw badRequest('Each text can be at most 120 characters');
+    const db = createDb(c.env.DATABASE_URL);
+    const adminId = c.get('user').id;
+    await writeEventReminderTexts(db, body.data, adminId);
+    await recordAdminAction(db, { adminId, action: 'config.eventReminder', targetUserId: null, details: body.data });
     return c.json(body.data);
   })
 

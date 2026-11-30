@@ -31,7 +31,7 @@ describe('the empty day nudge', () => {
     const person = await makeUser();
     const response = await readAsApp(person.id);
     expect(response.status).toBe(200);
-    expect(await response.json()).toEqual({ emptyDayNudge: EMPTY_DAY_NUDGE_DEFAULT });
+    expect(await response.json()).toMatchObject({ emptyDayNudge: EMPTY_DAY_NUDGE_DEFAULT });
   });
 
   it('is not given to someone who is not signed in', async () => {
@@ -46,7 +46,7 @@ describe('the empty day nudge', () => {
 
     const saved = await save(admin.email, changed);
     expect(saved.status).toBe(200);
-    expect(await (await readAsApp(person.id)).json()).toEqual({ emptyDayNudge: changed });
+    expect(await (await readAsApp(person.id)).json()).toMatchObject({ emptyDayNudge: changed });
     expect(await (await call('/config/empty-day-nudge', admin.email)).json()).toEqual(changed);
 
     const [entry] = await db

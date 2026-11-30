@@ -117,6 +117,11 @@ database is arbitrary user data.
   `GET /v1/config` hands the days, time and messages to the app, which plans
   a nudge for each empty chosen day a week ahead. A change reaches a phone the
   next time its app opens; a phone that never heard from the server plans none.
+- **The wording of event reminders is set in the admin too.** The same
+  `GET /v1/config` carries templates for each part (title, the countdown line,
+  what starts alongside, what comes next) in each language; the phone fills
+  `{title}`, `{countdown}`, `{time}`, `{names}` and `{next}`, and keeps its own
+  words wherever a part is left empty.
 - **Apple's Sleep Schedule is not readable** by any public API, so sleep is set
   up manually in onboarding rather than detected.
 - **There is no public API for the display corner radius** either. Leave

@@ -2,6 +2,7 @@ import { Hono } from 'hono';
 import { requireAuth } from '../auth/middleware';
 import { createDb } from '../db/client';
 import { readEmptyDayNudge } from '../lib/emptyDayNudge';
+import { readEventReminderTexts } from '../lib/eventReminderTexts';
 import type { AppBindings } from '../lib/env';
 
 /**
@@ -11,4 +12,8 @@ import type { AppBindings } from '../lib/env';
 export const configRoutes = new Hono<AppBindings>()
   .use('*', requireAuth)
 
-  .get('/', async (c) => c.json({ emptyDayNudge: await readEmptyDayNudge(createDb(c.env.DATABASE_URL)) }));
+  .get('/', async (c) => {
+    const db = createDb(c.env.DATABASE_URL);
+    const [emptyDayNudge, eventReminder] = await Promise.all([readEmptyDayNudge(db), readEventReminderTexts(db)]);
+    return c.json({ emptyDayNudge, eventReminder });
+  });
