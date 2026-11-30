@@ -20,6 +20,18 @@ struct DayQueryTests {
         #expect(day.nextDay.map(\.startMinute) == [480])
     }
 
+    @Test func leavesOutTheTailOfABlockAlreadyRunningPastMidnight() async throws {
+        let rules = RuleRepository(database)
+        _ = try await rules.create(RuleDraft(activityId: "a1", startMinute: 1380, durationMin: 480, startDate: "2026-10-02"))
+        _ = try await rules.create(RuleDraft(activityId: "a1", startMinute: 540, durationMin: 30, startDate: "2026-10-03"))
+
+        let day = try await snapshot("2026-10-02")
+        #expect(day.segments.map(\.startMinute) == [1380])
+        #expect(day.nextDay.map(\.startMinute) == [540])
+        // The day after still shows the tail as its own first block.
+        #expect(try await snapshot("2026-10-03").segments.map(\.startMinute) == [0, 540])
+    }
+
     @Test func looksUpMarksAndPerDayChecklists() async throws {
         let rule = try await RuleRepository(database).create(
             RuleDraft(activityId: "a1", startMinute: 540, durationMin: 60, freq: .daily, detailScope: .day, startDate: "2026-10-01")

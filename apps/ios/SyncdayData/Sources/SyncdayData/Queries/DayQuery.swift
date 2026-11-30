@@ -23,7 +23,11 @@ public struct DaySnapshot: Hashable, Sendable {
 
         var snapshot = DaySnapshot()
         snapshot.segments = segmentsForDay(expandDay(rules, overrides, on: date), date)
+        // A block running past midnight is already on today; its tail tomorrow
+        // is the same block, not what comes next.
+        let today = Set(snapshot.segments.map(\.occurrenceKey))
         snapshot.nextDay = segmentsForDay(expandDay(rules, overrides, on: next), next)
+            .filter { !($0.continuesFromPrevDay && today.contains($0.occurrenceKey)) }
         snapshot.activities = Dictionary(activities.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         snapshot.rules = Dictionary(rules.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         snapshot.groupNames = Dictionary(
