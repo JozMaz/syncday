@@ -8138,6 +8138,22 @@
         }
       }
     },
+    "Morning nudge": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ranní připomínka"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poranne przypomnienie"
+          }
+        }
+      }
+    },
     "Move out": {
       "localizations": {
         "cs": {
@@ -9109,6 +9125,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Włączone"
+          }
+        }
+      }
+    },
+    "On a morning with nothing planned, a short note reminds you to plan your day.": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ráno, kdy nemáte nic naplánováno, vám krátká zpráva připomene, ať si naplánujete den."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "W poranek, gdy nic nie masz w planach, krótka wiadomość przypomni Ci o zaplanowaniu dnia."
           }
         }
       }

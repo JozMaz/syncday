@@ -81,7 +81,7 @@ final class NotificationResponder: NSObject, UNUserNotificationCenterDelegate {
             router.present(.event(ruleId: ruleId, date: data["date"].flatMap(LocalDate.init(parsing:)) ?? now))
         case .focus:
             router.present(.focus(nil))
-        case .habit, .digest, nil:
+        case .habit, .digest, .nudge, nil:
             router.sheet = nil
             router.tab = .today
         }

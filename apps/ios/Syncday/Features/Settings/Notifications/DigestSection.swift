@@ -23,8 +23,6 @@ struct DigestSection: View {
                     turnedOn: askForNotifications
                 )
             }
-        } header: {
-            Text("Notifications")
         } footer: {
             Text("A morning look at the day ahead and an evening check-in on how it went.")
         }

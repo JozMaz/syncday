@@ -6,7 +6,7 @@ public let iosPendingLimit = 64
 public let scheduleBudget = 50
 
 public enum NotificationKind: String, CaseIterable, Codable, Hashable, Sendable {
-    case event, habit, digest, focus
+    case event, habit, digest, focus, nudge
 }
 
 public struct PlannedNotification: Identifiable, Hashable, Sendable {

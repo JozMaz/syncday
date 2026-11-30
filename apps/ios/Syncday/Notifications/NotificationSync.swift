@@ -21,10 +21,15 @@ private struct NotificationSync: ViewModifier {
     func body(content: Content) -> some View {
         content
             .task { await watchChanges() }
+            .task(id: environment.session.viewerId) { await environment.notifications.updateNudge() }
             .task(id: entitlements.plan) { await refresh() }
             .onChange(of: scenePhase) { _, phase in
                 switch phase {
-                case .active: Task { await refresh() }
+                case .active:
+                    Task {
+                        await refresh()
+                        await environment.notifications.updateNudge()
+                    }
                 case .background: AppDelegate.scheduleRefresh()
                 default: break
                 }

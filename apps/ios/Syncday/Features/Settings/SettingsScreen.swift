@@ -18,6 +18,7 @@ struct SettingsScreen: View {
                 GroupsSection()
                 CalendarSection()
                 AppearanceSection(settings: saved).id("middle")
+                NudgeSection()
                 DigestSection(settings: saved)
                 QuietHoursSection(settings: saved)
                 FeedbackSection()

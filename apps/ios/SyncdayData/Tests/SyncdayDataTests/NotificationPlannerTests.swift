@@ -9,8 +9,10 @@ struct NotificationPlannerTests {
     /// 2026-10-05 is a Monday; 08:00 on the device's clock.
     let now = toInstant("2026-10-05", 480, in: .current)
 
-    private func plan(_ plan: Plan = .free, viewer: Id? = "me") async throws -> [PlannedNotification] {
-        let context = NotificationContext(viewerId: viewer, plan: plan, focus: nil, now: now)
+    private func plan(
+        _ plan: Plan = .free, viewer: Id? = "me", nudge: EmptyDayNudge? = nil
+    ) async throws -> [PlannedNotification] {
+        let context = NotificationContext(viewerId: viewer, plan: plan, focus: nil, nudge: nudge, now: now)
         return try await database.reader.read { try NotificationPlanner.plan($0, context) }
     }
 
@@ -53,5 +55,37 @@ struct NotificationPlannerTests {
         try await SettingsRepository(database).update { $0.briefingMinute = 600 }
         #expect(try await plan(.free).allSatisfy { $0.kind != .digest })
         #expect(try await plan(.pro).contains { $0.kind == .digest })
+    }
+
+    private let everyMorning = EmptyDayNudge(
+        enabled: true, minute: 600, weekdays: .all,
+        messages: [NudgeMessage(title: NudgeText(en: "Good morning ☀️"), body: NudgeText(en: "Plan your day."))]
+    )
+
+    private func nudgedDates(_ planned: [PlannedNotification]) -> [String] {
+        planned.filter { $0.kind == .nudge }.compactMap { $0.data["date"] }
+    }
+
+    @Test func nudgesOnlyTheDaysWithNothingOfTheViewersOwn() async throws {
+        try await database.writer.write { db in
+            try db.savePending(activity())
+            try db.savePending(rule(id: "workdays"))
+        }
+        #expect(nudgedDates(try await plan(nudge: everyMorning)) == ["2026-10-10", "2026-10-11"])
+        #expect(nudgedDates(try await plan(nudge: nil)).isEmpty)
+
+        try await database.writer.write { db in
+            try db.savePending(rule(id: "workdays").with { $0.assigneeId = "someone" })
+        }
+        #expect(nudgedDates(try await plan(nudge: everyMorning)).count == 7)
+    }
+
+    @Test func leavesTheMorningsTheBriefingCoversToIt() async throws {
+        try await database.writer.write { db in try AccountData.adopt(db, userId: "me") }
+        try await SettingsRepository(database).update { $0.briefingMinute = 600 }
+        let dates = nudgedDates(try await plan(.pro, nudge: everyMorning))
+        #expect(dates.first == "2026-10-07")
+        #expect(dates.count == 5)
+        #expect(nudgedDates(try await plan(.free, nudge: everyMorning)).count == 7)
     }
 }

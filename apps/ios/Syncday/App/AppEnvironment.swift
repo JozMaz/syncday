@@ -54,7 +54,7 @@ final class AppEnvironment {
         self.feedback = FeedbackEndpoints(api: api)
         let notifications = NotificationScheduler(
             database: database, session: session, entitlements: entitlements, storage: storage,
-            pushTokens: pushTokens, reminders: ReminderEndpoints(api: api)
+            pushTokens: pushTokens, reminders: ReminderEndpoints(api: api), config: ConfigEndpoints(api: api)
         )
         self.notifications = notifications
         self.healthSteps = HealthSteps(database: database, storage: storage, session: session, sync: sync)

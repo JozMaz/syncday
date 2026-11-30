@@ -26,11 +26,12 @@ final class NotificationScheduler {
     private let storage: any KeyValueStore
     private let pushTokens: PushTokenEndpoints
     private let reminders: ReminderEndpoints
+    private let config: ConfigEndpoints
     private let center = UNUserNotificationCenter.current()
 
     init(
         database: AppDatabase, session: Session, entitlements: Entitlements, storage: any KeyValueStore,
-        pushTokens: PushTokenEndpoints, reminders: ReminderEndpoints
+        pushTokens: PushTokenEndpoints, reminders: ReminderEndpoints, config: ConfigEndpoints
     ) {
         self.database = database
         self.session = session
@@ -39,6 +40,7 @@ final class NotificationScheduler {
         self.storage = storage
         self.pushTokens = pushTokens
         self.reminders = reminders
+        self.config = config
     }
 
     /// Asks for permission only when `asking`, which callers pass from an
@@ -46,7 +48,8 @@ final class NotificationScheduler {
     func refresh(asking: Bool = false, now: Date = .now) async {
         guard let viewerId = session.viewerId else { return }
         let context = NotificationContext(
-            viewerId: viewerId, plan: entitlements.plan, focus: focus.read(), now: now
+            viewerId: viewerId, plan: entitlements.plan, focus: focus.read(), nudge: NudgeStore(storage).active(),
+            language: Bundle.main.preferredLocalizations.first ?? "en", now: now
         )
         guard let (plan, habits) = try? await database.reader.read({ db in
             (try NotificationPlanner.plan(db, context), try NotificationPlanner.habits(db))
@@ -66,6 +69,16 @@ final class NotificationScheduler {
         }
         // A plan the server could not take is offered again on the next refresh.
         if onServer || token == nil { storage.set(fingerprint, forKey: Self.fingerprintKey) }
+    }
+
+    /// Fetches the morning nudge as the admin last set it, and plans again
+    /// only when it changed. Offline, the last one known stays.
+    func updateNudge() async {
+        guard session.viewerId != nil, let latest = try? await config.emptyDayNudge() else { return }
+        let store = NudgeStore(storage)
+        guard store.config() != latest else { return }
+        store.write(latest)
+        await refresh()
     }
 
     /// Signing out must not leave the last account's reminders behind, nor

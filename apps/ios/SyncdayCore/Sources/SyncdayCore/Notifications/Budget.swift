@@ -1,7 +1,7 @@
 /// Slots reserved for everything that is not an event reminder. Events take
 /// whatever is left, including any reserved slot that went unused, so a person
 /// who tracks no habits loses nothing.
-public let reservedSlots: [NotificationKind: Int] = [.habit: 8, .digest: 2, .focus: 2]
+public let reservedSlots: [NotificationKind: Int] = [.habit: 8, .digest: 2, .focus: 2, .nudge: 7]
 
 private func byTime(_ notes: [PlannedNotification]) -> [PlannedNotification] {
     notes.sorted { $0.fireAt < $1.fireAt }
