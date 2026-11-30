@@ -8,9 +8,12 @@ import Observation
 /// last step is through.
 @Observable
 final class AccountTypeFlowModel {
-    enum Step { case type, group, calendar, pro }
+    enum Step { case type, group, calendar, notifications, pro }
 
     var type: AccountType
+    /// Set once iOS says it has never asked about notifications; only then is
+    /// there a step to explain them before its prompt.
+    var asksNotifications = false
     private(set) var step = Step.type
     private(set) var isBusy = false
     private(set) var error: String?
@@ -49,12 +52,20 @@ final class AccountTypeFlowModel {
     }
 
     func calendarDone() {
+        step = afterCalendar
+    }
+
+    func notificationsDone() {
         step = .pro
     }
 
     /// The calendar is offered once; whoever has answered goes straight on.
     private func afterGroup(_ environment: AppEnvironment) -> Step {
-        environment.calendar.hasAsked ? .pro : .calendar
+        environment.calendar.hasAsked ? afterCalendar : .calendar
+    }
+
+    private var afterCalendar: Step {
+        asksNotifications ? .notifications : .pro
     }
 
     func finish(_ session: Session) {

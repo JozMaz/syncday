@@ -2335,6 +2335,38 @@
         }
       }
     },
+    "A morning nudge while the day is still empty": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ranní připomínka, dokud je den prázdný"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poranne przypomnienie, gdy dzień jest jeszcze pusty"
+          }
+        }
+      }
+    },
+    "A reminder before each plan starts": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Připomínka před začátkem každého plánu"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przypomnienie przed każdym planem"
+          }
+        }
+      }
+    },
     "A shared family calendar": {
       "localizations": {
         "cs": {
@@ -7086,6 +7118,22 @@
         }
       }
     },
+    "Invitations and announcements from your groups": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pozvánky a vzkazy ze skupin"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaproszenia i ogłoszenia z Twoich grup"
+          }
+        }
+      }
+    },
     "Invite": {
       "localizations": {
         "cs": {
@@ -10332,6 +10380,22 @@
         }
       }
     },
+    "Quiet hours and every reminder can be changed in Settings": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klidové hodiny i každou připomínku si změníte v Nastavení"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Godziny ciszy i każde przypomnienie zmienisz w Ustawieniach"
+          }
+        }
+      }
+    },
     "Read only, stays on this iPhone, never shared": {
       "localizations": {
         "cs": {
@@ -11886,6 +11950,22 @@
         }
       }
     },
+    "Stay on top of your day": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mějte svůj den pod kontrolou"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Miej swój dzień pod kontrolą"
+          }
+        }
+      }
+    },
     "Steps": {
       "comment": "A habit preset's name, saved as the new habit's name",
       "localizations": {
@@ -12143,6 +12223,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Syncday nigdy niczego nie zapisuje w aplikacji Zdrowie."
+          }
+        }
+      }
+    },
+    "Syncday reminds you before your plans start, and on a morning with nothing planned it nudges you to plan the day.": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Syncday vám dá vědět, než plány začnou, a ráno, kdy ještě nemáte nic naplánováno, vám připomene, ať si den naplánujete."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Syncday przypomni Ci o planach, zanim się zaczną, a w poranek, gdy nic jeszcze nie masz w planach, zachęci Cię do zaplanowania dnia."
           }
         }
       }

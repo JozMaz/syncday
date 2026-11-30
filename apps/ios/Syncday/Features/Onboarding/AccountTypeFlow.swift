@@ -4,7 +4,8 @@ import SwiftUI
 
 /// Shown once after the profile step, including to accounts from before it
 /// existed: the type, then a first group for the types built around others,
-/// then what Pro adds.
+/// the calendar and notifications while iOS has not asked about them, then
+/// what Pro adds.
 struct AccountTypeFlow: View {
     @Environment(AppEnvironment.self) private var environment
     @Environment(Session.self) private var session
@@ -34,6 +35,9 @@ struct AccountTypeFlow: View {
             case .calendar:
                 CalendarStep(type: flow.type) { flow.calendarDone() }
                     .transition(.push(from: .trailing))
+            case .notifications:
+                NotificationStep(type: flow.type) { flow.notificationsDone() }
+                    .transition(.push(from: .trailing))
             case .pro:
                 ProStep(type: flow.type) {
                     entitlements.pendingPaywall.request()
@@ -44,6 +48,7 @@ struct AccountTypeFlow: View {
                 .transition(.push(from: .trailing))
             }
         }
+        .task { flow.asksNotifications = await SystemPermission.notificationsUndecided() }
         .animation(.smooth, value: flow.step)
         .sensoryFeedback(.impact(weight: .light), trigger: flow.step)
     }

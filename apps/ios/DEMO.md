@@ -29,7 +29,7 @@ All are environment variables (or `-KEY value` launch arguments, except `SYNCDAY
 | `SYNCDAY_DEMO_OFFSET` | points: scrolls the open list or form (Today, Settings, a group, an event…) that far down, as a finger would, so a scroll can be filmed screenshot by screenshot |
 | `SYNCDAY_DEMO_STATUSBAR` | `hidden`: no clock or battery, so a mockup can draw its own over the real top of the screen |
 | `SYNCDAY_DEMO_ICON` | the Home Screen icon as `<background>-<blocks>`, e.g. `pink-match` or `green-amber`; the sign-in and profile screens take its colour |
-| `SYNCDAY_DEMO_ROUTE` | starts short of the app: `auth` (signed out), `profileSetup`, `accountType`, `groupSetup:<type>`, `calendar:<type>` or `pro:<type>` (`personal`, `family`, `business`, `group`) |
+| `SYNCDAY_DEMO_ROUTE` | starts short of the app: `auth` (signed out), `profileSetup`, `accountType`, `groupSetup:<type>`, `calendar:<type>`, `notifications:<type>` or `pro:<type>` (`personal`, `family`, `business`, `group`) |
 | `SYNCDAY_DEMO_PUSH` | `profile` pushes the profile page, `changeEmail` the change of email, `feedback` the feedback form, `newGroup` or `newGroup:family\|business\|group` the new group form (use with `SYNCDAY_DEMO_TAB=settings`) |
 | `SYNCDAY_DEMO_INVITES` | `1` puts an invitation to "Book club" in Settings, answered as if the server took it |
 | `SYNCDAY_DEMO_UNVERIFIED` | `1` leaves the demo account's address unconfirmed |

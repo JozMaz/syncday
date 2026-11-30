@@ -42,6 +42,11 @@ enum SystemPermission: String, Identifiable {
         }
     }
 
+    /// Whether iOS has yet to ask about notifications, so onboarding can explain them first.
+    static func notificationsUndecided() async -> Bool {
+        await UNUserNotificationCenter.current().notificationSettings().authorizationStatus == .notDetermined
+    }
+
     /// Asks iOS for notifications the first time; see `PermissionAnswer`.
     static func askForNotifications() async -> PermissionAnswer {
         let center = UNUserNotificationCenter.current()

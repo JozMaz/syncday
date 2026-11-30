@@ -20,6 +20,7 @@ enum DemoRoute: Equatable {
         case "accountType": return .onboarding(.type, type)
         case "groupSetup": return .onboarding(.group, type)
         case "calendar": return .onboarding(.calendar, type)
+        case "notifications": return .onboarding(.notifications, type)
         case "pro": return .onboarding(.pro, type)
         default: return nil
         }
