@@ -11,6 +11,7 @@ export const site = {
   appStore: { id: '6819170599', url: 'https://apps.apple.com/app/syncday/id6819170599' },
   socials: [
     { name: 'TikTok', url: 'https://www.tiktok.com/@syncday.app' },
+    { name: 'Instagram', url: 'https://www.instagram.com/getsyncday/' },
     { name: 'YouTube', url: 'https://www.youtube.com/@Syncday' },
   ],
   operator: {
