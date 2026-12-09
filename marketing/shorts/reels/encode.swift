@@ -9,8 +9,7 @@ let fps: Int32 = 30
 let size = CGSize(width: 1080, height: 1920)
 let output = URL(fileURLWithPath: "out/\(reel).mp4")
 let silent = URL(fileURLWithPath: "out/silent.mp4")
-let loops = "/Library/Audio/Apple Loops/Apple/Tom Misch/"
-let beat = 60.0 / 108
+let library = "/Library/Audio/Apple Loops/Apple/"
 let soundLevel: Float = 0.6
 
 func wait(_ start: (@escaping () -> Void) -> Void) {
@@ -66,10 +65,13 @@ struct Cue: Decodable { let sound: String; let at: Double; let level: Float }
 /**
  * `drop` is the scene whose first word the beat grid starts on. A loop plays
  * from the start of scene `from` (or "start") to the start of `to` (or "finish"):
- * on the 108 bpm grid from the drop on, or at its own tempo if it is `free`.
+ * on the `bpm` grid (108 unless set) from the drop on, or at its own tempo if it
+ * is `free`. The loops come from the Apple Loops pack `folder` (Tom Misch unless set).
  */
 struct Music: Decodable {
     struct Loop: Decodable { let file: String; let level: Float; let from: String; let to: String; let free: Bool? }
+    let folder: String?
+    let bpm: Double?
     let drop: String
     let loops: [Loop]
 }
@@ -89,6 +91,8 @@ func mix() throws {
     let time = { (mark: String) -> Double in mark == "start" ? 0 : mark == "finish" ? end : scene(mark).start }
     let drop = scene(music.drop).voiceStart
     let voiceEnd = timeline.scenes.last!.voiceEnd
+    let loops = library + (music.folder ?? "Tom Misch") + "/"
+    let beat = 60.0 / (music.bpm ?? 108)
 
     let composition = AVMutableComposition()
     let video = AVURLAsset(url: silent)
@@ -128,6 +132,7 @@ func mix() throws {
         }
         // Quiet under the voice, up once it stops, eased in and out at its own edges, gone by the end.
         let level = AVMutableAudioMixInputParameters(track: track)
+        if from > 0 { level.setVolume(0, at: .zero) }
         let under = loop.level * 0.17
         let after = loop.level * 0.3
         let fadeIn = free ? 0.6 : 0.05
@@ -142,7 +147,9 @@ func mix() throws {
         params.append(level)
     }
 
-    // Each sound on the first of its tracks that is free by then.
+    // Each sound on the first of its tracks that is free by then, its level set
+    // in the quiet before it: a change right at its start lands a few
+    // milliseconds late, and the sound's first click goes out at full volume.
     var tracks: [(track: AVMutableCompositionTrack, level: AVMutableAudioMixInputParameters, until: Double)] = []
     for cue in cues.sorted(by: { $0.at < $1.at }) where cue.at < end {
         let asset = AVURLAsset(url: URL(fileURLWithPath: "../out/sfx/\(cue.sound).wav"))
@@ -156,7 +163,7 @@ func mix() throws {
             slot = tracks.count - 1
         }
         try tracks[slot!].track.insertTimeRange(CMTimeRange(start: .zero, duration: seconds(length)), of: source, at: seconds(start))
-        tracks[slot!].level.setVolume(cue.level * soundLevel, at: seconds(start))
+        tracks[slot!].level.setVolume(cue.level * soundLevel, at: seconds(tracks[slot!].until))
         tracks[slot!].until = start + length
     }
     params += tracks.map(\.level)

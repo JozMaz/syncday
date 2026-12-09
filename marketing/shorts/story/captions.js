@@ -34,13 +34,14 @@ export function captionChunks(scenes) {
 
 /**
  * `dark` says how much of the frame behind the captions is light: 0 none, 1 all,
- * or a circle `{ r, x, y }` growing over them, inside which they turn dark.
+ * or a circle `{ r, x, y }` growing over them, inside which they turn dark
+ * (light, if the circle is `inverse`: a dark scene opening over a light one).
  */
 export function drawCaptions(node, chunks, t, dark) {
   const chunk = chunks.find((c) => t >= c.from && t < c.to);
   if (!chunk) { node.innerHTML = ''; return; }
   const words = chunk.words.map((w) => `<span class="w${t >= w.start - 0.03 ? ' lit' : ''}">${w.text}</span>`).join(' ');
-  const looks = dark === 1 ? ['dark'] : dark ? ['', 'dark'] : [''];
+  const looks = dark === 1 ? ['dark'] : dark ? (dark.inverse ? ['dark', ''] : ['', 'dark']) : [''];
   node.innerHTML = looks.map((look) => `<div class="chunk ${look}">${words}</div>`).join('');
   const k = outBack((t - chunk.from) / 0.25);
   const leave = clamp((t - (chunk.to - 0.25)) / 0.25) * (chunk === chunks.at(-1) ? 1 : 0);

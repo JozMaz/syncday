@@ -1,0 +1,17 @@
+{
+  "folder": "Backlight Bounce",
+  "bpm": 128,
+  "drop": "hook",
+  "loops": [
+    { "file": "Melody Of Life Kick", "level": 0.6, "from": "start", "to": "missing" },
+    { "file": "Melody Of Life Hi-Hat", "level": 1.2, "from": "start", "to": "missing" },
+    { "file": "Melody Of Life Synth Bass 01", "level": 0.5, "from": "start", "to": "missing" },
+    { "file": "Melody Of Life Synth Pad", "level": 0.8, "from": "missing", "to": "answer" },
+    { "file": "Melody Of Life Kick", "level": 0.6, "from": "later", "to": "answer" },
+    { "file": "Melody Of Life Claps", "level": 1.2, "from": "later", "to": "finish" },
+    { "file": "Melody Of Life Full Beat", "level": 0.5, "from": "answer", "to": "finish" },
+    { "file": "Melody Of Life Synth Bass 04", "level": 0.45, "from": "answer", "to": "finish" },
+    { "file": "Melody Of Life Synth Lead 01", "level": 0.6, "from": "answer", "to": "finish" },
+    { "file": "Melody Of Life Vocal Chop", "level": 0.6, "from": "answer", "to": "finish" }
+  ]
+}

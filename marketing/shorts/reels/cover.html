@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Syncday reel cover</title>
+<link rel="stylesheet" href="../story/story.css">
+<link rel="stylesheet" href="reel.css">
+</head>
+<body>
+<div id="stage"></div>
+<script type="module">
+  // A reel's cover, named in the address: cover.html?later draws later-cover.js.
+  const name = location.search.slice(1);
+  import(`./${name}-cover.js`).then(({ draw }) => draw(document.getElementById('stage')));
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+[
+  { "id": "hook", "say": "[urgent] It's eleven PM. You planned five things... you did one.", "show": { "eleven": "11" }, "caption": "It's 11 PM. | You planned five things... | you did one." },
+  { "id": "lazy", "say": "You're not lazy. You just never knew what's next... so you scrolled. For three hours.", "show": { "three": "3" }, "caption": "You're not lazy. | You just never knew | what's next... | so you scrolled. | For 3 hours." },
+  { "id": "missing", "say": "[intrigued] But it's not you. Your list is missing one thing.", "caption": "But it's not you. | Your list is missing | one thing." },
+  { "id": "later", "say": "A time. Without one, everything is later... and later never comes.", "caption": "A time. | Without one, | everything is later... | and later never comes." },
+  { "id": "answer", "say": "[excited] Syncday gives every plan its own time, and tells you when to start.", "caption": "Syncday gives | every plan its own time, | and tells you | when to start." },
+  { "id": "end", "say": "Free on the App Store.", "caption": "Free on | the App Store." }
+]

@@ -76,3 +76,29 @@ export function headroom(layer, gradient, from = 450, to = 640) {
   layer.append(top);
   return top;
 }
+
+/** A value that cuts between levels, easing over `length` seconds: `marks` are [time, value], in order. */
+export function steps(t, marks, length = 0.1) {
+  let value = marks[0][1];
+  for (const [at, next] of marks.slice(1)) value += (next - value) * outCubic((t - at) / length);
+  return value;
+}
+
+/** The story's status bar with its clock redrawn to `clock`, as a picture's address for makePhone. */
+export async function statusBar(clock) {
+  const img = new Image();
+  img.src = '../story/statusbar.png';
+  await img.decode();
+  const c = document.createElement('canvas');
+  c.width = img.width;
+  c.height = img.height;
+  const ctx = c.getContext('2d');
+  ctx.drawImage(img, 0, 0);
+  ctx.clearRect(0, 0, 700, c.height);
+  ctx.font = '600 100px -apple-system, system-ui';
+  const tall = ctx.measureText('15:30').actualBoundingBoxAscent;
+  ctx.font = `600 ${(100 * 42) / tall}px -apple-system, system-ui`;
+  ctx.fillStyle = '#000';
+  ctx.fillText(clock, 162, 110);
+  return c.toDataURL();
+}

@@ -1,10 +1,12 @@
 // One ElevenLabs take for the whole script (Liam, eleven_v3), with the time of
 // every character, so scenes and captions follow the voice. Cached in out/:
-// runs again only with FORCE=1, as each run spends credits.
+// runs again only with FORCE=1, as each run spends credits. SPEED (0.7 to 1.2)
+// makes the delivery slower or faster.
 import fs from 'node:fs';
 
 const VOICE = process.env.VOICE_ID ?? 'TX3LPaxmHKxFdv7VOQHJ';
 const MODEL = process.env.MODEL ?? 'eleven_v3';
+const SPEED = process.env.SPEED ? Number(process.env.SPEED) : undefined;
 const key = fs.readFileSync(new URL('../../../keys/elevenlabs.txt', import.meta.url), 'utf8').trim();
 const script = JSON.parse(fs.readFileSync('script.json', 'utf8'));
 const text = script.map((s) => s.say).join(' ');
@@ -17,7 +19,7 @@ console.log(`asking for ${text.length} characters`);
 const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${VOICE}/with-timestamps?output_format=mp3_44100_128`, {
   method: 'POST',
   headers: { 'xi-api-key': key, 'Content-Type': 'application/json' },
-  body: JSON.stringify({ text, model_id: MODEL, voice_settings: { stability: 0.4, similarity_boost: 0.8 } }),
+  body: JSON.stringify({ text, model_id: MODEL, voice_settings: { stability: 0.4, similarity_boost: 0.8, ...(SPEED && { speed: SPEED }) } }),
 });
 if (!res.ok) throw new Error(`${res.status} ${await res.text()}`);
 const body = await res.json();

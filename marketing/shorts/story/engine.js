@@ -89,7 +89,9 @@ async function run(specs, load) {
       Object.assign(p.layer.style, { transform: '', filter: '', clipPath: '' });
       p.render(t);
       const q = (t - p.from) / p.enter.length;
-      if (p.light) dark = q >= 1 ? 1 : { r: irisRadius(p.enter, q), x: W / 2, y: p.enter.y ?? H / 2 };
+      const opening = q < 1 && p.enter.kind === 'iris' && { r: irisRadius(p.enter, q), x: W / 2, y: p.enter.y ?? H / 2 };
+      if (p.light) dark = opening || 1;
+      else if (dark === 1 && opening) dark = { ...opening, inverse: true };
     });
     parts.forEach((p, i) => {
       const q = (t - p.from) / p.enter.length;

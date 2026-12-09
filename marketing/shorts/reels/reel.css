@@ -38,3 +38,32 @@
 .headroom { z-index: 10; -webkit-mask-image: linear-gradient(#000 var(--from), transparent var(--to)); mask-image: linear-gradient(#000 var(--from), transparent var(--to)); }
 .bubble .dots i { display: inline-block; width: 20px; height: 20px; margin: 0 5px; border-radius: 50%; background: #9a9aa1; vertical-align: middle; }
 .cal .heart { display: inline-block; }
+
+/* The later reel: a big clock, the day's list, a feed, the screen time and the stamps. */
+.bigclock { position: absolute; left: 0; right: 0; top: 590px; text-align: center; font-size: 220px; font-weight: 800; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.todo { position: absolute; left: 90px; top: 0; width: 900px; height: 760px; border-radius: 56px; background: #fff; color: #1c1c1e; box-shadow: 0 50px 120px -40px rgb(0 0 0 / 0.6); }
+.todo .day { position: absolute; left: 56px; top: 38px; font-size: 46px; font-weight: 800; color: #8e8e93; letter-spacing: -0.01em; }
+.todo .row { position: absolute; left: 30px; right: 30px; height: 112px; display: flex; align-items: center; gap: 26px; padding: 0 16px; }
+.todo .tick { width: 68px; height: 68px; flex: none; border-radius: 50%; border: 6px solid #c7c7cc; display: grid; place-items: center; }
+.todo .tick img { width: 38px; opacity: 0; }
+.todo .label { flex: 1; font-size: 52px; font-weight: 700; letter-spacing: -0.015em; white-space: nowrap; }
+.todo .slot { width: 190px; height: 84px; flex: none; border-radius: 24px; border: 5px dashed #aeaeb2; display: grid; place-items: center; font-size: 42px; font-weight: 700; color: #aeaeb2; font-variant-numeric: tabular-nums; }
+.todo .huh { position: absolute; right: 20px; top: 18px; width: 76px; height: 76px; border-radius: 50%; background: #ffd84d; display: grid; place-items: center; font-size: 52px; font-weight: 900; color: #1c1c1e; }
+.todo .stamp { position: absolute; right: 4px; top: 14px; padding: 4px 22px; border: 8px solid #e5322b; border-radius: 18px; background: rgb(255 255 255 / 0.88); color: #e5322b; font-size: 52px; font-weight: 900; letter-spacing: 0.05em; }
+
+.feed { position: absolute; left: 0; top: 0; width: 1170px; padding-top: 150px; background: #fff; }
+.feed .post { height: 1520px; }
+.feed .who { height: 150px; display: flex; align-items: center; gap: 28px; padding: 0 40px; }
+.feed .who i { width: 96px; height: 96px; border-radius: 50%; }
+.feed .who b { width: 320px; height: 36px; border-radius: 18px; background: #e5e5ea; }
+.feed .pic { height: 1170px; display: grid; place-items: center; font-size: 420px; }
+.feed .acts { height: 120px; display: flex; align-items: center; gap: 40px; padding: 0 44px; }
+.feed .acts i { width: 64px; height: 64px; border-radius: 50%; border: 7px solid #1c1c1e; }
+.feed .lines { padding: 0 44px; }
+.feed .lines b { display: block; width: 80%; height: 34px; margin-bottom: 22px; border-radius: 17px; background: #e5e5ea; }
+.feed .lines b + b { width: 55%; }
+.screentime { position: absolute; left: 0; top: 0; z-index: 20; display: flex; align-items: center; gap: 20px; padding: 22px 46px; border-radius: 999px; background: #fff; color: #1c1c1e; font-size: 58px; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; box-shadow: 0 24px 60px -12px rgb(0 0 0 / 0.5); }
+.screentime small { font-size: 40px; font-weight: 600; color: #8e8e93; }
+.note img.ic { border-radius: 20px; }
+.cover-title { position: absolute; left: 60px; right: 60px; top: 545px; text-align: center; font-size: 116px; font-weight: 900; line-height: 1.02; letter-spacing: -0.04em; text-shadow: 0 6px 30px rgb(0 0 0 / 0.35); }
+.cover-title span { color: #ffd84d; }
