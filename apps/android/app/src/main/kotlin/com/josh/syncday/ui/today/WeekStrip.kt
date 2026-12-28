@@ -25,8 +25,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.josh.syncday.R
 import com.josh.syncday.core.time.daysTo
 import com.josh.syncday.core.time.startOfWeek
 import com.josh.syncday.ui.theme.Syncday
@@ -65,9 +70,22 @@ fun WeekStrip(date: LocalDate, today: LocalDate, onSelect: (LocalDate) -> Unit, 
         Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), horizontalArrangement = Arrangement.SpaceBetween) {
             for (offset in 0 until 7) {
                 val day = start.plusDays(offset.toLong())
-                DayCell(day, selected = day == date, isToday = day == today, Modifier.weight(1f)) { onSelect(day) }
+                DayCell(day, selected = day == date, isToday = day == today, Modifier.weight(1f).steppingDays(date, onSelect)) { onSelect(day) }
             }
         }
+    }
+}
+
+/** The day is stepped by swiping, which TalkBack cannot do on the list. */
+@Composable
+private fun Modifier.steppingDays(date: LocalDate, onSelect: (LocalDate) -> Unit): Modifier {
+    val previous = stringResource(R.string.previous_day)
+    val next = stringResource(R.string.next_day)
+    return semantics {
+        customActions = listOf(
+            CustomAccessibilityAction(previous) { onSelect(date.minusDays(1)); true },
+            CustomAccessibilityAction(next) { onSelect(date.plusDays(1)); true },
+        )
     }
 }
 

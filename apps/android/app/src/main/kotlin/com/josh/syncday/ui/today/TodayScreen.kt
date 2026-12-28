@@ -8,13 +8,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowLeft
-import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.LargeTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -108,6 +105,7 @@ fun TodayScreen(container: AppContainer, nav: Nav) {
     val bar = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
 
     fun select(day: LocalDate) { picked = if (day == moment.date) null else day.toString() }
+    val slide = rememberDaySlide(date, ::select)
 
     Scaffold(
         modifier = Modifier.nestedScroll(bar.nestedScrollConnection),
@@ -120,8 +118,6 @@ fun TodayScreen(container: AppContainer, nav: Nav) {
                         onUse = { if (templatesAllowed) nav.templates(date) else locked = R.string.templates_pro },
                         onSave = { if (templatesAllowed) nav.saveTemplate(date) else locked = R.string.templates_pro },
                     )
-                    IconButton(onClick = { select(date.minusDays(1)) }) { Icon(Icons.AutoMirrored.Rounded.KeyboardArrowLeft, stringResource(R.string.previous_day)) }
-                    IconButton(onClick = { select(date.plusDays(1)) }) { Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, stringResource(R.string.next_day)) }
                 },
                 scrollBehavior = bar,
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background, scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainer),
@@ -155,7 +151,7 @@ fun TodayScreen(container: AppContainer, nav: Nav) {
         val announcement = notes.filter { !directory.isViewer(it.authorId) && it.createdAt > seenUntil }.maxByOrNull { it.createdAt }
 
         LazyColumn(
-            Modifier.fillMaxSize(),
+            Modifier.fillMaxSize().daySwiping(slide),
             contentPadding = PaddingValues(top = padding.calculateTopPadding() + 4.dp, bottom = 104.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
@@ -166,7 +162,9 @@ fun TodayScreen(container: AppContainer, nav: Nav) {
             if (isToday && announcement != null) {
                 item("note") {
                     val from = context.getString(R.string.from_author_group, directory.name(announcement.authorId) ?: context.getString(R.string.someone), directory.groupName(announcement.groupId) ?: "")
-                    AnnouncementBanner(announcement.text, from) { container.prefs.setNotesSeenUntil(announcement.createdAt) }
+                    Box(Modifier.slidesWithDay(slide)) {
+                        AnnouncementBanner(announcement.text, from) { container.prefs.setNotesSeenUntil(announcement.createdAt) }
+                    }
                 }
             }
             val yesterday = date.minusDays(1)
@@ -175,18 +173,20 @@ fun TodayScreen(container: AppContainer, nav: Nav) {
             } else emptyList()
             if (unfinished.isNotEmpty()) {
                 item("rollover") {
-                    RolloverBanner(unfinished.size, rolling, onMove = {
-                        rolling = true
-                        scope.launch {
-                            container.planning.carryOver(yesterday, date, moment)
-                            rolling = false
-                        }
-                    }, onDismiss = { container.prefs.dismissRollover(yesterday.toString()) })
+                    Box(Modifier.slidesWithDay(slide)) {
+                        RolloverBanner(unfinished.size, rolling, onMove = {
+                            rolling = true
+                            scope.launch {
+                                container.planning.carryOver(yesterday, date, moment)
+                                rolling = false
+                            }
+                        }, onDismiss = { container.prefs.dismissRollover(yesterday.toString()) })
+                    }
                 }
             }
             if (now != null) {
                 item("now") {
-                    Box(Modifier.padding(horizontal = 16.dp)) {
+                    Box(Modifier.padding(horizontal = 16.dp).slidesWithDay(slide)) {
                         NowCard(
                             now = now, moment = moment,
                             activityOf = { data.activity(it) },
@@ -205,11 +205,11 @@ fun TodayScreen(container: AppContainer, nav: Nav) {
                     }
                 }
             }
-            if (isToday) item("habits") { HabitsSection(container, nav, moment.date) }
-            if (events.allDay.isNotEmpty()) item("allday") { AllDayStrip(events.allDay) }
-            if (visible.isEmpty() && events.timed.isEmpty()) item("empty") { EmptyDay() }
+            if (isToday) item("habits") { Box(Modifier.slidesWithDay(slide)) { HabitsSection(container, nav, moment.date) } }
+            if (events.allDay.isNotEmpty()) item("allday") { Box(Modifier.slidesWithDay(slide)) { AllDayStrip(events.allDay) } }
+            if (visible.isEmpty() && events.timed.isEmpty()) item("empty") { Box(Modifier.slidesWithDay(slide)) { EmptyDay() } }
             items(items, key = { it.key }) { item ->
-                Box(Modifier.padding(horizontal = 16.dp).animateItem()) {
+                Box(Modifier.padding(horizontal = 16.dp).animateItem().slidesWithDay(slide)) {
                     when (item) {
                         is TimelineItem.Free -> {
                             val fillable = fillableGap(item.gap, date, moment)

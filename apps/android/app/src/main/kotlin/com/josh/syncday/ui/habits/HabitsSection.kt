@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
@@ -42,6 +43,7 @@ import com.josh.syncday.core.plan.canAddPersonalHabit
 import com.josh.syncday.core.time.minuteOfDay
 import com.josh.syncday.data.query.Directory
 import com.josh.syncday.ui.components.Ring
+import com.josh.syncday.ui.components.overflows
 import com.josh.syncday.ui.main.Nav
 import com.josh.syncday.ui.theme.Syncday
 import kotlinx.coroutines.launch
@@ -73,8 +75,9 @@ fun HabitsSection(container: AppContainer, nav: Nav, today: LocalDate) {
     val allowed = canAddHabits(plan, directory, personalCount)
     val add = { if (allowed) nav.habit(null) else locked = true }
 
+    val row = rememberLazyListState()
     Column(Modifier.animateContentSize(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        LazyRow(contentPadding = PaddingValues(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        LazyRow(state = row, userScrollEnabled = row.overflows, contentPadding = PaddingValues(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             items(days, key = { it.habit.id }) { day ->
                 Box(Modifier.animateItem()) {
                     HabitTile(

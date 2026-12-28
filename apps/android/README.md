@@ -24,6 +24,7 @@ Needs JDK 17 and the Android SDK (`local.properties` with `sdk.dir`, not committ
 ```bash
 cd apps/android
 ./gradlew :core:test                          # the ported SyncdayCore tests
+./gradlew :app:connectedDebugAndroidTest      # the day swipe, on a running emulator or phone
 ./gradlew :app:installDebug                   # debug build against the production API
 ./gradlew :app:installDebug -Papi=local       # debug build against wrangler dev on this Mac
 ./gradlew :app:assembleRelease -Psigned=debug # minified release, signed with the debug key, to measure
@@ -80,6 +81,8 @@ on a duplicate name.
   with photo or emoji avatar, account type, change email, verify email,
   delete account.
 - **Today.**
+  - Swipe the day sideways for the next or previous one; TalkBack steps it
+    from the week strip.
   - Week strip, scope chips, announcements, now card (Done, Focus, Pin).
   - Rollover banner (Pro).
   - Habits strip and shared goals.

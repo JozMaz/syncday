@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -30,6 +31,7 @@ import com.josh.syncday.ui.components.MemberAvatar
 import com.josh.syncday.ui.components.Ring
 import com.josh.syncday.ui.components.SectionLabel
 import com.josh.syncday.ui.components.SyncdayCard
+import com.josh.syncday.ui.components.overflows
 import com.josh.syncday.ui.habitAmount
 import com.josh.syncday.ui.theme.MonoDigits
 import com.josh.syncday.ui.theme.Syncday
@@ -51,13 +53,14 @@ fun SharedGoalsCard(goals: List<SharedGoal>, directory: Directory) {
 private fun SharedGoalRow(goal: SharedGoal, directory: Directory) {
     val habit = goal.habit
     val context = LocalContext.current
+    val row = rememberLazyListState()
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Icon(symbolIcon(habit.symbol), null, tint = Syncday.colors.ramp(habit.color).text, modifier = Modifier.size(16.dp))
             Text(habit.name, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
             Text(context.habitAmount(habit.target, habit.unit), style = MaterialTheme.typography.labelMedium, color = Syncday.colors.neutrals.textSecondary)
         }
-        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        LazyRow(state = row, userScrollEnabled = row.overflows, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             items(goal.people, key = { it.userId }) { MemberRing(habit, it, directory) }
         }
     }

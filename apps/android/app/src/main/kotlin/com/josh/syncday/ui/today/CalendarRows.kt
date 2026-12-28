@@ -7,7 +7,6 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -22,7 +21,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -54,6 +52,7 @@ import com.josh.syncday.R
 import com.josh.syncday.core.time.MINUTES_PER_DAY
 import com.josh.syncday.core.timeline.CalendarAllDay
 import com.josh.syncday.core.timeline.CalendarBlock
+import com.josh.syncday.ui.components.sidewaysScroll
 import com.josh.syncday.ui.duration
 import com.josh.syncday.ui.theme.Syncday
 import java.time.Instant
@@ -105,7 +104,7 @@ fun CalendarEventRow(block: CalendarBlock, startedBefore: Boolean, onPlanAfter: 
 fun AllDayStrip(events: List<CalendarAllDay>) {
     if (events.isEmpty()) return
     val context = LocalContext.current
-    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(Modifier.fillMaxWidth().sidewaysScroll().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         events.forEach { event ->
             val tint = Color(event.color)
             Surface(
