@@ -77,6 +77,7 @@ async function invite(owner: Actor, groupId: string, email: string, role?: strin
     invite: { id: string };
     link: string;
     emailed: boolean;
+    kind: string;
   };
 }
 
@@ -172,6 +173,15 @@ describe('invitations', () => {
     expect(result.link).toMatch(/^https?:\/\/[^/]+\/l\/invite#/);
     // Nothing is sent without a mail key configured; the link is the delivery.
     expect(result.emailed).toBe(false);
+    expect(result.kind).toBe('group');
+  });
+
+  it('words the share by the inviter’s account type', async () => {
+    const group = await createGroup(owner);
+    await db.update(users).set({ accountType: 'family' }).where(eq(users.id, owner.id));
+    expect((await invite(owner, group.id, member.email)).kind).toBe('family');
+    await db.update(users).set({ accountType: 'business' }).where(eq(users.id, owner.id));
+    expect((await invite(owner, group.id, member.email)).kind).toBe('team');
   });
 
   it('normalises the address so sign-in matches it', async () => {

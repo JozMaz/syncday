@@ -14,6 +14,7 @@ import { badRequest, conflict, forbidden, notFound } from '../lib/errors';
 import type { AppBindings } from '../lib/env';
 import { loadMembership, requireMember, requireOwner } from '../lib/groupGuards';
 import { createGroupWithinPlan, inviteWithinPlan } from '../lib/groupLimits';
+import { inviteKindOf } from '../lib/inviteKind';
 import { notifyInvitee } from '../lib/groupNotices';
 import { requireLiveAccount } from '../lib/liveAccount';
 import { fullNameOf } from '../lib/profile';
@@ -250,6 +251,7 @@ export const groupRoutes = new Hono<AppBindings>()
         emailed,
         groupName: group.name,
         invitedByName: inviterName,
+        kind: inviteKindOf(inviter?.accountType),
       },
       201,
     );
