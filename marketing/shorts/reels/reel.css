@@ -67,3 +67,48 @@
 .note img.ic { border-radius: 20px; }
 .cover-title { position: absolute; left: 60px; right: 60px; top: 545px; text-align: center; font-size: 116px; font-weight: 900; line-height: 1.02; letter-spacing: -0.04em; text-shadow: 0 6px 30px rgb(0 0 0 / 0.35); }
 .cover-title span { color: #ffd84d; }
+
+/* The awake reel: a bedside clock, faces, thoughts, a calendar page and the burst. */
+.alarm, .mood, .zzz, .thought, .worry, .calendar, .ne, .asked, .shout { position: absolute; left: 0; top: 0; }
+.alarm { width: 520px; height: 200px; border-radius: 44px; display: flex; align-items: center; justify-content: center; background: linear-gradient(#1d2030, #0e1018);
+  box-shadow: inset 0 0 0 4px #2b2f40, 0 40px 90px -30px rgb(0 0 0 / 0.8); font-size: 150px; font-weight: 700; color: #ff453a; font-variant-numeric: tabular-nums; text-shadow: 0 0 34px rgb(255 69 58 / 0.85); }
+.mood { font-size: 300px; line-height: 1; }
+.zzz { font-size: 84px; font-weight: 900; color: #c9d2ff; text-shadow: 0 0 30px rgb(160 180 255 / 0.6); }
+.thought { display: flex; align-items: center; gap: 22px; padding: 22px 38px 22px 22px; border-radius: 40px; background: #fff; color: #1c1c1e; font-size: 54px; font-weight: 800;
+  letter-spacing: -0.015em; white-space: nowrap; box-shadow: 0 30px 70px -25px rgb(0 0 0 / 0.7); }
+.thought .em { width: 90px; height: 90px; border-radius: 26px; display: grid; place-items: center; font-size: 58px; background: #f2f2f7; }
+.overdue { position: absolute; right: -40px; top: -46px; padding: 4px 22px; border: 8px solid #e5322b; border-radius: 18px; background: rgb(255 255 255 / 0.92); color: #e5322b;
+  font-size: 44px; font-weight: 900; letter-spacing: 0.05em; }
+.worry { padding: 14px 28px; border-radius: 999px; background: rgb(255 255 255 / 0.93); color: #1c1c1e; font-size: 40px; font-weight: 800; white-space: nowrap; box-shadow: 0 16px 40px -14px rgb(0 0 0 / 0.6); }
+.calendar { width: 300px; height: 330px; border-radius: 50px; overflow: hidden; background: #fff; box-shadow: 0 40px 90px -30px rgb(0 0 0 / 0.45); }
+.calendar .top { height: 92px; display: grid; place-items: center; background: #ff3b30; color: #fff; font-size: 54px; font-weight: 800; letter-spacing: 0.08em; }
+.calendar .date { font-size: 190px; font-weight: 800; line-height: 238px; text-align: center; color: #1c1c1e; letter-spacing: -0.04em; }
+.ne { font-size: 230px; font-weight: 900; line-height: 1; color: #1c1c1e; }
+.asked { padding: 18px 60px; border-radius: 999px; background: #fff; color: #1c1c1e; font-size: 100px; font-weight: 900; letter-spacing: -0.03em; box-shadow: 0 30px 70px -25px rgb(0 0 0 / 0.4); }
+.asked .strike { position: absolute; left: 34px; right: 34px; top: 50%; height: 18px; margin-top: -9px; border-radius: 9px; background: #ff3b30; transform-origin: 0 50%; transform: scaleX(0); }
+.shout { padding: 6px 64px; border-radius: 44px; background: #ff3b30; color: #fff; font-size: 180px; font-weight: 900; letter-spacing: 0.02em; box-shadow: 0 30px 90px -20px rgb(255 59 48 / 0.75); }
+.alarm.calm { color: #aab8ff; text-shadow: 0 0 30px rgb(130 150 255 / 0.55); }
+
+/* The lost reel: a day too full to read, its now line, the chips, the question and the tags. */
+.mess { position: absolute; left: 0; top: 0; width: 900px; height: 1100px; border-radius: 56px; background: #1c1c1e; overflow: hidden; box-shadow: 0 50px 120px -40px rgb(0 0 0 / 0.8); }
+.mess .head { position: absolute; left: 48px; top: 36px; font-size: 32px; font-weight: 600; color: #8e8e93; }
+.mess .head b { display: block; margin-bottom: 4px; font-size: 52px; font-weight: 800; color: #fff; letter-spacing: -0.02em; }
+.mess .count { position: absolute; right: 40px; top: 50px; padding: 10px 26px; border-radius: 999px; background: #ff453a; color: #fff; font-size: 36px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.mess .hour { position: absolute; left: 130px; right: 0; height: 0; border-top: 2px solid #38383a; }
+.mess .hour span { position: absolute; left: -108px; top: -17px; font-size: 26px; font-weight: 600; color: #8e8e93; font-variant-numeric: tabular-nums; }
+.mess .ev { position: absolute; overflow: hidden; padding: 6px 12px; border-radius: 14px; background: color-mix(in srgb, var(--c) 34%, #1c1c1e); border-left: 7px solid var(--c);
+  color: color-mix(in srgb, var(--c) 45%, #fff); font-size: 27px; font-weight: 700; line-height: 1.12; white-space: nowrap; box-shadow: 0 0 0 2px #1c1c1e; }
+.mess .ev.lift { overflow: visible; z-index: 10; }
+.mess .nowline { position: absolute; left: 130px; right: 0; height: 6px; margin-top: -3px; z-index: 20; background: #ff453a; transform-origin: 0 50%; box-shadow: 0 0 24px rgb(255 69 58 / 0.8); }
+.mess .nowline i { position: absolute; left: -12px; top: -9px; width: 24px; height: 24px; border-radius: 50%; background: #ff453a; }
+.mess .nowtime { position: absolute; left: 14px; z-index: 21; margin-top: -24px; padding: 4px 12px; border-radius: 12px; background: #ff453a; color: #fff; font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.chip, .lost-q, .flag { position: absolute; left: 0; top: 0; }
+.chip { display: flex; align-items: center; gap: 18px; padding: 18px 34px 18px 26px; border-radius: 999px; background: #fff; color: #1c1c1e; font-size: 44px; font-weight: 800; white-space: nowrap;
+  box-shadow: 0 20px 50px -18px rgb(0 0 0 / 0.45); }
+.chip i { width: 30px; height: 30px; border-radius: 50%; background: var(--c); }
+.lost-q { width: 300px; height: 300px; border-radius: 50%; display: grid; place-items: center; background: #ff3b30; color: #fff; font-size: 230px; font-weight: 900; line-height: 1;
+  box-shadow: 0 30px 90px -20px rgb(255 59 48 / 0.8), inset 0 0 0 10px rgb(255 255 255 / 0.25); }
+.flag { padding: 8px 26px; border-radius: 999px; font-size: 36px; font-weight: 900; letter-spacing: 0.06em; white-space: nowrap; box-shadow: 0 14px 34px -10px rgb(0 0 0 / 0.5); }
+.flag.now { background: #ffd84d; color: #1c1c1e; }
+.flag.next { background: #fff; color: #0a5fd6; }
+.block .done.ticked { background: var(--accent) url(../story/symbols/check.png) center / 34px no-repeat; }

@@ -22,6 +22,24 @@ export const person = (initials, colour) => `<div class="ic mono" style="backgro
 export const app = (symbol, colour) => `<div class="ic app" style="background:${colour}"><img src="${SYMBOLS}${symbol}.png"></div>`;
 export const symbol = (name) => `<img src="${SYMBOLS}${name}.png">`;
 
+const TINTS = {
+  red: ['248 211 205', '237 178 170', '205 95 87'],
+  blue: ['214 227 250', '178 201 241', '83 135 224'],
+  green: ['207 237 216', '170 216 184', '62 155 92'],
+  amber: ['245 224 185', '217 192 147', '175 127 41'],
+  cyan: ['197 236 249', '160 206 221', '69 154 183'],
+};
+
+/** A block of the day as Syncday draws it: symbol, title and length in one of its tints. */
+export function dayBlock(title, length, tint, icon) {
+  const [fill, edge, accent] = TINTS[tint];
+  const b = el('div', 'block', `<div class="sym">${symbol(icon)}</div><div class="tx"><div class="title">${title}</div><div class="sub">${length}</div></div><div class="done"></div>`);
+  b.style.setProperty('--fill', `rgb(${fill})`);
+  b.style.setProperty('--edge', `rgb(${edge})`);
+  b.style.setProperty('--accent', `rgb(${accent})`);
+  return b;
+}
+
 /** A Lock Screen notification. */
 export function note(icon, who, msg, when = 'now') {
   return el('div', 'note', `${icon}<div class="tx"><div class="hd"><span class="who">${who}</span><span class="when">${when}</span></div><div class="msg">${msg}</div></div>`);

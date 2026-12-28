@@ -4,7 +4,7 @@
 import { el, clamp, lerp, inOut, outBack, outCubic, span, pulse, noise, backdrop } from '../story/lib.js';
 import { makePhone } from '../story/phone.js';
 import { endCard } from '../story/outro.js';
-import { rising, buzzing, note, symbol, steps, statusBar } from './kit.js';
+import { rising, buzzing, note, symbol, steps, statusBar, dayBlock } from './kit.js';
 
 export const PARTS = [
   { scenes: ['hook', 'lazy'], make: night },
@@ -256,13 +256,6 @@ function missing(layer, { word, start, cue }) {
   };
 }
 
-const TINTS = {
-  red: ['248 211 205', '237 178 170', '205 95 87'],
-  blue: ['214 227 250', '178 201 241', '83 135 224'],
-  green: ['207 237 216', '170 216 184', '62 155 92'],
-  amber: ['245 224 185', '217 192 147', '175 127 41'],
-  cyan: ['197 236 249', '160 206 221', '69 154 183'],
-};
 const BLOCKS = [
   ['07:30', 'Gym', '1h', 'red', 'gym'],
   ['09:00', 'Finish slides', '2h', 'blue', 'work'],
@@ -278,11 +271,7 @@ function answer(layer, { word, start, cue }) {
   backdrop(layer, 'linear-gradient(165deg, #0a5fd6, #1f7bff 55%, #5aa2ff)');
   const cam = el('div', 'layer');
   const blocks = BLOCKS.map(([time, title, length, tint, icon]) => {
-    const [fill, edge, accent] = TINTS[tint];
-    const b = el('div', 'block', `<div class="sym">${symbol(icon)}</div><div class="tx"><div class="title">${title}</div><div class="sub">${length}</div></div><div class="done"></div>`);
-    b.style.setProperty('--fill', `rgb(${fill})`);
-    b.style.setProperty('--edge', `rgb(${edge})`);
-    b.style.setProperty('--accent', `rgb(${accent})`);
+    const b = dayBlock(title, length, tint, icon);
     const clock = el('div', 'clock', time);
     cam.append(clock, b);
     return { b, clock };

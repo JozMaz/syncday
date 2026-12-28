@@ -1,0 +1,16 @@
+{
+  "folder": "21 Prismatica",
+  "bpm": 121,
+  "drop": "hook",
+  "loops": [
+    {"file": "Fever Nights Kick", "level": 1.0, "from": "start", "to": "problem"},
+    {"file": "Fever Nights Synth Bass", "level": 0.7, "from": "start", "to": "problem"},
+    {"file": "Fever Nights Snare", "level": 0.45, "from": "pile", "to": "problem"},
+    {"file": "Fever Nights Synth Chords", "level": 0.5, "from": "problem", "to": "answer"},
+    {"file": "Fever Nights Kick", "level": 0.6, "from": "nothing", "to": "answer"},
+    {"file": "Fever Nights Beat", "level": 0.8, "from": "answer", "to": "finish"},
+    {"file": "Fever Nights Synth Bass", "level": 0.8, "from": "answer", "to": "finish"},
+    {"file": "Fever Nights Piano", "level": 0.35, "from": "answer", "to": "finish"},
+    {"file": "Fever Nights Synth Chords", "level": 0.3, "from": "answer", "to": "finish"}
+  ]
+}

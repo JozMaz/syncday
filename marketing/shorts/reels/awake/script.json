@@ -1,0 +1,9 @@
+[
+  { "id": "hook", "say": "[panicked] Three AM. Your brain suddenly remembers... the electricity bill!", "show": { "Three": "3" }, "caption": "3 AM. | Your brain suddenly remembers... | the electricity bill!" },
+  { "id": "pile", "say": "[rushed] The dentist! Mom's birthday! The school form... due YESTERDAY?!", "show": { "YESTERDAY?!": "yesterday?!" }, "caption": "The dentist! | Mom's birthday! | The school form... | due yesterday?!" },
+  { "id": "problem", "say": "[sighs] Your head isn't a calendar.", "caption": "Your head | isn't a calendar." },
+  { "id": "now", "say": "It doesn't do WHEN. Only RIGHT NOW.", "show": { "WHEN.": "when.", "RIGHT": "right", "NOW.": "now." }, "caption": "It doesn't do when. | Only right now." },
+  { "id": "answer", "say": "[excited] Put it in Syncday. It reminds you on time...", "caption": "Put it in Syncday. | It reminds you on time..." },
+  { "id": "sleep", "say": "and you sleep.", "caption": "and you sleep." },
+  { "id": "end", "say": "[warm] Free on the App Store.", "caption": "Free on | the App Store." }
+]

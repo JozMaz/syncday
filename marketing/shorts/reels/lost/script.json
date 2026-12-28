@@ -1,0 +1,9 @@
+[
+  {"id": "hook", "say": "[frustrated] You open your calendar... and it's THIS.", "show": {"THIS.": "this."}, "caption": "You open your calendar... | and it's this."},
+  {"id": "pile", "say": "Work. Gym. Kids. Dinner. All at ONCE.", "caption": "Work. Gym. | Kids. Dinner. | All at once.", "show": {"ONCE.": "once."}},
+  {"id": "lost", "say": "[panicked] So where should you be... RIGHT NOW?!", "show": {"RIGHT": "right", "NOW?!": "now?!"}, "caption": "So where | should you be... | right now?!"},
+  {"id": "problem", "say": "[sighs] Your calendar shows everything...", "caption": "Your calendar | shows everything..."},
+  {"id": "nothing", "say": "so you see NOTHING.", "show": {"NOTHING.": "nothing."}, "caption": "so you see nothing."},
+  {"id": "answer", "say": "[excited] Syncday turns it into one clear day: what's now... and what's next.", "caption": "Syncday turns it | into one clear day: | what's now... | and what's next."},
+  {"id": "end", "say": "[warm] Free on the App Store.", "caption": "Free on | the App Store."}
+]

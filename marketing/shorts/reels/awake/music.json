@@ -1,0 +1,19 @@
+{
+  "folder": "Backlight Bounce",
+  "bpm": 128,
+  "drop": "answer",
+  "loops": [
+    { "file": "Into The Night Kick", "level": 1.0, "from": "start", "to": "problem", "free": true, "fade": 0.02 },
+    { "file": "Into The Night Hi-Hat 01", "level": 0.3, "from": "start", "to": "problem", "free": true, "fade": 0.02 },
+    { "file": "Into The Night Synth Bass 04", "level": 0.7, "from": "start", "to": "problem", "free": true, "fade": 0.02 },
+    { "file": "Driving Fast Shaker", "level": 0.6, "from": "now", "to": "answer", "free": true },
+    { "file": "Driving Fast Kick", "level": 1.0, "from": "answer", "to": "sleep" },
+    { "file": "Driving Fast Clap", "level": 0.5, "from": "answer", "to": "sleep" },
+    { "file": "Driving Fast Hi-Hat", "level": 0.5, "from": "answer", "to": "sleep" },
+    { "file": "Driving Fast Synth Bass 01", "level": 0.9, "from": "answer", "to": "sleep" },
+    { "file": "Driving Fast Synth Pad", "level": 0.7, "from": "answer", "to": "finish" },
+    { "file": "Driving Fast Kick", "level": 0.8, "from": "end", "to": "finish" },
+    { "file": "Driving Fast Synth Bass 01", "level": 0.7, "from": "end", "to": "finish" },
+    { "file": "Driving Fast Synth Lead", "level": 0.3, "from": "end", "to": "finish" }
+  ]
+}

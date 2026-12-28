@@ -40,6 +40,11 @@ const evaluate = async (expression, awaitPromise = false) =>
 await send('Emulation.setDeviceMetricsOverride', { width: 1080, height: 1920, deviceScaleFactor: 1, mobile: false });
 await send('Page.navigate', { url: URL_ });
 for (let i = 0; i < 100 && !(await evaluate('window.ready === true').catch(() => false)); i++) await wait(200);
+const failed = await evaluate('window.failed ?? null');
+if (failed) {
+  chrome.kill();
+  throw new Error(`the page failed: ${failed}`);
+}
 const duration = await evaluate('window.duration');
 
 async function frame(t, file) {
