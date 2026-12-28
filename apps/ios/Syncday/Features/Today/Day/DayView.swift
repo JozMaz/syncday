@@ -4,7 +4,8 @@ import SyncdayUI
 import SwiftUI
 
 /// One day as the chosen scope sees it, live from the local store, with the
-/// week above it and, on today, what is happening now.
+/// week above it and, on today, what is happening now. Swiping it sideways
+/// moves to the next or previous day.
 struct DayView: View {
     @Environment(Router.self) private var router
     @Environment(Entitlements.self) private var entitlements
@@ -32,9 +33,9 @@ struct DayView: View {
                 DayHeader(date: date, moment: moment, day: day, scope: scope, allDay: events.allDay, select: select)
                     .padding(.bottom, Spacing.md)
 
-                if items.isEmpty { EmptyDay() }
+                if items.isEmpty { EmptyDay().slidesWithDay() }
                 ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
-                    row(item, conflicts: conflicts).appear(index: index)
+                    row(item, conflicts: conflicts).appear(index: index).slidesWithDay()
                 }
             }
             .padding(.horizontal, Spacing.lg)
@@ -42,6 +43,7 @@ struct DayView: View {
             .animation(.smooth, value: items)
         }
         .defaultScrollAnchor(DemoToday.scrollsToEnd ? .bottom : nil)
+        .daySwiping(date: date, select: select)
         .demoScroll()
         .live($day, id: date) { [date] db in try DaySnapshot.fetch(db, on: date) }
         .task(id: CalendarRead(date: date, revision: calendar.revision)) { calendarDay = calendar.day(date) }

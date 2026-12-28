@@ -21,13 +21,16 @@ struct DayHeader: View {
         VStack(spacing: Spacing.lg) {
             ScopeSwitcher(scope: scope.scope)
             WeekStrip(date: date, today: moment.date, select: select)
-            if date == moment.date {
-                AnnouncementBanner(notes: notes)
-                RolloverBanner(today: moment.date, unfinished: unfinished)
-                nowCard
-                HabitsSection(today: moment.date)
+            Group {
+                if date == moment.date {
+                    AnnouncementBanner(notes: notes)
+                    RolloverBanner(today: moment.date, unfinished: unfinished)
+                    nowCard
+                    HabitsSection(today: moment.date)
+                }
+                AllDayStrip(events: allDay)
             }
-            AllDayStrip(events: allDay)
+            .slidesWithDay()
         }
         .animation(.smooth, value: notes)
         .animation(.smooth, value: unfinished)
