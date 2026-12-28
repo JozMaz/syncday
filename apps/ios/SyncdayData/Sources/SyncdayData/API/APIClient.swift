@@ -141,6 +141,7 @@ public actor APIClient {
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         // The language the app is showing, so the server's messages and emails match it.
         request.setValue(Bundle.main.preferredLocalizations.first ?? "en", forHTTPHeaderField: "Accept-Language")
+        for (name, value) in ClientDescription.current.headers { request.setValue(value, forHTTPHeaderField: name) }
         if let token { request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization") }
 
         let data: Data

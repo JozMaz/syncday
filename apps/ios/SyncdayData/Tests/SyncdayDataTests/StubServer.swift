@@ -10,6 +10,7 @@ final class StubServer: @unchecked Sendable {
         let query: [String: String]
         let authorization: String?
         let json: Any?
+        var headers: [String: String] = [:]
     }
 
     typealias Handler = (Request) -> (status: Int, body: Any?)
@@ -54,7 +55,8 @@ final class StubServer: @unchecked Sendable {
         let json = body.flatMap { try? JSONSerialization.jsonObject(with: $0) }
         let entry = Request(
             method: request.httpMethod ?? "GET", path: url.path, query: query,
-            authorization: request.value(forHTTPHeaderField: "Authorization"), json: json
+            authorization: request.value(forHTTPHeaderField: "Authorization"), json: json,
+            headers: request.allHTTPHeaderFields ?? [:]
         )
         lock.withLock { recorded.append(entry) }
         let (status, payload) = handler(entry)

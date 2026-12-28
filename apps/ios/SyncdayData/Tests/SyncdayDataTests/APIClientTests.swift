@@ -8,6 +8,21 @@ private struct Me: Decodable, Equatable {
 }
 
 struct APIClientTests {
+    @Test func everyRequestSaysWhichPhoneAndBuildItComesFrom() async throws {
+        let server = StubServer { _ in (200, ["id": "u1"]) }
+        _ = try await server.api().send(.get, "/v1/me", as: Me.self)
+        let headers = try #require(server.requests.first?.headers)
+        #expect(headers["X-Syncday-Platform"] == "ios")
+        #expect(headers["X-Syncday-Model"]?.isEmpty == false)
+        #expect(headers["X-Syncday-OS"]?.first?.isNumber == true)
+    }
+
+    @Test func theDescriptionReadsTheBuildFromTheBundle() {
+        let description = ClientDescription(bundle: .main, model: "iPhone14,5")
+        #expect(description.headers["X-Syncday-Model"] == "iPhone14,5")
+        #expect(description.headers["X-Syncday-Platform"] == "ios")
+    }
+
     @Test func refreshesOnceAndRetriesAfterA401() async throws {
         let tokens = MemoryTokenStore(Tokens(accessToken: "old", refreshToken: "r1"))
         let server = StubServer { request in
