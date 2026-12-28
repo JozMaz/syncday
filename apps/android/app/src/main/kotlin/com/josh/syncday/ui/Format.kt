@@ -31,6 +31,12 @@ fun dayTitle(date: LocalDate, locale: Locale = Locale.getDefault()): String {
     return DateTimeFormatter.ofPattern(pattern, locale).format(date).replaceFirstChar { it.titlecase(locale) }
 }
 
+/** "Thursday, 1 Oct": the weekday in full, the month short. */
+fun dayTitleShortMonth(date: LocalDate, locale: Locale = Locale.getDefault()): String {
+    val pattern = DateFormat.getBestDateTimePattern(locale, "EEEEdMMM")
+    return DateTimeFormatter.ofPattern(pattern, locale).format(date).replaceFirstChar { it.titlecase(locale) }
+}
+
 /** "1 Oct", short. */
 fun shortDate(date: LocalDate, locale: Locale = Locale.getDefault()): String =
     DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, "dMMM"), locale).format(date)

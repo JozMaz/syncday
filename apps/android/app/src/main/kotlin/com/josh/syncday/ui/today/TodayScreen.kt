@@ -54,7 +54,10 @@ import com.josh.syncday.core.timeline.scopeTarget
 import com.josh.syncday.core.timeline.segmentProgress
 import com.josh.syncday.data.query.Directory
 import com.josh.syncday.data.query.Schedule
+import com.josh.syncday.ui.components.FittingText
 import com.josh.syncday.ui.dayTitle
+import com.josh.syncday.ui.dayTitleShortMonth
+import com.josh.syncday.ui.shortDayTitle
 import com.josh.syncday.ui.main.Nav
 import com.josh.syncday.ui.habits.HabitsSection
 import com.josh.syncday.ui.planning.RolloverBanner
@@ -111,7 +114,10 @@ fun TodayScreen(container: AppContainer, nav: Nav) {
         modifier = Modifier.nestedScroll(bar.nestedScrollConnection),
         topBar = {
             LargeTopAppBar(
-                title = { Text(if (isToday) stringResource(R.string.today) else dayTitle(date), maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) },
+                title = {
+                    if (isToday) Text(stringResource(R.string.today), maxLines = 1)
+                    else FittingText(listOf(dayTitle(date), dayTitleShortMonth(date), shortDayTitle(date)))
+                },
                 actions = {
                     if (!isToday) TextButton(onClick = { picked = null }) { Text(stringResource(R.string.today)) }
                     TemplatesMenu(
