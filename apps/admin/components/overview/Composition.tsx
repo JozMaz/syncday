@@ -1,17 +1,43 @@
-import { ACCOUNT_LABEL, PLAN_LABEL, PLATFORM_LABEL, SIGN_IN_LABEL, SOURCE_LABEL } from '@/lib/api/format';
+import { ACCOUNT_LABEL, people, PLAN_LABEL, SIGN_IN_LABEL, SOURCE_TALLY_LABEL } from '@/lib/api/format';
 import type { Stats } from '@/lib/api/types';
-import { Breakdown } from '../Breakdown';
+import { modelLabel, systemLabel } from '@/lib/devices';
+import { TabbedBreakdown } from '../TabbedBreakdown';
 
 export function Composition({ stats }: { stats: Stats }) {
-  const { users, plans } = stats;
+  const { users, plans, devices } = stats;
 
   return (
-    <div className="grid grid-cols-[repeat(auto-fill,minmax(min(230px,100%),1fr))] gap-3">
-      <Breakdown title="Pro a Team podle zdroje" values={plans.bySource} labels={SOURCE_LABEL} />
-      <Breakdown title="Tarif" values={plans.byPlan} labels={PLAN_LABEL} />
-      <Breakdown title="Typ účtu" values={users.accountTypes} labels={ACCOUNT_LABEL} />
-      <Breakdown title="Přihlášení" values={users.signInMethods} labels={SIGN_IN_LABEL} />
-      <Breakdown title="Platforma" values={users.platforms} labels={PLATFORM_LABEL} />
+    <div className="grid gap-4 lg:grid-cols-3">
+      <TabbedBreakdown
+        title="Telefony"
+        icon="phone"
+        tabs={[
+          { key: 'model', label: 'Model', values: devices.models, labels: modelLabel },
+          { key: 'system', label: 'Systém', values: devices.systems, labels: systemLabel },
+        ]}
+        note={
+          devices.people
+            ? `${people(devices.people)}, každý podle telefonu, na kterém byl naposledy. Model posílá appka od verze 1.0.4.`
+            : 'Ukáže se, jakmile si lidé po nasazení otevřou appku.'
+        }
+      />
+      <TabbedBreakdown
+        title="Tarify"
+        icon="wallet"
+        tabs={[
+          { key: 'source', label: 'Zdroj', values: plans.bySource, labels: SOURCE_TALLY_LABEL },
+          { key: 'plan', label: 'Tarif', values: plans.byPlan, labels: PLAN_LABEL },
+        ]}
+        note="Jen aktivní Pro a Team."
+      />
+      <TabbedBreakdown
+        title="Účty"
+        icon="users"
+        tabs={[
+          { key: 'signIn', label: 'Přihlášení', values: users.signInMethods, labels: SIGN_IN_LABEL },
+          { key: 'type', label: 'Typ', values: users.accountTypes, labels: ACCOUNT_LABEL },
+        ]}
+      />
     </div>
   );
 }

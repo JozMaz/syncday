@@ -11,7 +11,7 @@ export function XLabels({ points }: { points: ChartPoint[] }) {
   const few = count <= 8;
 
   return (
-    <div className="relative mt-2 h-4 text-[11px] leading-none whitespace-nowrap text-zinc-400 dark:text-zinc-500">
+    <div className="relative mt-2 h-4 text-[10px] leading-none whitespace-nowrap text-zinc-400 dark:text-zinc-500">
       {shown(count).map((index) => {
         const edge = !few && (index === 0 || index === count - 1);
         const style = edge

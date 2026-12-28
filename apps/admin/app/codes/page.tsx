@@ -1,7 +1,9 @@
 'use client';
 
+import { Avatar } from '@/components/Avatar';
+import { Badge } from '@/components/Badge';
 import { Card } from '@/components/Card';
-import { PageTitle, SectionTitle } from '@/components/PageTitle';
+import { PageHeader, SectionTitle } from '@/components/PageTitle';
 import { QueryState } from '@/components/QueryState';
 import { Cell, Table } from '@/components/Table';
 import { DURATION_LABEL, formatDate, formatDateTime } from '@/lib/api/format';
@@ -10,74 +12,111 @@ import type { PromoDuration } from '@/lib/api/types';
 
 const ASC_URL = 'https://appstoreconnect.apple.com/apps';
 
+const STEPS = [
+  <>
+    Otevřete{' '}
+    <a
+      className="font-medium text-accent hover:underline dark:text-accent-dark"
+      href={ASC_URL}
+      target="_blank"
+      rel="noreferrer"
+    >
+      App Store Connect
+    </a>{' '}
+    → Syncday → Subscriptions → vyberte předplatné → <b>Offer Codes</b>.
+  </>,
+  <>
+    Zvolte typ: <b>Free</b> (zdarma na dobu), <b>Pay as you go</b> (sleva na několik období) nebo <b>Pay up front</b>.
+  </>,
+  <>
+    Vlastní kód (např. <code className="rounded bg-zinc-100 px-1 dark:bg-white/10">LAUNCH50</code>) s limitem a
+    expirací, nebo jednorázové kódy ke stažení jako CSV.
+  </>,
+  <>Uplatnění uvidíte v RevenueCatu a tady v přehledu jako „Zaplaceno“ nebo „Trial“.</>,
+];
+
 export default function CodesPage() {
   const { data, isLoading, error } = usePromos();
 
   return (
     <>
-      <PageTitle>Kódy a Pro zdarma</PageTitle>
+      <PageHeader title="Kódy a Pro zdarma" subtitle="Pro zdarma dáte konkrétnímu člověku v detailu v Uživatelích." />
+      {data ? null : <QueryState loading={isLoading} error={error} rows={2} />}
 
-      <SectionTitle>Lidé s Pro zdarma</SectionTitle>
-      <p className="mb-3 text-sm text-zinc-500">Pro zdarma dáš konkrétnímu člověku v záložce Uživatelé.</p>
-      <QueryState loading={isLoading} error={error} />
       {data ? (
-        <Table head={['Jméno', 'E-mail', 'Platí do']}>
-          {data.active.length === 0 ? (
-            <tr>
-              <Cell muted>Zatím nikdo</Cell>
-            </tr>
-          ) : null}
-          {data.active.map((person) => (
-            <tr key={person.id}>
-              <Cell>{person.name ?? '—'}</Cell>
-              <Cell muted>{person.email ?? '—'}</Cell>
-              <Cell>{person.planExpiresAt ? formatDate(person.planExpiresAt) : 'Navždy'}</Cell>
-            </tr>
-          ))}
-        </Table>
-      ) : null}
+        <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_380px]">
+          <div>
+            <h2 className="mb-3 text-[15px] font-semibold tracking-tight">Lidé s Pro zdarma</h2>
+            {data.active.length === 0 ? (
+              <Card>
+                <p className="py-6 text-center text-sm text-zinc-400">Zatím nikdo</p>
+              </Card>
+            ) : (
+              <Table head={['Uživatel', 'Platí do']}>
+                {data.active.map((person) => (
+                  <tr key={person.id}>
+                    <Cell>
+                      <span className="flex items-center gap-3">
+                        <Avatar id={person.id} name={person.name} email={person.email} size="sm" />
+                        <span>
+                          <span className="block font-medium">{person.name ?? 'Bez jména'}</span>
+                          <span className="block text-xs text-zinc-500">{person.email ?? '—'}</span>
+                        </span>
+                      </span>
+                    </Cell>
+                    <Cell>
+                      {person.planExpiresAt ? formatDate(person.planExpiresAt) : <Badge label="Navždy" tone="violet" />}
+                    </Cell>
+                  </tr>
+                ))}
+              </Table>
+            )}
 
-      <SectionTitle>Slevové kódy (Apple Offer Codes)</SectionTitle>
-      <Card className="text-sm leading-relaxed">
-        <p className="mb-3">
-          Slevové kódy musí vydávat Apple, vlastní kódy v appce App Review nepovolí (pravidlo 3.1.1). Uživatel kód zadá
-          v appce přes <b>Nastavení → Předplatné → Redeem a code</b> nebo v App Store.
-        </p>
-        <ol className="list-decimal space-y-1.5 pl-5">
-          <li>
-            Otevři{' '}
-            <a className="text-accent dark:text-accent-dark" href={ASC_URL} target="_blank" rel="noreferrer">
-              App Store Connect
-            </a>{' '}
-            → Syncday → Subscriptions → vyber předplatné → <b>Offer Codes</b>.
-          </li>
-          <li>
-            Zvol typ: <b>Free</b> (zdarma na dobu), <b>Pay as you go</b> (sleva na několik období) nebo{' '}
-            <b>Pay up front</b>.
-          </li>
-          <li>
-            Vlastní kód (např. <code>LAUNCH50</code>) s limitem a expirací, nebo jednorázové kódy ke stažení jako CSV.
-          </li>
-          <li>Uplatnění uvidíš v RevenueCat a tady v přehledu jako „Zaplaceno“ nebo „Trial“.</li>
-        </ol>
-      </Card>
+            <SectionTitle>Historie</SectionTitle>
+            {data.history.length === 0 ? (
+              <Card>
+                <p className="py-6 text-center text-sm text-zinc-400">Zatím nic</p>
+              </Card>
+            ) : (
+              <Table head={['Kdy', 'Co', 'Komu', 'Kdo']}>
+                {data.history.map((entry) => (
+                  <tr key={`${entry.createdAt}-${entry.targetId}`}>
+                    <Cell muted>{formatDateTime(entry.createdAt)}</Cell>
+                    <Cell>
+                      {entry.action === 'promo.grant' ? (
+                        <Badge
+                          label={`Pro zdarma · ${DURATION_LABEL[entry.details?.duration as PromoDuration] ?? ''}`}
+                          tone="accent"
+                        />
+                      ) : (
+                        <Badge label="Zrušeno" tone="danger" />
+                      )}
+                    </Cell>
+                    <Cell>{entry.targetEmail ?? '—'}</Cell>
+                    <Cell muted>{entry.adminEmail ?? '—'}</Cell>
+                  </tr>
+                ))}
+              </Table>
+            )}
+          </div>
 
-      <SectionTitle>Historie</SectionTitle>
-      {data ? (
-        <Table head={['Kdy', 'Co', 'Komu', 'Kdo']}>
-          {data.history.map((entry) => (
-            <tr key={`${entry.createdAt}-${entry.targetId}`}>
-              <Cell muted>{formatDateTime(entry.createdAt)}</Cell>
-              <Cell>
-                {entry.action === 'promo.grant'
-                  ? `Pro zdarma · ${DURATION_LABEL[entry.details?.duration as PromoDuration] ?? ''}`
-                  : 'Pro zdarma zrušeno'}
-              </Cell>
-              <Cell>{entry.targetEmail ?? '—'}</Cell>
-              <Cell muted>{entry.adminEmail ?? '—'}</Cell>
-            </tr>
-          ))}
-        </Table>
+          <Card title="Slevové kódy (Apple Offer Codes)" icon="ticket" className="text-sm leading-relaxed">
+            <p className="mb-4 text-zinc-600 dark:text-zinc-300">
+              Slevové kódy musí vydávat Apple, vlastní kódy v appce App Review nepovolí (pravidlo 3.1.1). Uživatel kód
+              zadá v appce přes <b>Nastavení → Předplatné → Redeem a code</b> nebo v App Store.
+            </p>
+            <ol className="flex flex-col gap-3">
+              {STEPS.map((step, index) => (
+                <li key={index} className="flex gap-3">
+                  <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-accent to-violet-500 font-mono text-[11px] font-semibold text-white">
+                    {index + 1}
+                  </span>
+                  <span className="text-zinc-600 dark:text-zinc-300">{step}</span>
+                </li>
+              ))}
+            </ol>
+          </Card>
+        </div>
       ) : null}
     </>
   );

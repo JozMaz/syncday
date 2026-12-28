@@ -1,22 +1,49 @@
+import { deviceName } from '../devices';
 import type { AdminUser, FeedbackItem, FeedbackKind, PromoDuration, StatRange } from './types';
 
 const DATE = new Intl.DateTimeFormat('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric' });
 const DATE_TIME = new Intl.DateTimeFormat('cs-CZ', { dateStyle: 'short', timeStyle: 'short' });
+const EXACT = new Intl.DateTimeFormat('cs-CZ', { weekday: 'short', day: 'numeric', month: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+const TIME = new Intl.DateTimeFormat('cs-CZ', { hour: 'numeric', minute: '2-digit' });
 
 export const formatDate = (iso: string | null) => (iso ? DATE.format(new Date(iso)) : '—');
 export const formatDateTime = (iso: string | null) => (iso ? DATE_TIME.format(new Date(iso)) : '—');
+/** For a tooltip: "po 28. 12. 2026 19:32". */
+export const formatExact = (iso: string | null) => (iso ? EXACT.format(new Date(iso)) : '');
 
-export function relative(iso: string | null): string {
+const MINUTE = 60_000;
+const startOfDay = (time: number) => new Date(time).setHours(0, 0, 0, 0);
+
+/** Someone counts as in the app for five minutes after their last pull. */
+export const ONLINE_FOR = 5 * MINUTE;
+export const isOnline = (iso: string | null, now = Date.now()) => iso !== null && now - new Date(iso).getTime() < ONLINE_FOR;
+
+/** To the minute for the first hours, then the clock time, then whole days. */
+export function relative(iso: string | null, now = Date.now()): string {
   if (!iso) return 'nikdy';
-  const minutes = Math.round((Date.now() - new Date(iso).getTime()) / 60_000);
-  if (minutes < 60) return 'před chvílí';
-  const hours = Math.round(minutes / 60);
-  if (hours < 24) return `před ${hours} h`;
-  const days = Math.round(hours / 24);
-  return days === 1 ? 'včera' : `před ${days} dny`;
+  const at = new Date(iso).getTime();
+  const minutes = Math.max(0, Math.floor((now - at) / MINUTE));
+  if (minutes < 1) return 'právě teď';
+  if (minutes < 60) return `před ${minutes} min`;
+  const hours = Math.floor(minutes / 60);
+  if (hours < 6) return minutes % 60 ? `před ${hours} h ${minutes % 60} min` : `před ${hours} h`;
+  const days = Math.round((startOfDay(now) - startOfDay(at)) / 86_400_000);
+  if (days === 0) return `dnes v ${TIME.format(at)}`;
+  if (days === 1) return `včera v ${TIME.format(at)}`;
+  if (days < 7) return `před ${days} dny`;
+  return formatDate(iso);
+}
+
+/** "1 člověk", "3 lidé", "12 lidí". */
+export function people(count: number): string {
+  const word = count === 1 ? 'člověk' : count >= 2 && count <= 4 ? 'lidé' : 'lidí';
+  return `${count} ${word}`;
 }
 
 export const SOURCE_LABEL = { store: 'Zaplaceno', trial: 'Trial', promo: 'Zdarma od adminu' } as const;
+
+/** For tallies, where a plan with no recorded source shows too. */
+export const SOURCE_TALLY_LABEL: Record<string, string> = { ...SOURCE_LABEL, unknown: 'Bez zdroje' };
 
 export const SIGN_IN_LABEL = { apple: 'Apple', google: 'Google', email: 'E-mail' } as const;
 
@@ -55,23 +82,20 @@ export const ACCOUNT_LABEL = {
   unknown: 'Nevybráno',
 } as const;
 
-export const PLATFORM_LABEL = { ios: 'iOS' } as const;
-
 export const FEEDBACK_KIND_LABEL: Record<FeedbackKind, string> = { idea: 'Nápad', problem: 'Problém', other: 'Jiné' };
 
-/** What the app said about itself, on one line: version, iOS, device, language and plan. */
-export function feedbackContext(context: FeedbackItem['context']): string {
-  if (!context) return '';
+/** What the app said about itself, on one line: version, system, device, language and plan. */
+export function feedbackContext(context: FeedbackItem['context']): string[] {
+  if (!context) return [];
   const { appVersion, osVersion, device, language, plan } = context;
+  const system = osVersion && (/^[a-z]/i.test(osVersion) ? osVersion : `iOS ${osVersion}`);
   return [
     appVersion && `verze ${appVersion}`,
-    osVersion && `iOS ${osVersion}`,
-    device,
-    language,
+    system,
+    device && deviceName(/android/i.test(appVersion ?? '') ? 'android' : 'ios', device),
+    language?.toUpperCase(),
     plan && `tarif ${plan}`,
-  ]
-    .filter(Boolean)
-    .join(' · ');
+  ].filter((part): part is string => Boolean(part));
 }
 
 const pad = (value: number) => String(value).padStart(2, '0');

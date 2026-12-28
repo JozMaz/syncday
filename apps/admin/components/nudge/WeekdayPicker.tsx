@@ -20,10 +20,10 @@ export function WeekdayPicker({ value, onChange }: { value: number; onChange: (v
             type="button"
             aria-pressed={on}
             onClick={() => onChange(value ^ (1 << bit))}
-            className={`h-9 w-10 cursor-pointer rounded-xl border text-sm font-semibold transition-colors ${
+            className={`h-10 w-11 cursor-pointer rounded-xl border text-sm font-semibold transition duration-200 active:scale-95 ${
               on
-                ? 'border-accent bg-accent text-white dark:border-accent-dark dark:bg-accent-dark'
-                : 'border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800'
+                ? 'border-transparent bg-linear-to-b from-[#4a7dff] to-accent text-white shadow-[0_6px_16px_-6px_rgb(47_107_255/0.7)]'
+                : 'border-zinc-200 bg-white/90 text-zinc-500 hover:border-zinc-300 hover:text-zinc-800 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-400 dark:hover:text-zinc-100'
             }`}
           >
             {label}

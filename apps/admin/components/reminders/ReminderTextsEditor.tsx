@@ -29,17 +29,14 @@ export function ReminderTextsEditor({ initial }: { initial: EventReminderTexts }
 
   return (
     <div className="flex max-w-4xl flex-col gap-4">
-      <Card>
-        <div className="mb-4">
-          <Segmented label="Jazyk" options={LANGUAGES} value={language} onChange={setLanguage} />
-        </div>
+      <Card title="Texty" icon="bell" action={<Segmented label="Jazyk" size="sm" options={LANGUAGES} value={language} onChange={setLanguage} />}>
         <div className="grid items-start gap-6 md:grid-cols-[1fr_280px]">
           <div className="flex flex-col gap-4">
             {PARTS.map(({ part, label, help, needs }) => {
               const value = draft[part][language];
               return (
                 <label key={part} className="flex flex-col gap-1.5">
-                  <span className="text-[13px] font-medium text-zinc-500">{label}</span>
+                  <span className="text-[12px] font-medium tracking-wide text-zinc-500 dark:text-zinc-400">{label}</span>
                   <Input
                     value={value}
                     maxLength={MAX_TEMPLATE}
@@ -55,7 +52,7 @@ export function ReminderTextsEditor({ initial }: { initial: EventReminderTexts }
             })}
           </div>
           <div className="flex flex-col gap-2 md:sticky md:top-6">
-            <span className="text-[13px] font-medium text-zinc-500">Náhled</span>
+            <span className="text-[12px] font-medium tracking-wide text-zinc-500 dark:text-zinc-400">Náhled</span>
             <NotificationPreview title={shown.title} body={shown.body} />
           </div>
         </div>
@@ -65,9 +62,9 @@ export function ReminderTextsEditor({ initial }: { initial: EventReminderTexts }
           {save.isPending ? 'Ukládám…' : 'Uložit'}
         </Button>
         {save.isSuccess ? (
-          <span className="text-sm text-green-600">Uloženo. Telefony si to vezmou při dalším otevření appky.</span>
+          <span className="text-sm text-emerald-600 dark:text-emerald-400">Uloženo. Telefony si to vezmou při dalším otevření appky.</span>
         ) : null}
-        {save.error ? <span className="text-sm text-red-600">{save.error.message}</span> : null}
+        {save.error ? <span className="text-sm text-rose-600 dark:text-rose-400">{save.error.message}</span> : null}
       </div>
     </div>
   );

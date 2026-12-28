@@ -59,8 +59,23 @@ export interface Stats {
     peopleWithEvents: number;
   };
   series: DayPoint[];
+  /** Each counted person once, by the phone they used last: `platform|model` and `platform|major`. */
+  devices: { people: number; models: Record<string, number>; systems: Record<string, number> };
   revenue: { currency: string; metrics: RevenueMetric[]; charts: Record<RevenueChart, RevenuePoint[] | null> } | null;
 }
+
+/** A phone as the app describes itself; `model` stays empty until the person's build names it. */
+export interface AdminDevice {
+  platform: string;
+  model: string;
+  osVersion: string | null;
+  appVersion: string | null;
+  appBuild: string | null;
+  lastSeenAt: string;
+}
+
+export const USER_SORTS = ['joined', 'seen'] as const;
+export type UserSort = (typeof USER_SORTS)[number];
 
 export interface AdminUser {
   id: string;
@@ -75,6 +90,8 @@ export interface AdminUser {
   groups: number;
   createdAt: string;
   lastSeenAt: string | null;
+  /** The phone they used last. */
+  device: AdminDevice | null;
   countedInStats: boolean;
 }
 
@@ -84,6 +101,7 @@ export interface UserPage {
 }
 
 export interface UserDetail extends AdminUser {
+  devices: AdminDevice[];
   usage: { ownedGroups: number; events: number; habits: number; focusMinutes: number; platforms: string[] };
   history: { action: string; details: Record<string, unknown> | null; createdAt: string }[];
 }

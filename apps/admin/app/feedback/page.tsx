@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { FeedbackCard } from '@/components/feedback/FeedbackCard';
-import { PageTitle } from '@/components/PageTitle';
+import { PageHeader } from '@/components/PageTitle';
 import { QueryState } from '@/components/QueryState';
 import { Segmented } from '@/components/Segmented';
 import { useFeedback } from '@/lib/api/queries';
@@ -15,29 +15,34 @@ export default function FeedbackPage() {
 
   return (
     <>
-      <PageTitle>Zpětná vazba</PageTitle>
-      <p className="-mt-3 mb-4 text-sm text-zinc-500">
-        Nápady a problémy z Nastavení → Pomozte nám vylepšit Syncday. E-mailem přijde nejvýš 50 zpráv denně, tady jsou
-        všechny.
-      </p>
-      <div className="mb-5">
-        <Segmented
-          label="Stav"
-          options={[
-            { value: 'new', label: counts ? `Nové (${counts.new})` : 'Nové' },
-            { value: 'done', label: counts ? `Vyřízené (${counts.done})` : 'Vyřízené' },
-            { value: 'all', label: 'Vše' },
-          ]}
-          value={filter}
-          onChange={setFilter}
-        />
-      </div>
-      <QueryState loading={isLoading} error={error} />
+      <PageHeader
+        title="Zpětná vazba"
+        subtitle="Nápady a problémy z Nastavení → Pomozte nám vylepšit Syncday. E-mailem přijde nejvýš 50 zpráv denně, tady jsou všechny."
+        actions={
+          <Segmented
+            label="Stav"
+            options={[
+              { value: 'new', label: counts ? `Nové (${counts.new})` : 'Nové' },
+              { value: 'done', label: counts ? `Vyřízené (${counts.done})` : 'Vyřízené' },
+              { value: 'all', label: 'Vše' },
+            ]}
+            value={filter}
+            onChange={setFilter}
+          />
+        }
+      />
+      {data ? null : <QueryState loading={isLoading} error={error} />}
       {data ? (
-        <div className={`flex flex-col gap-3 transition-opacity ${isPlaceholderData ? 'opacity-60' : ''}`}>
-          {data.items.length === 0 ? <p className="text-sm text-zinc-500">Nic tu není.</p> : null}
-          {data.items.map((item) => (
-            <FeedbackCard key={item.id} item={item} />
+        <div className={`flex max-w-4xl flex-col gap-3 transition-opacity ${isPlaceholderData ? 'opacity-60' : ''}`}>
+          {data.items.length === 0 ? (
+            <p className="py-16 text-center text-sm text-zinc-400">
+              {filter === 'new' ? 'Všechno vyřízeno. 🎉' : 'Nic tu není.'}
+            </p>
+          ) : null}
+          {data.items.map((item, index) => (
+            <div key={item.id} className="animate-rise" style={{ animationDelay: `${Math.min(index, 8) * 40}ms` }}>
+              <FeedbackCard item={item} />
+            </div>
           ))}
         </div>
       ) : null}

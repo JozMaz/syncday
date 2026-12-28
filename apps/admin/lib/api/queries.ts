@@ -14,6 +14,7 @@ import type {
   Stats,
   UserDetail,
   UserPage,
+  UserSort,
 } from './types';
 
 /** Keeps the last range on screen while the next one loads, so the charts never blank out. */
@@ -24,19 +25,29 @@ export const useStats = (days: StatRange) =>
     placeholderData: keepPreviousData,
   });
 
-export function useUsers(search: string) {
+export function useUsers(search: string, sort: UserSort) {
   return useInfiniteQuery({
-    queryKey: ['users', search],
+    queryKey: ['users', search, sort],
     initialPageParam: null as string | null,
     queryFn: ({ pageParam }) => {
-      const params = new URLSearchParams();
+      const params = new URLSearchParams({ sort });
       if (search) params.set('q', search);
       if (pageParam) params.set('cursor', pageParam);
       return api<UserPage>(`/admin/users?${params}`);
     },
     getNextPageParam: (page) => page.nextCursor,
+    placeholderData: keepPreviousData,
+    refetchInterval: sort === 'seen' ? 30_000 : false,
   });
 }
+
+/** Whoever used the app last, kept fresh so "now" stays now. */
+export const useRecentUsers = () =>
+  useQuery({
+    queryKey: ['users', 'recent'],
+    queryFn: () => api<UserPage>('/admin/users?sort=seen'),
+    refetchInterval: 30_000,
+  });
 
 export const useUser = (id: string | null) =>
   useQuery({

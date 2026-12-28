@@ -32,7 +32,7 @@ export function MessageFields({
     <div className="grid items-start gap-4 md:grid-cols-[1fr_280px]">
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between">
-          <span className="text-[13px] font-medium text-zinc-500">
+          <span className="text-[12px] font-medium tracking-wide text-zinc-500 dark:text-zinc-400">
             Zpráva {index + 1}
             {day ? ` · ${day}` : ''}
           </span>
@@ -60,7 +60,7 @@ export function MessageFields({
         </span>
       </div>
       <div className="flex flex-col gap-2">
-        <span className="text-[13px] font-medium text-zinc-500">Náhled</span>
+        <span className="text-[12px] font-medium tracking-wide text-zinc-500 dark:text-zinc-400">Náhled</span>
         <NotificationPreview title={shown('title')} body={shown('body')} />
       </div>
     </div>

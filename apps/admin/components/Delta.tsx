@@ -1,10 +1,10 @@
-const TONE = {
-  up: 'text-emerald-600 dark:text-emerald-400',
-  down: 'text-red-600 dark:text-red-400',
-  flat: 'text-zinc-500 dark:text-zinc-400',
-};
+import { Icon } from './icons';
 
-const ARROW = { up: '▲', down: '▼', flat: '■' };
+const TONE = {
+  up: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
+  down: 'bg-rose-500/10 text-rose-700 dark:text-rose-300',
+  flat: 'bg-zinc-500/10 text-zinc-600 dark:text-zinc-300',
+};
 
 /** A rise or a fall against the previous period: a percentage, or the plain gain when there was nothing before. */
 export function Delta({ current, previous, against }: { current: number; previous: number; against: string }) {
@@ -17,11 +17,9 @@ export function Delta({ current, previous, against }: { current: number; previou
       : `${current >= previous ? '+' : '−'}${Math.abs(Math.round(((current - previous) / previous) * 100))} %`;
 
   return (
-    <div className="mt-0.5 flex flex-wrap items-baseline gap-x-1 text-xs">
-      <span className={`font-semibold whitespace-nowrap ${TONE[direction]}`}>
-        <span aria-hidden="true" className="mr-0.5 text-[9px]">
-          {ARROW[direction]}
-        </span>
+    <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs">
+      <span className={`inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 font-semibold whitespace-nowrap ${TONE[direction]}`}>
+        {direction === 'flat' ? null : <Icon name={direction} className="size-3" />}
         {amount}
       </span>
       <span className="text-zinc-400 dark:text-zinc-500">{against}</span>

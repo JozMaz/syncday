@@ -1,68 +1,88 @@
 'use client';
 
-import { useDeferredValue, useState } from 'react';
-import { Badge } from '@/components/Badge';
+import { useCallback, useDeferredValue, useEffect, useState } from 'react';
 import { Button } from '@/components/Button';
-import { Input } from '@/components/Input';
-import { PageTitle } from '@/components/PageTitle';
+import { Drawer } from '@/components/Drawer';
+import { SearchInput } from '@/components/Input';
+import { PageHeader } from '@/components/PageTitle';
 import { QueryState } from '@/components/QueryState';
-import { Cell, Table } from '@/components/Table';
+import { Segmented } from '@/components/Segmented';
 import { UserPanel } from '@/components/UserPanel';
-import { formatDate, planLabel, relative, SIGN_IN_LABEL } from '@/lib/api/format';
+import { UsersTable } from '@/components/users/UsersTable';
 import { useUsers } from '@/lib/api/queries';
+import { USER_SORTS, type UserSort } from '@/lib/api/types';
+
+const SORTS: { value: UserSort; label: string }[] = [
+  { value: 'joined', label: 'Nově registrovaní' },
+  { value: 'seen', label: 'Naposledy aktivní' },
+];
+
+/** A link from the overview can ask for an order and a person: `?sort=seen&user=…`. */
+function linkedState(): { sort: UserSort | null; user: string | null } {
+  const params = new URLSearchParams(window.location.search);
+  const sort = params.get('sort');
+  return { sort: USER_SORTS.find((value) => value === sort) ?? null, user: params.get('user') };
+}
 
 export default function UsersPage() {
   const [search, setSearch] = useState('');
+  const [sort, setSort] = useState<UserSort>('joined');
   const query = useDeferredValue(search.trim());
   const [selected, setSelected] = useState<string | null>(null);
-  const { data, isLoading, error, fetchNextPage, hasNextPage, isFetchingNextPage } = useUsers(query);
+  const { data, isLoading, error, fetchNextPage, hasNextPage, isFetchingNextPage, isPlaceholderData } = useUsers(query, sort);
   const users = data?.pages.flatMap((page) => page.users) ?? [];
+  const close = useCallback(() => setSelected(null), []);
+
+  useEffect(() => {
+    const linked = linkedState();
+    if (linked.sort) setSort(linked.sort);
+    if (linked.user) setSelected(linked.user);
+  }, []);
 
   return (
     <>
-      <PageTitle>Uživatelé</PageTitle>
-      <Input
-        className="mb-3.5 w-full max-w-md"
-        placeholder="Hledat e-mail, jméno nebo ID"
-        value={search}
-        onChange={(event) => setSearch(event.target.value)}
+      <PageHeader
+        title="Uživatelé"
+        subtitle="Kliknutím na řádek otevřete detail. Zelená tečka znamená, že je člověk zrovna v appce."
       />
+      <div className="mb-4 flex flex-wrap items-center gap-3">
+        <SearchInput
+          className="w-full max-w-sm"
+          placeholder="Hledat e-mail, jméno nebo ID"
+          aria-label="Hledat uživatele"
+          value={search}
+          onChange={(event) => setSearch(event.target.value)}
+        />
+        <Segmented label="Řazení" options={SORTS} value={sort} onChange={setSort} />
+        {data ? (
+          <span className="ml-auto text-sm text-zinc-400">
+            {users.length}
+            {hasNextPage ? '+' : ''} {query ? 'nalezených' : 'zobrazených'}
+          </span>
+        ) : null}
+      </div>
 
-      <div className={selected ? 'grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_360px]' : ''}>
-        <div>
-          <QueryState loading={isLoading} error={error} />
-          <Table head={['Jméno', 'E-mail', 'Plán', 'Přihlášení', 'Registrace', 'Naposledy']}>
-            {users.map((user) => (
-              <tr
-                key={user.id}
-                onClick={() => setSelected(user.id === selected ? null : user.id)}
-                className={`cursor-pointer ${
-                  user.id === selected ? 'bg-blue-50 dark:bg-blue-950/50' : 'hover:bg-zinc-50 dark:hover:bg-zinc-800/50'
-                }`}
-              >
-                <Cell>{user.name ?? <span className="text-zinc-400">—</span>}</Cell>
-                <Cell muted>{user.email ?? '—'}</Cell>
-                <Cell>
-                  <span className="inline-flex gap-1.5">
-                    <Badge label={planLabel(user)} tone={user.plan === 'free' ? 'neutral' : 'accent'} />
-                    {user.countedInStats ? null : <Badge label="Tester" />}
-                  </span>
-                </Cell>
-                <Cell muted>{SIGN_IN_LABEL[user.signInMethod]}</Cell>
-                <Cell muted>{formatDate(user.createdAt)}</Cell>
-                <Cell muted>{relative(user.lastSeenAt)}</Cell>
-              </tr>
-            ))}
-          </Table>
+      {data ? null : <QueryState loading={isLoading} error={error} rows={6} />}
+      {data ? (
+        <div className={`transition-opacity ${isPlaceholderData ? 'opacity-60' : ''}`}>
+          {users.length === 0 ? (
+            <p className="py-16 text-center text-sm text-zinc-400">Nikoho takového nenacházím.</p>
+          ) : (
+            <UsersTable users={users} selected={selected} onSelect={setSelected} />
+          )}
           {hasNextPage ? (
-            <Button className="mt-3" disabled={isFetchingNextPage} onClick={() => void fetchNextPage()}>
-              Načíst další
-            </Button>
+            <div className="mt-4 flex justify-center">
+              <Button disabled={isFetchingNextPage} onClick={() => void fetchNextPage()}>
+                {isFetchingNextPage ? 'Načítám…' : 'Načíst další'}
+              </Button>
+            </div>
           ) : null}
         </div>
+      ) : null}
 
-        {selected ? <UserPanel id={selected} /> : null}
-      </div>
+      <Drawer open={selected !== null} onClose={close} label="Detail uživatele">
+        {selected ? <UserPanel id={selected} onClose={close} /> : null}
+      </Drawer>
     </>
   );
 }

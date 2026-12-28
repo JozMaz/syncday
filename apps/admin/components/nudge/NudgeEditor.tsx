@@ -40,10 +40,10 @@ export function NudgeEditor({ initial }: { initial: EmptyDayNudge }) {
 
   return (
     <div className="flex max-w-4xl flex-col gap-4">
-      <Card title="Kdy">
+      <Card title="Kdy" icon="clock">
         <ScheduleFields value={draft} onChange={change} />
       </Card>
-      <Card title="Zprávy (každý vybraný den má svou)">
+      <Card title="Zprávy, každý vybraný den má svou" icon="message">
         <div className="mb-4 flex flex-wrap items-center gap-3">
           <Segmented label="Jazyk" options={LANGUAGES} value={language} onChange={setLanguage} />
           {pairingNote(draft.messages.length, draft.weekdays) ? (
@@ -80,8 +80,8 @@ export function NudgeEditor({ initial }: { initial: EmptyDayNudge }) {
         <Button variant="primary" disabled={!valid || save.isPending} onClick={() => save.mutate(draft)}>
           {save.isPending ? 'Ukládám…' : 'Uložit'}
         </Button>
-        {save.isSuccess ? <span className="text-sm text-green-600">Uloženo. Telefony si to vezmou při dalším otevření appky.</span> : null}
-        {save.error ? <span className="text-sm text-red-600">{save.error.message}</span> : null}
+        {save.isSuccess ? <span className="text-sm text-emerald-600 dark:text-emerald-400">Uloženo. Telefony si to vezmou při dalším otevření appky.</span> : null}
+        {save.error ? <span className="text-sm text-rose-600 dark:text-rose-400">{save.error.message}</span> : null}
         {missingEnglish ? (
           <span className="text-sm text-zinc-500">Každá zpráva potřebuje anglický titulek i text.</span>
         ) : null}

@@ -1,16 +1,20 @@
-import type { InputHTMLAttributes, SelectHTMLAttributes, TextareaHTMLAttributes } from 'react';
-
-const FIELD =
-  'rounded-xl border border-zinc-200 bg-white px-3 py-2 text-sm outline-none focus:border-accent focus:ring-2 focus:ring-accent/20 dark:border-zinc-700 dark:bg-zinc-900';
+import type { InputHTMLAttributes, TextareaHTMLAttributes } from 'react';
+import { Icon } from './icons';
+import { FIELD } from './surface';
 
 export function Input({ className = '', ...rest }: InputHTMLAttributes<HTMLInputElement>) {
   return <input className={`${FIELD} ${className}`} {...rest} />;
 }
 
-export function Select({ className = '', ...rest }: SelectHTMLAttributes<HTMLSelectElement>) {
-  return <select className={`${FIELD} ${className}`} {...rest} />;
+export function SearchInput({ className = '', ...rest }: InputHTMLAttributes<HTMLInputElement>) {
+  return (
+    <div className={`relative ${className}`}>
+      <Icon name="search" className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-zinc-400" />
+      <input type="search" className={`${FIELD} w-full pl-9`} {...rest} />
+    </div>
+  );
 }
 
 export function Textarea({ className = '', ...rest }: TextareaHTMLAttributes<HTMLTextAreaElement>) {
-  return <textarea className={`${FIELD} resize-y ${className}`} {...rest} />;
+  return <textarea className={`${FIELD} h-auto resize-y py-2.5 leading-relaxed ${className}`} {...rest} />;
 }

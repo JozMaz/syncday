@@ -41,11 +41,11 @@ export function Plot({ points, format, label, kind, children }: Props) {
 
   return (
     <div className="grid grid-cols-[auto_1fr] gap-x-2.5">
-      <div className="relative h-44 min-w-5">
+      <div className="relative h-52 min-w-5">
         {ticks.map((tick) => (
           <span
             key={tick}
-            className="absolute right-0 translate-y-1/2 text-[11px] leading-none text-zinc-400 tabular-nums dark:text-zinc-500"
+            className="absolute right-0 translate-y-1/2 font-mono text-[10px] leading-none text-zinc-400 tabular-nums dark:text-zinc-500"
             style={{ bottom: percent(y(tick)) }}
           >
             {axis(tick)}
@@ -56,7 +56,7 @@ export function Plot({ points, format, label, kind, children }: Props) {
         role="group"
         aria-label={`${label}. Šipkami vlevo a vpravo projdeš jednotlivé hodnoty.`}
         tabIndex={0}
-        className="relative h-44 touch-none rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
+        className="relative h-52 touch-none rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
         onPointerMove={(event) => setHovered(indexAt(event))}
         onPointerDown={(event) => setHovered(indexAt(event))}
         onPointerLeave={() => setHovered(null)}
@@ -66,13 +66,13 @@ export function Plot({ points, format, label, kind, children }: Props) {
         {ticks.map((tick) => (
           <div
             key={tick}
-            className="absolute inset-x-0 border-t border-zinc-100 dark:border-zinc-800"
+            className="absolute inset-x-0 border-t border-dashed border-zinc-200/70 dark:border-white/[0.06]"
             style={{ bottom: percent(y(tick)) }}
           />
         ))}
         {kind === 'bar' && hovered !== null ? (
           <div
-            className="absolute inset-y-0 rounded-sm bg-zinc-500/5 dark:bg-white/5"
+            className="absolute inset-y-0 rounded-md bg-accent/[0.06] dark:bg-white/[0.04]"
             style={{ left: percent((hovered / count) * 100), width: percent(100 / count) }}
           />
         ) : null}
