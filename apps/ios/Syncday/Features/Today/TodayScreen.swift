@@ -26,7 +26,6 @@ struct TodayScreen: View {
                         TodayToolbar(
                             isToday: date == moment.date,
                             jumpToToday: { selection = nil },
-                            shift: { select(date.adding(days: $0), today: moment.date) },
                             newEvent: { router.present(.newEvent(NewEventSeed(date: date, groupId: scope.target))) },
                             saveTemplate: { router.gated(.dayTemplates, entitlements) { router.present(.saveTemplate(date)) } },
                             useTemplate: { router.gated(.dayTemplates, entitlements) { router.present(.templates(date)) } }

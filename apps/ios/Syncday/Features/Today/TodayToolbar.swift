@@ -1,13 +1,13 @@
 import SyncdayUI
 import SwiftUI
 
-/// Back to today once you have wandered off, day templates, stepping a day at
-/// a time, and a new event on the day being viewed.
+/// Back to today once you have wandered off, day templates, and a new event on
+/// the day being viewed. Days are stepped by swiping or in the week, which
+/// leaves the bar room for the day's name once it shrinks into it.
 struct TodayToolbar: ToolbarContent {
     @Environment(\.theme) private var theme
     let isToday: Bool
     let jumpToToday: () -> Void
-    let shift: (Int) -> Void
     let newEvent: () -> Void
     let saveTemplate: () -> Void
     let useTemplate: () -> Void
@@ -27,11 +27,6 @@ struct TodayToolbar: ToolbarContent {
             }
             .accessibilityIdentifier("templates-menu")
         }
-        ToolbarItemGroup(placement: .topBarTrailing) {
-            Button("Previous day", systemImage: "chevron.left") { shift(-1) }
-            Button("Next day", systemImage: "chevron.right") { shift(1) }
-        }
-        ToolbarSpacer(.fixed, placement: .topBarTrailing)
         ToolbarItem(placement: .topBarTrailing) {
             Button("New event", systemImage: "plus", action: newEvent)
                 .buttonStyle(.glassProminent)

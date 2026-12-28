@@ -51,5 +51,8 @@ struct WeekRow: View {
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(selected ? .isSelected : [])
+        // The day is stepped by swiping, which VoiceOver cannot do on the list.
+        .accessibilityAction(named: Text("Previous day")) { select(date.adding(days: -1)) }
+        .accessibilityAction(named: Text("Next day")) { select(date.adding(days: 1)) }
     }
 }
