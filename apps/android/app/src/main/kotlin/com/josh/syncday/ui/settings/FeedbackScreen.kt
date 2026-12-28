@@ -36,6 +36,7 @@ import androidx.compose.ui.unit.dp
 import com.josh.syncday.BuildConfig
 import com.josh.syncday.R
 import com.josh.syncday.app.AppContainer
+import com.josh.syncday.app.deviceModel
 import com.josh.syncday.core.auth.TextLimit
 import com.josh.syncday.ui.main.Nav
 import com.josh.syncday.ui.root.FormField
@@ -68,7 +69,7 @@ fun FeedbackScreen(container: AppContainer, nav: Nav) {
                                 container.auth.sendFeedback(kind, message.trim(), mapOf(
                                     "appVersion" to "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) Android",
                                     "osVersion" to "Android ${Build.VERSION.RELEASE}",
-                                    "device" to "${Build.MANUFACTURER} ${Build.MODEL}",
+                                    "device" to deviceModel(),
                                     "language" to container.language(),
                                 ))
                                 sent = true

@@ -42,7 +42,7 @@ class AppContainer(context: Context) {
     val prefs = Prefs(app)
     val clock = Clock(scope)
 
-    val api: ApiClient = ApiClient(BuildConfig.API_URL, session, ::language) { scope.launch { sync.wipe() } }
+    val api: ApiClient = ApiClient(BuildConfig.API_URL, session, ::language, clientHeaders()) { scope.launch { sync.wipe() } }
     val sync: SyncEngine = SyncEngine(store, api, session) { preset -> presetName(preset) }
     val auth = AuthService(api, session, adopt = { sync.adopt(it) }, signedOut = { onSignedOut() })
     val groupsApi = GroupEndpoints(api)

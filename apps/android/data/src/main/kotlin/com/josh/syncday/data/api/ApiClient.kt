@@ -26,6 +26,8 @@ class ApiClient(
     val baseUrl: String,
     private val session: Session,
     private val language: () -> String,
+    /** The phone and build, sent with every request so the admin can tell which are in use. */
+    private val client: Map<String, String> = emptyMap(),
     private val onSignedOut: () -> Unit,
 ) {
     private val http = OkHttpClient.Builder()
@@ -88,6 +90,7 @@ class ApiClient(
             .method(method, payload ?: if (method == "GET") null else "".toRequestBody(jsonType))
             .header("Accept-Language", language())
             .header("Content-Type", "application/json")
+            .apply { client.forEach { (name, value) -> header(name, value) } }
             .apply { if (token != null) header("Authorization", "Bearer $token") }
             .build()
         val response = try {
