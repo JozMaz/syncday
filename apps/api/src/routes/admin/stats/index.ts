@@ -1,5 +1,6 @@
 import type { Database } from '../../../db/client';
 import type { Env } from '../../../lib/env';
+import { devices } from './devices';
 import { people, plans } from './people';
 import { rangeOf, type StatRange } from './range';
 import { revenue } from './revenue';
@@ -10,13 +11,14 @@ export { parseRange, STAT_RANGES } from './range';
 
 export async function loadStats(db: Database, env: Env, days: StatRange) {
   const range = rangeOf(days);
-  const [users, planCounts, usageCounts, series, since, earnings] = await Promise.all([
+  const [users, planCounts, usageCounts, series, since, earnings, phones] = await Promise.all([
     people(db, range),
     plans(db),
     usage(db),
     dailySeries(db, range),
     activitySince(db),
     revenue(env, range),
+    devices(db),
   ]);
 
   return {
@@ -26,5 +28,6 @@ export async function loadStats(db: Database, env: Env, days: StatRange) {
     usage: usageCounts,
     series,
     revenue: earnings,
+    devices: phones,
   };
 }

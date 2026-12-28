@@ -15,12 +15,13 @@ import { FEEDBACK_FILTERS, listFeedback, setFeedbackStatus } from './feedback';
 import { requireAdmin } from './guard';
 import { listPromos } from './promos';
 import { loadStats, parseRange, STAT_RANGES } from './stats';
-import { MAX_SEARCH_LENGTH, listUsers, userDetail, userExists } from './users';
+import { MAX_SEARCH_LENGTH, USER_SORTS, listUsers, userDetail, userExists } from './users';
 
 const promoBody = z.object({ duration: z.enum(PROMO_DURATIONS) });
 const feedbackFilter = z.enum(FEEDBACK_FILTERS).catch('new');
 const feedbackBody = z.object({ status: z.enum(['new', 'done']) });
 const statsBody = z.object({ counted: z.boolean() });
+const userSort = z.enum(USER_SORTS).catch('joined');
 
 function revenueCatKey(key: string | undefined): string {
   if (!key) throw new HTTPException(503, { message: 'RevenueCat is not configured' });
@@ -39,7 +40,8 @@ export const adminRoutes = new Hono<AppBindings>()
   .get('/users', async (c) => {
     const query = c.req.query('q');
     if (query && query.length > MAX_SEARCH_LENGTH) throw badRequest('That search is too long');
-    return c.json(await listUsers(createDb(c.env.DATABASE_URL), query, c.req.query('cursor')));
+    const sort = userSort.parse(c.req.query('sort'));
+    return c.json(await listUsers(createDb(c.env.DATABASE_URL), query, c.req.query('cursor'), sort));
   })
 
   /** Shows someone's email and usage, so every look is written down. */

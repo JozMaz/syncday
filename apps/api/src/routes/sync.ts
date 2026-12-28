@@ -4,6 +4,7 @@ import { requireAuth } from '../auth/middleware';
 import { createDb } from '../db/client';
 import { inBackground } from '../lib/background';
 import type { AppBindings } from '../lib/env';
+import { deviceFrom } from '../lib/deviceInfo';
 import { badRequest, payloadTooLarge } from '../lib/errors';
 import { markSeen } from '../lib/lastSeen';
 import { loadMembership } from '../lib/membership';
@@ -27,7 +28,7 @@ export const syncRoutes = new Hono<AppBindings>()
     const db = createDb(c.env.DATABASE_URL);
     const userId = c.get('user').id;
     const membership = await loadMembership(db, userId);
-    await markSeen(db, userId);
+    await markSeen(db, userId, deviceFrom(c.req.raw.headers));
 
     return c.json(await pullChanges(db, userId, membership, since));
   })

@@ -8,6 +8,7 @@ import {
   groups,
   pushTokens,
   sessions,
+  userDevices,
   users,
 } from '../db/schema';
 import { PRIVATE_TABLES, SHARED_TABLES } from '../db/syncTables';
@@ -55,6 +56,7 @@ export async function deleteAccount(db: Database, userId: string, avatars?: R2Bu
 
   await db.delete(groupInvites).where(and(eq(groupInvites.invitedBy, userId), eq(groupInvites.status, 'pending')));
   await db.delete(pushTokens).where(eq(pushTokens.userId, userId));
+  await db.delete(userDevices).where(eq(userDevices.userId, userId));
   await db.delete(sessions).where(eq(sessions.userId, userId));
   await db.delete(emailTokens).where(eq(emailTokens.userId, userId));
   await db.delete(feedback).where(eq(feedback.userId, userId));

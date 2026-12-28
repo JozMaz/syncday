@@ -2,6 +2,7 @@ export * from './activity';
 export * from './admin';
 export * from './columns';
 export * from './config';
+export * from './devices';
 export * from './feedback';
 export * from './groups';
 export * from './habits';
