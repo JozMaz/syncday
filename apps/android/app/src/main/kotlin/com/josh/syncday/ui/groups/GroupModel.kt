@@ -11,6 +11,7 @@ import com.josh.syncday.core.groups.GroupRole
 import com.josh.syncday.core.time.Minutes
 import com.josh.syncday.data.api.ApiException
 import com.josh.syncday.data.api.InviteRow
+import com.josh.syncday.data.api.SentInvite
 import com.josh.syncday.ui.root.say
 
 /**
@@ -41,11 +42,9 @@ class GroupModel(private val container: AppContainer, private val context: Conte
     suspend fun setRole(userId: String, role: GroupRole) = run { api.setRole(groupId, userId, role) }
     suspend fun remove(userId: String) = run { api.removeMember(groupId, userId) }
 
-    /** Creates the invitation and returns its link for the share sheet. */
-    suspend fun invite(email: String): String? = run {
-        val sent = api.invite(groupId, email)
-        loadInvites(true)
-        sent.link
+    /** Creates the invitation and returns it for the share sheet. */
+    suspend fun invite(email: String): SentInvite? = run {
+        api.invite(groupId, email).also { loadInvites(true) }
     }
 
     suspend fun cancelInvite(inviteId: String) = run {
@@ -82,13 +81,35 @@ class GroupModel(private val container: AppContainer, private val context: Conte
     }
 }
 
-/** Opens the share sheet with an invitation's link and a line saying who it is from. */
-fun shareInvite(context: Context, from: String, group: String, link: String) {
-    val text = context.getString(R.string.invite_message, from, group) + "\n\n" + link
+/** Opens the share sheet with a line saying who invites whom where, then the link, which chat apps turn into a card. */
+fun shareInvite(context: Context, from: String, group: String, invite: SentInvite) {
+    val text = inviteLine(context, from, group, invite.kind) + "\n\n" + invite.link
     context.startActivity(
         android.content.Intent.createChooser(
             android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain").putExtra(android.content.Intent.EXTRA_TEXT, text),
             null,
         ),
+    )
+}
+
+private fun inviteLine(context: Context, from: String, group: String, kind: String): String {
+    if (from.isBlank()) {
+        return context.getString(
+            when (kind) {
+                "family" -> R.string.invite_message_family_unnamed
+                "team" -> R.string.invite_message_team_unnamed
+                else -> R.string.invite_message_group_unnamed
+            },
+            group,
+        )
+    }
+    return context.getString(
+        when (kind) {
+            "family" -> R.string.invite_message_family
+            "team" -> R.string.invite_message_team
+            else -> R.string.invite_message_group
+        },
+        from,
+        group,
     )
 }

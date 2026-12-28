@@ -395,7 +395,12 @@
     <string name="you_own_it">Vlastníte ji</string>
     <string name="cancel_invitation">Zrušit pozvánku</string>
     <string name="group_gone">Tato skupina už neexistuje.</string>
-    <string name="invite_message">%1$s vás zve do rozvrhu „%2$s“ v Syncday.</string>
+    <string name="invite_message_family">%1$s vás zve do rodiny „%2$s“ v Syncday 🏡</string>
+    <string name="invite_message_team">%1$s vás zve do týmu „%2$s“ v Syncday 👥</string>
+    <string name="invite_message_group">%1$s vás zve do skupiny „%2$s“ v Syncday 👋</string>
+    <string name="invite_message_family_unnamed">Máte pozvánku do rodiny „%1$s“ v Syncday 🏡</string>
+    <string name="invite_message_team_unnamed">Máte pozvánku do týmu „%1$s“ v Syncday 👥</string>
+    <string name="invite_message_group_unnamed">Máte pozvánku do skupiny „%1$s“ v Syncday 👋</string>
     <string name="start_focusing">Začít se soustředit</string>
     <string name="rhythm">Rytmus</string>
     <string name="no_breaks">Bez pauz</string>

@@ -395,7 +395,12 @@
     <string name="you_own_it">Jesteś właścicielem</string>
     <string name="cancel_invitation">Anuluj zaproszenie</string>
     <string name="group_gone">Ta grupa już nie istnieje.</string>
-    <string name="invite_message">%1$s zaprasza Cię do harmonogramu „%2$s” w Syncday.</string>
+    <string name="invite_message_family">%1$s zaprasza Cię do rodziny „%2$s” w Syncday 🏡</string>
+    <string name="invite_message_team">%1$s zaprasza Cię do zespołu „%2$s” w Syncday 👥</string>
+    <string name="invite_message_group">%1$s zaprasza Cię do grupy „%2$s” w Syncday 👋</string>
+    <string name="invite_message_family_unnamed">Masz zaproszenie do rodziny „%1$s” w Syncday 🏡</string>
+    <string name="invite_message_team_unnamed">Masz zaproszenie do zespołu „%1$s” w Syncday 👥</string>
+    <string name="invite_message_group_unnamed">Masz zaproszenie do grupy „%1$s” w Syncday 👋</string>
     <string name="start_focusing">Rozpocznij skupienie</string>
     <string name="rhythm">Rytm</string>
     <string name="no_breaks">Bez przerw</string>

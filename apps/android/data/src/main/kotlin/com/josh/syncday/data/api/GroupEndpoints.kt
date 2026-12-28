@@ -17,7 +17,15 @@ import kotlinx.serialization.json.put
 data class CreatedGroup(val group: ScheduleGroup, val member: GroupMember)
 
 @Serializable
-data class SentInvite(val invite: InviteRow, val link: String, val emailed: Boolean = false, val groupName: String = "", val invitedByName: String? = null)
+data class SentInvite(
+    val invite: InviteRow,
+    val link: String,
+    val emailed: Boolean = false,
+    val groupName: String = "",
+    val invitedByName: String? = null,
+    /** How the share is worded: family, team or group, from the inviter's account type. */
+    val kind: String = "group",
+)
 
 @Serializable
 data class InviteRow(val id: String, val email: String, val role: GroupRole = GroupRole.member, val expiresAt: String, val createdAt: String = "", val status: String = "pending")

@@ -372,7 +372,12 @@
     <string name="you_own_it">You own it</string>
     <string name="cancel_invitation">Cancel invitation</string>
     <string name="group_gone">This group no longer exists.</string>
-    <string name="invite_message">%1$s invited you to the “%2$s” schedule on Syncday.</string>
+    <string name="invite_message_family">%1$s invited you to the “%2$s” family on Syncday 🏡</string>
+    <string name="invite_message_team">%1$s invited you to the “%2$s” team on Syncday 👥</string>
+    <string name="invite_message_group">%1$s invited you to the “%2$s” group on Syncday 👋</string>
+    <string name="invite_message_family_unnamed">You\'re invited to the “%1$s” family on Syncday 🏡</string>
+    <string name="invite_message_team_unnamed">You\'re invited to the “%1$s” team on Syncday 👥</string>
+    <string name="invite_message_group_unnamed">You\'re invited to the “%1$s” group on Syncday 👋</string>
     <string name="start_focusing">Start focusing</string>
     <string name="rhythm">Rhythm</string>
     <string name="no_breaks">No breaks</string>
