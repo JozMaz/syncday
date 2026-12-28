@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function Privacy() {
   return (
-    <LegalPage title="Privacy Policy" effective="27 November 2026">
+    <LegalPage title="Privacy Policy" effective="28 December 2026">
       <p>
         <Operator prefix="Syncday is run by" /> (&ldquo;we&rdquo;), who is the controller of your personal data. You can reach us at{' '}
         <SupportEmail />.
@@ -34,8 +34,9 @@ export default function Privacy() {
           invitations and replies, and your app settings.
         </li>
         <li>
-          <strong>Device</strong> — a push notification token for each signed-in iPhone and a random device identifier used to keep
-          sign-ins apart.
+          <strong>Device</strong> — a push notification token for each signed-in iPhone, a random device identifier used to keep
+          sign-ins apart, and for each phone you use Syncday on its model, system version, app version and when it last synced, so we
+          know which phones and versions to support. These are deleted with your account.
         </li>
         <li>
           <strong>Steps from Apple Health</strong> — only if you turn on &ldquo;Count steps from Apple Health&rdquo; (Settings
@@ -69,7 +70,7 @@ export default function Privacy() {
         To provide the service you asked for (GDPR Art. 6(1)(b)): syncing your data between devices, sharing with your groups, reminders
         and notifications, account emails such as address confirmation, password reset and group invitations, and answering the feedback
         you send us. To keep the service
-        secure and prevent abuse (Art. 6(1)(f)). We do not use your data for advertising or profiling.
+        secure, prevent abuse and keep it working on the phones and app versions in use (Art. 6(1)(f)). We do not use your data for advertising or profiling.
       </p>
 
       <h2>Who processes it for us</h2>
