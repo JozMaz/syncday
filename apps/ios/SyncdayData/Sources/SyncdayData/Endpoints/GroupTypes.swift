@@ -49,6 +49,10 @@ public struct CreatedInvite: Decodable, Hashable, Sendable {
     public let emailed: Bool
     public let groupName: String
     public let invitedByName: String?
+    /// Absent from older servers; a kind this build does not know reads as a group.
+    private let kind: String?
+
+    public var inviteKind: InviteKind { kind.flatMap(InviteKind.init(rawValue:)) ?? .group }
 }
 
 /// A pending invitation as the group's owner sees it in `GET /v1/groups/:id/invites`,

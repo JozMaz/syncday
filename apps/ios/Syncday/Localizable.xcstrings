@@ -220,26 +220,74 @@
         }
       }
     },
-    "%@ invited you to the “%@” schedule on Syncday.": {
-      "comment": "Invite message shared by text; the inviter's name and the group's name",
+    "%@ invited you to the “%@” family on Syncday 🏡": {
+      "comment": "Invite shared by text; the inviter's name and the group's name. Keep the emoji",
       "extractionState": "manual",
       "localizations": {
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ vás zve do rozvrhu „%2$@“ v aplikaci Syncday."
+            "value": "%1$@ vás zve do rodiny „%2$@“ v Syncday 🏡"
           }
         },
         "en": {
           "stringUnit": {
             "state": "new",
-            "value": "%1$@ invited you to the “%2$@” schedule on Syncday."
+            "value": "%1$@ invited you to the “%2$@” family on Syncday 🏡"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ zaprasza Cię do harmonogramu „%@” w Syncday."
+            "value": "%1$@ zaprasza Cię do rodziny „%2$@” w Syncday 🏡"
+          }
+        }
+      }
+    },
+    "%@ invited you to the “%@” team on Syncday 👥": {
+      "comment": "Invite shared by text; the inviter's name and the group's name. Keep the emoji",
+      "extractionState": "manual",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ vás zve do týmu „%2$@“ v Syncday 👥"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ invited you to the “%2$@” team on Syncday 👥"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ zaprasza Cię do zespołu „%2$@” w Syncday 👥"
+          }
+        }
+      }
+    },
+    "%@ invited you to the “%@” group on Syncday 👋": {
+      "comment": "Invite shared by text; the inviter's name and the group's name. Keep the emoji",
+      "extractionState": "manual",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ vás zve do skupiny „%2$@“ v Syncday 👋"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ invited you to the “%2$@” group on Syncday 👋"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ zaprasza Cię do grupy „%2$@” w Syncday 👋"
           }
         }
       }
@@ -14488,20 +14536,56 @@
         }
       }
     },
-    "You're invited to the “%@” schedule on Syncday.": {
-      "comment": "Invite message shared by text; the group's name",
+    "You're invited to the “%@” family on Syncday 🏡": {
+      "comment": "Invite shared by text; the group's name. Keep the emoji",
       "extractionState": "manual",
       "localizations": {
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Máte pozvánku do rozvrhu „%@“ v aplikaci Syncday."
+            "value": "Máte pozvánku do rodiny „%@“ v Syncday 🏡"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Masz zaproszenie do harmonogramu „%@” w Syncday."
+            "value": "Masz zaproszenie do rodziny „%@” w Syncday 🏡"
+          }
+        }
+      }
+    },
+    "You're invited to the “%@” team on Syncday 👥": {
+      "comment": "Invite shared by text; the group's name. Keep the emoji",
+      "extractionState": "manual",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Máte pozvánku do týmu „%@“ v Syncday 👥"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masz zaproszenie do zespołu „%@” w Syncday 👥"
+          }
+        }
+      }
+    },
+    "You're invited to the “%@” group on Syncday 👋": {
+      "comment": "Invite shared by text; the group's name. Keep the emoji",
+      "extractionState": "manual",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Máte pozvánku do skupiny „%@“ v Syncday 👋"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masz zaproszenie do grupy „%@” w Syncday 👋"
           }
         }
       }

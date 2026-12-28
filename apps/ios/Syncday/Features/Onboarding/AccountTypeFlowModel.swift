@@ -40,7 +40,7 @@ final class AccountTypeFlowModel {
         let service = GroupSetupService(groups: environment.groupEndpoints)
         await attempt {
             try await service.create(setup) { invite in
-                await ShareSheet.present(inviteMessage(invite.groupName, invite.link, from: invite.invitedByName))
+                await ShareSheet.present(invite)
             }
             step = afterGroup(environment)
         }

@@ -88,12 +88,20 @@ struct GroupEndpointsTests {
         #expect(member.role == .editor)
     }
 
+    @Test func readsAMissingOrUnknownInviteKindAsAGroup() throws {
+        let base = #"{"invite":{"id":"i1","email":"a@b.cz","role":"member","expiresAt":"2026-10-15T10:00:00.000Z"},"link":"l","emailed":false,"groupName":"Club","invitedByName":null"#
+        for json in [base + "}", base + #","kind":"guild"}"#] {
+            #expect(try JSONDecoder().decode(CreatedInvite.self, from: Data(json.utf8)).inviteKind == .group)
+        }
+    }
+
     @Test func invitesAndListsInvites() async throws {
         let server = StubServer { request in
             if request.method == "POST" {
                 return (201, [
                     "invite": ["id": "i1", "email": "bo@example.com", "role": "member", "expiresAt": "2026-10-15T10:00:00.000Z"],
                     "link": "syncday://invite/tok", "emailed": false, "groupName": "Club", "invitedByName": NSNull(),
+                    "kind": "team",
                 ])
             }
             return (200, ["invites": [[
@@ -110,6 +118,7 @@ struct GroupEndpointsTests {
         #expect(server.requests[0].body?["role"] as? String == "member")
         #expect(created.link == "syncday://invite/tok")
         #expect(created.invitedByName == nil)
+        #expect(created.inviteKind == .team)
         #expect(!created.emailed)
         #expect(call(server.requests[1]) == "GET /v1/groups/g1/invites")
         #expect(listed.map(\.status) == [.pending])

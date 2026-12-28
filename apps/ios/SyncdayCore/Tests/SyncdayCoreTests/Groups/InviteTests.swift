@@ -57,14 +57,17 @@ struct InviteExpiryTests {
 
 struct InviteMessageTests {
     @Test func namesWhoIsInvitingWhenItKnows() {
-        let text = inviteMessage("Family", "syncday://invite/x", from: "Josh")
-        #expect(text.contains("Josh invited you"))
-        #expect(text.contains("Family"))
-        #expect(text.contains("syncday://invite/x"))
+        let text = inviteMessage("Morgans", "https://x/l/invite#t", from: "Josh", kind: .family)
+        #expect(text == "Josh invited you to the “Morgans” family on Syncday 🏡\n\nhttps://x/l/invite#t")
+    }
+
+    @Test func wordsEachKindOfGroup() {
+        #expect(inviteMessage("Studio", "link", from: "Josh", kind: .team).contains("“Studio” team on Syncday 👥"))
+        #expect(inviteMessage("Runners", "link", from: "Josh", kind: .group).contains("“Runners” group on Syncday 👋"))
     }
 
     @Test func staysSensibleWhenTheInviterHasNoNameYet() {
-        #expect(inviteMessage("Family", "link", from: nil).contains("You're invited"))
+        #expect(inviteMessage("Morgans", "link", from: nil, kind: .family).hasPrefix("You're invited to the “Morgans” family"))
     }
 }
 

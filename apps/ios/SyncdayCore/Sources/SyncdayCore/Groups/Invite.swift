@@ -34,15 +34,6 @@ extension GroupInvite {
     }
 }
 
-public func inviteMessage(_ groupName: String, _ link: String, from: String?) -> String {
-    let sentence = if let from, !from.isEmpty {
-        String(localized: "\(from) invited you to the “\(groupName)” schedule on Syncday.", comment: "Invite message shared by text; the inviter's name and the group's name")
-    } else {
-        String(localized: "You're invited to the “\(groupName)” schedule on Syncday.", comment: "Invite message shared by text; the group's name")
-    }
-    return "\(sentence)\n\n\(link)"
-}
-
 /// ISO-8601 with or without fractional seconds, as the server and JS both write it.
 public func parseInstant(_ value: Timestamp) -> Date? {
     (try? Date(value, strategy: Date.ISO8601FormatStyle(includingFractionalSeconds: true)))
