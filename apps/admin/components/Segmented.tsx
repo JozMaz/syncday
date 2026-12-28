@@ -2,7 +2,14 @@
 
 import { useLayoutEffect, useRef, useState } from 'react';
 
-/** A row of mutually exclusive choices whose highlight glides to the one picked. */
+interface Pill {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+}
+
+/** A row of mutually exclusive choices whose highlight glides to the one picked; on a narrow screen it wraps instead of hiding some. */
 export function Segmented<T extends string | number>({
   label,
   options,
@@ -16,27 +23,37 @@ export function Segmented<T extends string | number>({
   onChange: (value: T) => void;
   size?: 'sm' | 'md';
 }) {
+  const group = useRef<HTMLDivElement>(null);
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
-  const [pill, setPill] = useState<{ left: number; width: number } | null>(null);
+  const [pill, setPill] = useState<Pill | null>(null);
   const index = options.findIndex((option) => option.value === value);
   const labels = options.map((option) => option.label).join('|');
 
   useLayoutEffect(() => {
-    const button = buttons.current[index];
-    setPill(button ? { left: button.offsetLeft, width: button.offsetWidth } : null);
+    const place = () => {
+      const button = buttons.current[index];
+      setPill(
+        button ? { left: button.offsetLeft, top: button.offsetTop, width: button.offsetWidth, height: button.offsetHeight } : null,
+      );
+    };
+    place();
+    const observer = new ResizeObserver(place);
+    if (group.current) observer.observe(group.current);
+    return () => observer.disconnect();
   }, [index, labels]);
 
   return (
     <div
+      ref={group}
       role="radiogroup"
       aria-label={label}
-      className="relative inline-flex max-w-full overflow-x-auto rounded-xl border border-zinc-200/80 bg-zinc-100/80 p-1 dark:border-white/[0.07] dark:bg-white/[0.04]"
+      className="relative inline-flex max-w-full flex-wrap rounded-xl border border-zinc-200/80 bg-zinc-100/80 p-1 dark:border-white/[0.07] dark:bg-white/[0.04]"
     >
       {pill ? (
         <span
           aria-hidden="true"
-          className="absolute top-1 bottom-1 rounded-[9px] bg-white shadow-[0_1px_3px_rgb(0_0_0/0.1)] transition-[left,width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] dark:bg-white/[0.1] dark:shadow-none"
-          style={{ left: pill.left, width: pill.width }}
+          className="absolute rounded-[9px] bg-white shadow-[0_1px_3px_rgb(0_0_0/0.1)] transition-[left,top,width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] dark:bg-white/[0.1] dark:shadow-none"
+          style={pill}
         />
       ) : null}
       {options.map((option, i) => (

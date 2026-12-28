@@ -2,14 +2,14 @@
 
 import { useCallback, useDeferredValue, useEffect, useState } from 'react';
 import { Button } from '@/components/Button';
-import { Drawer } from '@/components/Drawer';
 import { SearchInput } from '@/components/Input';
 import { PageHeader } from '@/components/PageTitle';
 import { QueryState } from '@/components/QueryState';
 import { Segmented } from '@/components/Segmented';
-import { UserPanel } from '@/components/UserPanel';
+import { Sheet } from '@/components/Sheet';
+import { UserSheet } from '@/components/users/UserSheet';
 import { UsersTable } from '@/components/users/UsersTable';
-import { useUsers } from '@/lib/api/queries';
+import { usePrefetchUser, useUsers } from '@/lib/api/queries';
 import { USER_SORTS, type UserSort } from '@/lib/api/types';
 
 const SORTS: { value: UserSort; label: string }[] = [
@@ -17,27 +17,53 @@ const SORTS: { value: UserSort; label: string }[] = [
   { value: 'seen', label: 'Naposledy aktivní' },
 ];
 
-/** A link from the overview can ask for an order and a person: `?sort=seen&user=…`. */
+/** The order and the open person live in the address too: `?sort=seen&user=…`, so a reload or a link keeps them. */
 function linkedState(): { sort: UserSort | null; user: string | null } {
   const params = new URLSearchParams(window.location.search);
   const sort = params.get('sort');
   return { sort: USER_SORTS.find((value) => value === sort) ?? null, user: params.get('user') };
 }
 
+function writeLink(sort: UserSort, user: string | null) {
+  const params = new URLSearchParams();
+  if (sort !== 'joined') params.set('sort', sort);
+  if (user) params.set('user', user);
+  const next = `${window.location.pathname}${params.size > 0 ? `?${params}` : ''}`;
+  if (next !== `${window.location.pathname}${window.location.search}`) window.history.replaceState(null, '', next);
+}
+
 export default function UsersPage() {
   const [search, setSearch] = useState('');
   const [sort, setSort] = useState<UserSort>('joined');
-  const query = useDeferredValue(search.trim());
   const [selected, setSelected] = useState<string | null>(null);
+  const [linked, setLinked] = useState(false);
+  const query = useDeferredValue(search.trim());
   const { data, isLoading, error, fetchNextPage, hasNextPage, isFetchingNextPage, isPlaceholderData } = useUsers(query, sort);
   const users = data?.pages.flatMap((page) => page.users) ?? [];
+  const prefetch = usePrefetchUser();
+
+  const index = selected ? users.findIndex((user) => user.id === selected) : -1;
+  const previous = index > 0 ? users[index - 1] : undefined;
+  const next = index >= 0 ? users[index + 1] : undefined;
   const close = useCallback(() => setSelected(null), []);
+  const goPrevious = useCallback(() => previous && setSelected(previous.id), [previous]);
+  const goNext = useCallback(() => next && setSelected(next.id), [next]);
 
   useEffect(() => {
-    const linked = linkedState();
-    if (linked.sort) setSort(linked.sort);
-    if (linked.user) setSelected(linked.user);
+    const link = linkedState();
+    if (link.sort) setSort(link.sort);
+    if (link.user) setSelected(link.user);
+    setLinked(true);
   }, []);
+
+  useEffect(() => {
+    if (linked) writeLink(sort, selected);
+  }, [linked, sort, selected]);
+
+  useEffect(() => {
+    if (previous) prefetch(previous.id);
+    if (next) prefetch(next.id);
+  }, [previous, next, prefetch]);
 
   return (
     <>
@@ -68,7 +94,7 @@ export default function UsersPage() {
           {users.length === 0 ? (
             <p className="py-16 text-center text-sm text-zinc-400">Nikoho takového nenacházím.</p>
           ) : (
-            <UsersTable users={users} selected={selected} onSelect={setSelected} />
+            <UsersTable users={users} selected={selected} onSelect={setSelected} onHover={prefetch} />
           )}
           {hasNextPage ? (
             <div className="mt-4 flex justify-center">
@@ -80,9 +106,18 @@ export default function UsersPage() {
         </div>
       ) : null}
 
-      <Drawer open={selected !== null} onClose={close} label="Detail uživatele">
-        {selected ? <UserPanel id={selected} onClose={close} /> : null}
-      </Drawer>
+      <Sheet open={selected !== null} onClose={close} label="Detail uživatele">
+        {selected ? (
+          <UserSheet
+            id={selected}
+            preview={index >= 0 ? users[index] : undefined}
+            position={index >= 0 ? `${index + 1} z ${users.length}${hasNextPage ? '+' : ''}` : undefined}
+            onPrev={previous ? goPrevious : undefined}
+            onNext={next ? goNext : undefined}
+            onClose={close}
+          />
+        ) : null}
+      </Sheet>
     </>
   );
 }

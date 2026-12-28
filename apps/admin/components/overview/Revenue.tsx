@@ -62,7 +62,7 @@ export function Revenue({ stats }: { stats: Stats }) {
             .map((metric) => (
               <div key={metric.id} className="flex items-baseline justify-between gap-3 py-2.5 first:pt-0">
                 <dt className="text-sm text-zinc-500 dark:text-zinc-400">{NAMES[metric.id] ?? metric.name}</dt>
-                <dd className="font-mono text-[15px] font-semibold tabular-nums">
+                <dd className="text-[15px] font-semibold tabular-nums">
                   {metric.unit === '$' ? money(metric.value) : NUMBER.format(metric.value)}
                 </dd>
               </div>

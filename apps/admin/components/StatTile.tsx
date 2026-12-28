@@ -34,7 +34,7 @@ export function StatTile({ label, value, format = NUMBER.format, icon, hint, cha
           </span>
         ) : null}
       </div>
-      <div className="truncate font-mono text-[26px] leading-none font-semibold tracking-tight tabular-nums sm:text-[32px]">{format(shown)}</div>
+      <div className="truncate text-[26px] leading-none font-semibold tracking-tight tabular-nums sm:text-[32px]">{format(shown)}</div>
       {change ? <Delta {...change} /> : null}
       {hint ? <div className="text-xs text-zinc-400 dark:text-zinc-500">{hint}</div> : null}
       {trend ? <Sparkline values={trend} className="mt-auto pt-2" /> : null}

@@ -1,20 +1,26 @@
 import type { ReactNode } from 'react';
 import { SURFACE } from './surface';
 
-export function Table({ head, children }: { head: string[]; children: ReactNode }) {
+/** A column title, with classes for when it should hide on narrow screens. */
+export type Column = string | { label: string; className?: string };
+
+export function Table({ head, children }: { head: Column[]; children: ReactNode }) {
   return (
     <div className={`${SURFACE} overflow-x-auto`}>
       <table className="w-full border-collapse text-sm">
         <thead>
           <tr className="border-b border-zinc-200/80 dark:border-white/[0.06]">
-            {head.map((label) => (
-              <th
-                key={label}
-                className="px-4 py-3 text-left text-[11px] font-semibold tracking-[0.08em] whitespace-nowrap text-zinc-400 uppercase"
-              >
-                {label}
-              </th>
-            ))}
+            {head.map((column) => {
+              const { label, className = '' } = typeof column === 'string' ? { label: column } : column;
+              return (
+                <th
+                  key={label}
+                  className={`px-4 py-3 text-left text-[11px] font-semibold tracking-[0.08em] whitespace-nowrap text-zinc-400 uppercase ${className}`}
+                >
+                  {label}
+                </th>
+              );
+            })}
           </tr>
         </thead>
         <tbody className="divide-y divide-zinc-100 dark:divide-white/[0.04]">{children}</tbody>

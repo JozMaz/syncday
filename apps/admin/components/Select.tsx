@@ -1,7 +1,6 @@
 'use client';
 
-import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
-import { createPortal } from 'react-dom';
+import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import { Icon } from './icons';
 import { FIELD, POPOVER } from './surface';
 
@@ -24,7 +23,7 @@ interface Props<T> {
 const MENU_ROOM = 280;
 const GAP = 6;
 
-/** Pinned to the button but drawn over everything, so no card or drawer can clip or cover it. */
+/** Pinned to the button; as a popover it sits in the top layer, so no card, blur or dialog can clip or cover it. */
 function placeMenu(button: DOMRect): { style: CSSProperties; upward: boolean } {
   const upward = window.innerHeight - button.bottom < MENU_ROOM && button.top > MENU_ROOM;
   return {
@@ -80,6 +79,10 @@ export function Select<T extends string | number>({
       window.removeEventListener('scroll', moved, true);
       window.removeEventListener('resize', moved);
     };
+  }, [open]);
+
+  useLayoutEffect(() => {
+    if (open) list.current?.showPopover();
   }, [open]);
 
   useEffect(() => {
@@ -156,41 +159,39 @@ export function Select<T extends string | number>({
           <Icon name="chevron" className={`size-3.5 transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
         </span>
       </button>
-      {open && menu
-        ? createPortal(
-            <ul
-              id={`${id}-list`}
-              ref={list}
-              role="listbox"
-              aria-label={label}
-              tabIndex={-1}
-              style={menu.style}
-              className={`${POPOVER} z-[60] max-h-64 animate-pop overflow-auto p-1 ${menu.upward ? 'origin-bottom' : 'origin-top'}`}
+      {open && menu ? (
+        <ul
+          id={`${id}-list`}
+          ref={list}
+          role="listbox"
+          popover="manual"
+          aria-label={label}
+          tabIndex={-1}
+          style={menu.style}
+          className={`${POPOVER} inset-auto m-0 max-h-64 animate-pop overflow-auto p-1 text-zinc-900 dark:text-zinc-100 ${menu.upward ? 'origin-bottom' : 'origin-top'}`}
+        >
+          {options.map((option, index) => (
+            <li
+              key={String(option.value)}
+              id={`${id}-${index}`}
+              role="option"
+              aria-selected={index === selected}
+              onPointerEnter={() => setActive(index)}
+              onPointerDown={(event) => event.preventDefault()}
+              onClick={() => choose(index)}
+              className={`flex cursor-pointer items-center justify-between gap-4 rounded-lg px-2.5 py-2 text-sm whitespace-nowrap ${
+                index === active ? 'bg-zinc-100 dark:bg-white/[0.07]' : ''
+              } ${index === selected ? 'font-semibold text-accent dark:text-accent-dark' : ''}`}
             >
-              {options.map((option, index) => (
-                <li
-                  key={String(option.value)}
-                  id={`${id}-${index}`}
-                  role="option"
-                  aria-selected={index === selected}
-                  onPointerEnter={() => setActive(index)}
-                  onPointerDown={(event) => event.preventDefault()}
-                  onClick={() => choose(index)}
-                  className={`flex cursor-pointer items-center justify-between gap-4 rounded-lg px-2.5 py-2 text-sm whitespace-nowrap ${
-                    index === active ? 'bg-zinc-100 dark:bg-white/[0.07]' : ''
-                  } ${index === selected ? 'font-semibold text-accent dark:text-accent-dark' : ''}`}
-                >
-                  <span className="flex flex-col">
-                    {option.label}
-                    {option.hint ? <span className="text-xs font-normal text-zinc-400">{option.hint}</span> : null}
-                  </span>
-                  <Icon name="check" className={`size-4 ${index === selected ? '' : 'invisible'}`} />
-                </li>
-              ))}
-            </ul>,
-            document.body,
-          )
-        : null}
+              <span className="flex flex-col">
+                {option.label}
+                {option.hint ? <span className="text-xs font-normal text-zinc-400">{option.hint}</span> : null}
+              </span>
+              <Icon name="check" className={`size-4 ${index === selected ? '' : 'invisible'}`} />
+            </li>
+          ))}
+        </ul>
+      ) : null}
     </div>
   );
 }

@@ -6,10 +6,10 @@
   --color-accent: #2f6bff;
   --color-accent-dark: #6b95ff;
 
-  --animate-rise: rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-pop: pop 0.16s cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-slide-in: slide-in 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-fade: fade 0.2s ease-out both;
+  /* Filled only backwards: a finished entry leaves no transform behind, which would pin anything fixed inside to it. */
+  --animate-rise: rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  --animate-pop: pop 0.16s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  --animate-fade: fade 0.2s ease-out backwards;
   --animate-shimmer: shimmer 1.8s linear infinite;
   --animate-beacon: beacon 2s cubic-bezier(0, 0, 0.2, 1) infinite;
   --animate-drift: drift 18s ease-in-out infinite alternate;
@@ -31,14 +31,6 @@
     }
     to {
       opacity: 1;
-      transform: none;
-    }
-  }
-  @keyframes slide-in {
-    from {
-      transform: translateX(100%);
-    }
-    to {
       transform: none;
     }
   }
@@ -65,6 +57,33 @@
       opacity: 0;
     }
   }
+  @keyframes fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes sheet-in {
+    from {
+      opacity: 0;
+      transform: translateY(18px) scale(0.965);
+    }
+  }
+  @keyframes sheet-out {
+    to {
+      opacity: 0;
+      transform: translateY(10px) scale(0.98);
+    }
+  }
+  @keyframes sheet-up {
+    from {
+      transform: translateY(100%);
+    }
+  }
+  @keyframes sheet-down {
+    to {
+      transform: translateY(100%);
+    }
+  }
   @keyframes drift {
     from {
       transform: translate3d(0, 0, 0) scale(1);
@@ -77,6 +96,44 @@
 
 :root {
   color-scheme: light dark;
+  scrollbar-gutter: stable;
+  @apply bg-zinc-50 dark:bg-[#07080c];
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+.sheet::backdrop {
+  background: rgb(9 9 11 / 0.42);
+  backdrop-filter: blur(10px) saturate(130%);
+  animation: fade 0.26s ease-out backwards;
+}
+.sheet[data-state='closing']::backdrop {
+  animation: fade-out 0.2s ease-in forwards;
+}
+.sheet-panel {
+  animation: sheet-in 0.46s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.sheet[data-state='closing'] .sheet-panel {
+  animation: sheet-out 0.2s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+@media (prefers-color-scheme: dark) {
+  .sheet::backdrop {
+    background: rgb(0 0 0 / 0.62);
+  }
+}
+
+@media (max-width: 767px) {
+  .sheet-panel {
+    animation-name: sheet-up;
+    animation-duration: 0.42s;
+  }
+  .sheet[data-state='closing'] .sheet-panel {
+    animation-name: sheet-down;
+    animation-duration: 0.24s;
+  }
 }
 
 body {

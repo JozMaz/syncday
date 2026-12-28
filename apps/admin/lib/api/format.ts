@@ -34,6 +34,14 @@ export function relative(iso: string | null, now = Date.now()): string {
   return formatDate(iso);
 }
 
+/** "dnes", "včera", "před 3 dny": how long ago a day was, by the calendar. */
+export function daysAgo(iso: string, now = Date.now()): string {
+  const days = Math.round((startOfDay(now) - startOfDay(new Date(iso).getTime())) / 86_400_000);
+  if (days <= 0) return 'dnes';
+  if (days === 1) return 'včera';
+  return `před ${days} dny`;
+}
+
 /** "1 člověk", "3 lidé", "12 lidí". */
 export function people(count: number): string {
   const word = count === 1 ? 'člověk' : count >= 2 && count <= 4 ? 'lidé' : 'lidí';

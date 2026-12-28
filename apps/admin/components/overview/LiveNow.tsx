@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { userHref } from '@/lib/userHref';
 import { isOnline } from '@/lib/api/format';
 import { useRecentUsers } from '@/lib/api/queries';
 import { useNow } from '@/lib/hooks/useNow';
@@ -41,7 +42,7 @@ export function LiveNow({ className = '' }: { className?: string }) {
           {users.map((user) => (
             <li key={user.id}>
               <Link
-                href={`/users?sort=seen&user=${encodeURIComponent(user.id)}`}
+                href={userHref(user.id, 'seen')}
                 className="flex items-center gap-3 rounded-xl px-2 py-2 transition hover:bg-zinc-900/[0.04] dark:hover:bg-white/[0.04]"
               >
                 <Avatar id={user.id} name={user.name} email={user.email} size="sm" />

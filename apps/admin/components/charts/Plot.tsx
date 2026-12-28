@@ -40,8 +40,8 @@ export function Plot({ points, format, label, kind, children }: Props) {
   };
 
   return (
-    <div className="grid grid-cols-[auto_1fr] gap-x-2.5">
-      <div className="relative h-52 min-w-5">
+    <div className="grid flex-1 grid-cols-[auto_1fr] grid-rows-[minmax(13rem,1fr)_auto] gap-x-2.5">
+      <div className="relative min-w-5">
         {ticks.map((tick) => (
           <span
             key={tick}
@@ -56,7 +56,7 @@ export function Plot({ points, format, label, kind, children }: Props) {
         role="group"
         aria-label={`${label}. Šipkami vlevo a vpravo projdeš jednotlivé hodnoty.`}
         tabIndex={0}
-        className="relative h-52 touch-none rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
+        className="relative touch-none rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
         onPointerMove={(event) => setHovered(indexAt(event))}
         onPointerDown={(event) => setHovered(indexAt(event))}
         onPointerLeave={() => setHovered(null)}

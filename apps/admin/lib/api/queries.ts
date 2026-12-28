@@ -1,5 +1,6 @@
 'use client';
 
+import { useCallback } from 'react';
 import { keepPreviousData, useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from './client';
 import type {
@@ -49,12 +50,19 @@ export const useRecentUsers = () =>
     refetchInterval: 30_000,
   });
 
-export const useUser = (id: string | null) =>
-  useQuery({
-    queryKey: ['user', id],
-    queryFn: () => api<UserDetail>(`/admin/users/${encodeURIComponent(id!)}`),
-    enabled: id !== null,
-  });
+const userQuery = (id: string) => ({
+  queryKey: ['user', id],
+  queryFn: () => api<UserDetail>(`/admin/users/${encodeURIComponent(id)}`),
+  staleTime: 20_000,
+});
+
+export const useUser = (id: string) => useQuery(userQuery(id));
+
+/** Fetches a person ahead, so the sheet opens or steps to them with everything already there. */
+export function usePrefetchUser() {
+  const client = useQueryClient();
+  return useCallback((id: string) => void client.prefetchQuery(userQuery(id)), [client]);
+}
 
 export const usePromos = () => useQuery({ queryKey: ['promos'], queryFn: () => api<Promos>('/admin/promos') });
 

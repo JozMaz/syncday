@@ -1,5 +1,7 @@
+import Link from 'next/link';
 import { FEEDBACK_KIND_LABEL, feedbackContext, formatDateTime } from '@/lib/api/format';
 import { useFeedbackStatus } from '@/lib/api/queries';
+import { userHref } from '@/lib/userHref';
 import type { FeedbackItem, FeedbackKind } from '@/lib/api/types';
 import { Avatar } from '../Avatar';
 import { Badge, type Tone } from '../Badge';
@@ -24,8 +26,14 @@ export function FeedbackCard({ item }: { item: FeedbackItem }) {
     <article className={`${SURFACE} relative overflow-hidden p-5`}>
       <span aria-hidden="true" className={`absolute inset-y-0 left-0 w-1 bg-linear-to-b ${kind.ring} to-transparent`} />
       <header className="flex flex-wrap items-center gap-x-3 gap-y-2">
-        {item.userId ? <Avatar id={item.userId} name={item.name} email={item.email} size="sm" /> : null}
-        <span className="font-semibold">{item.name ?? 'Smazaný účet'}</span>
+        {item.userId ? (
+          <Link href={userHref(item.userId)} className="group inline-flex items-center gap-2.5" title="Otevřít detail uživatele">
+            <Avatar id={item.userId} name={item.name} email={item.email} size="sm" />
+            <span className="font-semibold group-hover:text-accent dark:group-hover:text-accent-dark">{item.name ?? item.email ?? 'Bez jména'}</span>
+          </Link>
+        ) : (
+          <span className="font-semibold text-zinc-500">Smazaný účet</span>
+        )}
         <span className="inline-flex items-center gap-1.5">
           <Icon name={kind.icon} className="size-3.5 text-zinc-400" />
           <Badge label={FEEDBACK_KIND_LABEL[item.kind]} tone={kind.tone} />

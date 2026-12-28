@@ -24,7 +24,7 @@ export function UsageCard({ stats }: { stats: Stats }) {
         {cells.map((cell) => (
           <div key={cell.label} className="bg-white/90 p-3.5 dark:bg-zinc-900/90">
             <dt className={CAPTION}>{cell.label}</dt>
-            <dd className="mt-1 font-mono text-xl font-semibold tabular-nums">{cell.value}</dd>
+            <dd className="mt-1 text-xl font-semibold tabular-nums">{cell.value}</dd>
             <dd className="text-xs text-zinc-400">{cell.hint}</dd>
           </div>
         ))}

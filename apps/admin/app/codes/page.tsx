@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { Avatar } from '@/components/Avatar';
 import { Badge } from '@/components/Badge';
 import { Card } from '@/components/Card';
@@ -9,6 +10,7 @@ import { Cell, Table } from '@/components/Table';
 import { DURATION_LABEL, formatDate, formatDateTime } from '@/lib/api/format';
 import { usePromos } from '@/lib/api/queries';
 import type { PromoDuration } from '@/lib/api/types';
+import { userHref } from '@/lib/userHref';
 
 const ASC_URL = 'https://appstoreconnect.apple.com/apps';
 
@@ -56,13 +58,15 @@ export default function CodesPage() {
                 {data.active.map((person) => (
                   <tr key={person.id}>
                     <Cell>
-                      <span className="flex items-center gap-3">
+                      <Link href={userHref(person.id)} className="group flex items-center gap-3">
                         <Avatar id={person.id} name={person.name} email={person.email} size="sm" />
                         <span>
-                          <span className="block font-medium">{person.name ?? 'Bez jména'}</span>
+                          <span className="block font-medium group-hover:text-accent dark:group-hover:text-accent-dark">
+                            {person.name ?? 'Bez jména'}
+                          </span>
                           <span className="block text-xs text-zinc-500">{person.email ?? '—'}</span>
                         </span>
-                      </span>
+                      </Link>
                     </Cell>
                     <Cell>
                       {person.planExpiresAt ? formatDate(person.planExpiresAt) : <Badge label="Navždy" tone="violet" />}
@@ -92,7 +96,15 @@ export default function CodesPage() {
                         <Badge label="Zrušeno" tone="danger" />
                       )}
                     </Cell>
-                    <Cell>{entry.targetEmail ?? '—'}</Cell>
+                    <Cell>
+                      {entry.targetId ? (
+                        <Link href={userHref(entry.targetId)} className="hover:text-accent dark:hover:text-accent-dark">
+                          {entry.targetEmail ?? 'Bez e-mailu'}
+                        </Link>
+                      ) : (
+                        (entry.targetEmail ?? '—')
+                      )}
+                    </Cell>
                     <Cell muted>{entry.adminEmail ?? '—'}</Cell>
                   </tr>
                 ))}

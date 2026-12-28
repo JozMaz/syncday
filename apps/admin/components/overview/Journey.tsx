@@ -27,7 +27,7 @@ export function Journey({ stats, className = '' }: { stats: Stats; className?: s
                 </div>
               </div>
               <span className="text-right whitespace-nowrap tabular-nums sm:w-24">
-                <span className="font-mono font-semibold">{formatValue(step.value)}</span>
+                <span className="font-semibold tabular-nums">{formatValue(step.value)}</span>
                 {kept !== null ? (
                   <span className={`ml-1.5 text-xs ${kept < 50 ? 'text-amber-600 dark:text-amber-400' : 'text-zinc-400'}`}>
                     {kept} %

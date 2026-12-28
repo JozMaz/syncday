@@ -37,7 +37,7 @@ export function TrendCard({ title, icon, metrics, className = '' }: { title: str
     <Card
       title={title}
       icon={icon}
-      className={className}
+      className={`flex flex-col ${className}`}
       action={
         <button
           type="button"
@@ -61,12 +61,14 @@ export function TrendCard({ title, icon, metrics, className = '' }: { title: str
           />
         </div>
       ) : null}
-      <div key={metric.key} className="animate-fade">
-        <div className="mb-5 font-mono text-2xl font-semibold tracking-tight tabular-nums">{metric.summary}</div>
+      <div key={metric.key} className="flex flex-1 animate-fade flex-col">
+        <div className="mb-5 text-2xl font-semibold tracking-tight tabular-nums">{metric.summary}</div>
         {asTable ? (
           <ChartTable points={metric.points} format={format} />
         ) : (
-          <Chart points={metric.points} format={format} label={metric.label} />
+          <div className="flex flex-1 flex-col">
+            <Chart points={metric.points} format={format} label={metric.label} />
+          </div>
         )}
         {metric.note ? <p className="mt-3 text-xs text-zinc-400 dark:text-zinc-500">{metric.note}</p> : null}
       </div>
