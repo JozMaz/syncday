@@ -1,6 +1,8 @@
 import { Hono } from 'hono';
 import { APP_STORE_URL } from '../lib/appStore';
 import type { AppBindings } from '../lib/env';
+import { langOf } from '../lib/i18n/lang';
+import { invitePreview, type LinkPreview } from '../lib/i18n/linkPreview';
 
 /** The app that may open this host's `/l/*` links instead of the browser. */
 const APP_ID = 'N55SYW5XMC.com.josh.Syncday';
@@ -18,11 +20,26 @@ export function appLink(origin: string, kind: LinkKind, token: string): string {
   return `${origin}/l/${kind}#${token}`;
 }
 
-const fallbackPage = `<!doctype html>
+const PREVIEW_IMAGE = 'https://getsyncday.com/img/invite.jpg';
+
+/** The card a chat app draws under a shared invitation. */
+const previewTags = ({ title, description, locale }: LinkPreview) => `
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Syncday">
+<meta property="og:locale" content="${locale}">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${description}">
+<meta property="og:image" content="${PREVIEW_IMAGE}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${title}">
+<meta name="twitter:card" content="summary_large_image">`;
+
+const fallbackPage = (title = 'Syncday', preview = '') => `<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Syncday</title>
+<title>${title}</title>${preview}
 <style>body{font:17px/1.5 -apple-system,system-ui,sans-serif;max-width:32rem;margin:15vh auto;padding:0 1.5rem;color:#12131a}
 h1{font-size:1.6rem}a{color:#3a7be0;font-weight:600}@media (prefers-color-scheme:dark){body{background:#000;color:#f5f5f7}}</style>
 </head><body><h1>Open this link in Syncday</h1>
@@ -46,9 +63,11 @@ export const linkRoutes = new Hono<AppBindings>()
       { 'Cache-Control': 'public, max-age=3600' },
     ),
   )
-  /** Shown only when the app is not there to take the link. */
-  .get('/l/:kind', (c) =>
-    (LINK_KINDS as readonly string[]).includes(c.req.param('kind'))
-      ? c.body(fallbackPage, 200, pageHeaders)
-      : c.json({ error: 'Not found' }, 404),
-  );
+  /** Shown only when the app is not there to take the link, and read by chat apps for a preview. */
+  .get('/l/:kind', (c) => {
+    const kind = c.req.param('kind');
+    if (!(LINK_KINDS as readonly string[]).includes(kind)) return c.json({ error: 'Not found' }, 404);
+    if (kind !== 'invite') return c.body(fallbackPage(), 200, pageHeaders);
+    const preview = invitePreview[langOf(c)];
+    return c.body(fallbackPage(preview.title, previewTags(preview)), 200, pageHeaders);
+  });

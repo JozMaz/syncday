@@ -76,4 +76,16 @@ describe('a link opened without the app', () => {
     const page = await (await app.request('/l/invite')).text();
     expect(page).toContain(`href="${APP_STORE_URL}"`);
   });
+
+  it('gives chat apps an invitation card in the sender’s language', async () => {
+    const page = await (await app.request('/l/invite', { headers: { 'Accept-Language': 'cs-CZ' } })).text();
+    expect(page).toContain('<meta property="og:title" content="Přidejte se k nám v Syncday">');
+    expect(page).toContain('<meta property="og:image" content="https://getsyncday.com/img/invite.jpg">');
+    expect(page).toContain('<title>Přidejte se k nám v Syncday</title>');
+    expect(await (await app.request('/l/invite')).text()).toContain('content="Join us on Syncday"');
+  });
+
+  it('keeps other links without a card', async () => {
+    expect(await (await app.request('/l/reset')).text()).not.toContain('og:image');
+  });
 });
